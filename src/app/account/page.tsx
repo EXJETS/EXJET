@@ -21,7 +21,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   ];
   return (
     <div className="wrap max-w-3xl py-8 md:py-12">
-      <h1 className="text-[30px] font-semibold tracking-tight">{displayName(user)}</h1>
+      <h1 className="text-[30px] font-semibold tracking-[-0.04em]">{displayName(user)}</h1>
       <p className="muted mt-1">{user.account_type === "business" ? `${user.company_name ?? "Business"} account` : "Individual account"} · Member since {dateShort(user.created_at)}</p>
       {sp.verified && <div className="mt-5"><Notice tone="ok">Thanks. Your license is in review, and you can send trip requests now.</Notice></div>}
 
@@ -31,7 +31,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           {items.map((i) => (
             <li key={i.label} className="flex items-center justify-between gap-4 py-3">
               <div className="flex items-center gap-3">
-                {i.done ? <Check size={18} className="text-ok" /> : i.pending ? <Clock size={18} className="text-warn" /> : <Circle size={18} className="text-palladium" />}
+                {i.done ? <Check size={16} className="text-ok" /> : i.pending ? <Clock size={16} className="text-warn" /> : <Circle size={16} className="text-palladium" />}
                 <div><p className="font-medium">{i.label}</p><p className="muted text-[13px]">{i.detail}</p></div>
               </div>
               {!i.done && !i.pending && <Link href={i.href} className="btn-secondary btn-sm">Verify</Link>}

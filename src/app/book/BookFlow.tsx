@@ -2,21 +2,38 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeftRight, Check, ChevronLeft, Minus, Plus, X, Plane, PawPrint } from "lucide-react";
-import { AIRPORTS } from "@/lib/airports";
-import { CATEGORIES } from "@/lib/catalog";
-import { Photo } from "@/components/Photo";
+import {
+  ArrowRight, Check, ChevronDown, ChevronLeft, Circle, Gauge, Luggage, MapPin, Minus, PawPrint, Plus, ShieldCheck,
+  Users, X, Utensils, Car, Wifi, UserRound, Sparkles, Info, Pencil,
+} from "lucide-react";
+import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
+import { CLASS_SPECS, hoursLabel, legEstimates, rateLabel, tripEstimate, usd } from "@/lib/pricing";
+import { findAirport } from "@/lib/airports";
+import { AirportField } from "@/components/AirportField";
+import { RouteMap } from "@/components/RouteMap";
+import { JetArt } from "@/components/JetArt";
 import { submitRfq } from "./actions";
 
 type TripType = "one_way" | "round_trip" | "multi_leg";
 type Leg = { from: string; to: string; date: string; time: string };
-type Draft = { trip: TripType; legs: Leg[]; pax: number; category: string; aircraft: string; bags: Record<string, number>; pets: boolean; notes: string };
+type Draft = {
+  trip: TripType; legs: Leg[]; pax: number; category: string; types: string[]; aircraft: string;
+  bags: Record<string, number>; pets: boolean; addons: string[]; notes: string;
+};
 type AircraftInfo = { slug: string; name: string; seats: number; category: string; photo: string | null; sample: boolean } | null;
 
-const KEY = "exjet_book_draft";
+const KEY = "exjet_book_draft_v2";
 const BAGS = ["Carry on", "Checked", "Golf bags", "Skis", "Oversize"];
+export const ADDONS = [
+  { id: "catering", label: "Catering", note: "Menu shared after booking", icon: Utensils },
+  { id: "car_departure", label: "Car to the departure FBO", note: "Chauffeur pickup", icon: Car },
+  { id: "car_arrival", label: "Car from the arrival FBO", note: "Chauffeur meets the aircraft", icon: Car },
+  { id: "flight_attendant", label: "Flight attendant", note: "Standard on heavy and larger", icon: UserRound },
+  { id: "wifi", label: "Wi-Fi required", note: "Only Wi-Fi equipped aircraft quote", icon: Wifi },
+] as const;
+const STEPS = ["Route", "Aircraft", "Details", "Review"];
 const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
-const STEPS = ["Trip", "Aircraft", "Passengers", "Review"];
+const TRIP_LABEL: Record<TripType, string> = { one_way: "One way", round_trip: "Round trip", multi_leg: "Multi leg" };
 
 export function BookFlow({ initial, aircraft, account, resume }: {
   initial: { trip: TripType; pax: number; category: string; legs: Leg[] };
@@ -25,54 +42,66 @@ export function BookFlow({ initial, aircraft, account, resume }: {
   resume: boolean;
 }) {
   const router = useRouter();
-  const [step, setStep] = useState(0);
+  const today = new Date().toISOString().slice(0, 10);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
+  const [summaryOpen, setSummaryOpen] = useState(false);
   const [d, setD] = useState<Draft>(() => {
     const legs = initial.legs.length ? initial.legs : [blank()];
-    if (initial.trip !== "one_way" && legs.length < 2) legs.push(initial.trip === "round_trip" ? { ...blank(), from: legs[0].to, to: legs[0].from } : blank());
-    return { trip: initial.trip, legs, pax: initial.pax, category: initial.category, aircraft: aircraft?.slug ?? "", bags: { "Carry on": initial.pax, Checked: 0 }, pets: false, notes: "" };
+    if (initial.trip === "round_trip" && legs.length < 2) legs.push({ ...blank(), from: legs[0].to, to: legs[0].from });
+    if (initial.trip === "multi_leg" && legs.length < 2) legs.push({ ...blank(), from: legs[0].to });
+    return {
+      trip: initial.trip, legs, pax: initial.pax, category: aircraft?.category ?? initial.category, types: [], aircraft: aircraft?.slug ?? "",
+      bags: { "Carry on": initial.pax, Checked: 0 }, pets: false, addons: [], notes: "",
+    };
   });
 
-  // Coming back from sign in or verification: restore the saved request.
+  const routeError = useMemo(() => {
+    for (const [i, l] of d.legs.entries()) {
+      const n = d.legs.length > 1 ? ` for flight ${i + 1}` : "";
+      if (!/^[A-Z0-9]{3,4}$/.test(l.from) || !/^[A-Z0-9]{3,4}$/.test(l.to)) return `Add the departure and arrival airports${n}.`;
+      if (l.from === l.to) return `Departure and arrival are the same airport${n}.`;
+      if (!l.date) return `Pick a date${n}.`;
+      if (l.date < today) return `The date${n} is in the past.`;
+      if (i > 0 && l.date < d.legs[i - 1].date) return `Flight ${i + 1} is before flight ${i}.`;
+    }
+    return "";
+  }, [d.legs, today]);
+
+  const [step, setStep] = useState(() => (initial.legs.length && !routeError ? (aircraft ? 2 : 1) : 0));
+
   useEffect(() => {
     if (!resume) return;
     try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved?.legs) { setD(saved); setStep(3); } } catch { /* ignore */ }
   }, [resume]);
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* ignore */ } }, [d]);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, [step]);
 
-  const today = new Date().toISOString().slice(0, 10);
   const up = (patch: Partial<Draft>) => setD((x) => ({ ...x, ...patch }));
-  const setLeg = (i: number, k: keyof Leg, v: string) =>
-    setD((x) => {
-      const legs = x.legs.map((l, j) => (j === i ? { ...l, [k]: k === "from" || k === "to" ? v.toUpperCase().slice(0, 4) : v } : l));
-      if (x.trip === "round_trip" && i === 0 && legs[1]) legs[1] = { ...legs[1], from: legs[0].to, to: legs[0].from };
-      return { ...x, legs };
-    });
-  const setTrip = (trip: TripType) =>
-    setD((x) => {
-      let legs = x.legs.slice();
-      if (trip === "one_way") legs = legs.slice(0, 1);
-      if (trip === "round_trip") legs = [legs[0], { ...(legs[1] ?? blank()), from: legs[0].to, to: legs[0].from }];
-      if (trip === "multi_leg" && legs.length < 2) legs.push({ ...blank(), from: legs[0].to });
-      return { ...x, trip, legs };
-    });
+  const setLeg = (i: number, patch: Partial<Leg>) => setD((x) => {
+    const legs = x.legs.map((l, j) => (j === i ? { ...l, ...patch } : l));
+    if (x.trip === "round_trip" && i === 0 && legs[1]) legs[1] = { ...legs[1], from: legs[0].to, to: legs[0].from };
+    return { ...x, legs };
+  });
+  const setTrip = (trip: TripType) => setD((x) => {
+    let legs = x.legs.slice();
+    if (trip === "one_way") legs = legs.slice(0, 1);
+    if (trip === "round_trip") legs = [legs[0], { ...(legs[1] ?? blank()), from: legs[0].to, to: legs[0].from }];
+    if (trip === "multi_leg" && legs.length < 2) legs.push({ ...blank(), from: legs[0].to });
+    return { ...x, trip, legs };
+  });
 
-  const tripError = useMemo(() => {
-    for (const [i, l] of d.legs.entries()) {
-      if (!/^[A-Z0-9]{3,4}$/.test(l.from) || !/^[A-Z0-9]{3,4}$/.test(l.to)) return `Add airport codes for leg ${i + 1}, for example KDAL.`;
-      if (l.from === l.to) return `Leg ${i + 1} departs and arrives at the same airport.`;
-      if (!l.date) return `Pick a date for leg ${i + 1}.`;
-      if (l.date < today) return `Leg ${i + 1} is in the past.`;
-      if (i > 0 && l.date < d.legs[i - 1].date) return `Leg ${i + 1} is before leg ${i}.`;
-    }
-    return "";
-  }, [d.legs, today]);
+  const cls = (d.category && d.category !== "any" ? d.category : "") as CategorySlug | "";
+  const est = tripEstimate(d.legs, cls);
+  const legEst = legEstimates(d.legs, cls || "super-midsize");
+  const totalNm = legEst.every((e) => e.nm !== null) ? legEst.reduce((s, e) => s + (e.nm ?? 0), 0) : null;
+  const longest = Math.max(0, ...legEst.map((e) => (e.nm ?? 0) * 1.08));
 
   function next() {
-    if (step === 0 && tripError) return setError(tripError);
-    if (step === 1 && !d.aircraft && !d.category) return setError("Pick a category, or choose any size and our desk will suggest one.");
+    if (step === 0 && routeError) return setError(routeError);
+    if (step === 1 && !d.aircraft && !d.category) return setError("Choose an aircraft class, or let our desk recommend one.");
     if (step === 2 && aircraft && d.aircraft && d.pax > aircraft.seats) return setError(`The ${aircraft.name} seats up to ${aircraft.seats}.`);
+    if (step === 2 && cls && d.pax > CLASS_SPECS[cls].maxSeats) return setError(`${CATEGORIES.find((c) => c.slug === cls)?.name} jets seat up to ${CLASS_SPECS[cls].maxSeats}. Pick a larger class.`);
     setError("");
     setStep((s) => Math.min(3, s + 1));
   }
@@ -90,166 +119,353 @@ export function BookFlow({ initial, aircraft, account, resume }: {
     });
   }
 
-  const catName = d.category === "any" || !d.category ? "Any size, desk recommends" : CATEGORIES.find((c) => c.slug === d.category)?.name;
+  const className = d.aircraft && aircraft ? aircraft.name : d.category === "any" ? "Desk recommends" : CATEGORIES.find((c) => c.slug === d.category)?.short ?? "Not chosen";
+  const cta = step < 3 ? "Continue" : pending ? "Sending" : !account.signedIn ? "Log in to send request" : account.nextStep ? "Verify account to send" : "Send request";
 
-  return (
-    <div className="mt-6">
-      <datalist id="airports">{AIRPORTS.map((a) => <option key={a.code} value={a.code}>{a.name}, {a.city}</option>)}</datalist>
-
-      <ol className="grid grid-cols-4 gap-2" aria-label="Progress">
-        {STEPS.map((s, i) => (
-          <li key={s}>
-            <button type="button" disabled={i > step} onClick={() => setStep(i)} className="w-full text-left">
-              <span className={`block h-1 rounded-full ${i <= step ? "bg-ink" : "bg-platinum"}`} />
-              <span className={`mt-2 block text-[12px] font-semibold ${i === step ? "text-ink" : "text-palladium"}`}>{i + 1}. {s}</span>
-            </button>
-          </li>
-        ))}
-      </ol>
-
-      <div className="card mt-6 p-5 md:p-7">
-        {step === 0 && (
-          <div>
-            <h2 className="h3">Where are you flying?</h2>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {(["one_way", "round_trip", "multi_leg"] as TripType[]).map((t) => (
-                <button key={t} type="button" onClick={() => setTrip(t)} className={`chip ${d.trip === t ? "chip-on" : ""}`}>
-                  {t === "one_way" ? "One way" : t === "round_trip" ? "Round trip" : "Multi leg"}
-                </button>
-              ))}
-            </div>
-            <div className="mt-5 space-y-5">
-              {d.legs.map((l, i) => {
-                const isReturn = d.trip === "round_trip" && i === 1;
-                return (
-                  <fieldset key={i} className="rounded-2xl bg-mist p-4">
-                    <legend className="sr-only">Leg {i + 1}</legend>
-                    <div className="mb-3 flex items-center justify-between">
-                      <p className="text-[13px] font-semibold">{d.trip === "round_trip" ? (isReturn ? "Return" : "Outbound") : `Leg ${i + 1}`}</p>
-                      {d.trip === "multi_leg" && d.legs.length > 2 && (
-                        <button type="button" aria-label={`Remove leg ${i + 1}`} onClick={() => up({ legs: d.legs.filter((_, j) => j !== i) })} className="text-palladium hover:text-ink"><X size={16} /></button>
-                      )}
-                    </div>
-                    {isReturn ? (
-                      <p className="mb-3 text-[15px] font-semibold">{l.from || "Destination"} to {l.to || "Origin"}</p>
-                    ) : (
-                      <div className="mb-3 grid grid-cols-[1fr_auto_1fr] items-end gap-2">
-                        <label><span className="label">From</span><input className="field font-semibold" list="airports" placeholder="KDAL" value={l.from} onChange={(e) => setLeg(i, "from", e.target.value)} /></label>
-                        <button type="button" aria-label="Swap" className="mb-3 text-palladium hover:text-ink" onClick={() => { setLeg(i, "from", l.to); setLeg(i, "to", l.from); }}><ArrowLeftRight size={18} /></button>
-                        <label><span className="label">To</span><input className="field font-semibold" list="airports" placeholder="KTEB" value={l.to} onChange={(e) => setLeg(i, "to", e.target.value)} /></label>
-                      </div>
-                    )}
-                    <div className="grid grid-cols-2 gap-2">
-                      <label><span className="label">Date</span><input type="date" min={i ? d.legs[i - 1].date || today : today} className="field" value={l.date} onChange={(e) => setLeg(i, "date", e.target.value)} /></label>
-                      <label><span className="label">Time (local, optional)</span><input type="time" className="field" value={l.time} onChange={(e) => setLeg(i, "time", e.target.value)} /></label>
-                    </div>
-                  </fieldset>
-                );
-              })}
-              {d.trip === "multi_leg" && d.legs.length < 8 && (
-                <button type="button" className="btn-secondary btn-sm" onClick={() => up({ legs: [...d.legs, { ...blank(), from: d.legs[d.legs.length - 1].to }] })}><Plus size={15} /> Add leg</button>
-              )}
-            </div>
-          </div>
-        )}
-
-        {step === 1 && (
-          <div>
-            <h2 className="h3">Which aircraft?</h2>
-            {aircraft && d.aircraft ? (
-              <div className="mt-4 flex items-center gap-4 rounded-2xl ring-1 ring-silver p-3">
-                <div className="w-32 shrink-0 overflow-hidden rounded-xl"><Photo src={aircraft.photo} alt={aircraft.name} label="Exterior" /></div>
-                <div className="min-w-0 flex-1">
-                  <p className="font-semibold">{aircraft.name}</p>
-                  <p className="muted text-[14px]">Up to {aircraft.seats} passengers{aircraft.sample ? " · sample listing" : ""}</p>
-                  <p className="muted mt-1 text-[13px]">We will also quote similar aircraft in case this one is unavailable.</p>
+  const summary = (
+    <div className="card overflow-hidden">
+      <RouteMap legs={d.legs.filter((l) => l.from && l.to)} className="h-44 w-full border-b border-platinum" />
+      <div className="p-4">
+        <ol className="space-y-3">
+          {d.legs.map((l, i) => {
+            const a = findAirport(l.from), b = findAirport(l.to), e = legEst[i];
+            return (
+              <li key={i} className="grid grid-cols-[16px_1fr] gap-x-3">
+                <span className="flex flex-col items-center pt-1"><Circle size={10} /><span className="my-1 w-px flex-1 bg-silver" /><MapPin size={12} /></span>
+                <div className="min-w-0 text-[13px]">
+                  <p className="truncate"><span className="code font-medium">{l.from || "----"}</span> <span className="muted">{a?.name ?? ""}</span></p>
+                  <p className="muted my-1 text-[12px]">{l.date ? new Date(l.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "Date not set"}{l.time ? ` · ${l.time}` : ""}{e?.hours ? ` · ${hoursLabel(e.hours)}` : ""}</p>
+                  <p className="truncate"><span className="code font-medium">{l.to || "----"}</span> <span className="muted">{b?.name ?? ""}</span></p>
                 </div>
-                <button type="button" className="btn-ghost btn-sm" onClick={() => up({ aircraft: "" })}>Change</button>
+              </li>
+            );
+          })}
+        </ol>
+        <dl className="mt-4 space-y-2 border-t border-platinum pt-4 text-[13px]">
+          <Row k="Trip" v={TRIP_LABEL[d.trip]} />
+          {totalNm !== null && <Row k="Distance" v={<span className="code">{Math.round(totalNm).toLocaleString()} nm</span>} />}
+          <Row k="Passengers" v={String(d.pax)} />
+          <Row k="Aircraft" v={className} />
+          {d.types.length > 0 && <Row k="Preferred types" v={d.types.join(", ")} />}
+          {d.addons.length > 0 && <Row k="Add ons" v={`${d.addons.length} selected`} />}
+        </dl>
+        <div className="mt-4 rounded-lg bg-mist p-3">
+          {est.total ? (
+            <>
+              <div className="flex items-baseline justify-between"><span className="text-[13px] font-medium">Estimated total</span><span className="code text-[18px] font-semibold">{usd(est.total)}</span></div>
+              <div className="mt-1.5 space-y-1 text-[12px] text-graphite">
+                <div className="flex justify-between"><span>{hoursLabel(est.hours)} flight time</span><span className="code">{usd(est.base)}</span></div>
+                <div className="flex justify-between"><span>Federal excise tax 7.5%</span><span className="code">{usd(est.fet)}</span></div>
               </div>
-            ) : (
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {[{ slug: "any", name: "Any size", seats: "Desk recommends", bestFor: "Best value aircraft for your trip" }, ...CATEGORIES].map((c) => (
-                  <button key={c.slug} type="button" onClick={() => up({ category: c.slug })}
-                    className={`rounded-2xl p-4 text-left ring-1 transition ${d.category === c.slug ? "ring-2 ring-ink" : "ring-silver hover:ring-ink"}`}>
-                    <div className="flex items-center justify-between"><p className="font-semibold">{c.name}</p>{d.category === c.slug && <Check size={18} />}</div>
-                    <p className="muted text-[13px]">{c.seats}</p>
-                    <p className="muted mt-1 text-[13px]">{c.bestFor}</p>
-                  </button>
-                ))}
-              </div>
-            )}
-            <p className="muted mt-4 text-[13px]">Prefer to browse jets first? <Link href="/search" className="font-semibold text-ink underline">Search the marketplace</Link>.</p>
-          </div>
-        )}
-
-        {step === 2 && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between">
-              <div><h2 className="h3">Passengers</h2><p className="muted text-[14px]">Every passenger is listed on the operator's manifest before departure.</p></div>
-              <div className="flex items-center gap-2 rounded-full ring-1 ring-silver p-1">
-                <button type="button" aria-label="Fewer passengers" className="grid h-9 w-9 place-items-center rounded-full hover:bg-mist" onClick={() => up({ pax: Math.max(1, d.pax - 1) })}><Minus size={16} /></button>
-                <span className="w-8 text-center font-semibold">{d.pax}</span>
-                <button type="button" aria-label="More passengers" className="grid h-9 w-9 place-items-center rounded-full hover:bg-mist" onClick={() => up({ pax: Math.min(50, d.pax + 1) })}><Plus size={16} /></button>
-              </div>
-            </div>
-            <div>
-              <h3 className="font-semibold">Luggage</h3>
-              <ul className="mt-2 divide-y divide-platinum">
-                {BAGS.map((b) => (
-                  <li key={b} className="flex items-center justify-between py-2.5">
-                    <span className="text-[15px]">{b}</span>
-                    <span className="flex items-center gap-2">
-                      <button type="button" aria-label={`Fewer ${b}`} className="grid h-8 w-8 place-items-center rounded-full ring-1 ring-silver" onClick={() => up({ bags: { ...d.bags, [b]: Math.max(0, (d.bags[b] ?? 0) - 1) } })}><Minus size={14} /></button>
-                      <span className="w-6 text-center font-semibold">{d.bags[b] ?? 0}</span>
-                      <button type="button" aria-label={`More ${b}`} className="grid h-8 w-8 place-items-center rounded-full ring-1 ring-silver" onClick={() => up({ bags: { ...d.bags, [b]: Math.min(40, (d.bags[b] ?? 0) + 1) } })}><Plus size={14} /></button>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <label className="flex items-center gap-3 rounded-2xl ring-1 ring-silver p-4">
-              <input type="checkbox" className="h-5 w-5 accent-black" checked={d.pets} onChange={(e) => up({ pets: e.target.checked })} />
-              <PawPrint size={18} /> <span className="text-[15px]">Traveling with a pet</span>
-            </label>
-            <label className="block"><span className="label">Notes for the desk (optional)</span>
-              <textarea className="field" rows={3} maxLength={2000} placeholder="Catering, ground transport, special requests" value={d.notes} onChange={(e) => up({ notes: e.target.value })} />
-            </label>
-          </div>
-        )}
-
-        {step === 3 && (
-          <div>
-            <h2 className="h3">Review and send</h2>
-            <dl className="mt-4 divide-y divide-platinum text-[15px]">
-              <div className="flex justify-between gap-4 py-3"><dt className="muted">Trip</dt><dd className="text-right font-medium">{d.trip === "one_way" ? "One way" : d.trip === "round_trip" ? "Round trip" : "Multi leg"}</dd></div>
-              {d.legs.map((l, i) => (
-                <div key={i} className="flex justify-between gap-4 py-3"><dt className="muted">Leg {i + 1}</dt><dd className="text-right font-medium"><Plane size={14} className="mr-1 inline" />{l.from} to {l.to}, {l.date}{l.time ? ` at ${l.time}` : ""}</dd></div>
-              ))}
-              <div className="flex justify-between gap-4 py-3"><dt className="muted">Aircraft</dt><dd className="text-right font-medium">{aircraft && d.aircraft ? aircraft.name : catName}</dd></div>
-              <div className="flex justify-between gap-4 py-3"><dt className="muted">Passengers</dt><dd className="text-right font-medium">{d.pax}</dd></div>
-              <div className="flex justify-between gap-4 py-3"><dt className="muted">Luggage</dt><dd className="text-right font-medium">{Object.entries(d.bags).filter(([, n]) => n).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ") || "None"}{d.pets ? ", pet" : ""}</dd></div>
-            </dl>
-            <div className="mt-5 rounded-xl bg-mist p-4 text-[13px] leading-relaxed text-charcoal">
-              Sending a request is free and does not book a flight. EXJET is a marketplace booking platform, not an air carrier. Each flight is operated by the certificated operator named in your quote, which holds operational control. You book only when you accept a quote and sign the operator's contract. Cancellation follows that contract.
-            </div>
-            {!account.signedIn && <p className="mt-4 text-[14px]">You will sign in or create an account next. Your trip is saved on this device.</p>}
-            {account.signedIn && account.nextStep && <p className="mt-4 text-[14px]">One more step: finish verifying your account. Your trip is saved on this device.</p>}
-          </div>
-        )}
-
-        {error && <p role="alert" className="mt-4 text-[14px] font-medium text-bad">{error}</p>}
-
-        <div className="mt-7 flex items-center justify-between gap-3">
-          {step > 0 ? <button type="button" className="btn-ghost" onClick={() => { setError(""); setStep(step - 1); }}><ChevronLeft size={16} /> Back</button> : <span />}
-          {step < 3 ? (
-            <button type="button" className="btn-primary" onClick={next}>Continue</button>
+            </>
           ) : (
-            <button type="button" className="btn-primary" disabled={pending} onClick={send}>
-              {pending ? "Sending" : !account.signedIn ? "Sign in to send" : account.nextStep ? "Verify to send" : "Send request"}
-            </button>
+            <p className="text-[13px]"><span className="font-medium">{cls ? "Quote on request" : "Pick a class to see an estimate"}</span></p>
           )}
+          <p className="mt-2 text-[11px] leading-snug text-graphite">Estimate only, from starting hourly rates. Operators quote the final all in price, including any positioning, fees and segment taxes.</p>
         </div>
       </div>
     </div>
+  );
+
+  return (
+    <div className="pb-28 lg:pb-0">
+      {/* Progress, Blacklane style */}
+      <div className="border-b border-platinum bg-white">
+        <div className="wrap flex h-14 items-center gap-4">
+          {step > 0 ? (
+            <button type="button" onClick={() => { setError(""); setStep(step - 1); }} className="grid h-8 w-8 place-items-center rounded-md border border-platinum" aria-label="Back"><ChevronLeft size={16} /></button>
+          ) : <Link href="/" className="grid h-8 w-8 place-items-center rounded-md border border-platinum" aria-label="Close"><X size={16} /></Link>}
+          <ol className="flex flex-1 items-center gap-2 overflow-x-auto no-scrollbar" aria-label="Progress">
+            {STEPS.map((s, i) => (
+              <li key={s} className="flex shrink-0 items-center gap-2">
+                <button type="button" disabled={i > step} onClick={() => setStep(i)}
+                  className={`flex items-center gap-2 rounded-full px-2.5 py-1 text-[13px] font-medium ${i === step ? "bg-ink text-white" : i < step ? "text-ink hover:bg-mist" : "text-palladium"}`}>
+                  <span className={`grid h-5 w-5 place-items-center rounded-full text-[11px] ${i === step ? "bg-white text-ink" : i < step ? "bg-ink text-white" : "border border-silver"}`}>{i < step ? <Check size={12} /> : i + 1}</span>
+                  {s}
+                </button>
+                {i < STEPS.length - 1 && <span className="h-px w-6 bg-platinum" />}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+
+      {/* Mobile summary */}
+      <div className="border-b border-platinum lg:hidden">
+        <button type="button" onClick={() => setSummaryOpen(!summaryOpen)} className="wrap flex w-full items-center justify-between py-3 text-left">
+          <span className="min-w-0">
+            <span className="code block truncate text-[14px] font-medium">{d.legs.map((l) => `${l.from || "----"} → ${l.to || "----"}`).join(" · ")}</span>
+            <span className="muted block text-[12px]">{d.pax} pax · {className}{est.total ? ` · est. ${usd(est.total)}` : ""}</span>
+          </span>
+          <ChevronDown size={16} className={`transition ${summaryOpen ? "rotate-180" : ""}`} />
+        </button>
+        {summaryOpen && <div className="wrap pb-4">{summary}</div>}
+      </div>
+
+      <div className="wrap grid gap-8 py-6 lg:grid-cols-[1fr_360px] lg:py-10">
+        <div className="min-w-0">
+          {step === 0 && (
+            <section>
+              <h1 className="h2">Where are you flying?</h1>
+              <p className="muted mt-1 text-[15px]">Add every flight in your trip. Times are local to the departure airport.</p>
+              <div role="tablist" className="mt-5 inline-flex rounded-lg bg-mist p-0.5">
+                {(Object.keys(TRIP_LABEL) as TripType[]).map((t) => (
+                  <button key={t} type="button" role="tab" aria-selected={d.trip === t} onClick={() => setTrip(t)}
+                    className={`h-8 rounded-md px-3 text-[13px] font-medium ${d.trip === t ? "bg-white shadow-[0_1px_2px_rgba(0,0,0,.08)] ring-1 ring-platinum" : "text-graphite"}`}>{TRIP_LABEL[t]}</button>
+                ))}
+              </div>
+              <div className="mt-5 space-y-3">
+                {d.legs.map((l, i) => {
+                  const isReturn = d.trip === "round_trip" && i === 1;
+                  return (
+                    <fieldset key={i} className="card overflow-hidden">
+                      <legend className="sr-only">Flight {i + 1}</legend>
+                      <div className="flex items-center justify-between border-b border-platinum bg-mist px-4 py-2">
+                        <span className="eyebrow">{d.trip === "round_trip" ? (isReturn ? "Return" : "Outbound") : `Flight ${i + 1}`}</span>
+                        {d.trip === "multi_leg" && d.legs.length > 2 && (
+                          <button type="button" aria-label={`Remove flight ${i + 1}`} onClick={() => up({ legs: d.legs.filter((_, j) => j !== i) })} className="text-palladium hover:text-ink"><X size={14} /></button>
+                        )}
+                      </div>
+                      {isReturn ? (
+                        <p className="code border-b border-platinum px-4 py-3 text-[14px]">{l.from || "----"} → {l.to || "----"}</p>
+                      ) : (
+                        <div className="grid sm:grid-cols-2">
+                          <AirportField label="From" placeholder="City or airport" value={l.from} onChange={(v) => setLeg(i, { from: v })} icon={<Circle size={14} />} className="border-b border-platinum sm:border-r" />
+                          <AirportField label="To" placeholder="City or airport" value={l.to} onChange={(v) => setLeg(i, { to: v })} className="border-b border-platinum" />
+                        </div>
+                      )}
+                      <div className="grid grid-cols-2">
+                        <label className="border-r border-platinum px-4 py-2.5"><span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Date</span>
+                          <input type="date" min={i ? d.legs[i - 1].date || today : today} className="w-full bg-transparent text-[15px] font-medium outline-none" value={l.date} onChange={(e) => setLeg(i, { date: e.target.value })} /></label>
+                        <label className="px-4 py-2.5"><span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Time (optional)</span>
+                          <input type="time" className="w-full bg-transparent text-[15px] font-medium outline-none" value={l.time} onChange={(e) => setLeg(i, { time: e.target.value })} /></label>
+                      </div>
+                    </fieldset>
+                  );
+                })}
+                {d.trip === "multi_leg" && d.legs.length < 8 && (
+                  <button type="button" className="btn-secondary w-full" onClick={() => up({ legs: [...d.legs, { ...blank(), from: d.legs[d.legs.length - 1].to }] })}><Plus size={14} /> Add another flight</button>
+                )}
+              </div>
+            </section>
+          )}
+
+          {step === 1 && (
+            <section>
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <h1 className="h2">Choose your aircraft class</h1>
+                  <p className="muted mt-1 text-[15px]">Estimates use this trip&apos;s distance and starting hourly rates.</p>
+                </div>
+                <button type="button" onClick={() => setStep(0)} className="btn-ghost btn-sm"><Pencil size={14} /> Edit route</button>
+              </div>
+
+              {aircraft && d.aircraft ? (
+                <div className="card mt-5 flex flex-col gap-4 p-3 sm:flex-row sm:items-center">
+                  <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg sm:w-48">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {aircraft.photo ? <img src={aircraft.photo} alt={aircraft.name} className="h-full w-full object-cover" /> : <JetArt category={aircraft.category as CategorySlug} className="h-full" />}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="eyebrow">Selected aircraft</p>
+                    <p className="mt-1 font-semibold">{aircraft.name}</p>
+                    <p className="muted text-[13px]">Up to {aircraft.seats} passengers{aircraft.sample ? " · sample listing" : ""}. We also quote similar aircraft in case it is unavailable.</p>
+                  </div>
+                  <button type="button" className="btn-secondary btn-sm" onClick={() => up({ aircraft: "" })}>Choose a class instead</button>
+                </div>
+              ) : (
+                <>
+                  <ul className="mt-5 space-y-3">
+                    {CATEGORIES.map((c) => {
+                      const spec = CLASS_SPECS[c.slug];
+                      const e = tripEstimate(d.legs, c.slug);
+                      const tooSmall = d.pax > spec.maxSeats;
+                      const stop = longest > spec.rangeNm;
+                      const on = d.category === c.slug;
+                      return (
+                        <li key={c.slug}>
+                          <button type="button" disabled={tooSmall} onClick={() => up({ category: c.slug, types: on ? d.types : [] })}
+                            className={`card grid w-full grid-cols-[96px_1fr] gap-4 p-3 text-left transition sm:grid-cols-[150px_1fr_auto] sm:items-center ${on ? "border-ink! ring-1 ring-ink" : "card-hover"} ${tooSmall ? "cursor-not-allowed opacity-50" : ""}`}>
+                            <div className="aspect-[16/10] overflow-hidden rounded-lg">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              {spec.photo ? <img src={spec.photo} alt={`${c.short} example`} className="h-full w-full object-cover" /> : <JetArt category={c.slug} className="h-full" />}
+                            </div>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2"><p className="font-semibold">{c.short}</p>{on && <Check size={16} />}</div>
+                              <p className="muted truncate text-[13px]">{c.types.slice(0, 3).join(", ")} or similar</p>
+                              <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-graphite">
+                                <span className="inline-flex items-center gap-1"><Users size={13} /> Up to {spec.maxSeats}</span>
+                                <span className="inline-flex items-center gap-1"><Luggage size={13} /> {spec.bags} bags</span>
+                                <span className="inline-flex items-center gap-1"><Gauge size={13} /> {spec.rangeNm.toLocaleString()} nm</span>
+                              </p>
+                              {tooSmall && <p className="mt-1 text-[12px] font-medium text-bad">Seats up to {spec.maxSeats}</p>}
+                              {!tooSmall && stop && <p className="mt-1 text-[12px] font-medium text-warn">Likely needs a fuel stop on this route</p>}
+                            </div>
+                            <div className="col-span-2 flex items-center justify-between border-t border-platinum pt-2 sm:col-span-1 sm:block sm:border-0 sm:pt-0 sm:text-right">
+                              <p className="code text-[16px] font-semibold">{e.total ? usd(e.total) : "Quote"}</p>
+                              <p className="muted text-[12px]">{e.total ? `est. · ${hoursLabel(e.hours)}` : rateLabel(c.slug)}</p>
+                            </div>
+                          </button>
+                        </li>
+                      );
+                    })}
+                    <li>
+                      <button type="button" onClick={() => up({ category: "any", types: [] })}
+                        className={`card flex w-full items-center gap-4 p-4 text-left ${d.category === "any" ? "border-ink! ring-1 ring-ink" : "card-hover"}`}>
+                        <span className="grid h-10 w-10 place-items-center rounded-full bg-mist"><Sparkles size={16} /></span>
+                        <span className="flex-1"><span className="block font-semibold">Let the desk recommend</span><span className="muted block text-[13px]">We quote the best value aircraft for your passengers and route.</span></span>
+                        {d.category === "any" && <Check size={16} />}
+                      </button>
+                    </li>
+                  </ul>
+
+                  {cls && (
+                    <div className="card mt-4 p-4">
+                      <p className="font-medium">Preferred aircraft types <span className="muted font-normal">(optional)</span></p>
+                      <p className="muted text-[13px]">Your request goes to every operator flying the types you pick. Leave blank to hear from all {CATEGORIES.find((c) => c.slug === cls)?.name.toLowerCase()} operators.</p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {CATEGORIES.find((c) => c.slug === cls)!.types.map((t) => {
+                          const sel = d.types.includes(t);
+                          return <button key={t} type="button" onClick={() => up({ types: sel ? d.types.filter((x) => x !== t) : [...d.types, t] })} className={`chip ${sel ? "chip-on" : ""}`}>{sel && <Check size={13} />}{t}</button>;
+                        })}
+                      </div>
+                    </div>
+                  )}
+                  <p className="muted mt-4 text-[13px]">Prefer a specific jet? <Link href="/search" className="font-medium text-ink underline underline-offset-4">Browse the fleet</Link>.</p>
+                </>
+              )}
+            </section>
+          )}
+
+          {step === 2 && (
+            <section className="space-y-4">
+              <div>
+                <h1 className="h2">Trip details</h1>
+                <p className="muted mt-1 text-[15px]">Operators use these to confirm weight, cabin and baggage space.</p>
+              </div>
+              <div className="card divide-y divide-platinum">
+                <div className="flex items-center justify-between gap-4 p-4">
+                  <div><p className="font-medium">Passengers</p><p className="muted text-[13px]">Every passenger goes on the manifest before departure.</p></div>
+                  <Stepper value={d.pax} min={1} max={50} label="passengers" onChange={(n) => up({ pax: n })} />
+                </div>
+                <div className="p-4">
+                  <p className="font-medium">Luggage</p>
+                  <ul className="mt-2 divide-y divide-platinum">
+                    {BAGS.map((b) => (
+                      <li key={b} className="flex items-center justify-between py-2">
+                        <span className="text-[14px] text-charcoal">{b}</span>
+                        <Stepper value={d.bags[b] ?? 0} min={0} max={40} label={b} onChange={(n) => up({ bags: { ...d.bags, [b]: n } })} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <label className="flex cursor-pointer items-center gap-3 p-4">
+                  <input type="checkbox" className="h-4 w-4 accent-black" checked={d.pets} onChange={(e) => up({ pets: e.target.checked })} />
+                  <PawPrint size={16} /> <span className="text-[14px]">Traveling with a pet</span>
+                </label>
+              </div>
+
+              <div className="card p-4">
+                <p className="font-medium">Add ons</p>
+                <p className="muted text-[13px]">Priced by the operator and shown on your quote.</p>
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {ADDONS.map(({ id, label, note, icon: Icon }) => {
+                    const sel = d.addons.includes(id);
+                    return (
+                      <button key={id} type="button" onClick={() => up({ addons: sel ? d.addons.filter((x) => x !== id) : [...d.addons, id] })}
+                        className={`flex items-start gap-3 rounded-lg border p-3 text-left transition ${sel ? "border-ink bg-mist" : "border-platinum hover:border-silver"}`}>
+                        <Icon size={16} className="mt-0.5" />
+                        <span className="flex-1"><span className="block text-[14px] font-medium">{label}</span><span className="muted block text-[12px]">{note}</span></span>
+                        <span className={`grid h-4 w-4 place-items-center rounded border ${sel ? "border-ink bg-ink text-white" : "border-silver"}`}>{sel && <Check size={11} />}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <label className="card block p-4"><span className="font-medium">Notes for the trip desk</span> <span className="muted text-[13px]">(optional)</span>
+                <textarea className="field mt-2" rows={3} maxLength={2000} placeholder="Dietary needs, FBO preference, special requests" value={d.notes} onChange={(e) => up({ notes: e.target.value })} />
+              </label>
+            </section>
+          )}
+
+          {step === 3 && (
+            <section>
+              <h1 className="h2">Review your request</h1>
+              <p className="muted mt-1 text-[15px]">One request goes to every matching certificated operator.</p>
+              <div className="card mt-5 divide-y divide-platinum text-[14px]">
+                {d.legs.map((l, i) => (
+                  <div key={i} className="flex items-center justify-between gap-4 p-4">
+                    <span className="muted">Flight {i + 1}</span>
+                    <span className="text-right"><span className="code font-medium">{l.from} <ArrowRight size={12} className="inline" /> {l.to}</span><span className="muted block text-[12px]">{l.date}{l.time ? ` at ${l.time}` : ""}</span></span>
+                  </div>
+                ))}
+                <ReviewRow k="Aircraft" v={className} onEdit={() => setStep(1)} />
+                {d.types.length > 0 && <ReviewRow k="Preferred types" v={d.types.join(", ")} onEdit={() => setStep(1)} />}
+                <ReviewRow k="Passengers" v={String(d.pax)} onEdit={() => setStep(2)} />
+                <ReviewRow k="Luggage" v={`${Object.entries(d.bags).filter(([, n]) => n).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ") || "None"}${d.pets ? ", pet" : ""}`} onEdit={() => setStep(2)} />
+                {d.addons.length > 0 && <ReviewRow k="Add ons" v={d.addons.map((a) => ADDONS.find((x) => x.id === a)?.label).join(", ")} onEdit={() => setStep(2)} />}
+              </div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                {[
+                  [ShieldCheck, "Part 135 operators only", "Each quote names the operator holding operational control."],
+                  [Info, "No charge to request", "You book only when you accept a quote and sign."],
+                  [Users, "Verified accounts", "Email, phone and ID checks protect every trip."],
+                ].map(([Icon, t, s]) => {
+                  const I = Icon as typeof ShieldCheck;
+                  return <div key={t as string} className="rounded-lg border border-platinum p-3"><I size={16} /><p className="mt-2 text-[13px] font-medium">{t as string}</p><p className="muted text-[12px]">{s as string}</p></div>;
+                })}
+              </div>
+              <p className="muted mt-4 text-[12px] leading-relaxed">EXJET is a marketplace booking platform, not an air carrier. Each flight is operated by the certificated operator named in your quote, which holds operational control. Cancellation follows the charter contract shown before you accept.</p>
+              {!account.signedIn && <p className="mt-3 text-[14px]">You&apos;ll log in or create an account next. Your request is saved on this device.</p>}
+              {account.signedIn && account.nextStep && <p className="mt-3 text-[14px]">One more step: finish verifying your account. Your request is saved on this device.</p>}
+            </section>
+          )}
+
+          {error && <p role="alert" className="mt-4 rounded-md border border-bad/20 bg-[#fdf2f1] px-3 py-2 text-[13px] font-medium text-bad">{error}</p>}
+
+          <div className="mt-6 hidden items-center justify-between lg:flex">
+            {step > 0 ? <button type="button" className="btn-ghost" onClick={() => { setError(""); setStep(step - 1); }}><ChevronLeft size={16} /> Back</button> : <span />}
+            <button type="button" className="btn-primary btn-lg" disabled={pending} onClick={step < 3 ? next : send}>{cta}</button>
+          </div>
+        </div>
+
+        <aside className="hidden lg:block"><div className="sticky top-24">{summary}</div></aside>
+      </div>
+
+      {/* Mobile action bar */}
+      <div className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-platinum bg-white lg:hidden">
+        <div className="wrap flex items-center justify-between gap-3 py-3">
+          <div className="min-w-0">
+            <p className="code text-[15px] font-semibold">{est.total ? usd(est.total) : cls ? "Quote" : "No class yet"}</p>
+            <p className="muted text-[12px]">{est.total ? "Estimated total" : "Final price from operators"}</p>
+          </div>
+          <button type="button" className="btn-primary" disabled={pending} onClick={step < 3 ? next : send}>{cta}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Row({ k, v }: { k: string; v: React.ReactNode }) {
+  return <div className="flex justify-between gap-4"><dt className="muted">{k}</dt><dd className="text-right font-medium">{v}</dd></div>;
+}
+
+function ReviewRow({ k, v, onEdit }: { k: string; v: string; onEdit: () => void }) {
+  return (
+    <div className="flex items-center justify-between gap-4 p-4">
+      <span className="muted">{k}</span>
+      <span className="flex items-center gap-3 text-right"><span className="font-medium">{v}</span><button type="button" onClick={onEdit} className="text-[12px] font-medium underline underline-offset-4">Edit</button></span>
+    </div>
+  );
+}
+
+function Stepper({ value, min, max, label, onChange }: { value: number; min: number; max: number; label: string; onChange: (n: number) => void }) {
+  return (
+    <span className="flex items-center gap-1">
+      <button type="button" aria-label={`Fewer ${label}`} disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist disabled:opacity-40"><Minus size={14} /></button>
+      <span className="code w-8 text-center text-[14px] font-medium">{value}</span>
+      <button type="button" aria-label={`More ${label}`} disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist disabled:opacity-40"><Plus size={14} /></button>
+    </span>
   );
 }

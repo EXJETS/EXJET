@@ -35,8 +35,8 @@ export default async function JetsForSalePage() {
           ].map(([Icon, t, d]) => {
             const I = Icon as typeof ShieldCheck;
             return (
-              <div key={t as string} className="flex items-center gap-3 rounded-2xl bg-mist p-4">
-                <I size={22} strokeWidth={1.6} />
+              <div key={t as string} className="flex items-center gap-3 rounded-xl bg-mist p-4">
+                <I size={16} />
                 <div><p className="text-[14px] font-semibold">{t as string}</p><p className="muted text-[13px]">{d as string}</p></div>
               </div>
             );
@@ -46,10 +46,10 @@ export default async function JetsForSalePage() {
         {listings.length === 0 ? (
           <p className="muted">No live listings right now.</p>
         ) : (
-          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {listings.map((l) => (
               <Link key={l.id} href={`/jets-for-sale/${l.slug}`} className="group block">
-                <div className="relative overflow-hidden rounded-2xl ring-1 ring-platinum">
+                <div className="relative overflow-hidden rounded-xl ring-1 ring-platinum">
                   <Photo src={l.photos[0]} alt={`${l.year ?? ""} ${l.type}`} label="Exterior" />
                   {l.sample && <div className="absolute left-3 top-3"><SampleBadge /></div>}
                 </div>

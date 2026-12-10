@@ -19,14 +19,14 @@ export default async function Inbox() {
   rows.sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at));
   return (
     <div className="wrap max-w-3xl py-8 md:py-12">
-      <h1 className="text-[30px] font-semibold tracking-tight">Inbox</h1>
+      <h1 className="text-[30px] font-semibold tracking-[-0.04em]">Inbox</h1>
       <p className="muted mt-1">Every trip has its own conversation with the charter desk.</p>
       {rows.length === 0 ? (
         <div className="card mt-8 p-10 text-center">
-          <MessageSquare size={28} className="mx-auto" />
+          <MessageSquare size={20} className="mx-auto" />
           <p className="h3 mt-3">No messages yet</p>
           <p className="muted mt-1">Messages appear once you send a trip request.</p>
-          <Link href="/search" className="btn-primary mt-5">Search jets</Link>
+          <Link href="/book" className="btn-primary mt-5">Book a jet</Link>
         </div>
       ) : (
         <ul className="mt-6 divide-y divide-platinum">
@@ -41,7 +41,7 @@ export default async function Inbox() {
                   </div>
                   <p className="muted truncate text-[14px]">{r.sender === "client" ? "You: " : r.sender === "exjet" ? "Desk: " : ""}{r.body}</p>
                 </div>
-                <ChevronRight size={18} className="text-palladium" />
+                <ChevronRight size={16} className="text-palladium" />
               </Link>
             </li>
           ))}

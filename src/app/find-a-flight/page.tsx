@@ -15,7 +15,7 @@ export default function FindAFlightPage() {
     <>
       <PageHead eyebrow="Find a flight" title="Search aircraft worldwide" intro="Search live aircraft availability across operators worldwide, powered by Avinode. Requests from this search go to charter@exjet.com." />
       <div className="wrap py-10">
-        <div className="mb-6 flex flex-col gap-3 rounded-2xl bg-mist p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 flex flex-col gap-3 rounded-xl bg-mist p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[15px] text-charcoal">Prefer to browse aircraft by photo, seats and amenities? Use the EXJET marketplace search.</p>
           <Link href="/search" className="btn-secondary btn-sm shrink-0">Browse the marketplace <ArrowRight size={15} /></Link>
         </div>

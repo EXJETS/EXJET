@@ -1,53 +1,78 @@
-// Common US business aviation airports for search suggestions. Free text
-// codes are always accepted; this list only powers autocomplete.
-export const AIRPORTS: { code: string; name: string; city: string }[] = [
-  { code: "KDAL", name: "Dallas Love Field", city: "Dallas, TX" },
-  { code: "KADS", name: "Addison", city: "Dallas, TX" },
-  { code: "KDFW", name: "Dallas Fort Worth Intl", city: "Dallas, TX" },
-  { code: "KFTW", name: "Fort Worth Meacham", city: "Fort Worth, TX" },
-  { code: "KAFW", name: "Fort Worth Alliance", city: "Fort Worth, TX" },
-  { code: "KHOU", name: "William P. Hobby", city: "Houston, TX" },
-  { code: "KIAH", name: "George Bush Intercontinental", city: "Houston, TX" },
-  { code: "KAUS", name: "Austin Bergstrom", city: "Austin, TX" },
-  { code: "KSAT", name: "San Antonio Intl", city: "San Antonio, TX" },
-  { code: "KTEB", name: "Teterboro", city: "New York, NY" },
-  { code: "KHPN", name: "Westchester County", city: "White Plains, NY" },
-  { code: "KJFK", name: "John F. Kennedy Intl", city: "New York, NY" },
-  { code: "KBOS", name: "Boston Logan", city: "Boston, MA" },
-  { code: "KBED", name: "Hanscom Field", city: "Bedford, MA" },
-  { code: "KIAD", name: "Washington Dulles", city: "Washington, DC" },
-  { code: "KPBI", name: "Palm Beach Intl", city: "West Palm Beach, FL" },
-  { code: "KOPF", name: "Miami Opa locka Executive", city: "Miami, FL" },
-  { code: "KFLL", name: "Fort Lauderdale Hollywood", city: "Fort Lauderdale, FL" },
-  { code: "KFXE", name: "Fort Lauderdale Executive", city: "Fort Lauderdale, FL" },
-  { code: "KAPF", name: "Naples", city: "Naples, FL" },
-  { code: "KMCO", name: "Orlando Intl", city: "Orlando, FL" },
-  { code: "KATL", name: "Atlanta Hartsfield Jackson", city: "Atlanta, GA" },
-  { code: "KPDK", name: "DeKalb Peachtree", city: "Atlanta, GA" },
-  { code: "KBNA", name: "Nashville Intl", city: "Nashville, TN" },
-  { code: "KMSY", name: "Louis Armstrong New Orleans", city: "New Orleans, LA" },
-  { code: "KMDW", name: "Chicago Midway", city: "Chicago, IL" },
-  { code: "KPWK", name: "Chicago Executive", city: "Chicago, IL" },
-  { code: "KAPA", name: "Centennial", city: "Denver, CO" },
-  { code: "KASE", name: "Aspen Pitkin County", city: "Aspen, CO" },
-  { code: "KEGE", name: "Eagle County Regional", city: "Vail, CO" },
-  { code: "KSDL", name: "Scottsdale", city: "Scottsdale, AZ" },
-  { code: "KLAS", name: "Harry Reid Intl", city: "Las Vegas, NV" },
-  { code: "KVNY", name: "Van Nuys", city: "Los Angeles, CA" },
-  { code: "KSMO", name: "Santa Monica", city: "Los Angeles, CA" },
-  { code: "KSNA", name: "John Wayne", city: "Orange County, CA" },
-  { code: "KSJC", name: "San Jose Intl", city: "San Jose, CA" },
-  { code: "KSFO", name: "San Francisco Intl", city: "San Francisco, CA" },
-  { code: "KTRK", name: "Truckee Tahoe", city: "Lake Tahoe, CA" },
-  { code: "KSEA", name: "Seattle Tacoma Intl", city: "Seattle, WA" },
-  { code: "KBFI", name: "Boeing Field", city: "Seattle, WA" },
-  { code: "KJAC", name: "Jackson Hole", city: "Jackson, WY" },
-  { code: "KSUN", name: "Friedman Memorial", city: "Sun Valley, ID" },
-  { code: "MMUN", name: "Cancun Intl", city: "Cancun, MX" },
-  { code: "MMSD", name: "Los Cabos Intl", city: "Los Cabos, MX" },
-  { code: "TNCM", name: "Princess Juliana", city: "St. Maarten" },
-  { code: "MYNN", name: "Lynden Pindling", city: "Nassau, BS" },
-  { code: "EGGW", name: "London Luton", city: "London, UK" },
-  { code: "LFPB", name: "Paris Le Bourget", city: "Paris, FR" },
-  { code: "LFMN", name: "Nice Cote d'Azur", city: "Nice, FR" },
+// Common business aviation airports for search suggestions and the route map.
+// Free text ICAO codes are always accepted; this list only powers the
+// autocomplete, the map pins and the flight time estimate. Coordinates are
+// approximate (two decimals), which is enough for estimates and the map.
+export type Airport = { code: string; name: string; city: string; lat: number; lon: number };
+
+export const AIRPORTS: Airport[] = [
+  { code: "KDAL", name: "Dallas Love Field", city: "Dallas, TX", lat: 32.85, lon: -96.85 },
+  { code: "KADS", name: "Addison", city: "Dallas, TX", lat: 32.97, lon: -96.84 },
+  { code: "KDFW", name: "Dallas Fort Worth Intl", city: "Dallas, TX", lat: 32.9, lon: -97.04 },
+  { code: "KFTW", name: "Fort Worth Meacham", city: "Fort Worth, TX", lat: 32.82, lon: -97.36 },
+  { code: "KAFW", name: "Fort Worth Alliance", city: "Fort Worth, TX", lat: 32.99, lon: -97.32 },
+  { code: "KHOU", name: "William P. Hobby", city: "Houston, TX", lat: 29.65, lon: -95.28 },
+  { code: "KIAH", name: "George Bush Intercontinental", city: "Houston, TX", lat: 29.98, lon: -95.34 },
+  { code: "KAUS", name: "Austin Bergstrom", city: "Austin, TX", lat: 30.19, lon: -97.67 },
+  { code: "KSAT", name: "San Antonio Intl", city: "San Antonio, TX", lat: 29.53, lon: -98.47 },
+  { code: "KTEB", name: "Teterboro", city: "New York, NY", lat: 40.85, lon: -74.06 },
+  { code: "KHPN", name: "Westchester County", city: "White Plains, NY", lat: 41.07, lon: -73.71 },
+  { code: "KJFK", name: "John F. Kennedy Intl", city: "New York, NY", lat: 40.64, lon: -73.78 },
+  { code: "KBOS", name: "Boston Logan", city: "Boston, MA", lat: 42.36, lon: -71.01 },
+  { code: "KBED", name: "Hanscom Field", city: "Bedford, MA", lat: 42.47, lon: -71.29 },
+  { code: "KIAD", name: "Washington Dulles", city: "Washington, DC", lat: 38.95, lon: -77.46 },
+  { code: "KPBI", name: "Palm Beach Intl", city: "West Palm Beach, FL", lat: 26.68, lon: -80.1 },
+  { code: "KOPF", name: "Miami Opa locka Executive", city: "Miami, FL", lat: 25.91, lon: -80.28 },
+  { code: "KFLL", name: "Fort Lauderdale Hollywood", city: "Fort Lauderdale, FL", lat: 26.07, lon: -80.15 },
+  { code: "KFXE", name: "Fort Lauderdale Executive", city: "Fort Lauderdale, FL", lat: 26.2, lon: -80.17 },
+  { code: "KAPF", name: "Naples", city: "Naples, FL", lat: 26.15, lon: -81.78 },
+  { code: "KMCO", name: "Orlando Intl", city: "Orlando, FL", lat: 28.43, lon: -81.31 },
+  { code: "KATL", name: "Atlanta Hartsfield Jackson", city: "Atlanta, GA", lat: 33.64, lon: -84.43 },
+  { code: "KPDK", name: "DeKalb Peachtree", city: "Atlanta, GA", lat: 33.88, lon: -84.3 },
+  { code: "KBNA", name: "Nashville Intl", city: "Nashville, TN", lat: 36.12, lon: -86.68 },
+  { code: "KMSY", name: "Louis Armstrong New Orleans", city: "New Orleans, LA", lat: 29.99, lon: -90.26 },
+  { code: "KMDW", name: "Chicago Midway", city: "Chicago, IL", lat: 41.79, lon: -87.75 },
+  { code: "KPWK", name: "Chicago Executive", city: "Chicago, IL", lat: 42.11, lon: -87.9 },
+  { code: "KAPA", name: "Centennial", city: "Denver, CO", lat: 39.57, lon: -104.85 },
+  { code: "KASE", name: "Aspen Pitkin County", city: "Aspen, CO", lat: 39.22, lon: -106.87 },
+  { code: "KEGE", name: "Eagle County Regional", city: "Vail, CO", lat: 39.64, lon: -106.92 },
+  { code: "KSDL", name: "Scottsdale", city: "Scottsdale, AZ", lat: 33.62, lon: -111.91 },
+  { code: "KLAS", name: "Harry Reid Intl", city: "Las Vegas, NV", lat: 36.08, lon: -115.15 },
+  { code: "KVNY", name: "Van Nuys", city: "Los Angeles, CA", lat: 34.21, lon: -118.49 },
+  { code: "KSMO", name: "Santa Monica", city: "Los Angeles, CA", lat: 34.02, lon: -118.45 },
+  { code: "KSNA", name: "John Wayne", city: "Orange County, CA", lat: 33.68, lon: -117.87 },
+  { code: "KSJC", name: "San Jose Intl", city: "San Jose, CA", lat: 37.36, lon: -121.93 },
+  { code: "KSFO", name: "San Francisco Intl", city: "San Francisco, CA", lat: 37.62, lon: -122.38 },
+  { code: "KTRK", name: "Truckee Tahoe", city: "Lake Tahoe, CA", lat: 39.32, lon: -120.14 },
+  { code: "KSEA", name: "Seattle Tacoma Intl", city: "Seattle, WA", lat: 47.45, lon: -122.31 },
+  { code: "KBFI", name: "Boeing Field", city: "Seattle, WA", lat: 47.53, lon: -122.3 },
+  { code: "KJAC", name: "Jackson Hole", city: "Jackson, WY", lat: 43.61, lon: -110.74 },
+  { code: "KSUN", name: "Friedman Memorial", city: "Sun Valley, ID", lat: 43.5, lon: -114.3 },
+  { code: "MMUN", name: "Cancun Intl", city: "Cancun, MX", lat: 21.04, lon: -86.88 },
+  { code: "MMSD", name: "Los Cabos Intl", city: "Los Cabos, MX", lat: 23.15, lon: -109.72 },
+  { code: "TNCM", name: "Princess Juliana", city: "St. Maarten", lat: 18.04, lon: -63.11 },
+  { code: "MYNN", name: "Lynden Pindling", city: "Nassau, BS", lat: 25.04, lon: -77.47 },
+  { code: "EGGW", name: "London Luton", city: "London, UK", lat: 51.87, lon: -0.37 },
+  { code: "LFPB", name: "Paris Le Bourget", city: "Paris, FR", lat: 48.97, lon: 2.44 },
+  { code: "LFMN", name: "Nice Cote d'Azur", city: "Nice, FR", lat: 43.66, lon: 7.22 },
 ];
+
+export function findAirport(code: string | null | undefined) {
+  if (!code) return undefined;
+  const c = code.toUpperCase();
+  return AIRPORTS.find((a) => a.code === c || a.code.slice(1) === c);
+}
+
+export function searchAirports(query: string, limit = 6) {
+  const s = query.trim().toLowerCase();
+  if (!s) return AIRPORTS.slice(0, limit);
+  const score = (a: Airport) => {
+    const code = a.code.toLowerCase();
+    if (code === s || code.slice(1) === s) return 0;
+    if (code.startsWith(s)) return 1;
+    if (a.city.toLowerCase().startsWith(s)) return 2;
+    if (a.name.toLowerCase().startsWith(s)) return 3;
+    if (`${a.name} ${a.city}`.toLowerCase().includes(s)) return 4;
+    return 9;
+  };
+  return AIRPORTS.map((a) => [score(a), a] as const).filter(([n]) => n < 9).sort((x, y) => x[0] - y[0]).slice(0, limit).map(([, a]) => a);
+}

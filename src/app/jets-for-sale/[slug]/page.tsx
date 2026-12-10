@@ -44,7 +44,7 @@ export default async function SaleDetail({ params }: { params: Promise<{ slug: s
       <p className="muted mt-1">{categoryName(l.category)}{l.location ? ` · ${l.location}` : ""}</p>
       {l.sample && <div className="mt-4"><Notice tone="warn">This is placeholder data for the test version. It is not a real aircraft offer.</Notice></div>}
 
-      <div className="mt-6 grid gap-2 overflow-hidden rounded-2xl md:grid-cols-[2fr_1fr]">
+      <div className="mt-6 grid gap-2 overflow-hidden rounded-xl md:grid-cols-[2fr_1fr]">
         <Photo src={l.photos[0]} alt={`${title} exterior`} label="Exterior" ratio="aspect-[16/10]" />
         <div className="hidden grid-rows-2 gap-2 md:grid">
           <Photo src={l.photos[1]} alt={`${title} cabin`} label="Cabin" ratio="h-full" />

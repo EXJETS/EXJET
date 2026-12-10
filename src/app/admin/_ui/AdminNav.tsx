@@ -30,7 +30,7 @@ export function AdminNav() {
           {LINKS.map(({ href, label, icon: Icon }) => (
             <li key={href}>
               <Link href={href} className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] font-medium ${on(href) ? "bg-ink text-white" : "text-charcoal hover:bg-mist"}`}>
-                <Icon size={17} strokeWidth={1.8} /> {label}
+                <Icon size={17} /> {label}
               </Link>
             </li>
           ))}

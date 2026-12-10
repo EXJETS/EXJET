@@ -10,6 +10,9 @@ import { AircraftCard } from "@/components/AircraftCard";
 import { SampleBadge, SafetyBadge } from "@/components/Badges";
 import { parseTrip, tripQuery } from "@/lib/trip";
 import { dateShort, TRIP_TYPES } from "@/lib/format";
+import { RouteMap } from "@/components/RouteMap";
+import { hoursLabel, rateLabel, tripEstimate, usd } from "@/lib/pricing";
+import type { CategorySlug } from "@/lib/catalog";
 
 export const dynamic = "force-dynamic";
 type SP = Record<string, string | string[] | undefined>;
@@ -33,6 +36,7 @@ export default async function JetPage({ params, searchParams }: { params: Promis
   const book = `/book?${tripQuery({ ...t, category: a.category })}&aircraft=${encodeURIComponent(a.slug)}`;
   const similar = (await listAircraft({ category: a.category })).filter((x) => x.id !== a.id).slice(0, 4);
   const photos = a.photos;
+  const est = tripEstimate(t.legs, a.category as CategorySlug);
   const flightHours = a.cruise_kts && a.range_nm ? (a.range_nm / a.cruise_kts).toFixed(1) : null;
 
   const specs = [
@@ -50,11 +54,11 @@ export default async function JetPage({ params, searchParams }: { params: Promis
 
   return (
     <div className="wrap py-6 md:py-8">
-      <Link href={`/search${t.legs.length ? `?${tripQuery(t)}` : ""}`} className="inline-flex items-center gap-1 text-[14px] font-semibold"><ChevronLeft size={16} /> Back to results</Link>
+      <Link href={`/search${t.legs.length ? `?${tripQuery(t)}` : ""}`} className="btn-ghost btn-sm -ml-2"><ChevronLeft size={16} /> Back to the fleet</Link>
 
       <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-[28px] font-semibold tracking-tight md:text-[36px]">{a.year ? `${a.year} ` : ""}{a.manufacturer} {a.type}</h1>
+          <h1 className="text-[28px] font-semibold tracking-[-0.04em] md:text-[36px]">{a.year ? `${a.year} ` : ""}{a.manufacturer} {a.type}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-3 text-[15px]">
             <span className="muted">{categoryName(a.category)} jet</span>
             <SafetyBadge tier={a.safety_tier} />
@@ -63,9 +67,9 @@ export default async function JetPage({ params, searchParams }: { params: Promis
         </div>
       </div>
 
-      {/* Gallery: slider on phones, Airbnb style mosaic on larger screens */}
-      <div className="mt-5 overflow-hidden rounded-2xl md:hidden"><PhotoSlider photos={photos} alt={a.type} /></div>
-      <div className="mt-5 hidden h-[460px] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-2xl md:grid">
+      {/* Gallery: slider on phones, mosaic on larger screens */}
+      <div className="mt-5 overflow-hidden rounded-xl border border-platinum md:hidden"><PhotoSlider photos={photos} alt={a.type} category={a.category as CategorySlug} /></div>
+      <div className="mt-5 hidden h-[460px] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-xl md:grid">
         <div className="col-span-2 row-span-2"><Photo src={photos[0]} alt={`${a.type} exterior`} label="Exterior" ratio="h-full" className="h-full" /></div>
         {["Cabin", "Cabin seating", "Galley", "Floor plan"].map((l, i) => (
           <div key={l}><Photo src={photos[i + 1]} alt={`${a.type} ${l.toLowerCase()}`} label={l} ratio="h-full" className="h-full" /></div>
@@ -77,9 +81,9 @@ export default async function JetPage({ params, searchParams }: { params: Promis
           <section className="grid grid-cols-2 gap-4 border-b border-platinum pb-8 sm:grid-cols-4">
             {specs.map((s) => (
               <div key={s.label}>
-                <s.icon size={20} strokeWidth={1.6} />
+                <s.icon size={16} />
                 <p className="mt-2 text-[13px] muted">{s.label}</p>
-                <p className="font-semibold">{s.value}</p>
+                <p className="code font-medium">{s.value}</p>
               </div>
             ))}
           </section>
@@ -93,13 +97,13 @@ export default async function JetPage({ params, searchParams }: { params: Promis
           <section>
             <h2 className="h3">Cabin and amenities</h2>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {a.amenities.map((x) => <li key={x} className="flex items-center gap-3 text-[15px]"><Check size={18} /> {x}</li>)}
+              {a.amenities.map((x) => <li key={x} className="flex items-center gap-3 text-[15px]"><Check size={16} /> {x}</li>)}
               {a.amenities.length === 0 && <li className="muted">Amenities confirmed with each quote.</li>}
             </ul>
           </section>
 
           <section className="card p-6">
-            <h2 className="h3 flex items-center gap-2"><Building2 size={18} /> Operator</h2>
+            <h2 className="h3 flex items-center gap-2"><Building2 size={16} /> Operator</h2>
             <p className="muted mt-2 text-[15px] leading-relaxed">
               Flown by an FAA Part 135 certificated operator{a.safety_tier && a.safety_tier !== "Not rated" ? ` with a ${a.safety_tier} third party safety rating` : ""}.
               The operator is named on your quote and contract and holds operational control of the flight. EXJET is the booking platform.
@@ -109,26 +113,29 @@ export default async function JetPage({ params, searchParams }: { params: Promis
           <section>
             <h2 className="h3">Booking policies</h2>
             <ul className="mt-4 space-y-4 text-[15px]">
-              <li className="flex gap-3"><FileText size={18} className="mt-0.5 shrink-0" /><span><b>Contract.</b> <span className="muted">You sign the operator's charter agreement, which names you as the client.</span></span></li>
-              <li className="flex gap-3"><Ban size={18} className="mt-0.5 shrink-0" /><span><b>Cancellation.</b> <span className="muted">Follows the operator's contract and is shown on every quote before you accept.</span></span></li>
-              <li className="flex gap-3"><ShieldCheck size={18} className="mt-0.5 shrink-0" /><span><b>Verification.</b> <span className="muted">Verified email, phone and identity are required before a request is sent.</span></span></li>
+              <li className="flex gap-3"><FileText size={16} className="mt-1 shrink-0" /><span><b>Contract.</b> <span className="muted">You sign the operator's charter agreement, which names you as the client.</span></span></li>
+              <li className="flex gap-3"><Ban size={16} className="mt-1 shrink-0" /><span><b>Cancellation.</b> <span className="muted">Follows the operator's contract and is shown on every quote before you accept.</span></span></li>
+              <li className="flex gap-3"><ShieldCheck size={16} className="mt-1 shrink-0" /><span><b>Verification.</b> <span className="muted">Verified email, phone and identity are required before a request is sent.</span></span></li>
             </ul>
           </section>
         </div>
 
         <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="card p-6 shadow-[0_12px_40px_-20px_rgba(11,12,14,.25)]">
-            <p className="text-[20px] font-semibold">Quote on request</p>
-            <p className="muted text-[14px]">All in price from the operator, shown before you accept.</p>
-            <div className="mt-5 divide-y divide-platinum rounded-xl ring-1 ring-silver text-[14px]">
-              <div className="p-3"><p className="text-[11px] font-semibold uppercase tracking-wider text-palladium">Trip</p><p className="font-medium">{t.legs.length ? t.legs.map((l) => `${l.from} to ${l.to}`).join(", ") : "Add your route on the next step"}</p></div>
-              <div className="grid grid-cols-2 divide-x divide-platinum">
-                <div className="p-3"><p className="text-[11px] font-semibold uppercase tracking-wider text-palladium">Date</p><p className="font-medium">{t.legs[0]?.date ? dateShort(t.legs[0].date) : "Not set"}</p></div>
-                <div className="p-3"><p className="text-[11px] font-semibold uppercase tracking-wider text-palladium">Passengers</p><p className="font-medium">{t.pax} · {TRIP_TYPES[t.trip]}</p></div>
+          <div className="card overflow-hidden">
+            {t.legs.length > 0 && <RouteMap legs={t.legs} className="h-40 w-full border-b border-platinum" />}
+            <div className="p-5">
+              <p className="code text-[22px] font-semibold">{est.total ? usd(est.total) : rateLabel(a.category as CategorySlug)}</p>
+              <p className="muted text-[13px]">{est.total ? `Estimated total · ${hoursLabel(est.hours)} flight time, with 7.5% FET` : "Add your route to see an estimate."}</p>
+              <div className="mt-4 divide-y divide-platinum rounded-lg border border-platinum text-[14px]">
+                <div className="p-3"><p className="text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Trip</p><p className="code font-medium">{t.legs.length ? t.legs.map((l) => `${l.from} → ${l.to}`).join(", ") : "Add your route on the next step"}</p></div>
+                <div className="grid grid-cols-2 divide-x divide-platinum">
+                  <div className="p-3"><p className="text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Date</p><p className="font-medium">{t.legs[0]?.date ? dateShort(t.legs[0].date) : "Not set"}</p></div>
+                  <div className="p-3"><p className="text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Passengers</p><p className="font-medium">{t.pax} · {TRIP_TYPES[t.trip]}</p></div>
+                </div>
               </div>
+              <Link href={book} className="btn-primary btn-lg mt-4 w-full">Book this jet</Link>
+              <p className="muted mt-3 text-center text-[12px]">Estimate only. No charge to request. Nothing is booked until you accept a quote and sign the operator&apos;s contract.</p>
             </div>
-            <Link href={book} className="btn-primary mt-5 w-full">Request a quote</Link>
-            <p className="muted mt-3 text-center text-[13px]">No charge to request. Nothing is booked until you accept a quote and sign the operator's contract.</p>
           </div>
         </aside>
       </div>
@@ -136,17 +143,17 @@ export default async function JetPage({ params, searchParams }: { params: Promis
       {similar.length > 0 && (
         <section className="mt-16">
           <h2 className="h2">Similar {categoryName(a.category).toLowerCase()} jets</h2>
-          <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {similar.map((x) => <AircraftCard key={x.id} a={x} query={tripQuery(t)} />)}
           </div>
         </section>
       )}
 
-      {/* Sticky mobile action bar, like Turo and Airbnb */}
+      {/* Sticky mobile action bar */}
       <div className="fixed inset-x-0 bottom-[60px] z-30 border-t border-platinum bg-white px-4 py-3 lg:hidden">
         <div className="flex items-center justify-between gap-3">
-          <div><p className="font-semibold">Quote on request</p><p className="muted text-[13px]">{t.pax} passengers</p></div>
-          <Link href={book} className="btn-primary">Request a quote</Link>
+          <div><p className="code font-semibold">{est.total ? usd(est.total) : rateLabel(a.category as CategorySlug)}</p><p className="muted text-[12px]">{est.total ? "Estimated total" : `${t.pax} passengers`}</p></div>
+          <Link href={book} className="btn-primary">Book this jet</Link>
         </div>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

@@ -14,3 +14,10 @@ export function searchHref(from: string, to: string, category?: string) {
   if (category) p.set("category", category);
   return `/search?${p}`;
 }
+
+// Booking link with the route filled in; the client picks the date on step one.
+export function bookHref(from: string, to: string, category?: string) {
+  const p = new URLSearchParams({ trip: "one_way", pax: "2", legs: JSON.stringify([{ from, to, date: "", time: "" }]) });
+  if (category) p.set("category", category);
+  return `/book?${p}`;
+}

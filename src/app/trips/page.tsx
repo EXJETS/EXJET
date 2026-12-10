@@ -26,7 +26,7 @@ export default async function Trips() {
   const Card = ({ r }: { r: Row }) => (
     <li>
       <Link href={`/trips/${r.ref}`} className="card flex items-center gap-4 p-4 transition hover:ring-ink md:p-5">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-mist"><Plane size={20} /></span>
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-mist"><Plane size={16} /></span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-semibold">{r.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</p>
           <p className="muted truncate text-[14px]">{dateShort(r.legs[0]?.date)} · {TRIP_TYPES[r.trip_type]} · {r.passengers} pax · {categoryName(r.category)}</p>
@@ -35,23 +35,23 @@ export default async function Trips() {
           <StatusPill tone={tone(r.status)}>{RFQ_STATUS[r.status]?.label}</StatusPill>
           {r.quotes > 0 && <p className="mt-1 text-[12px] muted">{r.quotes} quote{r.quotes > 1 ? "s" : ""}</p>}
         </div>
-        <ChevronRight size={18} className="text-palladium" />
+        <ChevronRight size={16} className="text-palladium" />
       </Link>
     </li>
   );
   return (
     <div className="wrap max-w-4xl py-8 md:py-12">
       <div className="flex items-end justify-between gap-4">
-        <h1 className="text-[30px] font-semibold tracking-tight">Trips</h1>
+        <h1 className="text-[30px] font-semibold tracking-[-0.04em]">Trips</h1>
         <Link href="/book" className="btn-primary btn-sm">New request</Link>
       </div>
       {v.nextStep && <div className="mt-5"><Notice tone="warn">Finish verifying your account to send requests. <Link href={v.nextStep} className="font-semibold underline">Continue</Link></Notice></div>}
       {rows.length === 0 ? (
         <div className="card mt-8 p-10 text-center">
-          <Plane size={28} className="mx-auto" />
+          <Plane size={20} className="mx-auto" />
           <p className="h3 mt-3">No trips yet</p>
-          <p className="muted mt-1">Search jets or send a request by category. Quotes appear here.</p>
-          <div className="mt-5 flex justify-center gap-3"><Link href="/search" className="btn-primary">Search jets</Link><Link href="/book" className="btn-secondary">Request a quote</Link></div>
+          <p className="muted mt-1">Enter your route and choose an aircraft class. Quotes appear here.</p>
+          <div className="mt-5 flex justify-center gap-3"><Link href="/book" className="btn-primary">Book a jet</Link><Link href="/search" className="btn-secondary">View the fleet</Link></div>
         </div>
       ) : (
         <>

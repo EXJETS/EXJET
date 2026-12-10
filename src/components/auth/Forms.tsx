@@ -17,7 +17,7 @@ function Password({ name, label, autoComplete, hint }: { name: string; label: st
       <span className="relative block">
         <input name={name} type={show ? "text" : "password"} autoComplete={autoComplete} required className="field pr-12" />
         <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"} className="absolute right-3 top-1/2 -translate-y-1/2 text-palladium hover:text-ink">
-          {show ? <EyeOff size={18} /> : <Eye size={18} />}
+          {show ? <EyeOff size={16} /> : <Eye size={16} />}
         </button>
       </span>
       {hint && <span className="muted mt-1 block text-[12px]">{hint}</span>}
@@ -73,7 +73,7 @@ export function SignupForm({ next }: { next: string }) {
       </div>
       <label className="block"><span className="label">Date of birth</span><input name="date_of_birth" type="date" autoComplete="bday" required defaultValue={f.date_of_birth} className="field" /></label>
       <Password name="password" label="Password" autoComplete="new-password" hint="At least 12 characters. A short phrase works well." />
-      <div className="space-y-3 rounded-2xl bg-mist p-4 text-[13px] leading-relaxed text-charcoal">
+      <div className="space-y-3 rounded-xl bg-mist p-4 text-[13px] leading-relaxed text-charcoal">
         <label className="flex gap-3"><input type="checkbox" name="terms" required className="mt-0.5 h-4 w-4 shrink-0 accent-black" /><span>I agree to the <Link href="/legal/terms" target="_blank" className="font-semibold underline">Terms of Service</Link> and <Link href="/legal/marketplace" target="_blank" className="font-semibold underline">Marketplace Disclosure</Link>, and I have read the <Link href="/legal/privacy" target="_blank" className="font-semibold underline">Privacy Policy</Link>.</span></label>
         <label className="flex gap-3"><input type="checkbox" name="adult" required className="mt-0.5 h-4 w-4 shrink-0 accent-black" /><span>I am 18 or older.</span></label>
         <label className="flex gap-3"><input type="checkbox" name="sms" required className="mt-0.5 h-4 w-4 shrink-0 accent-black" /><span>I agree to receive account and trip texts from EXJET, including one time codes, at the number above. Message and data rates may apply. Frequency varies. Reply STOP to cancel, HELP for help. Consent is not a condition of purchase.</span></label>
@@ -90,7 +90,7 @@ export function CodeForms({ channel, next, destination }: { channel: "email" | "
   const [v, verify, verifying] = useActionState(verifyCodeAction, undefined);
   return (
     <div className="space-y-5">
-      <form action={send} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-mist p-4">
+      <form action={send} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-mist p-4">
         <input type="hidden" name="channel" value={channel} />
         <p className="text-[14px]">{sent?.ok ?? `We will send a code to ${destination}.`}</p>
         <button className="btn-secondary btn-sm" disabled={sending}>{sent?.ok ? "Send again" : "Send code"}</button>
@@ -148,7 +148,7 @@ export function IdentityForm({ next, defaults }: { next: string; defaults: { fir
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
         {(["front", "back"] as const).map((side) => (
-          <label key={side} className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed p-6 text-center ${docs[side] ? "border-ink" : "border-silver"}`}>
+          <label key={side} className={`flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed p-6 text-center ${docs[side] ? "border-ink" : "border-silver"}`}>
             <span className="font-semibold">{docs[side] ? "Added" : `License ${side}`}</span>
             <span className="muted text-[12px]">{docs[side] ? JSON.parse(docs[side]).file : "Photo or PDF"}</span>
             <input type="file" accept="image/*,application/pdf" capture="environment" className="sr-only" onChange={(e) => pick(side, e.target.files?.[0])} />

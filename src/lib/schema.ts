@@ -106,6 +106,8 @@ create table if not exists rfqs (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+alter table rfqs add column if not exists types jsonb not null default '[]';
+alter table rfqs add column if not exists addons jsonb not null default '[]';
 
 create table if not exists quotes (
   id uuid primary key default gen_random_uuid(),

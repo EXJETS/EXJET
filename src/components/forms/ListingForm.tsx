@@ -36,7 +36,7 @@ export function ListingForm({ groups }: { groups: { category: string; types: str
   if (state.ok) {
     return (
       <div className="card p-6" role="status">
-        <CheckCircle2 className="text-ok" size={28} />
+        <CheckCircle2 className="text-ok" size={20} />
         <h2 className="h3 mt-3">Listing submitted for review</h2>
         <p className="muted mt-1 text-[15px]">We check ownership, the mandate and maintenance records before a listing goes live. You will hear from sales@exjet.com.</p>
         <Link href="/jets-for-sale" className="btn-secondary mt-5">Back to jets for sale</Link>

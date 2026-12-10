@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SlidersHorizontal, Plane, CalendarDays, Users } from "lucide-react";
-import { SearchWidget } from "@/components/SearchWidget";
+import { BookingWidget } from "@/components/BookingWidget";
 import { AircraftCard } from "@/components/AircraftCard";
 import { Notice } from "@/components/Section";
 import { CATEGORIES, AMENITIES, categoryName } from "@/lib/catalog";
@@ -39,24 +39,24 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <div className="border-b border-platinum bg-mist/60">
-        <div className="wrap py-6">
+      <div className="bg-grid border-b border-platinum">
+        <div className="wrap py-8 md:py-10">
+          <p className="eyebrow">Fleet</p>
+          <h1 className="mt-2 text-[32px] font-semibold tracking-[-0.04em] md:text-[40px]">{hasTrip ? "Aircraft for your trip" : "Browse the fleet"}</h1>
           {hasTrip ? (
-            <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px]">
-              <span className="inline-flex items-center gap-2 font-semibold"><Plane size={16} /> {t.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</span>
-              <span className="inline-flex items-center gap-2 muted"><CalendarDays size={16} /> {t.legs.map((l) => l.date ? dateShort(l.date) : "Date needed").join(", ")}</span>
-              <span className="inline-flex items-center gap-2 muted"><Users size={16} /> {t.pax} passengers · {TRIP_TYPES[t.trip]}</span>
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
+              <span className="code inline-flex items-center gap-2 font-medium"><Plane size={16} /> {t.legs.map((l) => `${l.from} → ${l.to}`).join(", ")}</span>
+              <span className="muted inline-flex items-center gap-2"><CalendarDays size={16} /> {t.legs.map((l) => l.date ? dateShort(l.date) : "Date needed").join(", ")}</span>
+              <span className="muted inline-flex items-center gap-2"><Users size={16} /> {t.pax} passengers · {TRIP_TYPES[t.trip]}</span>
             </div>
-          ) : (
-            <h1 className="mb-4 text-[28px] font-semibold tracking-tight">Search private jets</h1>
-          )}
-          <SearchWidget compact initial={{ trip: t.trip, pax: t.pax, category: t.category, legs: t.legs.map((l) => ({ ...l, time: l.time ?? "" })) }} />
+          ) : <p className="muted mt-2 max-w-xl text-[15px]">Pick a specific jet, or enter your trip to compare every class with an estimate.</p>}
+          <div className="mt-6"><BookingWidget variant="bar" initial={{ trip: t.trip, pax: t.pax, legs: t.legs.map((l) => ({ ...l, time: l.time ?? "" })) }} extra={t.category ? `&category=${t.category}` : ""} /></div>
         </div>
       </div>
 
       <div className="wrap py-6">
         <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1">
-          <span className="inline-flex shrink-0 items-center gap-1.5 pr-1 text-[13px] font-semibold text-charcoal"><SlidersHorizontal size={15} /> Filters</span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 pr-1 text-[13px] font-semibold text-charcoal"><SlidersHorizontal size={16} /> Filters</span>
           <Link href={link({ category: "" })} className={`chip shrink-0 ${!t.category ? "chip-on" : ""}`}>All categories</Link>
           {CATEGORIES.map((c) => (
             <Link key={c.slug} href={link({ category: c.slug })} className={`chip shrink-0 ${t.category === c.slug ? "chip-on" : ""}`}>{c.name}</Link>
@@ -80,13 +80,13 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
         {missingDate && <div className="mt-4"><Notice tone="warn">Add a date to every leg above so operators can quote your trip.</Notice></div>}
 
-        <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {results.map((a) => <AircraftCard key={a.id} a={a} query={base} />)}
         </div>
 
         {results.length === 0 && (
           <div className="card mt-6 p-8 text-center">
-            <p className="h3">No listed aircraft match yet</p>
+            <p className="text-[16px] font-semibold">No listed aircraft match yet</p>
             <p className="muted mt-2">Our desk sources from operators beyond the marketplace. Send the trip and we will quote it.</p>
             <Link href={bookAny} className="btn-primary mt-5">Request this trip</Link>
           </div>

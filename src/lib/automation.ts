@@ -1,6 +1,7 @@
 // Automation rules. Every customer action runs through here so routing,
 // acknowledgements, SLAs and the audit trail happen without manual work.
 import { q, one } from "./db";
+import { ADDON_LABELS } from "./pricing";
 import { sendEmail } from "./mail";
 import { logEvent } from "./events";
 import { inboxAddress, categoryName, getService } from "./catalog";
@@ -15,7 +16,7 @@ function legLines(legs: Leg[]) {
 }
 
 export async function onRfqCreated(rfqId: string, user: User) {
-  const rfq = await one<{ ref: string; trip_type: keyof typeof TRIP_TYPES; legs: Leg[]; passengers: number; category: string | null; aircraft_id: string | null; bags: Record<string, number>; pets: boolean; notes: string | null }>(
+  const rfq = await one<{ ref: string; trip_type: keyof typeof TRIP_TYPES; legs: Leg[]; passengers: number; category: string | null; aircraft_id: string | null; bags: Record<string, number>; pets: boolean; types: string[] | null; addons: string[] | null; notes: string | null }>(
     "select * from rfqs where id = $1", [rfqId]);
   if (!rfq) return;
   // 1. Match aircraft in the requested category (or the chosen tail's category).
@@ -30,7 +31,7 @@ export async function onRfqCreated(rfqId: string, user: User) {
     const a = await one<{ type: string; base_icao: string }>("select type, base_icao from aircraft where id = $1", [rfq.aircraft_id]);
     if (a) chosen = `\nRequested aircraft: ${a.type} based ${a.base_icao}`;
   }
-  const summary = `${TRIP_TYPES[rfq.trip_type]}, ${rfq.passengers} passengers, ${categoryName(rfq.category)}${chosen}\n${legLines(rfq.legs)}\nBags: ${Object.entries(rfq.bags).filter(([, v]) => v).map(([k, v]) => `${v} ${k}`).join(", ") || "none listed"}${rfq.pets ? "\nTraveling with pets" : ""}${rfq.notes ? `\nNotes: ${rfq.notes}` : ""}`;
+  const summary = `${TRIP_TYPES[rfq.trip_type]}, ${rfq.passengers} passengers, ${categoryName(rfq.category)}${chosen}\n${legLines(rfq.legs)}\nBags: ${Object.entries(rfq.bags).filter(([, v]) => v).map(([k, v]) => `${v} ${k}`).join(", ") || "none listed"}${rfq.pets ? "\nTraveling with pets" : ""}${rfq.types?.length ? `\nPreferred types (blast operators of these): ${rfq.types.join(", ")}` : ""}${rfq.addons?.length ? `\nAdd ons: ${rfq.addons.map((x) => ADDON_LABELS[x] ?? x).join(", ")}` : ""}${rfq.notes ? `\nNotes: ${rfq.notes}` : ""}`;
   // 2. Route to the charter desk with everything needed to blast operators.
   await sendEmail(inboxAddress("charter"), `RFQ ${rfq.ref}: ${rfq.legs[0]?.from} to ${rfq.legs[0]?.to}`,
     `New charter request from ${displayName(user)} (${user.email}, ${user.phone ?? "no phone"}).\nKYC: ${user.kyc_status}\n\n${summary}\n\nMatched aircraft in database: ${matched?.n ?? 0}\nQuote target: ${sla.toISOString()}\n\nOpen: ${SITE}/admin/rfqs/${rfq.ref}`, rfq.ref);

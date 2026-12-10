@@ -31,7 +31,7 @@ export default function HowItWorksPage() {
         <ol className="relative space-y-4">
           {STEPS.map((s, i) => (
             <li key={s.title} className="card flex gap-4 p-5 sm:p-6">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mist"><s.icon size={21} strokeWidth={1.7} /></span>
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-mist"><s.icon size={21} /></span>
               <div>
                 <p className="eyebrow">Step {i + 1}</p>
                 <h2 className="h3 mt-1">{s.title}</h2>
@@ -41,7 +41,7 @@ export default function HowItWorksPage() {
           ))}
         </ol>
         <div className="mt-10 flex flex-wrap gap-3">
-          <Link href="/search" className="btn-primary">Search jets <ArrowRight size={16} /></Link>
+          <Link href="/book" className="btn-primary">Book a jet <ArrowRight size={16} /></Link>
           <Link href="/help" className="btn-secondary">Questions and answers</Link>
         </div>
       </div>

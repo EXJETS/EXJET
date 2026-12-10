@@ -35,7 +35,7 @@ export default function AboutPage() {
             <p className="mt-3 text-[16px] leading-relaxed text-charcoal">EXJET is a marketplace booking platform. EXJET is not an air carrier and does not operate aircraft. Each flight is operated by the FAA certificated Part 135 operator, or foreign equivalent, named in your quote and contract.</p>
             <Link href="/legal/marketplace" className="mt-4 inline-flex items-center gap-1 text-[15px] font-semibold">Read the marketplace disclosure <ArrowRight size={15} /></Link>
           </div>
-          <div className="rounded-2xl bg-mist p-6">
+          <div className="rounded-xl bg-mist p-6">
             <h2 className="h3">Contact</h2>
             <dl className="mt-4 space-y-3 text-[15px]">
               <div><dt className="muted text-[13px]">Charter and ACMI</dt><dd><a href="mailto:charter@exjet.com" className="font-medium underline">charter@exjet.com</a></dd></div>

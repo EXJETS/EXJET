@@ -21,3 +21,19 @@ npm ci
 npm run dev
 ```
 Set `ADMIN_EMAILS` to give an account admin access. See `.env.example`.
+
+## Booking and estimates
+
+Booking follows four steps at `/book`: route, aircraft class, trip details, review. Estimates come from `src/lib/pricing.ts`:
+
+- Starting hourly rates per class (before 7.5% federal excise tax). Light and VIP have no rate yet, so they show "Quote on request".
+- Flight time is great circle distance with a 1.08 routing factor, plus 0.3 h per leg for taxi and climb, minimum 1 h per leg.
+- A leg longer than the class range adds 0.75 h for a fuel stop.
+
+Estimates are guidance only; operators quote the final all in price.
+
+Airport coordinates live in `src/lib/airports.ts` (approximate, for estimates and the map only).
+
+The route map uses CARTO light tiles with OpenStreetMap data. Swap to a licensed tile provider before launch.
+
+Design: Geist Sans and Geist Mono, black and white with silver and platinum grays, 1px borders, small radii and 16px line icons (lucide, 1.5 stroke).

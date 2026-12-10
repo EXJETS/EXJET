@@ -1,0 +1,162 @@
+"use client";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { ArrowUpDown, Calendar, Clock, Minus, Plus, Users, X, Circle, MapPin, ArrowRight } from "lucide-react";
+import { AirportField } from "./AirportField";
+
+type TripType = "one_way" | "round_trip" | "multi_leg";
+type Leg = { from: string; to: string; date: string; time: string };
+const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
+const TABS: [TripType, string][] = [["one_way", "One way"], ["round_trip", "Round trip"], ["multi_leg", "Multi leg"]];
+
+// Blacklane style booking widget. "card" stacks fields for the hero and
+// phones; "bar" lays one leg out in a single row on desktop.
+export function BookingWidget({ variant = "card", initial, extra = "" }: {
+  variant?: "card" | "bar";
+  initial?: Partial<{ trip: TripType; legs: Leg[]; pax: number }>;
+  extra?: string;
+}) {
+  const router = useRouter();
+  const [trip, setTrip] = useState<TripType>(initial?.trip ?? "one_way");
+  const [legs, setLegs] = useState<Leg[]>(() => {
+    const l = initial?.legs?.length ? initial.legs.map((x) => ({ ...blank(), ...x, time: x.time ?? "" })) : [blank()];
+    if (l.length < 2) l.push({ ...blank(), from: l[0].to, to: l[0].from });
+    return l;
+  });
+  const [pax, setPax] = useState(initial?.pax ?? 2);
+  const [error, setError] = useState("");
+  const today = new Date().toISOString().slice(0, 10);
+  const shown = trip === "multi_leg" ? legs : legs.slice(0, 1);
+
+  const set = (i: number, patch: Partial<Leg>) => setLegs((ls) => {
+    const next = ls.map((l, j) => (j === i ? { ...l, ...patch } : l));
+    if (i === 0 && trip === "round_trip") next[1] = { ...next[1], from: next[0].to, to: next[0].from };
+    if (trip === "multi_leg" && patch.to !== undefined && next[i + 1] && !next[i + 1].from) next[i + 1] = { ...next[i + 1], from: patch.to };
+    return next;
+  });
+  const changeTrip = (t: TripType) => {
+    setTrip(t);
+    setLegs((ls) => t === "round_trip" ? [ls[0], { ...ls[1], from: ls[0].to, to: ls[0].from }] : ls);
+  };
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    let out = shown.map((l) => ({ ...l }));
+    if (trip === "round_trip") out = [out[0], { from: out[0].to, to: out[0].from, date: legs[1]?.date ?? "", time: legs[1]?.time ?? "" }];
+    if (out.some((l) => !l.from || !l.to)) return setError("Add where you're flying from and to.");
+    if (out.some((l) => l.from === l.to)) return setError("Departure and arrival must be different airports.");
+    if (out.some((l) => !l.date)) return setError(trip === "round_trip" ? "Pick departure and return dates." : "Pick a date.");
+    if (out.some((l, i) => i > 0 && l.date < out[i - 1].date)) return setError("Each flight must be on or after the one before it.");
+    setError("");
+    const p = new URLSearchParams({ trip, pax: String(pax), legs: JSON.stringify(out) });
+    router.push(`/book?${p}${extra ? `&${extra}` : ""}`);
+  }
+
+  const bar = variant === "bar";
+  const cell = "border-platinum";
+
+  return (
+    <form onSubmit={submit} className={`rounded-xl border border-platinum bg-white ${bar ? "p-3" : "p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,.45)] sm:p-5"}`}>
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <div role="tablist" aria-label="Trip type" className="inline-flex rounded-lg bg-mist p-0.5">
+          {TABS.map(([t, label]) => (
+            <button key={t} type="button" role="tab" aria-selected={trip === t} onClick={() => changeTrip(t)}
+              className={`h-8 rounded-md px-3 text-[13px] font-medium transition ${trip === t ? "bg-white text-ink shadow-[0_1px_2px_rgba(0,0,0,.08)] ring-1 ring-platinum" : "text-graphite hover:text-ink"}`}>{label}</button>
+          ))}
+        </div>
+        {bar && <PaxStepper pax={pax} setPax={setPax} compact />}
+      </div>
+
+      <div className="space-y-2">
+        {shown.map((l, i) => (
+          <div key={i} className={`relative rounded-xl border border-platinum ${bar ? "md:grid md:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
+            {trip === "multi_leg" && (
+              <div className={`flex items-center justify-between border-b ${cell} px-3.5 py-1.5 ${bar ? "md:col-span-4" : ""}`}>
+                <span className="eyebrow">Leg {i + 1}</span>
+                {legs.length > 2 && <button type="button" aria-label={`Remove leg ${i + 1}`} onClick={() => setLegs(legs.filter((_, j) => j !== i))} className="text-palladium hover:text-ink"><X size={14} /></button>}
+              </div>
+            )}
+            <AirportField label="From" placeholder="City or airport" value={l.from} onChange={(v) => set(i, { from: v })} icon={<Circle size={14} />} className={`border-b ${cell} ${bar ? "md:border-b-0 md:border-r" : ""}`} />
+            <AirportField label="To" placeholder="City or airport" value={l.to} onChange={(v) => set(i, { to: v })} icon={<MapPin size={16} />} className={`border-b ${cell} ${bar ? "md:border-b-0 md:border-r" : ""}`} />
+            <button type="button" aria-label="Swap airports" onClick={() => set(i, { from: l.to, to: l.from })}
+              className={`absolute right-3 top-[38px] z-10 grid h-8 w-8 place-items-center rounded-full border border-platinum bg-white text-graphite hover:text-ink ${trip === "multi_leg" ? "top-[72px]" : ""} ${bar ? "md:hidden" : ""}`}>
+              <ArrowUpDown size={14} />
+            </button>
+            <div className={`grid grid-cols-2 ${bar ? "md:contents" : ""}`}>
+              <DateCell label="Date" value={l.date} min={i ? legs[i - 1].date || today : today} onChange={(v) => set(i, { date: v })} className={`border-r ${cell}`} />
+              <TimeCell value={l.time} onChange={(v) => set(i, { time: v })} />
+            </div>
+          </div>
+        ))}
+
+        {trip === "round_trip" && (
+          <div className={`grid grid-cols-2 rounded-xl border border-platinum ${bar ? "md:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
+            <div className={`col-span-2 flex items-center border-b ${cell} px-3.5 py-2.5 text-[13px] text-graphite ${bar ? "md:col-span-2 md:border-b-0 md:border-r" : ""}`}>
+              <ArrowRight size={14} className="mr-2 rotate-180" /> Return {legs[0].to || "destination"} to {legs[0].from || "origin"}
+            </div>
+            <DateCell label="Return date" value={legs[1]?.date ?? ""} min={legs[0].date || today} onChange={(v) => setLegs((ls) => [ls[0], { ...ls[1], date: v }])} className={`border-r ${cell}`} />
+            <TimeCell value={legs[1]?.time ?? ""} onChange={(v) => setLegs((ls) => [ls[0], { ...ls[1], time: v }])} />
+          </div>
+        )}
+
+        {trip === "multi_leg" && legs.length < 8 && (
+          <button type="button" onClick={() => setLegs([...legs, { ...blank(), from: legs[legs.length - 1].to }])} className="btn-secondary btn-sm w-full">
+            <Plus size={14} /> Add another flight
+          </button>
+        )}
+
+        {!bar && <div className="rounded-xl border border-platinum px-3.5 py-2"><PaxStepper pax={pax} setPax={setPax} /></div>}
+      </div>
+
+      {error && <p role="alert" className="mt-3 text-[13px] font-medium text-bad">{error}</p>}
+      <button className={`btn-primary mt-3 w-full ${bar ? "" : "btn-lg"}`}>Search</button>
+      {!bar && <p className="mt-2.5 text-center text-[12px] text-graphite">See an estimate for every aircraft class next. No charge to request.</p>}
+    </form>
+  );
+}
+
+function DateCell({ label, value, min, onChange, className = "" }: { label: string; value: string; min: string; onChange: (v: string) => void; className?: string }) {
+  return (
+    <label className={`flex cursor-pointer items-center gap-3 px-3.5 py-2.5 ${className}`}>
+      <Calendar size={16} className="text-palladium" />
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">{label}</span>
+        <input type="date" min={min} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-transparent text-[15px] font-medium outline-none" />
+      </span>
+    </label>
+  );
+}
+
+function TimeCell({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  return (
+    <label className="flex cursor-pointer items-center gap-3 px-3.5 py-2.5">
+      <Clock size={16} className="text-palladium" />
+      <span className="min-w-0 flex-1">
+        <span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Time</span>
+        <input type="time" value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-transparent text-[15px] font-medium outline-none" />
+      </span>
+    </label>
+  );
+}
+
+function PaxStepper({ pax, setPax, compact = false }: { pax: number; setPax: (n: number) => void; compact?: boolean }) {
+  return (
+    <div className={`flex items-center gap-3 ${compact ? "" : "justify-between"}`}>
+      {!compact && (
+        <span className="flex items-center gap-3">
+          <Users size={16} className="text-palladium" />
+          <span>
+            <span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Passengers</span>
+            <span className="text-[15px] font-medium">{pax} {pax === 1 ? "passenger" : "passengers"}</span>
+          </span>
+        </span>
+      )}
+      <span className="flex items-center gap-1">
+        {compact && <Users size={14} className="mr-1 text-palladium" />}
+        <button type="button" aria-label="Fewer passengers" onClick={() => setPax(Math.max(1, pax - 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist"><Minus size={14} /></button>
+        <span className="code w-8 text-center text-[14px] font-medium" aria-live="polite">{pax}</span>
+        <button type="button" aria-label="More passengers" onClick={() => setPax(Math.min(50, pax + 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist"><Plus size={14} /></button>
+      </span>
+    </div>
+  );
+}

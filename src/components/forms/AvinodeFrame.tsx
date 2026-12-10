@@ -29,7 +29,7 @@ export function AvinodeFrame() {
         </p>
       )}
       <iframe ref={ref} src="/api/avinode/widget" title="EXJET aircraft search powered by Avinode" style={{ height }}
-        className="w-full rounded-2xl ring-1 ring-platinum" loading="lazy" />
+        className="w-full rounded-xl ring-1 ring-platinum" loading="lazy" />
     </div>
   );
 }

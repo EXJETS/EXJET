@@ -22,7 +22,7 @@ export function InquiryForm({
   if (state.ok) {
     return (
       <div className="card p-6" role="status">
-        <CheckCircle2 className="text-ok" size={28} />
+        <CheckCircle2 className="text-ok" size={20} />
         <h3 className="h3 mt-3">Request received</h3>
         <p className="muted mt-1 text-[15px]">Your reference is <span className="font-semibold text-ink">{state.ref}</span>. We sent a copy to your email{inboxLabel ? ` and a member of the team will reply from ${inboxLabel}` : ""}.</p>
       </div>

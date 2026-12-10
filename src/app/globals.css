@@ -1,49 +1,68 @@
 @import "tailwindcss";
-@import "@fontsource-variable/urbanist";
 
+/* EXJET design system. Visual language follows Vercel's: Geist type, black
+   and white surfaces, 1px borders, small radii, quiet shadows, monospace for
+   codes. Brand palette stays white, silver, platinum, palladium, charcoal and
+   black, with no accent color. */
 @theme {
-  --font-sans: "Urbanist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --color-ink: #0b0c0e;
-  --color-charcoal: #2e3135;
-  --color-graphite: #4a4e54;
-  --color-palladium: #8d9197;
-  --color-silver: #c4c7cc;
-  --color-platinum: #e6e7e9;
-  --color-mist: #f4f5f6;
-  --color-ok: #1f7a4d;
-  --color-warn: #9a6a00;
-  --color-bad: #a1312b;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --color-ink: #0a0a0a;
+  --color-charcoal: #2b2d31;
+  --color-graphite: #5f6368;
+  --color-palladium: #8f9399;
+  --color-silver: #c9ccd1;
+  --color-platinum: #e7e8ea;
+  --color-mist: #f6f7f8;
+  --color-ok: #187a4a;
+  --color-warn: #8f6200;
+  --color-bad: #b3261e;
 }
 
 html { -webkit-text-size-adjust: 100%; }
-body { @apply bg-white text-ink antialiased; font-feature-settings: "ss01"; }
-::selection { background: var(--color-platinum); }
+body { @apply bg-white text-ink antialiased; font-feature-settings: "ss01", "cv11"; }
+::selection { background: #0a0a0a; color: #fff; }
+svg.lucide { stroke-width: 1.5px; flex-shrink: 0; }
 
-@utility wrap { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 h-11 text-[15px] font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap; }
+@utility wrap { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 h-10 text-[14px] font-medium transition-colors duration-150 active:scale-[.99] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap select-none; }
 @utility btn-primary { @apply btn bg-ink text-white hover:bg-charcoal; }
-@utility btn-secondary { @apply btn bg-white text-ink ring-1 ring-silver hover:ring-ink; }
+@utility btn-secondary { @apply btn bg-white text-ink border border-platinum hover:bg-mist hover:border-silver; }
 @utility btn-ghost { @apply btn bg-transparent text-ink hover:bg-mist; }
-@utility btn-sm { @apply h-9! px-4! text-sm!; }
-@utility card { @apply rounded-2xl bg-white ring-1 ring-platinum; }
-@utility field { @apply block w-full rounded-xl bg-white px-3.5 h-12 text-[15px] ring-1 ring-silver outline-none focus:ring-2 focus:ring-ink placeholder:text-palladium; }
-textarea.field { @apply h-auto py-3; }
-@utility label { @apply mb-1.5 block text-[13px] font-semibold text-charcoal; }
-@utility eyebrow { @apply text-[12px] font-semibold uppercase tracking-[0.16em] text-palladium; }
-@utility h1 { @apply text-[34px] leading-[1.08] sm:text-5xl lg:text-[56px] font-semibold tracking-[-0.02em]; }
-@utility h2 { @apply text-2xl sm:text-[32px] leading-tight font-semibold tracking-[-0.015em]; }
-@utility h3 { @apply text-lg font-semibold tracking-[-0.01em]; }
+@utility btn-sm { @apply h-8! px-3! text-[13px]!; }
+@utility btn-lg { @apply h-12! px-6! text-[15px]!; }
+@utility card { @apply rounded-xl border border-platinum bg-white shadow-[0_1px_2px_rgba(0,0,0,.04)]; }
+@utility card-hover { @apply transition hover:border-silver hover:shadow-[0_4px_16px_-6px_rgba(0,0,0,.12)]; }
+@utility field { @apply block w-full rounded-md border border-platinum bg-white px-3 h-10 text-[14px] outline-none transition placeholder:text-palladium hover:border-silver focus:border-ink focus:ring-[3px] focus:ring-black/8; }
+textarea.field { @apply h-auto py-2.5; }
+@utility label { @apply mb-1.5 block text-[13px] font-medium text-graphite; }
+@utility eyebrow { @apply font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-palladium; }
+@utility h1 { @apply text-[36px] leading-[1.05] sm:text-[48px] lg:text-[60px] font-semibold tracking-[-0.045em]; }
+@utility h2 { @apply text-[26px] sm:text-[32px] leading-[1.15] font-semibold tracking-[-0.035em]; }
+@utility h3 { @apply text-[17px] font-semibold tracking-[-0.015em]; }
 @utility muted { @apply text-graphite; }
-@utility chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 h-8 text-[13px] font-medium ring-1 ring-silver bg-white hover:ring-ink; }
-@utility chip-on { @apply bg-ink! text-white! ring-ink!; }
-@utility pill { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider; }
+@utility code { @apply font-mono tracking-tight; }
+@utility chip { @apply inline-flex items-center gap-1.5 rounded-full border border-platinum bg-white px-3 h-8 text-[13px] font-medium text-charcoal transition hover:border-silver hover:bg-mist; }
+@utility chip-on { @apply bg-ink! text-white! border-ink!; }
+@utility pill { @apply inline-flex items-center gap-1 rounded-full px-2 h-5 text-[11px] font-medium; }
+@utility kbd { @apply inline-flex h-5 items-center rounded border border-platinum bg-mist px-1.5 font-mono text-[11px] text-graphite; }
+@utility divider { @apply border-t border-platinum; }
+@utility bg-grid {
+  background-image: linear-gradient(to right, rgba(0,0,0,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
 @utility prose-exjet {
-  & p { @apply my-4 leading-[1.75] text-[17px] text-charcoal; }
-  & h2 { @apply mt-10 mb-3 text-2xl font-semibold tracking-tight; }
-  & ul { @apply my-4 list-disc pl-6 space-y-2 text-[17px] text-charcoal; }
-  & blockquote { @apply my-6 border-l-2 border-ink pl-5 text-xl text-ink; }
+  & p { @apply my-4 leading-[1.75] text-[16px] text-charcoal; }
+  & h2 { @apply mt-10 mb-3 text-[22px] font-semibold tracking-[-0.02em]; }
+  & ul { @apply my-4 list-disc pl-6 space-y-2 text-[16px] text-charcoal; }
+  & blockquote { @apply my-6 border-l-2 border-ink pl-5 text-lg text-ink; }
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+
+/* Leaflet route map */
+.leaflet-container { font-family: var(--font-sans); background: #f6f7f8; }
+.exjet-pin { display: grid; place-items: center; }
+.exjet-pin span { display: block; border-radius: 6px; background: #0a0a0a; color: #fff; font: 500 11px/1 var(--font-mono); padding: 5px 6px; box-shadow: 0 2px 8px rgba(0,0,0,.2); white-space: nowrap; }

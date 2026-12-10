@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Menu, UserRound } from "lucide-react";
 
 export function UserMenu({ name, admin }: { name: string; admin: boolean }) {
   const [open, setOpen] = useState(false);
@@ -11,24 +10,26 @@ export function UserMenu({ name, admin }: { name: string; admin: boolean }) {
     document.addEventListener("click", close);
     return () => document.removeEventListener("click", close);
   }, []);
+  const initials = name.split(/\s+/).map((p) => p[0]).join("").slice(0, 2).toUpperCase() || "EX";
   return (
     <div className="relative" ref={ref}>
       <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Account menu"
-        className="flex h-10 items-center gap-2 rounded-full pl-3 pr-1.5 ring-1 ring-silver hover:shadow-md">
-        <Menu size={16} />
-        <span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-white"><UserRound size={15} /></span>
+        className="grid h-8 w-8 place-items-center rounded-full bg-[conic-gradient(from_180deg,#0a0a0a,#5f6368,#c9ccd1,#0a0a0a)] text-[11px] font-semibold text-white ring-2 ring-white">
+        {initials}
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-2xl bg-white py-2 shadow-xl ring-1 ring-platinum">
-          <p className="truncate px-4 py-2 text-sm font-semibold">{name}</p>
+        <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl border border-platinum bg-white py-1.5 text-[14px] shadow-[0_8px_30px_-8px_rgba(0,0,0,.2)]">
+          <p className="truncate px-3 py-2 font-medium">{name}</p>
+          <div className="divider my-1" />
           {[
-            ["/trips", "Trips"], ["/inbox", "Inbox"], ["/account", "Account"], ["/jets-for-sale/list", "List a jet for sale"],
+            ["/book", "Book a jet"], ["/trips", "Trips"], ["/inbox", "Inbox"], ["/account", "Account settings"], ["/jets-for-sale/list", "List a jet for sale"],
             ...(admin ? [["/admin", "Operations console"]] : []),
           ].map(([href, label]) => (
-            <Link key={href} href={href} onClick={() => setOpen(false)} className="block px-4 py-2.5 text-[15px] hover:bg-mist">{label}</Link>
+            <Link key={href} href={href} onClick={() => setOpen(false)} className="mx-1.5 block rounded-md px-2.5 py-2 text-graphite hover:bg-mist hover:text-ink">{label}</Link>
           ))}
-          <form action="/logout" method="post" className="border-t border-platinum mt-1 pt-1">
-            <button className="w-full px-4 py-2.5 text-left text-[15px] hover:bg-mist">Sign out</button>
+          <div className="divider my-1" />
+          <form action="/logout" method="post">
+            <button className="mx-1.5 w-[calc(100%-12px)] rounded-md px-2.5 py-2 text-left text-graphite hover:bg-mist hover:text-ink">Log out</button>
           </form>
         </div>
       )}

@@ -26,11 +26,11 @@ export default async function ContactPage() {
         <InquiryForm topics={topics} submitLabel="Send message"
           defaults={user ? { name: [user.first_name, user.last_name].filter(Boolean).join(" "), email: user.email, phone: user.phone ?? "", company: user.company_name ?? "" } : {}} />
         <aside className="space-y-4">
-          <div className="rounded-2xl bg-mist p-5">
+          <div className="rounded-xl bg-mist p-5">
             <p className="text-[13px] text-graphite">Charter and ACMI</p>
             <a href="mailto:charter@exjet.com" className="font-semibold underline">charter@exjet.com</a>
           </div>
-          <div className="rounded-2xl bg-mist p-5">
+          <div className="rounded-xl bg-mist p-5">
             <p className="text-[13px] text-graphite">Sales, leasing, fractional, parts, insurance and AI</p>
             <a href="mailto:sales@exjet.com" className="font-semibold underline">sales@exjet.com</a>
           </div>

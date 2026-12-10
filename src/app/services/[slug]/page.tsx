@@ -33,7 +33,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div>
             <Link href="/services" className="eyebrow hover:text-ink">Services</Link>
             <div className="mt-4 flex items-center gap-3">
-              <span className="grid h-12 w-12 place-items-center rounded-xl bg-white ring-1 ring-platinum"><Icon size={24} strokeWidth={1.6} /></span>
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-white ring-1 ring-platinum"><Icon size={20} /></span>
               <h1 className="text-[34px] font-semibold tracking-[-0.02em] md:text-[44px]">{s.name}</h1>
             </div>
             <p className="mt-4 text-xl leading-snug text-charcoal">{s.tagline}</p>
@@ -41,7 +41,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
           <ul className="space-y-3 self-center">
             {s.points.map((p) => (
-              <li key={p} className="flex items-start gap-3 text-[15px]"><Check size={18} className="mt-0.5 shrink-0" /> {p}</li>
+              <li key={p} className="flex items-start gap-3 text-[15px]"><Check size={16} className="mt-0.5 shrink-0" /> {p}</li>
             ))}
           </ul>
         </div>
@@ -54,7 +54,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <h2 className="h2">Search the marketplace</h2>
               <p className="muted mt-2 text-[16px]">Charter is booked through the marketplace. Pick your route, dates and passengers, browse aircraft, and request quotes from certificated operators.</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/search" className="btn-primary">Search jets <ArrowRight size={16} /></Link>
+                <Link href="/book" className="btn-primary">Book a jet <ArrowRight size={16} /></Link>
                 <Link href="/how-it-works" className="btn-secondary">How booking works</Link>
               </div>
             </div>

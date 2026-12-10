@@ -38,7 +38,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href={`/search?category=${c.slug}`} className="btn-primary">Search {c.name.toLowerCase()} jets <ArrowRight size={16} /></Link>
-            <Link href={`/book?category=${c.slug}`} className="btn-secondary">Request a quote</Link>
+            <Link href={`/book?category=${c.slug}`} className="btn-primary">Book this class</Link>
           </div>
         </div>
       </div>
@@ -53,7 +53,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         {aircraft.length === 0 ? (
           <p className="muted mt-3">No aircraft listed in this category yet. <Link href={`/book?category=${c.slug}`} className="underline">Request a quote</Link> and we will source one.</p>
         ) : (
-          <div className="mt-6 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {aircraft.map((a) => <AircraftCard key={a.id} a={a} />)}
           </div>
         )}

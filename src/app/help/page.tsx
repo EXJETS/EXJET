@@ -78,7 +78,7 @@ export default function HelpPage() {
               </div>
             </section>
           ))}
-          <div className="rounded-2xl bg-mist p-6">
+          <div className="rounded-xl bg-mist p-6">
             <p className="font-semibold">Still need help?</p>
             <p className="muted mt-1 text-[15px]">Send us a message and we will reply by email.</p>
             <Link href="/contact" className="btn-primary mt-4">Contact EXJET</Link>

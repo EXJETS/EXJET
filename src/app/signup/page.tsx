@@ -14,12 +14,12 @@ export default async function Signup({ searchParams }: { searchParams: Promise<{
   return (
     <div className="wrap grid max-w-5xl gap-10 py-12 md:grid-cols-[1fr_320px] md:py-16">
       <div>
-        <h1 className="text-[30px] font-semibold tracking-tight">Create your account</h1>
+        <h1 className="text-[30px] font-semibold tracking-[-0.04em]">Create your account</h1>
         <p className="muted mt-1 mb-6">Takes about two minutes. Verified accounts can request any jet on EXJET.</p>
         <SignupForm next={safe} />
       </div>
       <aside className="card h-fit p-6">
-        <ShieldCheck size={22} />
+        <ShieldCheck size={16} />
         <h2 className="h3 mt-3">Why we verify</h2>
         <ol className="muted mt-3 space-y-3 text-[14px] leading-relaxed">
           <li><b className="text-ink">1. Email code.</b> Confirms we can reach you.</li>

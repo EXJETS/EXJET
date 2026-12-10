@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ChevronLeft, Clock, Ruler, Plane } from "lucide-react";
 import { routes, getRoute } from "@/content/routes";
+import { bookHref } from "@/lib/content-helpers";
+import { RouteMap } from "@/components/RouteMap";
+import { hoursLabel, tripEstimate, usd } from "@/lib/pricing";
 import { CATEGORIES } from "@/lib/catalog";
-import { searchHref } from "@/lib/content-helpers";
 
 export function generateStaticParams() {
   return routes.map((r) => ({ slug: r.slug }));
@@ -38,9 +40,9 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           <p className="muted mt-2 text-[15px]">{r.from.airport} ({r.from.code}) to {r.to.airport} ({r.to.code})</p>
           <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-charcoal">{r.blurb}</p>
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl bg-mist p-4"><Ruler size={18} /><p className="mt-2 text-xl font-semibold">{r.distanceNm.toLocaleString()} nm</p><p className="muted text-[13px]">Approximate distance</p></div>
-            <div className="rounded-2xl bg-mist p-4"><Clock size={18} /><p className="mt-2 text-xl font-semibold">{r.flightTime}</p><p className="muted text-[13px]">Typical in a super midsize</p></div>
-            <div className="rounded-2xl bg-mist p-4"><Plane size={18} /><p className="mt-2 text-xl font-semibold">{r.typicalCategories.length}</p><p className="muted text-[13px]">Categories that fit</p></div>
+            <div className="rounded-lg border border-platinum p-4"><Ruler size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.distanceNm.toLocaleString()} nm</p><p className="muted text-[13px]">Approximate distance</p></div>
+            <div className="rounded-lg border border-platinum p-4"><Clock size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.flightTime}</p><p className="muted text-[13px]">Typical in a super midsize</p></div>
+            <div className="rounded-lg border border-platinum p-4"><Plane size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.typicalCategories.length}</p><p className="muted text-[13px]">Categories that fit</p></div>
           </div>
           <h2 className="h2 mt-12">Aircraft that fit this trip</h2>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -51,18 +53,27 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           </div>
           <p className="muted mt-6 text-[13px]">Flight times are typical estimates and change with winds, aircraft and routing. The operator confirms the schedule in your quote.</p>
         </div>
-        <aside className="card self-start p-6 lg:sticky lg:top-24">
-          <p className="text-lg font-semibold">Fly {r.from.code} to {r.to.code}</p>
-          <p className="muted mt-1 text-[14px]">Pick a date and passengers, then compare aircraft and request quotes.</p>
-          <Link href={searchHref(r.from.code, r.to.code)} className="btn-primary mt-5 w-full">Search this route <ArrowRight size={16} /></Link>
-          <Link href={searchHref(r.to.code, r.from.code)} className="btn-secondary mt-3 w-full">Search the return</Link>
+        <aside className="card self-start overflow-hidden lg:sticky lg:top-24">
+          <RouteMap legs={[{ from: r.from.code, to: r.to.code }]} className="h-40 w-full border-b border-platinum" />
+          <div className="p-5">
+          <p className="code text-[16px] font-semibold">{r.from.code} → {r.to.code}</p>
+          <p className="muted mt-1 text-[13px]">One way estimates by class, with 7.5% FET.</p>
+          <ul className="mt-4 divide-y divide-platinum rounded-lg border border-platinum text-[13px]">
+            {CATEGORIES.map((c) => {
+              const e = tripEstimate([{ from: r.from.code, to: r.to.code }], c.slug);
+              return <li key={c.slug} className="flex items-center justify-between gap-3 px-3 py-2"><span>{c.short}</span><span className="code text-right">{e.total ? `${usd(e.total)} · ${hoursLabel(e.hours)}` : "Quote"}</span></li>;
+            })}
+          </ul>
+          <Link href={bookHref(r.from.code, r.to.code)} className="btn-primary mt-5 w-full">Book this route <ArrowRight size={16} /></Link>
+          <Link href={bookHref(r.to.code, r.from.code)} className="btn-secondary mt-3 w-full">Book the return</Link>
+          </div>
         </aside>
       </div>
       <h2 className="h3 mt-16">More routes</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {others.map((o) => (
-          <Link key={o.slug} href={`/routes/${o.slug}`} className="flex items-center justify-between rounded-xl px-4 py-3 ring-1 ring-platinum hover:ring-ink">
-            <span className="font-medium">{o.from.city} to {o.to.city}</span><span className="muted text-[13px]">{o.from.code} to {o.to.code}</span>
+          <Link key={o.slug} href={`/routes/${o.slug}`} className="flex items-center justify-between rounded-lg border border-platinum px-4 py-3 hover:border-ink">
+            <span className="font-medium">{o.from.city} to {o.to.city}</span><span className="code muted text-[13px]">{o.from.code} → {o.to.code}</span>
           </Link>
         ))}
       </div>

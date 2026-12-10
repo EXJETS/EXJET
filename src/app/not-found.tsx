@@ -8,7 +8,7 @@ export default function NotFound() {
         <h1 className="h2 mt-3">This page is not on the flight plan.</h1>
         <p className="muted mt-3 text-[16px]">The link may be old, or the aircraft is no longer listed.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <Link href="/search" className="btn-primary">Search jets</Link>
+          <Link href="/book" className="btn-primary">Book a jet</Link>
           <Link href="/" className="btn-secondary">Go home</Link>
         </div>
       </div>

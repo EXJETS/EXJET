@@ -70,10 +70,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
-        <div className="mt-12 rounded-2xl bg-ink p-6 text-white sm:p-8">
+        <div className="mt-12 rounded-xl bg-ink p-6 text-white sm:p-8">
           <p className="text-xl font-semibold">Ready to fly?</p>
           <p className="mt-1 text-white/75">Search aircraft and request quotes from certificated operators.</p>
-          <Link href="/search" className="btn mt-5 bg-white text-ink hover:bg-platinum">Search jets <ArrowRight size={16} /></Link>
+          <Link href="/book" className="btn mt-5 bg-white text-ink hover:bg-platinum">Book a jet <ArrowRight size={16} /></Link>
         </div>
       </div>
 

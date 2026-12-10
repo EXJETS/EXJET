@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ADDON_LABELS } from "@/lib/pricing";
 import { notFound } from "next/navigation";
 import { q, one } from "@/lib/db";
 import { dateTime, money, RFQ_STATUS, TRIP_TYPES, type Leg } from "@/lib/format";
@@ -10,7 +11,7 @@ import { addQuote, setStatus, sendDeskMessage } from "./actions";
 
 type Rfq = {
   id: string; ref: string; trip_type: keyof typeof TRIP_TYPES; legs: Leg[]; passengers: number; category: string | null; aircraft_id: string | null;
-  bags: Record<string, number>; pets: boolean; notes: string | null; status: string; inbox: string; matched_aircraft: number; sla_due_at: string | null; created_at: string;
+  bags: Record<string, number>; pets: boolean; types: string[] | null; addons: string[] | null; notes: string | null; status: string; inbox: string; matched_aircraft: number; sla_due_at: string | null; created_at: string;
   email: string; first_name: string | null; last_name: string | null; phone: string | null; kyc_status: string; company_name: string | null;
 };
 type Quote = { id: string; aircraft_type: string; category: string | null; year: number | null; seats: number | null; operator_name: string | null; safety_tier: string | null; price_cents: string; taxes_cents: string; valid_until: string | null; status: string; created_at: string };
@@ -52,6 +53,8 @@ export default async function AdminRfq({ params, searchParams }: { params: Promi
           <dl className="mt-4 grid grid-cols-2 gap-2 text-[14px]">
             <dt className="muted">Bags</dt><dd>{bags || "None listed"}</dd>
             <dt className="muted">Pets</dt><dd>{r.pets ? "Yes" : "No"}</dd>
+            <dt className="muted">Preferred types</dt><dd>{r.types?.length ? r.types.join(", ") : "Any"}</dd>
+            <dt className="muted">Add ons</dt><dd>{r.addons?.length ? r.addons.map((x) => ADDON_LABELS[x] ?? x).join(", ") : "None"}</dd>
             <dt className="muted">Requested aircraft</dt><dd>{chosen ? <Link className="underline" href={`/jets/${chosen.slug}`}>{chosen.type} at {chosen.base_icao}</Link> : "Any in category"}</dd>
             <dt className="muted">Quote target</dt><dd>{r.sla_due_at ? dateTime(r.sla_due_at) : ""}</dd>
             <dt className="muted">Routed to</dt><dd>{r.inbox}</dd>

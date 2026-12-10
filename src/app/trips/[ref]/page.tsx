@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ADDON_LABELS } from "@/lib/pricing";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, Check, Plane, Send, ShieldCheck, Users } from "lucide-react";
@@ -13,7 +14,7 @@ import { acceptQuote, sendMessage, cancelRequest } from "./actions";
 export const metadata: Metadata = { title: "Trip", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
-type Rfq = { id: string; ref: string; trip_type: keyof typeof TRIP_TYPES; legs: Leg[]; passengers: number; category: string | null; bags: Record<string, number>; pets: boolean; notes: string | null; status: string; created_at: string; sla_due_at: string | null; aircraft_type: string | null; aircraft_slug: string | null };
+type Rfq = { id: string; ref: string; trip_type: keyof typeof TRIP_TYPES; legs: Leg[]; passengers: number; category: string | null; bags: Record<string, number>; pets: boolean; types: string[] | null; addons: string[] | null; notes: string | null; status: string; created_at: string; sla_due_at: string | null; aircraft_type: string | null; aircraft_slug: string | null };
 type Quote = { id: string; aircraft_type: string; category: string | null; year: number | null; seats: number | null; operator_name: string | null; safety_tier: string | null; price_cents: string; taxes_cents: string; valid_until: string | null; status: string };
 type Msg = { id: string; sender: "client" | "exjet" | "system"; body: string; created_at: string };
 
@@ -45,7 +46,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
       <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="eyebrow">Trip {rfq.ref}</p>
-          <h1 className="mt-1 text-[26px] font-semibold tracking-tight md:text-[34px]">{rfq.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</h1>
+          <h1 className="mt-1 text-[26px] font-semibold tracking-[-0.04em] md:text-[34px]">{rfq.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</h1>
           <p className="muted mt-1">{TRIP_TYPES[rfq.trip_type]} · {rfq.passengers} passengers · {rfq.aircraft_type ?? categoryName(rfq.category)}</p>
         </div>
         <StatusPill tone={statusTone(rfq.status)}>{RFQ_STATUS[rfq.status]?.label}</StatusPill>
@@ -117,7 +118,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
               <ul className="space-y-3">
                 {msgs.map((m) => (
                   <li key={m.id} className={`flex ${m.sender === "client" ? "justify-end" : "justify-start"}`}>
-                    <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-[14px] leading-relaxed ${m.sender === "client" ? "bg-ink text-white" : m.sender === "exjet" ? "bg-mist" : "bg-white ring-1 ring-platinum text-charcoal"}`}>
+                    <div className={`max-w-[85%] rounded-xl px-4 py-2.5 text-[14px] leading-relaxed ${m.sender === "client" ? "bg-ink text-white" : m.sender === "exjet" ? "bg-mist" : "bg-white ring-1 ring-platinum text-charcoal"}`}>
                       <p className={`text-[11px] font-semibold uppercase tracking-wider ${m.sender === "client" ? "text-white/60" : "text-palladium"}`}>{m.sender === "client" ? "You" : m.sender === "exjet" ? "EXJET desk" : "Update"} · {dateTime(m.created_at)}</p>
                       <p className="mt-0.5 whitespace-pre-wrap">{m.body}</p>
                     </div>
@@ -129,7 +130,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
                   <input type="hidden" name="ref" value={rfq.ref} />
                   <label className="sr-only" htmlFor="msg">Message</label>
                   <input id="msg" name="body" maxLength={4000} required placeholder="Message the charter desk" className="field" />
-                  <button aria-label="Send message" className="btn-primary h-12 w-12 shrink-0 px-0"><Send size={18} /></button>
+                  <button aria-label="Send message" className="btn-primary h-12 w-12 shrink-0 px-0"><Send size={16} /></button>
                 </form>
               )}
             </div>
@@ -143,7 +144,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
               {rfq.legs.map((l, i) => (
                 <li key={i} className="flex gap-3 text-[14px]">
                   <Plane size={16} className="mt-0.5 shrink-0" />
-                  <div><p className="font-semibold">{l.from} to {l.to}</p><p className="muted">{dateShort(l.date)}{l.time ? ` at ${l.time} local` : ""}</p></div>
+                  <div><p className="code font-medium">{l.from} → {l.to}</p><p className="muted">{dateShort(l.date)}{l.time ? ` at ${l.time} local` : ""}</p></div>
                 </li>
               ))}
             </ol>
@@ -151,6 +152,8 @@ export default async function TripPage({ params, searchParams }: { params: Promi
               <p className="flex items-center gap-2"><Users size={15} /> {rfq.passengers} passengers</p>
               {Object.keys(rfq.bags).length > 0 && <p className="muted">Bags: {Object.entries(rfq.bags).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ")}</p>}
               {rfq.pets && <p className="muted">Traveling with a pet</p>}
+              {rfq.types?.length ? <p className="muted">Preferred types: {rfq.types.join(", ")}</p> : null}
+              {rfq.addons?.length ? <p className="muted">Add ons: {rfq.addons.map((x) => ADDON_LABELS[x] ?? x).join(", ")}</p> : null}
               {rfq.notes && <p className="muted">Notes: {rfq.notes}</p>}
             </div>
           </div>

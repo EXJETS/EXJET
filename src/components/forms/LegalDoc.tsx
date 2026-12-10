@@ -26,7 +26,7 @@ export function LegalDoc({ title, path, intro, sections }: { title: string; path
         <ol className="mt-4 space-y-8">
           {sections.map((s, i) => (
             <li key={s.title} id={s.id} className="scroll-mt-24">
-              <h2 className="text-xl font-semibold tracking-tight">{i + 1}. {s.title}</h2>
+              <h2 className="text-xl font-semibold tracking-[-0.04em]">{i + 1}. {s.title}</h2>
               {s.body.map((b, j) =>
                 Array.isArray(b)
                   ? <ul key={j} className="mt-3 list-disc space-y-1.5 pl-6 text-[15px] leading-relaxed text-charcoal">{b.map((x) => <li key={x}>{x}</li>)}</ul>
