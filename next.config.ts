@@ -1,29 +1,20 @@
 import type { NextConfig } from "next";
-import retirements from "./data/public-route-retirements.json";
 
 const nextConfig: NextConfig = {
-  devIndicators: false,
-  allowedDevOrigins: ["127.0.0.1", "terminal.local"],
-  trailingSlash: true,
+  reactStrictMode: true,
   poweredByHeader: false,
-  images: {
-    formats: ["image/avif", "image/webp"],
-    unoptimized: false,
-  },
-  async redirects() {
+  serverExternalPackages: ["@electric-sql/pglite"],
+  async headers() {
     return [
-      ...Object.entries(retirements.redirected).map(([source, destination]) => ({
-        source, destination: `${destination}/`, statusCode: 301,
-      })),
       {
-        source: "/citation-latitude",
-        destination: "/aircraft/citation-latitude/",
-        statusCode: 301,
-      },
-      {
-        source: "/airports/kpbi",
-        destination: "/airports/kdjt/",
-        statusCode: 301,
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+        ],
       },
     ];
   },

@@ -1,0 +1,87 @@
+"use client";
+
+import { useActionState } from "react";
+import { CheckCircle2 } from "lucide-react";
+import { submitInquiry, type FormState } from "./actions";
+
+export type InquiryField = { name: string; label: string; type?: "text" | "number" | "date" | "select" | "textarea"; options?: string[] };
+
+export function InquiryForm({
+  service, fields = [], hidden = {}, topics, submitLabel = "Send inquiry", inboxLabel, defaults = {},
+}: {
+  service?: string;
+  fields?: InquiryField[];
+  hidden?: Record<string, string>;
+  topics?: { value: string; label: string }[];
+  submitLabel?: string;
+  inboxLabel?: string;
+  defaults?: { name?: string; email?: string; phone?: string; company?: string };
+}) {
+  const [state, action, pending] = useActionState<FormState, FormData>(submitInquiry, { ok: false });
+
+  if (state.ok) {
+    return (
+      <div className="card p-6" role="status">
+        <CheckCircle2 className="text-ok" size={28} />
+        <h3 className="h3 mt-3">Request received</h3>
+        <p className="muted mt-1 text-[15px]">Your reference is <span className="font-semibold text-ink">{state.ref}</span>. We sent a copy to your email{inboxLabel ? ` and a member of the team will reply from ${inboxLabel}` : ""}.</p>
+      </div>
+    );
+  }
+
+  return (
+    <form action={action} className="card space-y-4 p-5 sm:p-6">
+      {service && <input type="hidden" name="service" value={service} />}
+      {Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={`d_${k}`} value={v} />)}
+      <div className="hidden" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+
+      {topics && (
+        <label className="block">
+          <span className="label">Topic</span>
+          <select name="service" className="field" required defaultValue="">
+            <option value="" disabled>Choose a topic</option>
+            {topics.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+          </select>
+        </label>
+      )}
+
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block"><span className="label">Full name</span><input name="name" className="field" required autoComplete="name" defaultValue={defaults.name} /></label>
+        <label className="block"><span className="label">Email</span><input name="email" type="email" className="field" required autoComplete="email" defaultValue={defaults.email} /></label>
+        <label className="block"><span className="label">Phone (optional)</span><input name="phone" type="tel" className="field" autoComplete="tel" defaultValue={defaults.phone} /></label>
+        <label className="block"><span className="label">Company (optional)</span><input name="company" className="field" autoComplete="organization" defaultValue={defaults.company} /></label>
+      </div>
+
+      {fields.length > 0 && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {fields.map((f) => (
+            <label key={f.name} className={`block ${f.type === "textarea" ? "sm:col-span-2" : ""}`}>
+              <span className="label">{f.label}</span>
+              {f.type === "select" ? (
+                <select name={`d_${f.name}`} className="field" defaultValue="">
+                  <option value="">Select</option>
+                  {f.options?.map((o) => <option key={o}>{o}</option>)}
+                </select>
+              ) : f.type === "textarea" ? (
+                <textarea name={`d_${f.name}`} className="field" rows={4} />
+              ) : (
+                <input name={`d_${f.name}`} type={f.type ?? "text"} className="field" min={f.type === "number" ? 0 : undefined} />
+              )}
+            </label>
+          ))}
+        </div>
+      )}
+
+      <label className="block">
+        <span className="label">Message{topics ? "" : " (optional)"}</span>
+        <textarea name="d_message" className="field" rows={4} required={!!topics} maxLength={2000} />
+      </label>
+
+      {state.error && <p className="text-[14px] font-medium text-bad" role="alert">{state.error}</p>}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-[12px] text-palladium">By sending, you agree to our <a href="/legal/terms" className="underline">Terms</a> and <a href="/legal/privacy" className="underline">Privacy policy</a>.</p>
+        <button className="btn-primary" disabled={pending}>{pending ? "Sending" : submitLabel}</button>
+      </div>
+    </form>
+  );
+}

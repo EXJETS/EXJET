@@ -1,39 +1,9 @@
-# dependencies
-/node_modules
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# local
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-.codex-dev.log
-.next-*.log
-
-# environment files
+node_modules
+.next
+out
 .env*
 !.env.example
-
-# vercel
 .vercel
-.vercel-partner
-
-# typescript
 *.tsbuildinfo
 next-env.d.ts
-
-.vercel
-.env*
-
-# Supabase CLI cache
-supabase/.temp/
+.data
