@@ -18,7 +18,7 @@ const contactSchema = z.object({
 
 // Topics that are not one of the three charter services. General questions go to the charter desk;
 // aircraft sales requests (including "Request details" on a listing) go to the sales desk.
-const EXTRA_TOPICS: Record<string, "charter" | "sales"> = { general: "charter", "jet-for-sale": "sales", "sales-acquisition": "sales", partnership: "sales" };
+const EXTRA_TOPICS: Record<string, "charter" | "sales"> = { membership: "charter", general: "charter", "jet-for-sale": "sales", "sales-acquisition": "sales", partnership: "sales" };
 const NEEDS_MESSAGE = new Set(["general", "partnership", "jet-for-sale"]);
 
 export async function submitInquiry(_prev: FormState, fd: FormData): Promise<FormState> {

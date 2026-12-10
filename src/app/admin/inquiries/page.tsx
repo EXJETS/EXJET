@@ -16,7 +16,7 @@ export default async function AdminInquiries() {
         {rows.map((r) => (
           <tr key={r.id}>
             <td className={td}><span className="font-semibold">{r.ref}</span><p className="muted text-[12px]">{dateTime(r.created_at)}</p></td>
-            <td className={td}>{getService(r.service)?.name ?? r.service}<p className="muted text-[12px]">{r.inbox}</p></td>
+            <td className={td}>{getService(r.service)?.name ?? (r.service === "membership" ? "Membership" : r.service)}<p className="muted text-[12px]">{r.inbox}</p></td>
             <td className={td}>{r.name}{r.company ? `, ${r.company}` : ""}<p className="muted break-all text-[12px]">{r.email}{r.phone ? `, ${r.phone}` : ""}</p></td>
             <td className={`${td} max-w-[320px] text-[13px]`}>
               {Object.entries(r.details).filter(([, v]) => v).map(([k, v]) => <p key={k}><span className="muted">{k.replace(/_/g, " ")}:</span> {String(v)}</p>)}

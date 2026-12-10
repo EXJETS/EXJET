@@ -15,6 +15,7 @@ export default async function ContactPage() {
   const user = await currentUser();
   const topics = [
     ...SERVICES.map((s) => ({ value: s.slug, label: s.name })),
+    { value: "membership", label: "Membership, $25,000 a year" },
     { value: "sales-acquisition", label: "Buying an aircraft" },
     { value: "jet-for-sale", label: "Selling an aircraft" },
     { value: "partnership", label: "Operator or partner inquiry" },

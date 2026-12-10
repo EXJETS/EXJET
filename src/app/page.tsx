@@ -138,6 +138,20 @@ export default async function Home() {
         </div>
       </Section>
 
+      <section className="wrap pt-10 lg:pt-16">
+        <div className="card flex flex-col gap-5 p-6 lg:flex-row lg:items-center lg:justify-between lg:p-10">
+          <div>
+            <p className="eyebrow">Membership</p>
+            <h2 className="h2 mt-2">Wholesale rates for $25,000 a year</h2>
+            <p className="muted mt-2 max-w-xl text-[15px]">One annual fee. Wholesale charter rates on every trip, no hourly cap and no prepaid hours.</p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 lg:items-end">
+            <p className="code text-[28px] font-semibold tracking-[-0.03em]">$25,000<span className="text-[15px] font-normal text-graphite"> / year</span></p>
+            <Link href="/membership" className="btn-primary w-full lg:w-auto">See membership</Link>
+          </div>
+        </div>
+      </section>
+
       <section className="wrap py-10 lg:py-16">
         <div className="flex flex-col-reverse overflow-hidden rounded-xl border border-charcoal bg-ink text-white lg:grid lg:grid-cols-2 lg:items-stretch">
           <div className="p-6 lg:p-12">

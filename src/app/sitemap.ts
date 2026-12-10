@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const url = (path: string, priority = 0.6, lastModified: Date = now): MetadataRoute.Sitemap[number] => ({ url: `${SITE}${path}`, lastModified, priority });
   const statics = [
-    url("/", 1), url("/search", 0.9), url("/find-a-flight", 0.8), url("/jets-for-sale", 0.8), url("/services", 0.8),
+    url("/", 1), url("/search", 0.9), url("/find-a-flight", 0.8), url("/jets-for-sale", 0.8), url("/services", 0.8), url("/membership", 0.9),
     url("/insights", 0.7), url("/routes", 0.7), url("/about", 0.5), url("/how-it-works", 0.6), url("/help", 0.5), url("/contact", 0.5),
     url("/legal/terms", 0.2), url("/legal/privacy", 0.2), url("/legal/marketplace", 0.2), url("/legal/cookies", 0.2), url("/legal/acceptable-use", 0.2),
   ];

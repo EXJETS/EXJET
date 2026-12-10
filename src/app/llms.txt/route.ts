@@ -21,6 +21,7 @@ export function GET() {
     "## Key pages",
     `- [Search jets](${SITE}/search): search one way, round trip and multi leg trips by category and passengers.`,
     `- [Find a flight](${SITE}/find-a-flight): alternate flight search.`,
+    `- [Membership](${SITE}/membership): $25,000 a year for wholesale private jet charter rates, no hourly cap and no prepaid hours.`,
     `- [Jets for sale](${SITE}/jets-for-sale): verified aircraft listings.`,
     `- [How it works](${SITE}/how-it-works)`,
     `- [Marketplace disclosure](${SITE}/legal/marketplace)`,

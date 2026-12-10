@@ -8,6 +8,7 @@ const NAV = [
   { href: "/private-jet-charter", label: "Private jets" },
   { href: "/airliner-charter", label: "Airliners" },
   { href: "/air-cargo-charter", label: "Air cargo" },
+  { href: "/membership", label: "Membership" },
   { href: "/search", label: "Fleet" },
   { href: "/routes", label: "Routes" },
   { href: "/jets-for-sale", label: "Jets for sale" },

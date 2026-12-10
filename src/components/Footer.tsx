@@ -10,7 +10,7 @@ export function Footer() {
   const cols: { title: string; links: [string, string][] }[] = [
     { title: "Services", links: [...SERVICE_LINES.map((s) => [`/${s.slug}`, s.name] as [string, string]), ["/services", "All services"] as [string, string]] },
     { title: "Book", links: [["/book", "Book a charter"], ["/search", "Fleet"], ["/find-a-flight", "Find a flight"], ["/routes", "Popular routes"], ...CATEGORIES.map((c) => [`/categories/${c.slug}`, c.short] as [string, string])] },
-    { title: "Company", links: [["/about", "About"], ["/how-it-works", "How it works"], ["/jets-for-sale", "Jets for sale"], ["/insights", "Insights"], ["/help", "Help center"], ["/contact", "Contact"]] },
+    { title: "Company", links: [["/membership", "Membership"], ["/about", "About"], ["/how-it-works", "How it works"], ["/jets-for-sale", "Jets for sale"], ["/insights", "Insights"], ["/help", "Help center"], ["/contact", "Contact"]] },
     { title: "Legal", links: [["/legal/terms", "Terms"], ["/legal/marketplace", "Marketplace disclosure"], ["/legal/privacy", "Privacy"], ["/legal/privacy#your-choices", "Do not sell or share my info"], ["/legal/cookies", "Cookies"], ["/legal/acceptable-use", "Acceptable use"]] },
   ];
   const links = (c: (typeof cols)[number], size: string) => (

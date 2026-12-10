@@ -97,7 +97,7 @@ export async function onInquiryCreated(inquiryId: string) {
   if (!inq) return;
   const svc = getService(inq.service);
   const lines = Object.entries(inq.details).filter(([, v]) => v).map(([k, v]) => `  ${k}: ${v}`).join("\n");
-  await sendEmail(inq.inbox, `${svc?.name ?? inq.service} inquiry ${inq.ref}: ${inq.name}`,
+  await sendEmail(inq.inbox, `${svc?.name ?? (inq.service === "membership" ? "Membership" : inq.service)} inquiry ${inq.ref}: ${inq.name}`,
     `${inq.name}${inq.company ? `, ${inq.company}` : ""}\n${inq.email}${inq.phone ? `, ${inq.phone}` : ""}\n\n${lines}\n\n${SITE}/admin/inquiries`, inq.ref);
   await sendEmail(inq.email, `We received your ${svc?.name ?? ""} inquiry`,
     `Thank you. Your reference is ${inq.ref}. A member of the EXJET team will reply from ${inq.inbox}.`, inq.ref);
