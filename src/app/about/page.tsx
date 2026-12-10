@@ -38,7 +38,7 @@ export default function AboutPage() {
           <div className="rounded-xl bg-mist p-6">
             <h2 className="h3">Contact</h2>
             <dl className="mt-4 space-y-3 text-[15px]">
-              <div><dt className="muted text-[13px]">Charter and ACMI</dt><dd><a href="mailto:charter@exjet.com" className="font-medium underline">charter@exjet.com</a></dd></div>
+              <div><dt className="muted text-[13px]">Charter</dt><dd><a href="mailto:charter@exjet.com" className="font-medium underline">charter@exjet.com</a></dd></div>
               <div><dt className="muted text-[13px]">Sales, leasing, fractional, parts, insurance and AI</dt><dd><a href="mailto:sales@exjet.com" className="font-medium underline">sales@exjet.com</a></dd></div>
               <div><dt className="muted text-[13px]">Based in</dt><dd className="font-medium">Dallas Fort Worth, Texas</dd></div>
             </dl>

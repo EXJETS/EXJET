@@ -100,8 +100,7 @@ export const AMENITIES = [
 
 export const SAFETY_TIERS = ["Platinum", "Gold+", "Gold", "Not rated"] as const;
 
-export type ServiceSlug =
-  | "charter" | "dry-lease" | "fractional" | "acmi" | "sales-acquisition" | "parts" | "insurance" | "aviation-ai";
+export type ServiceSlug = "private-jet-charter" | "airliner-charter" | "air-cargo-charter";
 
 export type Service = {
   slug: ServiceSlug;
@@ -113,105 +112,11 @@ export type Service = {
   fields: { name: string; label: string; type?: "text" | "number" | "date" | "select" | "textarea"; options?: string[] }[];
 };
 
+// EXJET's three service lines for now. Landing page copy lives in services.ts.
 export const SERVICES: Service[] = [
-  {
-    slug: "charter",
-    name: "Charter",
-    tagline: "Book a whole jet, one way, round trip or multi leg.",
-    summary: "Search the marketplace, request quotes from certificated operators and book the aircraft you choose.",
-    inbox: "charter",
-    points: ["Six categories from light jets to VIP airliners", "Quotes from FAA Part 135 operators", "Trip chat, documents and manifest in one place"],
-    fields: [],
-  },
-  {
-    slug: "dry-lease",
-    name: "Dry Lease",
-    tagline: "Lease an aircraft and fly it under your own operation.",
-    summary: "Short and long term dry leases for owners, flight departments and operators who hold operational control.",
-    inbox: "sales",
-    points: ["Term from 30 days to multi year", "Aircraft only, you provide crew and operational control", "Lease structuring and paperwork support"],
-    fields: [
-      { name: "aircraftType", label: "Aircraft type or category" },
-      { name: "term", label: "Lease term", type: "select", options: ["30 to 90 days", "3 to 12 months", "1 to 3 years", "3 years or more"] },
-      { name: "startDate", label: "Desired start", type: "date" },
-    ],
-  },
-  {
-    slug: "fractional",
-    name: "Fractional",
-    tagline: "Own a share and fly a guaranteed number of hours.",
-    summary: "Compare fractional programs by share size, hourly cost and fleet before you commit.",
-    inbox: "sales",
-    points: ["Shares from 1/16 upward", "Program comparison across providers", "Resale and exit planning"],
-    fields: [
-      { name: "hours", label: "Hours flown per year", type: "number" },
-      { name: "category", label: "Preferred category", type: "select", options: ["Light", "Midsize", "Super Midsize", "Heavy", "Ultra Long Range"] },
-    ],
-  },
-  {
-    slug: "acmi",
-    name: "ACMI",
-    tagline: "Aircraft, crew, maintenance and insurance on wet lease.",
-    summary: "Capacity for airlines, tour operators and charter programs that need lift without adding aircraft.",
-    inbox: "charter",
-    points: ["Passenger wet lease", "Block hour pricing", "Short notice and seasonal capacity"],
-    fields: [
-      { name: "aircraftType", label: "Aircraft type" },
-      { name: "blockHours", label: "Block hours per month", type: "number" },
-      { name: "startDate", label: "Start date", type: "date" },
-    ],
-  },
-  {
-    slug: "sales-acquisition",
-    name: "Sales and Acquisition",
-    tagline: "Buy or sell a business jet with full transparency.",
-    summary: "Approved types only, with ownership proof, mandate and maintenance records checked before a listing goes live.",
-    inbox: "sales",
-    points: ["Verified listings with times and inspections", "Acquisition search to your mission", "Pre buy and closing coordination"],
-    fields: [
-      { name: "intent", label: "I want to", type: "select", options: ["Buy an aircraft", "Sell an aircraft"] },
-      { name: "aircraftType", label: "Aircraft type" },
-      { name: "budget", label: "Budget or asking price (USD)" },
-    ],
-  },
-  {
-    slug: "parts",
-    name: "Parts",
-    tagline: "Source rotables, consumables and AOG parts.",
-    summary: "Send a part number and condition, and we route it to suppliers who stock it.",
-    inbox: "sales",
-    points: ["AOG requests prioritized", "New, overhauled and serviceable", "Trace and certification documents"],
-    fields: [
-      { name: "partNumber", label: "Part number" },
-      { name: "condition", label: "Condition", type: "select", options: ["New", "Overhauled", "Serviceable", "Any"] },
-      { name: "aog", label: "Aircraft on ground", type: "select", options: ["No", "Yes"] },
-    ],
-  },
-  {
-    slug: "insurance",
-    name: "Insurance",
-    tagline: "Hull and liability cover for owners and operators.",
-    summary: "Request a review of your current cover or a quote for a new aircraft through licensed partners.",
-    inbox: "sales",
-    points: ["Hull, liability and war risk", "Owner, operator and lessee policies", "Renewal review"],
-    fields: [
-      { name: "aircraftType", label: "Aircraft type" },
-      { name: "use", label: "Use", type: "select", options: ["Private (Part 91)", "Charter (Part 135)", "Lease"] },
-      { name: "renewal", label: "Current renewal date", type: "date" },
-    ],
-  },
-  {
-    slug: "aviation-ai",
-    name: "Aviation AI",
-    tagline: "AI built into maintenance, operations and dispatch.",
-    summary: "Automation for flight departments and operators: maintenance tracking, trip planning and quoting workflows.",
-    inbox: "sales",
-    points: ["Maintenance forecasting from records", "Operations and dispatch assistants", "Quote and RFQ automation"],
-    fields: [
-      { name: "organization", label: "Organization type", type: "select", options: ["Flight department", "Part 135 operator", "MRO", "Other"] },
-      { name: "fleetSize", label: "Fleet size", type: "number" },
-    ],
-  },
+  { slug: "private-jet-charter", name: "Private jet charter", tagline: "Book a whole jet, one way, round trip or multi leg.", summary: "Light jets to ultra long range, quoted by FAA Part 135 operators.", inbox: "charter", points: [], fields: [] },
+  { slug: "airliner-charter", name: "Airliner charter", tagline: "A full airliner for teams, tours and corporate groups.", summary: "Regional jets to large widebodies, quoted by certificated carriers.", inbox: "charter", points: [], fields: [] },
+  { slug: "air-cargo-charter", name: "Air cargo charter", tagline: "A dedicated freighter for urgent, oversize or high value cargo.", summary: "Express aircraft to 747s and An-124s, with pickup, customs and delivery.", inbox: "charter", points: [], fields: [] },
 ];
 
 export function getService(slug: string) {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ADDON_LABELS } from "@/lib/pricing";
+import { ADDON_LABEL, SERVICE_LABEL, cargoSummary, parseService, serviceClassName, type CargoDetails } from "@/lib/services";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronLeft, Check, Plane, Send, ShieldCheck, Users } from "lucide-react";
@@ -14,7 +14,7 @@ import { acceptQuote, sendMessage, cancelRequest } from "./actions";
 export const metadata: Metadata = { title: "Trip", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
-type Rfq = { id: string; ref: string; trip_type: keyof typeof TRIP_TYPES; legs: Leg[]; passengers: number; category: string | null; bags: Record<string, number>; pets: boolean; types: string[] | null; addons: string[] | null; notes: string | null; status: string; created_at: string; sla_due_at: string | null; aircraft_type: string | null; aircraft_slug: string | null };
+type Rfq = { id: string; ref: string; trip_type: keyof typeof TRIP_TYPES; legs: Leg[]; passengers: number; category: string | null; bags: Record<string, number>; pets: boolean; types: string[] | null; addons: string[] | null; notes: string | null; status: string; created_at: string; sla_due_at: string | null; aircraft_type: string | null; aircraft_slug: string | null; service: string | null; cargo: CargoDetails | null };
 type Quote = { id: string; aircraft_type: string; category: string | null; year: number | null; seats: number | null; operator_name: string | null; safety_tier: string | null; price_cents: string; taxes_cents: string; valid_until: string | null; status: string };
 type Msg = { id: string; sender: "client" | "exjet" | "system"; body: string; created_at: string };
 
@@ -33,6 +33,8 @@ export default async function TripPage({ params, searchParams }: { params: Promi
     `select r.*, a.type as aircraft_type, a.slug as aircraft_slug from rfqs r left join aircraft a on a.id = r.aircraft_id
      where r.ref = $1 and r.user_id = $2`, [ref, user.id]);
   if (!rfq) notFound();
+  const svc = parseService(rfq.service);
+  const clsName = svc === "jet" ? categoryName(rfq.category) : (serviceClassName(svc, rfq.category) ?? "Any class");
   const [quotes, msgs] = await Promise.all([
     q<Quote>("select * from quotes where rfq_id = $1 order by (status = 'accepted') desc, price_cents asc", [rfq.id]),
     q<Msg>("select * from messages where rfq_id = $1 order by created_at asc", [rfq.id]),
@@ -47,7 +49,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
         <div>
           <p className="eyebrow">Trip {rfq.ref}</p>
           <h1 className="mt-1 text-[26px] font-semibold tracking-[-0.04em] md:text-[34px]">{rfq.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</h1>
-          <p className="muted mt-1">{TRIP_TYPES[rfq.trip_type]} · {rfq.passengers} passengers · {rfq.aircraft_type ?? categoryName(rfq.category)}</p>
+          <p className="muted mt-1">{SERVICE_LABEL[svc]} · {TRIP_TYPES[rfq.trip_type]} · {svc === "cargo" ? `${rfq.cargo?.weightLb.toLocaleString() ?? 0} lb` : `${rfq.passengers} passengers`} · {rfq.aircraft_type ?? clsName}</p>
         </div>
         <StatusPill tone={statusTone(rfq.status)}>{RFQ_STATUS[rfq.status]?.label}</StatusPill>
       </div>
@@ -149,11 +151,11 @@ export default async function TripPage({ params, searchParams }: { params: Promi
               ))}
             </ol>
             <div className="mt-4 space-y-1 border-t border-platinum pt-4 text-[14px]">
-              <p className="flex items-center gap-2"><Users size={15} /> {rfq.passengers} passengers</p>
+              {svc === "cargo" ? <p>{cargoSummary(rfq.cargo)}</p> : <p className="flex items-center gap-2"><Users size={16} /> {rfq.passengers} passengers</p>}
               {Object.keys(rfq.bags).length > 0 && <p className="muted">Bags: {Object.entries(rfq.bags).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ")}</p>}
               {rfq.pets && <p className="muted">Traveling with a pet</p>}
               {rfq.types?.length ? <p className="muted">Preferred types: {rfq.types.join(", ")}</p> : null}
-              {rfq.addons?.length ? <p className="muted">Add ons: {rfq.addons.map((x) => ADDON_LABELS[x] ?? x).join(", ")}</p> : null}
+              {rfq.addons?.length ? <p className="muted">Add ons: {rfq.addons.map((x) => ADDON_LABEL[x] ?? x).join(", ")}</p> : null}
               {rfq.notes && <p className="muted">Notes: {rfq.notes}</p>}
             </div>
           </div>

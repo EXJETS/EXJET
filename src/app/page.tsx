@@ -4,7 +4,8 @@ import { Hero } from "@/components/Hero";
 import { Section } from "@/components/Section";
 import { AircraftCard } from "@/components/AircraftCard";
 import { JetArt } from "@/components/JetArt";
-import { CATEGORIES, SERVICES } from "@/lib/catalog";
+import { CATEGORIES, type ServiceSlug } from "@/lib/catalog";
+import { SERVICE_LINES } from "@/lib/services";
 import { featuredAircraft } from "@/lib/data";
 import { routes } from "@/content/routes";
 import { articles } from "@/content/articles";
@@ -119,15 +120,18 @@ export default async function Home() {
         </div>
       </Section>
 
-      <Section eyebrow="Beyond charter" title="One platform for the whole aircraft lifecycle" href="/services" hrefLabel="All services">
-        <div className="grid overflow-hidden rounded-xl border border-platinum sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((s) => {
-            const Icon = SERVICE_ICONS[s.slug];
+      <Section eyebrow="Services" title="Private jets, airliners and air cargo" intro="Three charter lines, one booking flow. Every flight runs with a certificated operator named on your quote." href="/services" hrefLabel="All services">
+        <div className="grid gap-4 md:grid-cols-3">
+          {SERVICE_LINES.map((s) => {
+            const Icon = SERVICE_ICONS[s.slug as ServiceSlug];
             return (
-              <Link key={s.slug} href={`/services/${s.slug}`} className="group -mb-px -mr-px border-b border-r border-platinum p-5 transition hover:bg-mist">
-                <Icon size={16} />
-                <p className="mt-4 text-[14px] font-semibold">{s.name}</p>
-                <p className="muted mt-1 text-[13px] leading-relaxed">{s.tagline}</p>
+              <Link key={s.slug} href={`/${s.slug}`} className="card card-hover group flex flex-col overflow-hidden">
+                <JetArt kind={s.kind === "jet" ? "jet" : s.kind === "airliner" ? "airliner" : "freighter"} category={s.kind === "jet" ? "super-midsize" : undefined} scale={s.kind === "jet" ? undefined : 0.9} className="h-36 border-b border-platinum" label={`${s.name} illustration`} />
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="flex items-center gap-2 text-[15px] font-semibold"><Icon size={16} /> {s.name}</p>
+                  <p className="muted mt-1 flex-1 text-[13px] leading-relaxed">{s.intro.split(". ")[0]}.</p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium">Explore {s.nav.toLowerCase()} <ArrowRight size={16} className="transition group-hover:translate-x-0.5" /></span>
+                </div>
               </Link>
             );
           })}

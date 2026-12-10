@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ADDON_LABELS } from "@/lib/pricing";
+import { ADDON_LABEL, SERVICE_LABEL, cargoSummary, parseService, serviceClassName, type CargoDetails } from "@/lib/services";
 import { notFound } from "next/navigation";
 import { q, one } from "@/lib/db";
 import { dateTime, money, RFQ_STATUS, TRIP_TYPES, type Leg } from "@/lib/format";
@@ -11,7 +11,7 @@ import { addQuote, setStatus, sendDeskMessage } from "./actions";
 
 type Rfq = {
   id: string; ref: string; trip_type: keyof typeof TRIP_TYPES; legs: Leg[]; passengers: number; category: string | null; aircraft_id: string | null;
-  bags: Record<string, number>; pets: boolean; types: string[] | null; addons: string[] | null; notes: string | null; status: string; inbox: string; matched_aircraft: number; sla_due_at: string | null; created_at: string;
+  bags: Record<string, number>; pets: boolean; types: string[] | null; addons: string[] | null; notes: string | null; status: string; inbox: string; matched_aircraft: number; sla_due_at: string | null; created_at: string; service: string | null; cargo: CargoDetails | null;
   email: string; first_name: string | null; last_name: string | null; phone: string | null; kyc_status: string; company_name: string | null;
 };
 type Quote = { id: string; aircraft_type: string; category: string | null; year: number | null; seats: number | null; operator_name: string | null; safety_tier: string | null; price_cents: string; taxes_cents: string; valid_until: string | null; status: string; created_at: string };
@@ -24,6 +24,7 @@ export default async function AdminRfq({ params, searchParams }: { params: Promi
   const r = await one<Rfq>(
     `select r.*, u.email, u.first_name, u.last_name, u.phone, u.kyc_status, u.company_name from rfqs r join users u on u.id = r.user_id where r.ref = $1`, [ref]);
   if (!r) notFound();
+  const svc = parseService(r.service);
   const [quotes, msgs, matches, chosen] = await Promise.all([
     q<Quote>("select * from quotes where rfq_id = $1 order by created_at", [r.id]),
     q<Msg>("select * from messages where rfq_id = $1 order by created_at", [r.id]),
@@ -36,7 +37,7 @@ export default async function AdminRfq({ params, searchParams }: { params: Promi
   return (
     <>
       <Link href="/admin/rfqs" className="text-[14px] font-semibold underline underline-offset-4">All requests</Link>
-      <AdminTitle title={`Request ${r.ref}`} intro={`${TRIP_TYPES[r.trip_type]}, ${r.passengers} passengers, ${categoryName(r.category)}. Received ${dateTime(r.created_at)}.`}>
+      <AdminTitle title={`Request ${r.ref}`} intro={`${SERVICE_LABEL[svc]}. ${TRIP_TYPES[r.trip_type]}, ${svc === "cargo" ? cargoSummary(r.cargo) : `${r.passengers} passengers`}, ${svc === "jet" ? categoryName(r.category) : (serviceClassName(svc, r.category) ?? "Any class")}. Received ${dateTime(r.created_at)}.`}>
         <StatusPill tone={rfqTone(r.status)}>{RFQ_STATUS[r.status]?.label ?? r.status}</StatusPill>
       </AdminTitle>
       {sp.error && <Notice tone="bad">{sp.error}</Notice>}
@@ -54,7 +55,7 @@ export default async function AdminRfq({ params, searchParams }: { params: Promi
             <dt className="muted">Bags</dt><dd>{bags || "None listed"}</dd>
             <dt className="muted">Pets</dt><dd>{r.pets ? "Yes" : "No"}</dd>
             <dt className="muted">Preferred types</dt><dd>{r.types?.length ? r.types.join(", ") : "Any"}</dd>
-            <dt className="muted">Add ons</dt><dd>{r.addons?.length ? r.addons.map((x) => ADDON_LABELS[x] ?? x).join(", ") : "None"}</dd>
+            <dt className="muted">Add ons</dt><dd>{r.addons?.length ? r.addons.map((x) => ADDON_LABEL[x] ?? x).join(", ") : "None"}</dd>
             <dt className="muted">Requested aircraft</dt><dd>{chosen ? <Link className="underline" href={`/jets/${chosen.slug}`}>{chosen.type} at {chosen.base_icao}</Link> : "Any in category"}</dd>
             <dt className="muted">Quote target</dt><dd>{r.sla_due_at ? dateTime(r.sla_due_at) : ""}</dd>
             <dt className="muted">Routed to</dt><dd>{r.inbox}</dd>

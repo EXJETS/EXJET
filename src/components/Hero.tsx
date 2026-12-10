@@ -26,7 +26,7 @@ export function Hero() {
               Pick your route, choose an aircraft class and see an estimate in seconds. Certificated operators quote the rest.
             </p>
           </div>
-          <BookingWidget variant="card" />
+          <BookingWidget variant="card" showServices />
         </div>
       </div>
     </section>

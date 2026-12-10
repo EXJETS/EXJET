@@ -85,3 +85,14 @@ export const ADDON_LABELS: Record<string, string> = {
   flight_attendant: "Flight attendant",
   wifi: "Wi-Fi required",
 };
+
+// Flight time for any aircraft at a given cruise speed, same rules as legEstimates.
+export function flightHoursAt(legs: Pick<Leg, "from" | "to">[], cruiseKts: number) {
+  let total = 0;
+  for (const l of legs) {
+    const a = findAirport(l.from), b = findAirport(l.to);
+    if (!a || !b) return null;
+    total += Math.max(1, (distanceNm(a, b) * 1.08) / cruiseKts + 0.3);
+  }
+  return total;
+}

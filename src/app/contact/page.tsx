@@ -7,7 +7,7 @@ import { InquiryForm } from "@/components/forms/InquiryForm";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact EXJET. Charter and ACMI requests go to charter@exjet.com. Sales, leasing, fractional, parts, insurance and AI go to sales@exjet.com.",
+  description: "Contact EXJET. Private jet, airliner and air cargo charter requests go to charter@exjet.com. Aircraft sales go to sales@exjet.com.",
   alternates: { canonical: "/contact" },
 };
 
@@ -15,7 +15,8 @@ export default async function ContactPage() {
   const user = await currentUser();
   const topics = [
     ...SERVICES.map((s) => ({ value: s.slug, label: s.name })),
-    { value: "jet-for-sale", label: "A jet for sale" },
+    { value: "sales-acquisition", label: "Buying an aircraft" },
+    { value: "jet-for-sale", label: "Selling an aircraft" },
     { value: "partnership", label: "Operator or partner inquiry" },
     { value: "general", label: "Something else" },
   ];
@@ -27,11 +28,11 @@ export default async function ContactPage() {
           defaults={user ? { name: [user.first_name, user.last_name].filter(Boolean).join(" "), email: user.email, phone: user.phone ?? "", company: user.company_name ?? "" } : {}} />
         <aside className="space-y-4">
           <div className="rounded-xl bg-mist p-5">
-            <p className="text-[13px] text-graphite">Charter and ACMI</p>
+            <p className="text-[13px] text-graphite">Private jet, airliner and air cargo charter</p>
             <a href="mailto:charter@exjet.com" className="font-semibold underline">charter@exjet.com</a>
           </div>
           <div className="rounded-xl bg-mist p-5">
-            <p className="text-[13px] text-graphite">Sales, leasing, fractional, parts, insurance and AI</p>
+            <p className="text-[13px] text-graphite">Aircraft sales</p>
             <a href="mailto:sales@exjet.com" className="font-semibold underline">sales@exjet.com</a>
           </div>
           <p className="muted text-[13px]">Dallas Fort Worth, Texas</p>

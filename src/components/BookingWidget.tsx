@@ -1,29 +1,37 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowUpDown, Calendar, Clock, Minus, Plus, Users, X, Circle, MapPin, ArrowRight } from "lucide-react";
+import { ArrowUpDown, Calendar, Clock, Minus, Plus, Users, X, Circle, MapPin, ArrowRight, Plane, Package } from "lucide-react";
 import { AirportField } from "./AirportField";
+import type { ServiceKind } from "@/lib/services";
 
 type TripType = "one_way" | "round_trip" | "multi_leg";
 type Leg = { from: string; to: string; date: string; time: string };
 const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
 const TABS: [TripType, string][] = [["one_way", "One way"], ["round_trip", "Round trip"], ["multi_leg", "Multi leg"]];
+const SERVICE_TABS: [ServiceKind, string, typeof Plane][] = [["jet", "Private jet", Plane], ["airliner", "Airliner", Users], ["cargo", "Air cargo", Package]];
+const MAX_PAX: Record<ServiceKind, number> = { jet: 50, airliner: 450, cargo: 1 };
 
 // Blacklane style booking widget. "card" stacks fields for the hero and
 // phones; "bar" lays one leg out in a single row on desktop.
-export function BookingWidget({ variant = "card", initial, extra = "" }: {
+export function BookingWidget({ variant = "card", initial, extra = "", service = "jet", showServices = false }: {
   variant?: "card" | "bar";
   initial?: Partial<{ trip: TripType; legs: Leg[]; pax: number }>;
   extra?: string;
+  service?: ServiceKind;
+  showServices?: boolean;
 }) {
   const router = useRouter();
+  const [svc, setSvc] = useState<ServiceKind>(service);
   const [trip, setTrip] = useState<TripType>(initial?.trip ?? "one_way");
   const [legs, setLegs] = useState<Leg[]>(() => {
     const l = initial?.legs?.length ? initial.legs.map((x) => ({ ...blank(), ...x, time: x.time ?? "" })) : [blank()];
     if (l.length < 2) l.push({ ...blank(), from: l[0].to, to: l[0].from });
     return l;
   });
-  const [pax, setPax] = useState(initial?.pax ?? 2);
+  const [pax, setPaxRaw] = useState(initial?.pax ?? (service === "airliner" ? 100 : 2));
+  const setPax = (n: number) => setPaxRaw(Math.min(MAX_PAX[svc], Math.max(1, n || 1)));
+  const chooseService = (k: ServiceKind) => { setSvc(k); if (k === "airliner" && pax < 20) setPaxRaw(100); if (k === "jet" && pax > 50) setPaxRaw(8); };
   const [error, setError] = useState("");
   const today = new Date().toISOString().slice(0, 10);
   const shown = trip === "multi_leg" ? legs : legs.slice(0, 1);
@@ -48,7 +56,8 @@ export function BookingWidget({ variant = "card", initial, extra = "" }: {
     if (out.some((l) => !l.date)) return setError(trip === "round_trip" ? "Pick departure and return dates." : "Pick a date.");
     if (out.some((l, i) => i > 0 && l.date < out[i - 1].date)) return setError("Each flight must be on or after the one before it.");
     setError("");
-    const p = new URLSearchParams({ trip, pax: String(pax), legs: JSON.stringify(out) });
+    const p = new URLSearchParams({ trip, pax: String(svc === "cargo" ? 1 : pax), legs: JSON.stringify(out) });
+    if (svc !== "jet") p.set("service", svc);
     router.push(`/book?${p}${extra ? `&${extra}` : ""}`);
   }
 
@@ -57,6 +66,16 @@ export function BookingWidget({ variant = "card", initial, extra = "" }: {
 
   return (
     <form onSubmit={submit} className={`rounded-xl border border-platinum bg-white ${bar ? "p-3" : "p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,.45)] sm:p-5"}`}>
+      {showServices && (
+        <div role="tablist" aria-label="Service" className="-mx-4 -mt-4 mb-4 grid grid-cols-3 border-b border-platinum sm:-mx-5 sm:-mt-5">
+          {SERVICE_TABS.map(([k, label, Icon]) => (
+            <button key={k} type="button" role="tab" aria-selected={svc === k} onClick={() => chooseService(k)}
+              className={`flex h-12 items-center justify-center gap-2 border-b-2 text-[13px] font-medium transition ${svc === k ? "border-ink text-ink" : "border-transparent text-graphite hover:text-ink"}`}>
+              <Icon size={16} /> {label}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="mb-3 flex items-center justify-between gap-3">
         <div role="tablist" aria-label="Trip type" className="inline-flex rounded-lg bg-mist p-0.5">
           {TABS.map(([t, label]) => (
@@ -64,7 +83,7 @@ export function BookingWidget({ variant = "card", initial, extra = "" }: {
               className={`h-8 rounded-md px-3 text-[13px] font-medium transition ${trip === t ? "bg-white text-ink shadow-[0_1px_2px_rgba(0,0,0,.08)] ring-1 ring-platinum" : "text-graphite hover:text-ink"}`}>{label}</button>
           ))}
         </div>
-        {bar && <PaxStepper pax={pax} setPax={setPax} compact />}
+        {bar && svc !== "cargo" && <PaxStepper pax={pax} setPax={setPax} max={MAX_PAX[svc]} compact />}
       </div>
 
       <div className="space-y-2">
@@ -105,12 +124,12 @@ export function BookingWidget({ variant = "card", initial, extra = "" }: {
           </button>
         )}
 
-        {!bar && <div className="rounded-xl border border-platinum px-3.5 py-2"><PaxStepper pax={pax} setPax={setPax} /></div>}
+        {!bar && svc !== "cargo" && <div className="rounded-xl border border-platinum px-3.5 py-2"><PaxStepper pax={pax} setPax={setPax} max={MAX_PAX[svc]} /></div>}
       </div>
 
       {error && <p role="alert" className="mt-3 text-[13px] font-medium text-bad">{error}</p>}
-      <button className={`btn-primary mt-3 w-full ${bar ? "" : "btn-lg"}`}>Search</button>
-      {!bar && <p className="mt-2.5 text-center text-[12px] text-graphite">See an estimate for every aircraft class next. No charge to request.</p>}
+      <button className={`btn-primary mt-3 w-full ${bar ? "" : "btn-lg"}`}>{svc === "cargo" ? "Continue to shipment" : "Search"}</button>
+      {!bar && <p className="mt-2.5 text-center text-[12px] text-graphite">{svc === "jet" ? "See an estimate for every aircraft class next." : svc === "airliner" ? "Choose an airliner class next." : "Add weight and dimensions next."} No charge to request.</p>}
     </form>
   );
 }
@@ -139,7 +158,7 @@ function TimeCell({ value, onChange }: { value: string; onChange: (v: string) =>
   );
 }
 
-function PaxStepper({ pax, setPax, compact = false }: { pax: number; setPax: (n: number) => void; compact?: boolean }) {
+function PaxStepper({ pax, setPax, max, compact = false }: { pax: number; setPax: (n: number) => void; max: number; compact?: boolean }) {
   return (
     <div className={`flex items-center gap-3 ${compact ? "" : "justify-between"}`}>
       {!compact && (
@@ -154,8 +173,8 @@ function PaxStepper({ pax, setPax, compact = false }: { pax: number; setPax: (n:
       <span className="flex items-center gap-1">
         {compact && <Users size={14} className="mr-1 text-palladium" />}
         <button type="button" aria-label="Fewer passengers" onClick={() => setPax(Math.max(1, pax - 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist"><Minus size={14} /></button>
-        <span className="code w-8 text-center text-[14px] font-medium" aria-live="polite">{pax}</span>
-        <button type="button" aria-label="More passengers" onClick={() => setPax(Math.min(50, pax + 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist"><Plus size={14} /></button>
+        <input type="number" inputMode="numeric" min={1} max={max} aria-label="Passengers" value={pax} onChange={(e) => setPax(parseInt(e.target.value))} className="code w-12 bg-transparent text-center text-[14px] font-medium outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
+        <button type="button" aria-label="More passengers" onClick={() => setPax(Math.min(max, pax + 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist"><Plus size={14} /></button>
       </span>
     </div>
   );

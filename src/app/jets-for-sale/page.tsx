@@ -22,7 +22,7 @@ export default async function JetsForSalePage() {
       <PageHead eyebrow="Aircraft sales" title="Jets for sale" intro="Approved types only. Each listing is checked for proof of ownership, a signed mandate and maintenance records before it goes live.">
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/jets-for-sale/list" className="btn-primary"><Plus size={16} /> List your aircraft</Link>
-          <Link href="/services/sales-acquisition" className="btn-secondary">Start an acquisition search</Link>
+          <Link href="/contact" className="btn-secondary">Start an acquisition search</Link>
         </div>
       </PageHead>
 

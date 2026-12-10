@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { q } from "@/lib/db";
-import { CATEGORIES, SERVICES } from "@/lib/catalog";
+import { CATEGORIES } from "@/lib/catalog";
+import { SERVICE_LINES } from "@/lib/services";
 import { articles } from "@/content/articles";
 import { routes } from "@/content/routes";
 
@@ -16,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url("/legal/terms", 0.2), url("/legal/privacy", 0.2), url("/legal/marketplace", 0.2), url("/legal/cookies", 0.2), url("/legal/acceptable-use", 0.2),
   ];
   const cats = CATEGORIES.map((c) => url(`/categories/${c.slug}`, 0.8));
-  const svcs = SERVICES.map((s) => url(`/services/${s.slug}`, 0.7));
+  const svcs = SERVICE_LINES.map((s) => url(`/${s.slug}`, 0.9));
   const arts = articles.map((a) => url(`/insights/${a.slug}`, 0.6, new Date(a.publishedAt)));
   const rts = routes.map((r) => url(`/routes/${r.slug}`, 0.6));
   let jets: MetadataRoute.Sitemap = [];

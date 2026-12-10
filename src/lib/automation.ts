@@ -1,7 +1,7 @@
 // Automation rules. Every customer action runs through here so routing,
 // acknowledgements, SLAs and the audit trail happen without manual work.
 import { q, one } from "./db";
-import { ADDON_LABELS } from "./pricing";
+import { ADDON_LABEL, SERVICE_LABEL, cargoSummary, parseService, serviceClassName, type CargoDetails } from "./services";
 import { sendEmail } from "./mail";
 import { logEvent } from "./events";
 import { inboxAddress, categoryName, getService } from "./catalog";
@@ -16,13 +16,16 @@ function legLines(legs: Leg[]) {
 }
 
 export async function onRfqCreated(rfqId: string, user: User) {
-  const rfq = await one<{ ref: string; trip_type: keyof typeof TRIP_TYPES; legs: Leg[]; passengers: number; category: string | null; aircraft_id: string | null; bags: Record<string, number>; pets: boolean; types: string[] | null; addons: string[] | null; notes: string | null }>(
+  const rfq = await one<{ ref: string; trip_type: keyof typeof TRIP_TYPES; legs: Leg[]; passengers: number; category: string | null; aircraft_id: string | null; bags: Record<string, number>; pets: boolean; types: string[] | null; addons: string[] | null; notes: string | null; service: string | null; cargo: CargoDetails | null }>(
     "select * from rfqs where id = $1", [rfqId]);
   if (!rfq) return;
-  // 1. Match aircraft in the requested category (or the chosen tail's category).
-  const matched = await one<{ n: number }>(
+  const svc = parseService(rfq.service);
+  const cls = svc === "jet" ? categoryName(rfq.category) : (serviceClassName(svc, rfq.category) ?? "Any class");
+  // 1. Match aircraft in the requested category (or the chosen tail's category). The fleet table holds
+  // private jets only, so airliner and cargo requests are sourced by the desk directly.
+  const matched = svc === "jet" ? await one<{ n: number }>(
     "select count(*)::int as n from aircraft where active and ($1::text is null or category = $1) and seats >= $2",
-    [rfq.category, rfq.passengers]);
+    [rfq.category, rfq.passengers]) : { n: 0 };
   const sla = new Date(Date.now() + QUOTE_SLA_HOURS * 3600_000);
   await q("update rfqs set status = 'sourcing', matched_aircraft = $2, sla_due_at = $3, updated_at = now() where id = $1",
     [rfqId, matched?.n ?? 0, sla.toISOString()]);
@@ -31,15 +34,19 @@ export async function onRfqCreated(rfqId: string, user: User) {
     const a = await one<{ type: string; base_icao: string }>("select type, base_icao from aircraft where id = $1", [rfq.aircraft_id]);
     if (a) chosen = `\nRequested aircraft: ${a.type} based ${a.base_icao}`;
   }
-  const summary = `${TRIP_TYPES[rfq.trip_type]}, ${rfq.passengers} passengers, ${categoryName(rfq.category)}${chosen}\n${legLines(rfq.legs)}\nBags: ${Object.entries(rfq.bags).filter(([, v]) => v).map(([k, v]) => `${v} ${k}`).join(", ") || "none listed"}${rfq.pets ? "\nTraveling with pets" : ""}${rfq.types?.length ? `\nPreferred types (blast operators of these): ${rfq.types.join(", ")}` : ""}${rfq.addons?.length ? `\nAdd ons: ${rfq.addons.map((x) => ADDON_LABELS[x] ?? x).join(", ")}` : ""}${rfq.notes ? `\nNotes: ${rfq.notes}` : ""}`;
+  const who = svc === "cargo" ? `Shipment: ${cargoSummary(rfq.cargo)}` : `${rfq.passengers} passengers`;
+  const bagLine = svc === "cargo" ? "" : `\nBags: ${Object.entries(rfq.bags).filter(([, v]) => v).map(([k, v]) => `${v} ${k}`).join(", ") || "none listed"}`;
+  const summary = `${SERVICE_LABEL[svc]}\n${TRIP_TYPES[rfq.trip_type]}, ${who}, ${cls}${chosen}\n${legLines(rfq.legs)}${bagLine}${rfq.pets ? "\nTraveling with pets" : ""}${rfq.types?.length ? `\nPreferred types (blast operators of these): ${rfq.types.join(", ")}` : ""}${rfq.addons?.length ? `\nAdd ons: ${rfq.addons.map((x) => ADDON_LABEL[x] ?? x).join(", ")}` : ""}${rfq.notes ? `\nNotes: ${rfq.notes}` : ""}`;
   // 2. Route to the charter desk with everything needed to blast operators.
-  await sendEmail(inboxAddress("charter"), `RFQ ${rfq.ref}: ${rfq.legs[0]?.from} to ${rfq.legs[0]?.to}`,
+  await sendEmail(inboxAddress("charter"), `${svc === "cargo" ? "Cargo RFQ" : svc === "airliner" ? "Airliner RFQ" : "RFQ"} ${rfq.ref}: ${rfq.legs[0]?.from} to ${rfq.legs[0]?.to}`,
     `New charter request from ${displayName(user)} (${user.email}, ${user.phone ?? "no phone"}).\nKYC: ${user.kyc_status}\n\n${summary}\n\nMatched aircraft in database: ${matched?.n ?? 0}\nQuote target: ${sla.toISOString()}\n\nOpen: ${SITE}/admin/rfqs/${rfq.ref}`, rfq.ref);
   // 3. Acknowledge the client.
   await sendEmail(user.email, `We received your request ${rfq.ref}`,
     `Your request ${rfq.ref} is with our charter desk.\n\n${summary}\n\nQuotes appear in your trip as operators respond. Track it at ${SITE}/trips/${rfq.ref}`, rfq.ref);
   await q("insert into messages (rfq_id, sender, body) values ($1,'system',$2)", [rfqId,
-    `Request received. We are sourcing ${categoryName(rfq.category).toLowerCase()} aircraft from certificated operators. ${matched?.n ?? 0} aircraft in our network match your trip so far.`]);
+    svc === "jet"
+    ? `Request received. We are sourcing ${categoryName(rfq.category).toLowerCase()} aircraft from certificated operators. ${matched?.n ?? 0} aircraft in our network match your trip so far.`
+    : `Request received. We are sourcing ${cls.toLowerCase()} ${svc === "cargo" ? "freighters" : "airliners"} from certificated operators and will send quotes here.`]);
   await logEvent("rfq.created", rfq.ref, user.email, { matched: matched?.n ?? 0, sla: sla.toISOString() });
 }
 

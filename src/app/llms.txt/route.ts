@@ -1,4 +1,5 @@
-import { CATEGORIES, SERVICES } from "@/lib/catalog";
+import { CATEGORIES } from "@/lib/catalog";
+import { SERVICE_LINES } from "@/lib/services";
 import { articles } from "@/content/articles";
 import { routes } from "@/content/routes";
 
@@ -12,7 +13,7 @@ export function GET() {
     "> EXJET is a private jet charter marketplace based in Dallas Fort Worth, Texas. Travelers search aircraft, request quotes from FAA certificated Part 135 operators, and book and track trips online. EXJET is a booking platform. It does not operate aircraft and does not hold operational control; the operator named in each quote and contract does.",
     "",
     "## Services",
-    ...SERVICES.map((s) => `- [${s.name}](${SITE}/services/${s.slug}): ${s.tagline}`),
+    ...SERVICE_LINES.map((s) => `- [${s.name}](${SITE}/${s.slug}): ${s.seoDescription}`),
     "",
     "## Aircraft categories",
     ...CATEGORIES.map((c) => `- [${c.name}](${SITE}/categories/${c.slug}): ${c.seats} seats, ${c.range}. Best for ${c.bestFor}. Types: ${c.types.join(", ")}.`),

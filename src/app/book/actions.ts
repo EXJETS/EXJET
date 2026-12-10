@@ -6,6 +6,7 @@ import { currentUser, verificationState } from "@/lib/session";
 import { refCode } from "@/lib/security";
 import { onRfqCreated } from "@/lib/automation";
 import { CATEGORIES, APPROVED_TYPES } from "@/lib/catalog";
+import { ADDONS_BY_SERVICE, classesFor } from "@/lib/services";
 
 const Leg = z.object({
   from: z.string().regex(/^[A-Z0-9]{3,4}$/, "Use a 3 or 4 letter airport code"),
@@ -14,17 +15,43 @@ const Leg = z.object({
   time: z.string().regex(/^(\d{2}:\d{2})?$/).optional().default(""),
 });
 
+const Cargo = z.object({
+  weightLb: z.number().int().min(1, "Add the total weight of the shipment.").max(600000),
+  pieces: z.number().int().min(1).max(10000),
+  length: z.number().min(0).max(2000),
+  width: z.number().min(0).max(1000),
+  height: z.number().min(0).max(1000),
+  commodity: z.string().trim().min(2, "Say what the cargo is.").max(300),
+  dg: z.boolean(),
+  temp: z.boolean(),
+});
+
 const Rfq = z.object({
+  service: z.enum(["jet", "airliner", "cargo"]).optional().default("jet"),
   trip: z.enum(["one_way", "round_trip", "multi_leg"]),
   legs: z.array(Leg).min(1).max(8),
-  pax: z.number().int().min(1).max(50),
-  category: z.string().refine((c) => c === "" || CATEGORIES.some((x) => x.slug === c), "Unknown category"),
+  pax: z.number().int().min(0).max(450),
+  category: z.string().max(40),
   aircraft: z.string().max(120).optional().default(""),
   bags: z.record(z.string().max(40), z.number().int().min(0).max(40)),
   pets: z.boolean(),
   notes: z.string().max(2000).optional().default(""),
   types: z.array(z.string().refine((t) => APPROVED_TYPES.some((x) => x.type === t), "Unknown aircraft type")).max(12).optional().default([]),
-  addons: z.array(z.enum(["catering", "car_departure", "car_arrival", "flight_attendant", "wifi"])).max(5).optional().default([]),
+  addons: z.array(z.string().max(40)).max(8).optional().default([]),
+  cargo: Cargo.optional(),
+}).superRefine((d, ctx) => {
+  const svc = d.service;
+  const okClass = d.category === "" || (svc === "jet" ? CATEGORIES.some((x) => x.slug === d.category) : classesFor(svc).some((x) => x.slug === d.category));
+  if (!okClass) ctx.addIssue({ code: "custom", message: "Unknown aircraft class", path: ["category"] });
+  const allowed = new Set(ADDONS_BY_SERVICE[svc].map((a) => a.id));
+  if (d.addons.some((a) => !allowed.has(a))) ctx.addIssue({ code: "custom", message: "Unknown add on", path: ["addons"] });
+  if (svc === "cargo") {
+    if (!d.cargo) ctx.addIssue({ code: "custom", message: "Add the shipment details.", path: ["cargo"] });
+  } else {
+    if (d.pax < 1) ctx.addIssue({ code: "custom", message: "Add at least one passenger.", path: ["pax"] });
+    if (svc === "jet" && d.pax > 50) ctx.addIssue({ code: "custom", message: "For more than 50 passengers, choose airliner charter.", path: ["pax"] });
+  }
+  if (svc !== "jet" && (d.aircraft || d.types.length || d.pets)) ctx.addIssue({ code: "custom", message: "Pick an airliner or freighter class instead of a jet.", path: ["aircraft"] });
 });
 
 export type BookResult = { ok: false; error: string; next?: string } | { ok: true };
@@ -45,7 +72,7 @@ export async function submitRfq(input: unknown): Promise<BookResult> {
 
   let aircraftId: string | null = null;
   let category = d.category || null;
-  if (d.aircraft) {
+  if (d.aircraft && d.service === "jet") {
     const a = await one<{ id: string; category: string; seats: number }>("select id, category, seats from aircraft where slug = $1 and active", [d.aircraft]);
     if (a) { aircraftId = a.id; category = a.category; if (d.pax > a.seats) return { ok: false, error: `This aircraft seats up to ${a.seats}. Lower the passenger count or pick a larger jet.` }; }
   }
@@ -57,9 +84,10 @@ export async function submitRfq(input: unknown): Promise<BookResult> {
   const ref = refCode("EXJ");
   const bags = Object.fromEntries(Object.entries(d.bags).filter(([, n]) => n > 0));
   const [row] = await q<{ id: string }>(
-    `insert into rfqs (ref, user_id, trip_type, legs, passengers, category, aircraft_id, bags, pets, notes, inbox, types, addons)
-     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'charter',$11,$12) returning id`,
-    [ref, user.id, d.trip, JSON.stringify(d.legs), d.pax, category, aircraftId, JSON.stringify(bags), d.pets, d.notes || null, JSON.stringify(d.types), JSON.stringify([...new Set(d.addons)])]);
+    `insert into rfqs (ref, user_id, trip_type, legs, passengers, category, aircraft_id, bags, pets, notes, inbox, types, addons, service, cargo)
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'charter',$11,$12,$13,$14) returning id`,
+    [ref, user.id, d.trip, JSON.stringify(d.legs), d.service === "cargo" ? 0 : d.pax, category, aircraftId, JSON.stringify(d.service === "cargo" ? {} : bags), d.pets, d.notes || null,
+      JSON.stringify(d.types), JSON.stringify([...new Set(d.addons)]), d.service, d.service === "cargo" && d.cargo ? JSON.stringify(d.cargo) : null]);
   await onRfqCreated(row.id, user);
   redirect(`/trips/${ref}?new=1`);
 }

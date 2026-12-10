@@ -5,12 +5,12 @@ import { UserMenu } from "./UserMenu";
 import { MobileMenu } from "./MobileMenu";
 
 const NAV = [
-  { href: "/book", label: "Book a jet" },
+  { href: "/private-jet-charter", label: "Private jets" },
+  { href: "/airliner-charter", label: "Airliners" },
+  { href: "/air-cargo-charter", label: "Air cargo" },
   { href: "/search", label: "Fleet" },
   { href: "/routes", label: "Routes" },
   { href: "/jets-for-sale", label: "Jets for sale" },
-  { href: "/services", label: "Services" },
-  { href: "/how-it-works", label: "How it works" },
 ];
 
 export async function Header() {

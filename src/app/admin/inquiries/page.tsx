@@ -11,7 +11,7 @@ export default async function AdminInquiries() {
   const rows = await q<Inq>("select * from inquiries order by (status = 'closed'), created_at desc limit 200");
   return (
     <>
-      <AdminTitle title="Service inquiries" intro="Dry lease, fractional, ACMI, sales and acquisition, parts, insurance and AI inquiries. Each one also goes to its inbox." />
+      <AdminTitle title="Service inquiries" intro="Charter questions, aircraft sales and partner inquiries. Each one also goes to its inbox." />
       <Table head={["Reference", "Service", "Contact", "Details", "Status"]} empty={!rows.length && "No inquiries yet."}>
         {rows.map((r) => (
           <tr key={r.id}>

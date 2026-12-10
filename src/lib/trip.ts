@@ -12,7 +12,7 @@ const TIME = /^\d{2}:\d{2}$/;
 export function parseTrip(sp: Record<string, string | string[] | undefined>): TripParams {
   const s = (k: string) => (Array.isArray(sp[k]) ? sp[k]![0] : (sp[k] as string | undefined)) ?? "";
   const trip = (["one_way", "round_trip", "multi_leg"].includes(s("trip")) ? s("trip") : "one_way") as TripType;
-  const pax = Math.min(50, Math.max(1, parseInt(s("pax")) || 2));
+  const pax = Math.min(450, Math.max(1, parseInt(s("pax")) || 2));
   let legs: Leg[] = [];
   try {
     const raw = JSON.parse(s("legs") || "[]");

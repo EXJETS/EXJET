@@ -4,10 +4,11 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   ArrowRight, Check, ChevronDown, ChevronLeft, Circle, Gauge, Luggage, MapPin, Minus, PawPrint, Plus, ShieldCheck,
-  Users, X, Utensils, Car, Wifi, UserRound, Sparkles, Info, Pencil,
+  Users, X, Utensils, Car, Wifi, UserRound, Sparkles, Info, Pencil, Package, Truck, FileCheck2, Bus, Building2, Paintbrush, Thermometer, TriangleAlert,
 } from "lucide-react";
 import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
-import { CLASS_SPECS, hoursLabel, legEstimates, rateLabel, tripEstimate, usd } from "@/lib/pricing";
+import { CLASS_SPECS, flightHoursAt, hoursLabel, legEstimates, rateLabel, tripEstimate, usd } from "@/lib/pricing";
+import { ADDONS_BY_SERVICE, classesFor, type ServiceKind } from "@/lib/services";
 import { findAirport } from "@/lib/airports";
 import { AirportField } from "@/components/AirportField";
 import { RouteMap } from "@/components/RouteMap";
@@ -16,27 +17,27 @@ import { submitRfq } from "./actions";
 
 type TripType = "one_way" | "round_trip" | "multi_leg";
 type Leg = { from: string; to: string; date: string; time: string };
+type Cargo = { weightLb: number; pieces: number; length: number; width: number; height: number; commodity: string; dg: boolean; temp: boolean };
 type Draft = {
-  trip: TripType; legs: Leg[]; pax: number; category: string; types: string[]; aircraft: string;
-  bags: Record<string, number>; pets: boolean; addons: string[]; notes: string;
+  service: ServiceKind; trip: TripType; legs: Leg[]; pax: number; category: string; types: string[]; aircraft: string;
+  bags: Record<string, number>; pets: boolean; addons: string[]; notes: string; cargo: Cargo;
 };
+const blankCargo = (): Cargo => ({ weightLb: 0, pieces: 1, length: 0, width: 0, height: 0, commodity: "", dg: false, temp: false });
 type AircraftInfo = { slug: string; name: string; seats: number; category: string; photo: string | null; sample: boolean } | null;
 
-const KEY = "exjet_book_draft_v2";
+const KEY = "exjet_book_draft_v3";
 const BAGS = ["Carry on", "Checked", "Golf bags", "Skis", "Oversize"];
-export const ADDONS = [
-  { id: "catering", label: "Catering", note: "Menu shared after booking", icon: Utensils },
-  { id: "car_departure", label: "Car to the departure FBO", note: "Chauffeur pickup", icon: Car },
-  { id: "car_arrival", label: "Car from the arrival FBO", note: "Chauffeur meets the aircraft", icon: Car },
-  { id: "flight_attendant", label: "Flight attendant", note: "Standard on heavy and larger", icon: UserRound },
-  { id: "wifi", label: "Wi-Fi required", note: "Only Wi-Fi equipped aircraft quote", icon: Wifi },
-] as const;
-const STEPS = ["Route", "Aircraft", "Details", "Review"];
+const ADDON_ICONS: Record<string, typeof Utensils> = {
+  catering: Utensils, car_departure: Car, car_arrival: Car, flight_attendant: UserRound, wifi: Wifi,
+  ground_transport: Bus, private_terminal: Building2, custom_branding: Paintbrush,
+  pickup: Truck, delivery: Truck, customs: FileCheck2, onboard_courier: UserRound, insurance: ShieldCheck,
+};
+const STEPS_BY: Record<ServiceKind, string[]> = { jet: ["Route", "Aircraft", "Details", "Review"], airliner: ["Route", "Airliner", "Group", "Review"], cargo: ["Route", "Freighter", "Shipment", "Review"] };
 const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
 const TRIP_LABEL: Record<TripType, string> = { one_way: "One way", round_trip: "Round trip", multi_leg: "Multi leg" };
 
 export function BookFlow({ initial, aircraft, account, resume }: {
-  initial: { trip: TripType; pax: number; category: string; legs: Leg[] };
+  initial: { service: ServiceKind; trip: TripType; pax: number; category: string; legs: Leg[] };
   aircraft: AircraftInfo;
   account: { signedIn: boolean; nextStep: string | null; email: string | null };
   resume: boolean;
@@ -51,7 +52,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
     if (initial.trip === "round_trip" && legs.length < 2) legs.push({ ...blank(), from: legs[0].to, to: legs[0].from });
     if (initial.trip === "multi_leg" && legs.length < 2) legs.push({ ...blank(), from: legs[0].to });
     return {
-      trip: initial.trip, legs, pax: initial.pax, category: aircraft?.category ?? initial.category, types: [], aircraft: aircraft?.slug ?? "",
+      service: initial.service, cargo: blankCargo(), trip: initial.trip, legs, pax: initial.service === "cargo" ? 1 : initial.pax, category: aircraft?.category ?? initial.category, types: [], aircraft: aircraft?.slug ?? "",
       bags: { "Carry on": initial.pax, Checked: 0 }, pets: false, addons: [], notes: "",
     };
   });
@@ -91,7 +92,12 @@ export function BookFlow({ initial, aircraft, account, resume }: {
     return { ...x, trip, legs };
   });
 
-  const cls = (d.category && d.category !== "any" ? d.category : "") as CategorySlug | "";
+  const svc = d.service;
+  const STEPS = STEPS_BY[svc];
+  const svcClasses = classesFor(svc);
+  const svcClass = svcClasses.find((c) => c.slug === d.category);
+  const cls = (svc === "jet" && d.category && d.category !== "any" ? d.category : "") as CategorySlug | "";
+  const otherHours = svc !== "jet" ? flightHoursAt(d.legs, svcClass?.cruiseKts ?? 460) : null;
   const est = tripEstimate(d.legs, cls);
   const legEst = legEstimates(d.legs, cls || "super-midsize");
   const totalNm = legEst.every((e) => e.nm !== null) ? legEst.reduce((s, e) => s + (e.nm ?? 0), 0) : null;
@@ -102,6 +108,12 @@ export function BookFlow({ initial, aircraft, account, resume }: {
     if (step === 1 && !d.aircraft && !d.category) return setError("Choose an aircraft class, or let our desk recommend one.");
     if (step === 2 && aircraft && d.aircraft && d.pax > aircraft.seats) return setError(`The ${aircraft.name} seats up to ${aircraft.seats}.`);
     if (step === 2 && cls && d.pax > CLASS_SPECS[cls].maxSeats) return setError(`${CATEGORIES.find((c) => c.slug === cls)?.name} jets seat up to ${CLASS_SPECS[cls].maxSeats}. Pick a larger class.`);
+    if (step === 2 && svc === "airliner" && svcClass?.seats && d.pax > svcClass.seats) return setError(`A ${svcClass.name.toLowerCase()} seats up to about ${svcClass.seats}. Pick a larger class.`);
+    if (step === 2 && svc === "cargo") {
+      if (!d.cargo.weightLb) return setError("Add the total weight of the shipment.");
+      if (!d.cargo.commodity.trim()) return setError("Say what the cargo is so operators can quote it.");
+      if (svcClass?.payloadLb && d.cargo.weightLb > svcClass.payloadLb) return setError(`A ${svcClass.name.toLowerCase()} carries up to about ${svcClass.payloadLb.toLocaleString()} lb. Pick a larger class.`);
+    }
     setError("");
     setStep((s) => Math.min(3, s + 1));
   }
@@ -109,7 +121,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
   function send() {
     setError("");
     start(async () => {
-      const res = await submitRfq({ ...d, category: d.category === "any" ? "" : d.category });
+      const res = await submitRfq({ ...d, category: d.category === "any" ? "" : d.category, pax: svc === "cargo" ? 0 : d.pax });
       if (res && !res.ok) {
         setError(res.error);
         if (res.next) router.push(res.next);
@@ -119,8 +131,31 @@ export function BookFlow({ initial, aircraft, account, resume }: {
     });
   }
 
-  const className = d.aircraft && aircraft ? aircraft.name : d.category === "any" ? "Desk recommends" : CATEGORIES.find((c) => c.slug === d.category)?.short ?? "Not chosen";
+  const className = d.aircraft && aircraft ? aircraft.name : d.category === "any" ? "Desk recommends" : (svc === "jet" ? CATEGORIES.find((c) => c.slug === d.category)?.short : svcClass?.name) ?? "Not chosen";
+  const cargoLine = `${d.cargo.weightLb ? d.cargo.weightLb.toLocaleString() + " lb" : "Weight not set"} · ${d.cargo.pieces} ${d.cargo.pieces === 1 ? "piece" : "pieces"}`;
   const cta = step < 3 ? "Continue" : pending ? "Sending" : !account.signedIn ? "Log in to send request" : account.nextStep ? "Verify account to send" : "Send request";
+
+  const addonList = ADDONS_BY_SERVICE[svc];
+  const AddOns = () => (
+    <div className="card p-4">
+      <p className="font-medium">Add ons</p>
+      <p className="muted text-[13px]">Priced by the operator and shown on your quote.</p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        {addonList.map(({ id, label, note }) => {
+          const sel = d.addons.includes(id);
+          const Icon = ADDON_ICONS[id] ?? Check;
+          return (
+            <button key={id} type="button" onClick={() => up({ addons: sel ? d.addons.filter((x) => x !== id) : [...d.addons, id] })}
+              className={`flex items-start gap-3 rounded-lg border p-3 text-left transition ${sel ? "border-ink bg-mist" : "border-platinum hover:border-silver"}`}>
+              <Icon size={16} className="mt-0.5" />
+              <span className="flex-1"><span className="block text-[14px] font-medium">{label}</span><span className="muted block text-[12px]">{note}</span></span>
+              <span className={`grid h-4 w-4 place-items-center rounded border ${sel ? "border-ink bg-ink text-white" : "border-silver"}`}>{sel && <Check size={11} />}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   const summary = (
     <div className="card overflow-hidden">
@@ -144,13 +179,18 @@ export function BookFlow({ initial, aircraft, account, resume }: {
         <dl className="mt-4 space-y-2 border-t border-platinum pt-4 text-[13px]">
           <Row k="Trip" v={TRIP_LABEL[d.trip]} />
           {totalNm !== null && <Row k="Distance" v={<span className="code">{Math.round(totalNm).toLocaleString()} nm</span>} />}
-          <Row k="Passengers" v={String(d.pax)} />
-          <Row k="Aircraft" v={className} />
+          {svc === "cargo" ? <Row k="Shipment" v={cargoLine} /> : <Row k="Passengers" v={String(d.pax)} />}
+          <Row k={svc === "cargo" ? "Freighter" : "Aircraft"} v={className} />
           {d.types.length > 0 && <Row k="Preferred types" v={d.types.join(", ")} />}
           {d.addons.length > 0 && <Row k="Add ons" v={`${d.addons.length} selected`} />}
         </dl>
         <div className="mt-4 rounded-lg bg-mist p-3">
-          {est.total ? (
+          {svc !== "jet" ? (
+            <>
+              <div className="flex items-baseline justify-between"><span className="text-[13px] font-medium">Price</span><span className="text-[15px] font-semibold">Quote on request</span></div>
+              {otherHours ? <div className="mt-1.5 flex justify-between text-[12px] text-graphite"><span>Estimated flight time</span><span className="code">{hoursLabel(otherHours)}</span></div> : null}
+            </>
+          ) : est.total ? (
             <>
               <div className="flex items-baseline justify-between"><span className="text-[13px] font-medium">Estimated total</span><span className="code text-[18px] font-semibold">{usd(est.total)}</span></div>
               <div className="mt-1.5 space-y-1 text-[12px] text-graphite">
@@ -161,7 +201,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
           ) : (
             <p className="text-[13px]"><span className="font-medium">{cls ? "Quote on request" : "Pick a class to see an estimate"}</span></p>
           )}
-          <p className="mt-2 text-[11px] leading-snug text-graphite">Estimate only, from starting hourly rates. Operators quote the final all in price, including any positioning, fees and segment taxes.</p>
+          <p className="mt-2 text-[11px] leading-snug text-graphite">{svc === "jet" ? "Estimate only, from starting hourly rates. " : ""}Operators quote the final all in price, including any positioning, fees and taxes.</p>
         </div>
       </div>
     </div>
@@ -195,7 +235,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
         <button type="button" onClick={() => setSummaryOpen(!summaryOpen)} className="wrap flex w-full items-center justify-between py-3 text-left">
           <span className="min-w-0">
             <span className="code block truncate text-[14px] font-medium">{d.legs.map((l) => `${l.from || "----"} → ${l.to || "----"}`).join(" · ")}</span>
-            <span className="muted block text-[12px]">{d.pax} pax · {className}{est.total ? ` · est. ${usd(est.total)}` : ""}</span>
+            <span className="muted block text-[12px]">{svc === "cargo" ? cargoLine : `${d.pax} pax`} · {className}{est.total ? ` · est. ${usd(est.total)}` : ""}</span>
           </span>
           <ChevronDown size={16} className={`transition ${summaryOpen ? "rotate-180" : ""}`} />
         </button>
@@ -254,8 +294,8 @@ export function BookFlow({ initial, aircraft, account, resume }: {
             <section>
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <h1 className="h2">Choose your aircraft class</h1>
-                  <p className="muted mt-1 text-[15px]">Estimates use this trip&apos;s distance and starting hourly rates.</p>
+                  <h1 className="h2">{svc === "jet" ? "Choose your aircraft class" : svc === "airliner" ? "Choose your airliner" : "Choose your freighter"}</h1>
+                  <p className="muted mt-1 text-[15px]">{svc === "jet" ? "Estimates use this trip's distance and starting hourly rates." : "Flight times use this trip's distance. Operators quote the price."}</p>
                 </div>
                 <button type="button" onClick={() => setStep(0)} className="btn-ghost btn-sm"><Pencil size={14} /> Edit route</button>
               </div>
@@ -273,6 +313,46 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                   </div>
                   <button type="button" className="btn-secondary btn-sm" onClick={() => up({ aircraft: "" })}>Choose a class instead</button>
                 </div>
+              ) : svc !== "jet" ? (
+                <ul className="mt-5 space-y-3">
+                  {svcClasses.map((c) => {
+                    const on = d.category === c.slug;
+                    const hrs = flightHoursAt(d.legs, c.cruiseKts);
+                    const tooSmall = svc === "airliner" && !!c.seats && d.pax > c.seats;
+                    const stop = longest > c.rangeNm;
+                    return (
+                      <li key={c.slug}>
+                        <button type="button" disabled={tooSmall} onClick={() => up({ category: c.slug })}
+                          className={`card grid w-full grid-cols-[96px_1fr] gap-4 p-3 text-left transition sm:grid-cols-[150px_1fr_auto] sm:items-center ${on ? "border-ink! ring-1 ring-ink" : "card-hover"} ${tooSmall ? "cursor-not-allowed opacity-50" : ""}`}>
+                          <JetArt kind={svc === "cargo" ? "freighter" : "airliner"} scale={c.scale} className="aspect-[16/10] rounded-lg" label={`${c.name} illustration`} />
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2"><p className="font-semibold">{c.name}</p>{on && <Check size={16} />}</div>
+                            <p className="muted truncate text-[13px]">{c.examples.join(", ")} or similar</p>
+                            <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-graphite">
+                              {c.seats ? <span className="inline-flex items-center gap-1"><Users size={13} /> Up to {c.seats}</span> : null}
+                              {c.payloadLb ? <span className="inline-flex items-center gap-1"><Package size={13} /> <span className="code">{c.payloadLb.toLocaleString()} lb</span></span> : null}
+                              <span className="inline-flex items-center gap-1"><Gauge size={13} /> <span className="code">{c.rangeNm.toLocaleString()} nm</span></span>
+                            </p>
+                            {tooSmall && <p className="mt-1 text-[12px] font-medium text-bad">Seats up to about {c.seats}</p>}
+                            {!tooSmall && stop && <p className="mt-1 text-[12px] font-medium text-warn">Likely needs a fuel stop on this route</p>}
+                          </div>
+                          <div className="col-span-2 flex items-center justify-between border-t border-platinum pt-2 sm:col-span-1 sm:block sm:border-0 sm:pt-0 sm:text-right">
+                            <p className="text-[15px] font-semibold">Quote</p>
+                            <p className="muted text-[12px]">{hrs ? `${hoursLabel(hrs)} flight` : "On request"}</p>
+                          </div>
+                        </button>
+                      </li>
+                    );
+                  })}
+                  <li>
+                    <button type="button" onClick={() => up({ category: "any" })}
+                      className={`card flex w-full items-center gap-4 p-4 text-left ${d.category === "any" ? "border-ink! ring-1 ring-ink" : "card-hover"}`}>
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-mist"><Sparkles size={16} /></span>
+                      <span className="flex-1"><span className="block font-semibold">Let the desk recommend</span><span className="muted block text-[13px]">{svc === "cargo" ? "We match a freighter to your weight, dimensions and route." : "We match an airliner to your group size and route."}</span></span>
+                      {d.category === "any" && <Check size={16} />}
+                    </button>
+                  </li>
+                </ul>
               ) : (
                 <>
                   <ul className="mt-5 space-y-3">
@@ -337,16 +417,46 @@ export function BookFlow({ initial, aircraft, account, resume }: {
             </section>
           )}
 
-          {step === 2 && (
+          {step === 2 && svc === "cargo" && (
             <section className="space-y-4">
               <div>
-                <h1 className="h2">Trip details</h1>
+                <h1 className="h2">Shipment details</h1>
+                <p className="muted mt-1 text-[15px]">Operators use these to pick an aircraft that fits by weight, volume and door size.</p>
+              </div>
+              <div className="card grid gap-4 p-4 sm:grid-cols-2">
+                <NumField label="Total weight (lb)" value={d.cargo.weightLb} onChange={(n) => up({ cargo: { ...d.cargo, weightLb: n } })} max={600000} />
+                <NumField label="Pieces" value={d.cargo.pieces} onChange={(n) => up({ cargo: { ...d.cargo, pieces: Math.max(1, n) } })} max={10000} />
+                <div className="sm:col-span-2">
+                  <p className="label">Largest piece (inches)</p>
+                  <div className="mt-1.5 grid grid-cols-3 gap-2">
+                    <NumField label="Length" value={d.cargo.length} onChange={(n) => up({ cargo: { ...d.cargo, length: n } })} max={2000} small />
+                    <NumField label="Width" value={d.cargo.width} onChange={(n) => up({ cargo: { ...d.cargo, width: n } })} max={1000} small />
+                    <NumField label="Height" value={d.cargo.height} onChange={(n) => up({ cargo: { ...d.cargo, height: n } })} max={1000} small />
+                  </div>
+                </div>
+                <label className="sm:col-span-2"><span className="label">What is the cargo?</span>
+                  <input className="field mt-1.5" maxLength={300} placeholder="Aircraft parts, machinery, pharma, livestock" value={d.cargo.commodity} onChange={(e) => up({ cargo: { ...d.cargo, commodity: e.target.value } })} />
+                </label>
+                <label className="flex cursor-pointer items-center gap-3"><input type="checkbox" className="h-4 w-4 accent-black" checked={d.cargo.dg} onChange={(e) => up({ cargo: { ...d.cargo, dg: e.target.checked } })} /><TriangleAlert size={16} /><span className="text-[14px]">Dangerous goods</span></label>
+                <label className="flex cursor-pointer items-center gap-3"><input type="checkbox" className="h-4 w-4 accent-black" checked={d.cargo.temp} onChange={(e) => up({ cargo: { ...d.cargo, temp: e.target.checked } })} /><Thermometer size={16} /><span className="text-[14px]">Temperature controlled</span></label>
+              </div>
+              <AddOns />
+              <label className="card block p-4"><span className="font-medium">Notes for the cargo desk</span> <span className="muted text-[13px]">(optional)</span>
+                <textarea className="field mt-2" rows={3} maxLength={2000} placeholder="Packaging, loading equipment, delivery windows" value={d.notes} onChange={(e) => up({ notes: e.target.value })} />
+              </label>
+            </section>
+          )}
+
+          {step === 2 && svc !== "cargo" && (
+            <section className="space-y-4">
+              <div>
+                <h1 className="h2">{svc === "airliner" ? "Group details" : "Trip details"}</h1>
                 <p className="muted mt-1 text-[15px]">Operators use these to confirm weight, cabin and baggage space.</p>
               </div>
               <div className="card divide-y divide-platinum">
                 <div className="flex items-center justify-between gap-4 p-4">
                   <div><p className="font-medium">Passengers</p><p className="muted text-[13px]">Every passenger goes on the manifest before departure.</p></div>
-                  <Stepper value={d.pax} min={1} max={50} label="passengers" onChange={(n) => up({ pax: n })} />
+                  <Stepper value={d.pax} min={1} max={svc === "airliner" ? 450 : 50} label="passengers" onChange={(n) => up({ pax: n })} />
                 </div>
                 <div className="p-4">
                   <p className="font-medium">Luggage</p>
@@ -354,37 +464,23 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                     {BAGS.map((b) => (
                       <li key={b} className="flex items-center justify-between py-2">
                         <span className="text-[14px] text-charcoal">{b}</span>
-                        <Stepper value={d.bags[b] ?? 0} min={0} max={40} label={b} onChange={(n) => up({ bags: { ...d.bags, [b]: n } })} />
+                        <Stepper value={d.bags[b] ?? 0} min={0} max={svc === "airliner" ? 900 : 40} label={b} onChange={(n) => up({ bags: { ...d.bags, [b]: n } })} />
                       </li>
                     ))}
                   </ul>
                 </div>
-                <label className="flex cursor-pointer items-center gap-3 p-4">
-                  <input type="checkbox" className="h-4 w-4 accent-black" checked={d.pets} onChange={(e) => up({ pets: e.target.checked })} />
-                  <PawPrint size={16} /> <span className="text-[14px]">Traveling with a pet</span>
-                </label>
+                {svc === "jet" && (
+                  <label className="flex cursor-pointer items-center gap-3 p-4">
+                    <input type="checkbox" className="h-4 w-4 accent-black" checked={d.pets} onChange={(e) => up({ pets: e.target.checked })} />
+                    <PawPrint size={16} /> <span className="text-[14px]">Traveling with a pet</span>
+                  </label>
+                )}
               </div>
 
-              <div className="card p-4">
-                <p className="font-medium">Add ons</p>
-                <p className="muted text-[13px]">Priced by the operator and shown on your quote.</p>
-                <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {ADDONS.map(({ id, label, note, icon: Icon }) => {
-                    const sel = d.addons.includes(id);
-                    return (
-                      <button key={id} type="button" onClick={() => up({ addons: sel ? d.addons.filter((x) => x !== id) : [...d.addons, id] })}
-                        className={`flex items-start gap-3 rounded-lg border p-3 text-left transition ${sel ? "border-ink bg-mist" : "border-platinum hover:border-silver"}`}>
-                        <Icon size={16} className="mt-0.5" />
-                        <span className="flex-1"><span className="block text-[14px] font-medium">{label}</span><span className="muted block text-[12px]">{note}</span></span>
-                        <span className={`grid h-4 w-4 place-items-center rounded border ${sel ? "border-ink bg-ink text-white" : "border-silver"}`}>{sel && <Check size={11} />}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+              <AddOns />
 
               <label className="card block p-4"><span className="font-medium">Notes for the trip desk</span> <span className="muted text-[13px]">(optional)</span>
-                <textarea className="field mt-2" rows={3} maxLength={2000} placeholder="Dietary needs, FBO preference, special requests" value={d.notes} onChange={(e) => up({ notes: e.target.value })} />
+                <textarea className="field mt-2" rows={3} maxLength={2000} placeholder={svc === "airliner" ? "Group name, special seating, equipment, ground handling" : "Dietary needs, FBO preference, special requests"} value={d.notes} onChange={(e) => up({ notes: e.target.value })} />
               </label>
             </section>
           )}
@@ -400,15 +496,25 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                     <span className="text-right"><span className="code font-medium">{l.from} <ArrowRight size={12} className="inline" /> {l.to}</span><span className="muted block text-[12px]">{l.date}{l.time ? ` at ${l.time}` : ""}</span></span>
                   </div>
                 ))}
-                <ReviewRow k="Aircraft" v={className} onEdit={() => setStep(1)} />
+                <ReviewRow k={svc === "cargo" ? "Freighter" : "Aircraft"} v={className} onEdit={() => setStep(1)} />
                 {d.types.length > 0 && <ReviewRow k="Preferred types" v={d.types.join(", ")} onEdit={() => setStep(1)} />}
-                <ReviewRow k="Passengers" v={String(d.pax)} onEdit={() => setStep(2)} />
-                <ReviewRow k="Luggage" v={`${Object.entries(d.bags).filter(([, n]) => n).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ") || "None"}${d.pets ? ", pet" : ""}`} onEdit={() => setStep(2)} />
-                {d.addons.length > 0 && <ReviewRow k="Add ons" v={d.addons.map((a) => ADDONS.find((x) => x.id === a)?.label).join(", ")} onEdit={() => setStep(2)} />}
+                {svc === "cargo" ? (
+                  <>
+                    <ReviewRow k="Shipment" v={cargoLine} onEdit={() => setStep(2)} />
+                    <ReviewRow k="Cargo" v={`${d.cargo.commodity || "Not set"}${d.cargo.dg ? ", dangerous goods" : ""}${d.cargo.temp ? ", temperature controlled" : ""}`} onEdit={() => setStep(2)} />
+                    {d.cargo.length > 0 && <ReviewRow k="Largest piece" v={`${d.cargo.length} x ${d.cargo.width} x ${d.cargo.height} in`} onEdit={() => setStep(2)} />}
+                  </>
+                ) : (
+                  <>
+                    <ReviewRow k="Passengers" v={String(d.pax)} onEdit={() => setStep(2)} />
+                    <ReviewRow k="Luggage" v={`${Object.entries(d.bags).filter(([, n]) => n).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ") || "None"}${d.pets ? ", pet" : ""}`} onEdit={() => setStep(2)} />
+                  </>
+                )}
+                {d.addons.length > 0 && <ReviewRow k="Add ons" v={d.addons.map((a) => addonList.find((x) => x.id === a)?.label ?? a).join(", ")} onEdit={() => setStep(2)} />}
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-3">
                 {[
-                  [ShieldCheck, "Part 135 operators only", "Each quote names the operator holding operational control."],
+                  [ShieldCheck, svc === "jet" ? "Part 135 operators only" : "Certificated operators only", "Each quote names the operator holding operational control."],
                   [Info, "No charge to request", "You book only when you accept a quote and sign."],
                   [Users, "Verified accounts", "Email, phone and ID checks protect every trip."],
                 ].map(([Icon, t, s]) => {
@@ -437,7 +543,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
       <div className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-platinum bg-white lg:hidden">
         <div className="wrap flex items-center justify-between gap-3 py-3">
           <div className="min-w-0">
-            <p className="code text-[15px] font-semibold">{est.total ? usd(est.total) : cls ? "Quote" : "No class yet"}</p>
+            <p className="code text-[15px] font-semibold">{est.total ? usd(est.total) : svc !== "jet" || cls ? "Quote" : "No class yet"}</p>
             <p className="muted text-[12px]">{est.total ? "Estimated total" : "Final price from operators"}</p>
           </div>
           <button type="button" className="btn-primary" disabled={pending} onClick={step < 3 ? next : send}>{cta}</button>
@@ -467,5 +573,15 @@ function Stepper({ value, min, max, label, onChange }: { value: number; min: num
       <span className="code w-8 text-center text-[14px] font-medium">{value}</span>
       <button type="button" aria-label={`More ${label}`} disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist disabled:opacity-40"><Plus size={14} /></button>
     </span>
+  );
+}
+
+function NumField({ label, value, onChange, max, small = false }: { label: string; value: number; onChange: (n: number) => void; max: number; small?: boolean }) {
+  return (
+    <label className="block">
+      <span className={small ? "text-[12px] text-graphite" : "label"}>{label}</span>
+      <input type="number" inputMode="numeric" min={0} max={max} className="field code mt-1.5" value={value || ""} placeholder="0"
+        onChange={(e) => onChange(Math.min(max, Math.max(0, Math.round(Number(e.target.value) || 0))))} />
+    </label>
   );
 }

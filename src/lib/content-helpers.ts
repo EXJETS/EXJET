@@ -1,9 +1,8 @@
-import { Plane, FileSignature, PieChart, Users, BadgeDollarSign, Wrench, ShieldCheck, Cpu } from "lucide-react";
+import { Plane, Users, Package } from "lucide-react";
 import type { ServiceSlug } from "./catalog";
 
 export const SERVICE_ICONS: Record<ServiceSlug, typeof Plane> = {
-  charter: Plane, "dry-lease": FileSignature, fractional: PieChart, acmi: Users,
-  "sales-acquisition": BadgeDollarSign, parts: Wrench, insurance: ShieldCheck, "aviation-ai": Cpu,
+  "private-jet-charter": Plane, "airliner-charter": Users, "air-cargo-charter": Package,
 };
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://exjet.com";

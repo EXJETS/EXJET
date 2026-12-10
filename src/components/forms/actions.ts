@@ -16,8 +16,10 @@ const contactSchema = z.object({
   company: z.string().trim().max(160).optional().default(""),
 });
 
-// Topics that are not one of the eight services. General questions go to the charter desk.
-const EXTRA_TOPICS: Record<string, "charter" | "sales"> = { general: "charter", "jet-for-sale": "sales", partnership: "sales" };
+// Topics that are not one of the three charter services. General questions go to the charter desk;
+// aircraft sales requests (including "Request details" on a listing) go to the sales desk.
+const EXTRA_TOPICS: Record<string, "charter" | "sales"> = { general: "charter", "jet-for-sale": "sales", "sales-acquisition": "sales", partnership: "sales" };
+const NEEDS_MESSAGE = new Set(["general", "partnership", "jet-for-sale"]);
 
 export async function submitInquiry(_prev: FormState, fd: FormData): Promise<FormState> {
   if (String(fd.get("website") ?? "")) return { ok: true, ref: "EXI-000000" }; // honeypot
@@ -35,7 +37,7 @@ export async function submitInquiry(_prev: FormState, fd: FormData): Promise<For
   for (const [k, v] of fd.entries()) {
     if (k.startsWith("d_") && typeof v === "string" && v.trim()) details[k.slice(2)] = v.trim().slice(0, 2000);
   }
-  if (!svc && !details.message) return { ok: false, error: "Add a short message." };
+  if (NEEDS_MESSAGE.has(service) && !details.message) return { ok: false, error: "Add a short message." };
 
   const user = await currentUser();
   const ref = refCode("EXI");

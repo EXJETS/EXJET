@@ -3,9 +3,10 @@ import { BookFlow } from "./BookFlow";
 import { currentUser, verificationState } from "@/lib/session";
 import { getAircraft } from "@/lib/data";
 import { parseTrip } from "@/lib/trip";
+import { parseService } from "@/lib/services";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Book a private jet", robots: { index: false } };
+export const metadata: Metadata = { title: "Book a charter", robots: { index: false } };
 type SP = Record<string, string | string[] | undefined>;
 
 export default async function BookPage({ searchParams }: { searchParams: Promise<SP> }) {
@@ -17,7 +18,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
   const v = user ? verificationState(user) : null;
   return (
     <BookFlow
-        initial={{ trip: t.trip, pax: t.pax, category: a?.category ?? t.category, legs: t.legs.map((l) => ({ from: l.from, to: l.to, date: l.date, time: l.time ?? "" })) }}
+        initial={{ service: a ? "jet" : parseService(sp.service), trip: t.trip, pax: t.pax, category: a?.category ?? t.category, legs: t.legs.map((l) => ({ from: l.from, to: l.to, date: l.date, time: l.time ?? "" })) }}
         aircraft={a && a.active ? { slug: a.slug, name: `${a.year ?? ""} ${a.manufacturer} ${a.type}`.trim(), seats: a.seats, category: a.category, photo: a.photos[0] ?? null, sample: a.sample } : null}
         account={{ signedIn: !!user, nextStep: v?.nextStep ?? null, email: user?.email ?? null }}
         resume={sp.resume === "1"}

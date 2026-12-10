@@ -108,6 +108,8 @@ create table if not exists rfqs (
 );
 alter table rfqs add column if not exists types jsonb not null default '[]';
 alter table rfqs add column if not exists addons jsonb not null default '[]';
+alter table rfqs add column if not exists service text not null default 'jet';
+alter table rfqs add column if not exists cargo jsonb;
 
 create table if not exists quotes (
   id uuid primary key default gen_random_uuid(),

@@ -2,29 +2,30 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SERVICE_ICONS } from "@/lib/content-helpers";
-import { SERVICES } from "@/lib/catalog";
+import { SERVICE_LINES } from "@/lib/services";
+import type { ServiceSlug } from "@/lib/catalog";
 import { PageHead } from "@/components/Section";
 
 export const metadata: Metadata = {
-  title: "Services",
-  description: "Charter, dry lease, fractional, ACMI, aircraft sales and acquisition, parts, insurance and aviation AI from EXJET in Dallas Fort Worth.",
+  title: "Charter Services",
+  description: "EXJET books private jet charter, airliner charter for groups and air cargo charter worldwide. Each flight runs with a certificated operator.",
   alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
   return (
     <>
-      <PageHead eyebrow="Services" title="Everything around the aircraft" intro="Book a charter in the marketplace, or send a request to the team for leasing, ownership, sales, parts, insurance and AI." />
-      <div className="wrap grid gap-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        {SERVICES.map((s) => {
-          const Icon = SERVICE_ICONS[s.slug];
+      <PageHead eyebrow="Services" title="Three ways to charter with EXJET" intro="Private jets for you and your team, airliners for large groups and freighters for cargo. One request gets quotes from certificated operators." />
+      <div className="wrap grid gap-4 py-12 md:grid-cols-3">
+        {SERVICE_LINES.map((s) => {
+          const Icon = SERVICE_ICONS[s.slug as ServiceSlug];
           return (
-            <Link key={s.slug} href={`/services/${s.slug}`} className="card group flex flex-col p-6 transition hover:ring-ink">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-mist"><Icon size={16} /></span>
+            <Link key={s.slug} href={`/${s.slug}`} className="card card-hover group flex flex-col p-6">
+              <span className="grid h-9 w-9 place-items-center rounded-md border border-platinum"><Icon size={16} /></span>
               <h2 className="h3 mt-5">{s.name}</h2>
-              <p className="muted mt-1 flex-1 text-[14px] leading-relaxed">{s.tagline}</p>
+              <p className="muted mt-1 flex-1 text-[14px] leading-relaxed">{s.seoDescription}</p>
               <span className="mt-5 inline-flex items-center gap-1 text-[14px] font-semibold">
-                {s.slug === "charter" ? "Book a jet" : "Learn more"} <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />
+                Explore {s.nav.toLowerCase()} <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
               </span>
             </Link>
           );

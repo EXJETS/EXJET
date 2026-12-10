@@ -50,7 +50,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               <span className="muted inline-flex items-center gap-2"><Users size={16} /> {t.pax} passengers · {TRIP_TYPES[t.trip]}</span>
             </div>
           ) : <p className="muted mt-2 max-w-xl text-[15px]">Pick a specific jet, or enter your trip to compare every class with an estimate.</p>}
-          <div className="mt-6"><BookingWidget variant="bar" initial={{ trip: t.trip, pax: t.pax, legs: t.legs.map((l) => ({ ...l, time: l.time ?? "" })) }} extra={t.category ? `&category=${t.category}` : ""} /></div>
+          <div className="mt-6"><BookingWidget variant="bar" initial={{ trip: t.trip, pax: t.pax, legs: t.legs.map((l) => ({ ...l, time: l.time ?? "" })) }} extra={t.category ? `category=${t.category}` : ""} /></div>
         </div>
       </div>
 

@@ -25,7 +25,7 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
               {items.map((n) => (
                 <li key={n.href}><Link href={n.href} className="flex h-12 items-center text-[16px] font-medium">{n.label}</Link></li>
               ))}
-              {[["/find-a-flight", "Find a flight"], ["/insights", "Insights"], ["/help", "Help center"], ["/contact", "Contact"]].map(([href, label]) => (
+              {[["/how-it-works", "How it works"], ["/find-a-flight", "Find a flight"], ["/insights", "Insights"], ["/help", "Help center"], ["/contact", "Contact"]].map(([href, label]) => (
                 <li key={href}><Link href={href} className="flex h-12 items-center text-[16px] text-graphite">{label}</Link></li>
               ))}
             </ul>
