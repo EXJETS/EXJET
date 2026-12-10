@@ -43,7 +43,7 @@ export function RouteMap({ legs, className = "" }: { legs: { from: string; to: s
         const a = findAirport(l.from), b = findAirport(l.to);
         if (!a || !b) continue;
         const arc = greatCircle(a, b);
-        L.polyline(arc, { color: "#0a0a0a", weight: 2, dashArray: "6 6" }).addTo(map);
+        L.polyline(arc, { color: "#1f4fa3", weight: 2, dashArray: "6 6" }).addTo(map);
         for (const p of [a, b]) {
           pts.push([p.lat, p.lon]);
           if (seen.has(p.code)) continue;

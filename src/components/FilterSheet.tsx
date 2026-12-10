@@ -20,7 +20,7 @@ export function FilterSheet({ groups, count, clearHref }: { groups: FilterGroup[
         <SlidersHorizontal size={16} /> Filters{active ? <span className="code grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-[11px] text-white">{active}</span> : null}
       </button>
       {open && (
-        <div className="fixed inset-0 z-[60] flex flex-col justify-end bg-black/40" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-[60] flex flex-col justify-end bg-ink/40" onClick={() => setOpen(false)}>
           <div role="dialog" aria-modal="true" aria-label="Filters" onClick={(e) => e.stopPropagation()} className="sheet-enter flex max-h-[85dvh] flex-col rounded-t-2xl bg-white">
             <div className="flex h-14 shrink-0 items-center justify-between border-b border-platinum px-4">
               <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="grid h-9 w-9 place-items-center rounded-full border border-platinum"><X size={16} /></button>

@@ -1,54 +1,64 @@
 @import "tailwindcss";
 
-/* EXJET design system. Visual language follows Vercel's: Geist type, black
-   and white surfaces, 1px borders, small radii, quiet shadows, monospace for
-   codes. Brand palette stays white, silver, platinum, palladium, charcoal and
-   black, with no accent color. */
+/* EXJET design system. Vercel style UI: Geist type, white surfaces, 1px
+   borders, small radii, quiet shadows, monospace for codes. Brand palette is
+   a mix of military and business aviation: deep navy (ink) for type, buttons
+   and dark sections, a flight blue for links and focus, cool silver, platinum
+   and palladium neutrals, and a thin gold accent used sparingly. */
 @theme {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --color-ink: #0a0a0a;
-  --color-charcoal: #2b2d31;
-  --color-graphite: #5f6368;
-  --color-palladium: #8f9399;
-  --color-silver: #c9ccd1;
-  --color-platinum: #e7e8ea;
-  --color-mist: #f6f7f8;
+  --color-ink: #0b1a33;
+  --color-navy: #0b1a33;
+  --color-navy-800: #132a4f;
+  --color-navy-700: #1c3866;
+  --color-flight: #1f4fa3;
+  --color-gold: #b48a3c;
+  --color-charcoal: #2a3242;
+  --color-graphite: #5a6272;
+  --color-palladium: #8a919d;
+  --color-silver: #c6cbd3;
+  --color-platinum: #e5e8ed;
+  --color-mist: #f4f6f9;
   --color-ok: #187a4a;
   --color-warn: #8f6200;
   --color-bad: #b3261e;
 }
 
 html { -webkit-text-size-adjust: 100%; }
+:focus-visible { outline: 2px solid #1f4fa3; outline-offset: 2px; }
 body { @apply bg-white text-ink antialiased; font-feature-settings: "ss01", "cv11"; }
-::selection { background: #0a0a0a; color: #fff; }
+::selection { background: #1f4fa3; color: #fff; }
+a { text-underline-offset: 3px; }
 svg.lucide { stroke-width: 1.5px; flex-shrink: 0; }
 
 @utility wrap { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6; }
 @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 h-10 text-[14px] font-medium transition-colors duration-150 active:scale-[.99] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap select-none; }
-@utility btn-primary { @apply btn bg-ink text-white hover:bg-charcoal; }
+@utility btn-primary { @apply btn bg-navy text-white hover:bg-navy-700; }
 @utility btn-secondary { @apply btn bg-white text-ink border border-platinum hover:bg-mist hover:border-silver; }
 @utility btn-ghost { @apply btn bg-transparent text-ink hover:bg-mist; }
 @utility btn-sm { @apply h-8! px-3! text-[13px]!; }
 @utility btn-lg { @apply h-12! px-6! text-[15px]!; }
 @utility card { @apply rounded-xl border border-platinum bg-white shadow-[0_1px_2px_rgba(0,0,0,.04)]; }
 @utility card-hover { @apply transition hover:border-silver hover:shadow-[0_4px_16px_-6px_rgba(0,0,0,.12)]; }
-@utility field { @apply block w-full rounded-md border border-platinum bg-white px-3 h-10 text-[14px] outline-none transition placeholder:text-palladium hover:border-silver focus:border-ink focus:ring-[3px] focus:ring-black/8; }
+@utility field { @apply block w-full rounded-md border border-platinum bg-white px-3 h-10 text-[14px] outline-none transition placeholder:text-palladium hover:border-silver focus:border-flight focus:ring-[3px] focus:ring-flight/15; }
 textarea.field { @apply h-auto py-2.5; }
 @utility label { @apply mb-1.5 block text-[13px] font-medium text-graphite; }
-@utility eyebrow { @apply font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-palladium; }
+@utility eyebrow { @apply font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-flight; }
 @utility h1 { @apply text-[30px] leading-[1.08] sm:text-[40px] lg:text-[60px] lg:leading-[1.04] font-semibold tracking-[-0.045em]; }
 @utility h2 { @apply text-[22px] sm:text-[26px] lg:text-[32px] leading-[1.15] font-semibold tracking-[-0.035em]; }
 @utility h3 { @apply text-[17px] font-semibold tracking-[-0.015em]; }
 @utility muted { @apply text-graphite; }
 @utility code { @apply font-mono tracking-tight; }
 @utility chip { @apply inline-flex items-center gap-1.5 rounded-full border border-platinum bg-white px-3 h-8 text-[13px] font-medium text-charcoal transition hover:border-silver hover:bg-mist; }
-@utility chip-on { @apply bg-ink! text-white! border-ink!; }
+@utility chip-on { @apply bg-navy! text-white! border-navy!; }
+@utility gold-rule { @apply h-px w-10 bg-gold; }
+@utility link { @apply text-flight underline-offset-4 hover:underline; }
 @utility pill { @apply inline-flex items-center gap-1 rounded-full px-2 h-5 text-[11px] font-medium; }
 @utility kbd { @apply inline-flex h-5 items-center rounded border border-platinum bg-mist px-1.5 font-mono text-[11px] text-graphite; }
 @utility divider { @apply border-t border-platinum; }
 @utility bg-grid {
-  background-image: linear-gradient(to right, rgba(0,0,0,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.05) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(11,26,51,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(11,26,51,.05) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 @utility prose-exjet {
@@ -63,9 +73,9 @@ textarea.field { @apply h-auto py-2.5; }
 .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
 
 /* Leaflet route map */
-.leaflet-container { font-family: var(--font-sans); background: #f6f7f8; }
+.leaflet-container { font-family: var(--font-sans); background: #f4f6f9; }
 .exjet-pin { display: grid; place-items: center; }
-.exjet-pin span { display: block; border-radius: 6px; background: #0a0a0a; color: #fff; font: 500 11px/1 var(--font-mono); padding: 5px 6px; box-shadow: 0 2px 8px rgba(0,0,0,.2); white-space: nowrap; }
+.exjet-pin span { display: block; border-radius: 6px; background: #0b1a33; color: #fff; font: 500 11px/1 var(--font-mono); padding: 5px 6px; box-shadow: 0 2px 8px rgba(0,0,0,.2); white-space: nowrap; }
 
 /* Mobile app layout helpers. Below lg the site behaves like an app: bottom tab bar,
    full screen sheets and sticky action bars. lg and up is the desktop web layout. */

@@ -15,7 +15,7 @@ export function AircraftCard({ a, query = "" }: { a: Aircraft; query?: string })
         <div className="relative border-b border-platinum">
           <PhotoSlider photos={a.photos} alt={`${a.manufacturer} ${a.type}`} category={a.category as CategorySlug} />
           <div className="absolute left-3 top-3 flex gap-1.5">
-            {a.featured && <span className="pill bg-ink text-white">Featured</span>}
+            {a.featured && <span className="pill bg-navy text-white ring-1 ring-gold/70">Featured</span>}
             {a.sample && <SampleBadge />}
           </div>
           <div className="absolute right-3 top-3"><SafetyBadge tier={a.safety_tier} overlay /></div>

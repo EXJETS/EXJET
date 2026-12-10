@@ -60,7 +60,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={s.heroImage} alt="" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_30%] opacity-80" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 to-ink lg:bg-gradient-to-r lg:from-black/85 lg:via-black/50 lg:to-transparent" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/60 to-ink lg:bg-gradient-to-r lg:from-ink/90 lg:via-ink/50 lg:to-transparent" />
           </>
         ) : (
           <div className="absolute inset-0 -z-10 opacity-[0.12] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]" />
@@ -70,6 +70,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
             <nav aria-label="Breadcrumb" className="text-[13px] text-white/60">
               <Link href="/" className="hover:text-white">Home</Link> <span className="mx-1">/</span> <Link href="/services" className="hover:text-white">Services</Link> <span className="mx-1">/</span> <span className="text-white">{s.name}</span>
             </nav>
+            <span className="gold-rule mt-4 hidden lg:block" aria-hidden />
             <h1 className="h1 mt-4 text-white">{s.headline}</h1>
             <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/75 lg:mt-4 lg:text-[17px]">{s.intro}</p>
             <ul className="mt-6 hidden max-w-xl gap-2 sm:grid-cols-2 lg:grid">

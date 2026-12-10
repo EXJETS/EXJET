@@ -14,7 +14,7 @@ export function UserMenu({ name, admin }: { name: string; admin: boolean }) {
   return (
     <div className="relative" ref={ref}>
       <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Account menu"
-        className="grid h-8 w-8 place-items-center rounded-full bg-[conic-gradient(from_180deg,#0a0a0a,#5f6368,#c9ccd1,#0a0a0a)] text-[11px] font-semibold text-white ring-2 ring-white">
+        className="grid h-8 w-8 place-items-center rounded-full bg-[conic-gradient(from_180deg,#0b1a33,#1f4fa3,#c6cbd3,#0b1a33)] text-[11px] font-semibold text-white ring-2 ring-white">
         {initials}
       </button>
       {open && (

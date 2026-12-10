@@ -11,8 +11,8 @@ export function JetArt({ category, kind = "jet", scale, className = "", label, d
   category?: CategorySlug; kind?: "jet" | "airliner" | "freighter"; scale?: number; className?: string; label?: string; dark?: boolean;
 }) {
   const s = scale ?? (category ? SCALE[category] : 0.85) ?? 0.8;
-  const ink = dark ? "#ffffff" : "#0a0a0a";
-  const fill = dark ? "#0a0a0a" : "#ffffff";
+  const ink = dark ? "#ffffff" : "#0b1a33";
+  const fill = dark ? "#0b1a33" : "#ffffff";
   const soft = dark ? "#2b2d31" : "#e7e8ea";
   return (
     <div role="img" aria-label={label ?? "Aircraft illustration"} className={`relative grid place-items-center overflow-hidden ${dark ? "" : "bg-grid bg-mist"} ${className}`}>
