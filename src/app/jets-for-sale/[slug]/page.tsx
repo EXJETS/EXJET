@@ -38,15 +38,15 @@ export default async function SaleDetail({ params }: { params: Promise<{ slug: s
     <div className="wrap py-8">
       <Link href="/jets-for-sale" className="inline-flex items-center gap-1 text-[14px] font-medium text-graphite hover:text-ink"><ChevronLeft size={16} /> Jets for sale</Link>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <h1 className="text-[30px] font-semibold tracking-[-0.02em] md:text-[40px]">{title}</h1>
+        <h1 className="text-[30px] font-semibold tracking-[-0.02em] lg:text-[40px]">{title}</h1>
         {l.sample && <SampleBadge />}
       </div>
       <p className="muted mt-1">{categoryName(l.category)}{l.location ? ` · ${l.location}` : ""}</p>
       {l.sample && <div className="mt-4"><Notice tone="warn">This is placeholder data for the test version. It is not a real aircraft offer.</Notice></div>}
 
-      <div className="mt-6 grid gap-2 overflow-hidden rounded-xl md:grid-cols-[2fr_1fr]">
+      <div className="mt-6 grid gap-2 overflow-hidden rounded-xl lg:grid-cols-[2fr_1fr]">
         <Photo src={l.photos[0]} alt={`${title} exterior`} label="Exterior" ratio="aspect-[16/10]" />
-        <div className="hidden grid-rows-2 gap-2 md:grid">
+        <div className="hidden grid-rows-2 gap-2 lg:grid">
           <Photo src={l.photos[1]} alt={`${title} cabin`} label="Cabin" ratio="h-full" />
           <Photo src={l.photos[2]} alt={`${title} cockpit`} label="Cockpit" ratio="h-full" />
         </div>

@@ -209,13 +209,18 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
   return (
     <div className="pb-28 lg:pb-0">
-      {/* Progress, Blacklane style */}
-      <div className="border-b border-platinum bg-white">
-        <div className="wrap flex h-14 items-center gap-4">
+      {/* Progress: sticky app bar on phones, step pills on desktop */}
+      <div className="sticky top-0 z-40 border-b border-platinum bg-white/95 backdrop-blur lg:static lg:bg-white">
+        <div className="wrap flex h-14 items-center gap-3 lg:gap-4">
           {step > 0 ? (
             <button type="button" onClick={() => { setError(""); setStep(step - 1); }} className="grid h-8 w-8 place-items-center rounded-md border border-platinum" aria-label="Back"><ChevronLeft size={16} /></button>
           ) : <Link href="/" className="grid h-8 w-8 place-items-center rounded-md border border-platinum" aria-label="Close"><X size={16} /></Link>}
-          <ol className="flex flex-1 items-center gap-2 overflow-x-auto no-scrollbar" aria-label="Progress">
+          <div className="min-w-0 flex-1 lg:hidden">
+            <p className="text-[12px] text-palladium">Step {step + 1} of {STEPS.length}</p>
+            <p className="truncate text-[15px] font-semibold tracking-[-0.01em]">{STEPS[step]}</p>
+          </div>
+          {step > 0 && <Link href="/" className="text-[13px] font-medium text-palladium lg:hidden">Exit</Link>}
+          <ol className="hidden flex-1 items-center gap-2 overflow-x-auto no-scrollbar lg:flex" aria-label="Progress">
             {STEPS.map((s, i) => (
               <li key={s} className="flex shrink-0 items-center gap-2">
                 <button type="button" disabled={i > step} onClick={() => setStep(i)}
@@ -228,6 +233,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
             ))}
           </ol>
         </div>
+        <div className="h-0.5 bg-mist lg:hidden" aria-hidden><div className="h-full bg-ink transition-all" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} /></div>
       </div>
 
       {/* Mobile summary */}
@@ -242,7 +248,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
         {summaryOpen && <div className="wrap pb-4">{summary}</div>}
       </div>
 
-      <div className="wrap grid gap-8 py-6 lg:grid-cols-[1fr_360px] lg:py-10">
+      <div className="wrap grid gap-8 py-5 lg:grid-cols-[1fr_360px] lg:py-10">
         <div className="min-w-0">
           {step === 0 && (
             <section>

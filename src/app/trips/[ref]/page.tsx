@@ -43,12 +43,12 @@ export default async function TripPage({ params, searchParams }: { params: Promi
   const open = ["submitted", "sourcing", "quoted"].includes(rfq.status);
 
   return (
-    <div className="wrap max-w-5xl py-6 md:py-10">
+    <div className="wrap max-w-5xl py-6 lg:py-10">
       <Link href="/trips" className="inline-flex items-center gap-1 text-[14px] font-semibold"><ChevronLeft size={16} /> Trips</Link>
       <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="eyebrow">Trip {rfq.ref}</p>
-          <h1 className="mt-1 text-[26px] font-semibold tracking-[-0.04em] md:text-[34px]">{rfq.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</h1>
+          <h1 className="mt-1 text-[26px] font-semibold tracking-[-0.04em] lg:text-[34px]">{rfq.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</h1>
           <p className="muted mt-1">{SERVICE_LABEL[svc]} · {TRIP_TYPES[rfq.trip_type]} · {svc === "cargo" ? `${rfq.cargo?.weightLb.toLocaleString() ?? 0} lb` : `${rfq.passengers} passengers`} · {rfq.aircraft_type ?? clsName}</p>
         </div>
         <StatusPill tone={statusTone(rfq.status)}>{RFQ_STATUS[rfq.status]?.label}</StatusPill>
@@ -65,7 +65,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
           {TIMELINE.map((t, i) => (
             <li key={t}>
               <span className={`block h-1.5 rounded-full ${i < step ? "bg-ink" : "bg-platinum"}`} />
-              <span className={`mt-2 hidden text-[12px] font-semibold md:block ${i === step - 1 ? "text-ink" : "text-palladium"}`}>{t}</span>
+              <span className={`mt-2 hidden text-[12px] font-semibold lg:block ${i === step - 1 ? "text-ink" : "text-palladium"}`}>{t}</span>
             </li>
           ))}
         </ol>
@@ -116,7 +116,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
 
           <section id="messages">
             <h2 className="h3">Messages</h2>
-            <div className="card mt-3 p-4 md:p-5">
+            <div className="card mt-3 p-4 lg:p-5">
               <ul className="space-y-3">
                 {msgs.map((m) => (
                   <li key={m.id} className={`flex ${m.sender === "client" ? "justify-end" : "justify-start"}`}>

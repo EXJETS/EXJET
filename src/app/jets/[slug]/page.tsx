@@ -53,12 +53,12 @@ export default async function JetPage({ params, searchParams }: { params: Promis
   };
 
   return (
-    <div className="wrap py-6 md:py-8">
+    <div className="wrap pb-40 pt-4 lg:py-8">
       <Link href={`/search${t.legs.length ? `?${tripQuery(t)}` : ""}`} className="btn-ghost btn-sm -ml-2"><ChevronLeft size={16} /> Back to the fleet</Link>
 
       <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-[28px] font-semibold tracking-[-0.04em] md:text-[36px]">{a.year ? `${a.year} ` : ""}{a.manufacturer} {a.type}</h1>
+          <h1 className="text-[28px] font-semibold tracking-[-0.04em] lg:text-[36px]">{a.year ? `${a.year} ` : ""}{a.manufacturer} {a.type}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-3 text-[15px]">
             <span className="muted">{categoryName(a.category)} jet</span>
             <SafetyBadge tier={a.safety_tier} />
@@ -68,15 +68,15 @@ export default async function JetPage({ params, searchParams }: { params: Promis
       </div>
 
       {/* Gallery: slider on phones, mosaic on larger screens */}
-      <div className="mt-5 overflow-hidden rounded-xl border border-platinum md:hidden"><PhotoSlider photos={photos} alt={a.type} category={a.category as CategorySlug} /></div>
-      <div className="mt-5 hidden h-[460px] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-xl md:grid">
+      <div className="-mx-4 mt-4 overflow-hidden border-y border-platinum sm:-mx-6 lg:hidden"><PhotoSlider photos={photos} alt={a.type} category={a.category as CategorySlug} /></div>
+      <div className="mt-5 hidden h-[460px] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-xl lg:grid">
         <div className="col-span-2 row-span-2"><Photo src={photos[0]} alt={`${a.type} exterior`} label="Exterior" ratio="h-full" className="h-full" /></div>
         {["Cabin", "Cabin seating", "Galley", "Floor plan"].map((l, i) => (
           <div key={l}><Photo src={photos[i + 1]} alt={`${a.type} ${l.toLowerCase()}`} label={l} ratio="h-full" className="h-full" /></div>
         ))}
       </div>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_380px]">
+      <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-[1fr_380px] lg:gap-10">
         <div className="min-w-0 space-y-10">
           <section className="grid grid-cols-2 gap-4 border-b border-platinum pb-8 sm:grid-cols-4">
             {specs.map((s) => (
@@ -133,7 +133,7 @@ export default async function JetPage({ params, searchParams }: { params: Promis
                   <div className="p-3"><p className="text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Passengers</p><p className="font-medium">{t.pax} · {TRIP_TYPES[t.trip]}</p></div>
                 </div>
               </div>
-              <Link href={book} className="btn-primary btn-lg mt-4 w-full">Book this jet</Link>
+              <Link href={book} className="btn-primary btn-lg mt-4 hidden w-full lg:inline-flex">Book this jet</Link>
               <p className="muted mt-3 text-center text-[12px]">Estimate only. No charge to request. Nothing is booked until you accept a quote and sign the operator&apos;s contract.</p>
             </div>
           </div>
@@ -141,16 +141,16 @@ export default async function JetPage({ params, searchParams }: { params: Promis
       </div>
 
       {similar.length > 0 && (
-        <section className="mt-16">
+        <section className="mt-12 lg:mt-16">
           <h2 className="h2">Similar {categoryName(a.category).toLowerCase()} jets</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {similar.map((x) => <AircraftCard key={x.id} a={x} query={tripQuery(t)} />)}
+          <div className="snap-row mt-5 lg:mt-6 lg:grid lg:grid-cols-4 lg:gap-4">
+            {similar.map((x) => <div key={x.id} className="w-[80%] sm:w-[46%] lg:w-auto"><AircraftCard a={x} query={tripQuery(t)} /></div>)}
           </div>
         </section>
       )}
 
       {/* Sticky mobile action bar */}
-      <div className="fixed inset-x-0 bottom-[60px] z-30 border-t border-platinum bg-white px-4 py-3 lg:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(60px+env(safe-area-inset-bottom))] z-30 border-t border-platinum bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <div><p className="code font-semibold">{est.total ? usd(est.total) : rateLabel(a.category as CategorySlug)}</p><p className="muted text-[12px]">{est.total ? "Estimated total" : `${t.pax} passengers`}</p></div>
           <Link href={book} className="btn-primary">Book this jet</Link>

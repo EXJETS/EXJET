@@ -36,7 +36,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
         <div>
           <p className="eyebrow">Private jet charter</p>
-          <h1 className="mt-2 text-[32px] font-semibold leading-tight tracking-[-0.02em] md:text-[44px]">{r.from.city} to {r.to.city}</h1>
+          <h1 className="mt-2 text-[32px] font-semibold leading-tight tracking-[-0.02em] lg:text-[44px]">{r.from.city} to {r.to.city}</h1>
           <p className="muted mt-2 text-[15px]">{r.from.airport} ({r.from.code}) to {r.to.airport} ({r.to.code})</p>
           <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-charcoal">{r.blurb}</p>
           <div className="mt-8 grid gap-3 sm:grid-cols-3">

@@ -18,7 +18,7 @@ export default async function Inbox() {
      order by r.id, m.created_at desc`, [user.id]);
   rows.sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at));
   return (
-    <div className="wrap max-w-3xl py-8 md:py-12">
+    <div className="wrap max-w-3xl py-8 lg:py-12">
       <h1 className="text-[30px] font-semibold tracking-[-0.04em]">Inbox</h1>
       <p className="muted mt-1">Every trip has its own conversation with the charter desk.</p>
       {rows.length === 0 ? (

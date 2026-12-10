@@ -17,7 +17,7 @@ export async function Header() {
   const user = await currentUser();
   return (
     <header className="sticky top-0 z-40 border-b border-platinum bg-white/85 backdrop-blur-md">
-      <div className="wrap flex h-16 items-center gap-6">
+      <div className="wrap flex h-14 items-center gap-6 lg:h-16">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
           {NAV.map((n) => (
@@ -29,13 +29,14 @@ export async function Header() {
         <div className="ml-auto flex items-center gap-2">
           {user ? (
             <>
-              <Link href="/trips" className="btn-ghost btn-sm hidden sm:inline-flex">Trips</Link>
+              <Link href="/trips" className="btn-ghost btn-sm hidden lg:inline-flex">Trips</Link>
               <UserMenu name={displayName(user)} admin={user.role === "admin"} />
             </>
           ) : (
             <>
-              <Link href="/login" className="btn-secondary btn-sm">Log in</Link>
-              <Link href="/signup" className="btn-primary btn-sm hidden sm:inline-flex">Sign up</Link>
+              <Link href="/login" className="btn-ghost btn-sm lg:hidden">Log in</Link>
+              <Link href="/login" className="btn-secondary btn-sm hidden lg:inline-flex">Log in</Link>
+              <Link href="/signup" className="btn-primary btn-sm hidden lg:inline-flex">Sign up</Link>
             </>
           )}
           <MobileMenu items={NAV} />

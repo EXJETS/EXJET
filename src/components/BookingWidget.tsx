@@ -12,10 +12,11 @@ const TABS: [TripType, string][] = [["one_way", "One way"], ["round_trip", "Roun
 const SERVICE_TABS: [ServiceKind, string, typeof Plane][] = [["jet", "Private jet", Plane], ["airliner", "Airliner", Users], ["cargo", "Air cargo", Package]];
 const MAX_PAX: Record<ServiceKind, number> = { jet: 50, airliner: 450, cargo: 1 };
 
-// Blacklane style booking widget. "card" stacks fields for the hero and
-// phones; "bar" lays one leg out in a single row on desktop.
+// Blacklane style booking widget. "card" stacks fields for the desktop hero;
+// "bar" lays one leg out in a single row on desktop; "sheet" fills the full
+// screen search sheet on phones (see MobileSearch) with a sticky Search button.
 export function BookingWidget({ variant = "card", initial, extra = "", service = "jet", showServices = false }: {
-  variant?: "card" | "bar";
+  variant?: "card" | "bar" | "sheet";
   initial?: Partial<{ trip: TripType; legs: Leg[]; pax: number }>;
   extra?: string;
   service?: ServiceKind;
@@ -62,12 +63,14 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
   }
 
   const bar = variant === "bar";
+  const sheet = variant === "sheet";
   const cell = "border-platinum";
 
   return (
-    <form onSubmit={submit} className={`rounded-xl border border-platinum bg-white ${bar ? "p-3" : "p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,.45)] sm:p-5"}`}>
+    <form onSubmit={submit} className={sheet ? "flex min-h-full flex-col bg-white" : `rounded-xl border border-platinum bg-white ${bar ? "p-3" : "p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,.45)] sm:p-5"}`}>
+      <div className={sheet ? "flex-1 px-4 pt-4" : ""}>
       {showServices && (
-        <div role="tablist" aria-label="Service" className="-mx-4 -mt-4 mb-4 grid grid-cols-3 border-b border-platinum sm:-mx-5 sm:-mt-5">
+        <div role="tablist" aria-label="Service" className={sheet ? "mb-4 grid grid-cols-3 rounded-lg bg-mist p-0.5" : "-mx-4 -mt-4 mb-4 grid grid-cols-3 border-b border-platinum sm:-mx-5 sm:-mt-5"}>
           {SERVICE_TABS.map(([k, label, Icon]) => (
             <button key={k} type="button" role="tab" aria-selected={svc === k} onClick={() => chooseService(k)}
               className={`flex h-12 items-center justify-center gap-2 border-b-2 text-[13px] font-medium transition ${svc === k ? "border-ink text-ink" : "border-transparent text-graphite hover:text-ink"}`}>
@@ -88,20 +91,20 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
 
       <div className="space-y-2">
         {shown.map((l, i) => (
-          <div key={i} className={`relative rounded-xl border border-platinum ${bar ? "md:grid md:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
+          <div key={i} className={`relative rounded-xl border border-platinum ${bar ? "lg:grid lg:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
             {trip === "multi_leg" && (
-              <div className={`flex items-center justify-between border-b ${cell} px-3.5 py-1.5 ${bar ? "md:col-span-4" : ""}`}>
+              <div className={`flex items-center justify-between border-b ${cell} px-3.5 py-1.5 ${bar ? "lg:col-span-4" : ""}`}>
                 <span className="eyebrow">Leg {i + 1}</span>
                 {legs.length > 2 && <button type="button" aria-label={`Remove leg ${i + 1}`} onClick={() => setLegs(legs.filter((_, j) => j !== i))} className="text-palladium hover:text-ink"><X size={14} /></button>}
               </div>
             )}
-            <AirportField label="From" placeholder="City or airport" value={l.from} onChange={(v) => set(i, { from: v })} icon={<Circle size={14} />} className={`border-b ${cell} ${bar ? "md:border-b-0 md:border-r" : ""}`} />
-            <AirportField label="To" placeholder="City or airport" value={l.to} onChange={(v) => set(i, { to: v })} icon={<MapPin size={16} />} className={`border-b ${cell} ${bar ? "md:border-b-0 md:border-r" : ""}`} />
+            <AirportField label="From" placeholder="City or airport" value={l.from} onChange={(v) => set(i, { from: v })} icon={<Circle size={14} />} className={`border-b ${cell} ${bar ? "lg:border-b-0 lg:border-r" : ""}`} />
+            <AirportField label="To" placeholder="City or airport" value={l.to} onChange={(v) => set(i, { to: v })} icon={<MapPin size={16} />} className={`border-b ${cell} ${bar ? "lg:border-b-0 lg:border-r" : ""}`} />
             <button type="button" aria-label="Swap airports" onClick={() => set(i, { from: l.to, to: l.from })}
-              className={`absolute right-3 top-[38px] z-10 grid h-8 w-8 place-items-center rounded-full border border-platinum bg-white text-graphite hover:text-ink ${trip === "multi_leg" ? "top-[72px]" : ""} ${bar ? "md:hidden" : ""}`}>
+              className={`absolute right-3 top-[38px] z-10 grid h-8 w-8 place-items-center rounded-full border border-platinum bg-white text-graphite hover:text-ink ${trip === "multi_leg" ? "top-[72px]" : ""} ${bar ? "lg:hidden" : ""}`}>
               <ArrowUpDown size={14} />
             </button>
-            <div className={`grid grid-cols-2 ${bar ? "md:contents" : ""}`}>
+            <div className={`grid grid-cols-2 ${bar ? "lg:contents" : ""}`}>
               <DateCell label="Date" value={l.date} min={i ? legs[i - 1].date || today : today} onChange={(v) => set(i, { date: v })} className={`border-r ${cell}`} />
               <TimeCell value={l.time} onChange={(v) => set(i, { time: v })} />
             </div>
@@ -109,8 +112,8 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
         ))}
 
         {trip === "round_trip" && (
-          <div className={`grid grid-cols-2 rounded-xl border border-platinum ${bar ? "md:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
-            <div className={`col-span-2 flex items-center border-b ${cell} px-3.5 py-2.5 text-[13px] text-graphite ${bar ? "md:col-span-2 md:border-b-0 md:border-r" : ""}`}>
+          <div className={`grid grid-cols-2 rounded-xl border border-platinum ${bar ? "lg:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
+            <div className={`col-span-2 flex items-center border-b ${cell} px-3.5 py-2.5 text-[13px] text-graphite ${bar ? "lg:col-span-2 lg:border-b-0 lg:border-r" : ""}`}>
               <ArrowRight size={14} className="mr-2 rotate-180" /> Return {legs[0].to || "destination"} to {legs[0].from || "origin"}
             </div>
             <DateCell label="Return date" value={legs[1]?.date ?? ""} min={legs[0].date || today} onChange={(v) => setLegs((ls) => [ls[0], { ...ls[1], date: v }])} className={`border-r ${cell}`} />
@@ -128,8 +131,11 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
       </div>
 
       {error && <p role="alert" className="mt-3 text-[13px] font-medium text-bad">{error}</p>}
+      </div>
+      <div className={sheet ? "pb-safe sticky bottom-0 border-t border-platinum bg-white px-4 pb-3" : ""}>
       <button className={`btn-primary mt-3 w-full ${bar ? "" : "btn-lg"}`}>{svc === "cargo" ? "Continue to shipment" : "Search"}</button>
       {!bar && <p className="mt-2.5 text-center text-[12px] text-graphite">{svc === "jet" ? "See an estimate for every aircraft class next." : svc === "airliner" ? "Choose an airliner class next." : "Add weight and dimensions next."} No charge to request.</p>}
+      </div>
     </form>
   );
 }

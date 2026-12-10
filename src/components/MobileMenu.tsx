@@ -19,7 +19,7 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
         {open ? <X size={16} /> : <Menu size={16} />}
       </button>
       {open && (
-        <div className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-white lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-14 z-50 overflow-y-auto bg-white lg:hidden">
           <nav aria-label="Mobile" className="wrap py-4">
             <ul className="divide-y divide-platinum">
               {items.map((n) => (

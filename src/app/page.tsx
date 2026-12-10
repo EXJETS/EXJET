@@ -35,22 +35,22 @@ export default async function Home() {
       <Hero />
 
       <section className="border-b border-platinum">
-        <div className="wrap grid grid-cols-2 divide-platinum md:grid-cols-4 md:divide-x">
+        <div className="wrap py-4 lg:py-0"><div className="snap-row lg:grid lg:grid-cols-4 lg:divide-x lg:divide-platinum">
           {TRUST.map((t) => (
-            <div key={t.title} className="flex gap-3 py-5 md:px-5 md:first:pl-0">
+            <div key={t.title} className="flex w-[72%] gap-3 rounded-lg border border-platinum p-3 sm:w-[44%] lg:w-auto lg:rounded-none lg:border-0 lg:px-5 lg:py-5 lg:first:pl-0">
               <t.icon size={16} className="mt-0.5 shrink-0" />
               <div><p className="text-[13px] font-medium">{t.title}</p><p className="muted text-[12px] leading-snug">{t.body}</p></div>
             </div>
           ))}
-        </div>
+        </div></div>
       </section>
 
       <Section eyebrow="Aircraft classes" title="Choose your class, the way you choose a car" intro="Starting hourly rates before 7.5% federal excise tax. Your estimate updates with your route." href="/book" hrefLabel="Start booking">
-        <div className="no-scrollbar -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+        <div className="snap-row lg:grid lg:grid-cols-3 lg:gap-4">
           {CATEGORIES.map((c) => {
             const s = CLASS_SPECS[c.slug];
             return (
-              <Link key={c.slug} href={`/book?category=${c.slug}`} className="card card-hover group w-[78%] shrink-0 snap-start overflow-hidden sm:w-auto">
+              <Link key={c.slug} href={`/book?category=${c.slug}`} className="card card-hover group w-[78%] overflow-hidden sm:w-[46%] lg:w-auto">
                 <div className="aspect-[16/9] overflow-hidden border-b border-platinum">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {s.photo ? <img src={s.photo} alt={`${c.name} jet`} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" /> : <JetArt category={c.slug} className="h-full" />}
@@ -77,12 +77,12 @@ export default async function Home() {
       </Section>
 
       <section className="border-y border-platinum bg-mist">
-        <div className="wrap py-14 md:py-20">
+        <div className="wrap py-10 lg:py-20">
           <p className="eyebrow">How it works</p>
           <h2 className="h2 mt-2 max-w-xl">Booked in four steps</h2>
           <ol className="mt-8 grid overflow-hidden rounded-xl border border-platinum bg-white sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="border-b border-platinum p-6 last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0">
+              <li key={s.title} className="border-b border-platinum p-4 last:border-b-0 lg:p-6 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0">
                 <div className="flex items-center justify-between">
                   <span className="grid h-8 w-8 place-items-center rounded-md border border-platinum"><s.icon size={16} /></span>
                   <span className="code text-[12px] text-palladium">0{i + 1}</span>
@@ -92,7 +92,7 @@ export default async function Home() {
               </li>
             ))}
           </ol>
-          <Link href="/how-it-works" className="btn-secondary mt-6">See the full process <ArrowRight size={14} /></Link>
+          <Link href="/how-it-works" className="btn-secondary mt-6 w-full lg:w-auto">See the full process <ArrowRight size={16} /></Link>
         </div>
       </section>
 
@@ -115,17 +115,17 @@ export default async function Home() {
       </Section>
 
       <Section eyebrow="Featured aircraft" title="Jets ready to quote" intro="Sample listings until your fleet database is imported." href="/search" hrefLabel="View the fleet">
-        <div className="no-scrollbar -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
-          {featured.map((a) => <div key={a.id} className="w-[80%] shrink-0 snap-start sm:w-[calc(50%-8px)] lg:w-[calc(25%-12px)]"><AircraftCard a={a} /></div>)}
+        <div className="no-scrollbar snap-row lg:flex lg:snap-x lg:gap-4 lg:overflow-x-auto lg:pb-2">
+          {featured.map((a) => <div key={a.id} className="w-[80%] shrink-0 snap-start sm:w-[46%] lg:w-[calc(25%-12px)]"><AircraftCard a={a} /></div>)}
         </div>
       </Section>
 
       <Section eyebrow="Services" title="Private jets, airliners and air cargo" intro="Three charter lines, one booking flow. Every flight runs with a certificated operator named on your quote." href="/services" hrefLabel="All services">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="snap-row lg:grid lg:grid-cols-3 lg:gap-4">
           {SERVICE_LINES.map((s) => {
             const Icon = SERVICE_ICONS[s.slug as ServiceSlug];
             return (
-              <Link key={s.slug} href={`/${s.slug}`} className="card card-hover group flex flex-col overflow-hidden">
+              <Link key={s.slug} href={`/${s.slug}`} className="card card-hover group flex w-[80%] flex-col overflow-hidden sm:w-[46%] lg:w-auto">
                 <JetArt kind={s.kind === "jet" ? "jet" : s.kind === "airliner" ? "airliner" : "freighter"} category={s.kind === "jet" ? "super-midsize" : undefined} scale={s.kind === "jet" ? undefined : 0.9} className="h-36 border-b border-platinum" label={`${s.name} illustration`} />
                 <div className="flex flex-1 flex-col p-5">
                   <p className="flex items-center gap-2 text-[15px] font-semibold"><Icon size={16} /> {s.name}</p>
@@ -138,26 +138,26 @@ export default async function Home() {
         </div>
       </Section>
 
-      <section className="wrap py-12 md:py-16">
-        <div className="grid items-stretch overflow-hidden rounded-xl border border-charcoal bg-ink text-white md:grid-cols-2">
-          <div className="p-8 md:p-12">
+      <section className="wrap py-10 lg:py-16">
+        <div className="flex flex-col-reverse overflow-hidden rounded-xl border border-charcoal bg-ink text-white lg:grid lg:grid-cols-2 lg:items-stretch">
+          <div className="p-6 lg:p-12">
             <p className="eyebrow text-white/50">Jets for sale</p>
             <h2 className="h2 mt-2 text-white">Buy or sell an approved aircraft type</h2>
             <p className="mt-3 text-[15px] text-white/70">Every listing needs proof of ownership, a signed mandate and maintenance records before it goes live.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/jets-for-sale" className="btn bg-white text-ink hover:bg-platinum">Browse jets for sale</Link>
+            <div className="mt-6 grid grid-cols-2 gap-3 lg:flex">
+              <Link href="/jets-for-sale" className="btn bg-white text-ink hover:bg-platinum">Browse jets</Link>
               <Link href="/jets-for-sale/list" className="btn border border-white/25 text-white hover:border-white">List a jet</Link>
             </div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/bombardier-global-8000-coast.webp" alt="Bombardier Global 8000 over the coast" loading="lazy" className="h-full max-h-[420px] w-full object-cover" />
+          <img src="/images/bombardier-global-8000-coast.webp" alt="Bombardier Global 8000 over the coast" loading="lazy" className="aspect-[16/9] w-full object-cover lg:aspect-auto lg:h-full lg:max-h-[420px]" />
         </div>
       </section>
 
       <Section eyebrow="Insights" title="Guides for private flyers" href="/insights" hrefLabel="All articles">
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="snap-row lg:grid lg:grid-cols-3 lg:gap-4">
           {articles.slice(0, 3).map((a) => (
-            <Link key={a.slug} href={`/insights/${a.slug}`} className="card card-hover group p-5">
+            <Link key={a.slug} href={`/insights/${a.slug}`} className="card card-hover group w-[80%] p-5 sm:w-[46%] lg:w-auto">
               <p className="eyebrow">{a.category} · {a.readMinutes} min</p>
               <h3 className="mt-3 text-[16px] font-semibold leading-snug">{a.title}</h3>
               <p className="muted mt-2 text-[14px] leading-relaxed">{a.description}</p>
@@ -167,13 +167,13 @@ export default async function Home() {
       </Section>
 
       <section className="wrap pb-6">
-        <div className="bg-grid flex flex-col items-start justify-between gap-6 rounded-xl border border-platinum p-8 md:flex-row md:items-center md:p-10">
+        <div className="bg-grid flex flex-col items-stretch justify-between gap-6 rounded-xl border border-platinum p-6 lg:flex-row lg:items-center lg:p-10">
           <div>
             <h2 className="h2">Where are you flying next?</h2>
             <p className="muted mt-2">See an estimate for every class in seconds. No charge to request.</p>
           </div>
-          <div className="flex gap-3">
-            <Link href="/book" className="btn-primary btn-lg">Book a jet <ArrowRight size={16} /></Link>
+          <div className="grid gap-3 sm:grid-cols-2 lg:flex">
+            <Link href="/book" className="btn-primary btn-lg">Book a charter <ArrowRight size={16} /></Link>
             <Link href="/search" className="btn-secondary btn-lg">View the fleet</Link>
           </div>
         </div>

@@ -26,7 +26,7 @@ export default async function AdminDashboard() {
   return (
     <>
       <AdminTitle title="Dashboard" intro="Everything that needs the desk right now." />
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
         {tiles.map((t) => (
           <Link key={t.label} href={t.href} className="card p-5 hover:ring-ink">
             <p className={`text-[34px] font-semibold leading-none ${t.alert ? "text-bad" : ""}`}>{t.value}</p>

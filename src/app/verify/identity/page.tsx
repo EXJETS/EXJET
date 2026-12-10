@@ -22,7 +22,7 @@ export default async function Identity({ searchParams }: { searchParams: Promise
   if (!v.phone) redirect(`/verify?channel=phone&next=${encodeURIComponent(next)}`);
   if (v.kyc) redirect(next);
   return (
-    <div className="wrap max-w-xl py-12 md:py-16">
+    <div className="wrap max-w-xl py-12 lg:py-16">
       <Steps at={2} />
       <h1 className="text-[28px] font-semibold tracking-[-0.04em]">Verify your identity</h1>
       <p className="muted mt-1 mb-6">Add your driver's license. Our team reviews it before your first trip is confirmed.</p>

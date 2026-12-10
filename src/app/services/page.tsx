@@ -16,7 +16,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHead eyebrow="Services" title="Three ways to charter with EXJET" intro="Private jets for you and your team, airliners for large groups and freighters for cargo. One request gets quotes from certificated operators." />
-      <div className="wrap grid gap-4 py-12 md:grid-cols-3">
+      <div className="wrap grid gap-4 py-12 lg:grid-cols-3">
         {SERVICE_LINES.map((s) => {
           const Icon = SERVICE_ICONS[s.slug as ServiceSlug];
           return (

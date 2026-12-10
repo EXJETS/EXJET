@@ -20,7 +20,7 @@ export default function InsightsPage() {
         {lead && (
           <Link href={`/insights/${lead.slug}`} className="card group block p-6 transition hover:ring-ink sm:p-10">
             <p className="eyebrow">{lead.category} · {lead.readMinutes} min read</p>
-            <h2 className="mt-3 max-w-3xl text-[28px] font-semibold leading-tight tracking-[-0.015em] md:text-[36px]">{lead.title}</h2>
+            <h2 className="mt-3 max-w-3xl text-[28px] font-semibold leading-tight tracking-[-0.015em] lg:text-[36px]">{lead.title}</h2>
             <p className="muted mt-3 max-w-2xl text-[16px]">{lead.description}</p>
             <p className="mt-5 text-[14px] font-semibold underline decoration-silver underline-offset-4 group-hover:decoration-ink">Read the guide</p>
           </Link>

@@ -25,7 +25,7 @@ export default async function Trips() {
   const past = rows.filter((r) => !upcoming.includes(r));
   const Card = ({ r }: { r: Row }) => (
     <li>
-      <Link href={`/trips/${r.ref}`} className="card flex items-center gap-4 p-4 transition hover:ring-ink md:p-5">
+      <Link href={`/trips/${r.ref}`} className="card flex items-center gap-4 p-4 transition hover:ring-ink lg:p-5">
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-mist"><Plane size={16} /></span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-semibold">{r.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</p>
@@ -40,7 +40,7 @@ export default async function Trips() {
     </li>
   );
   return (
-    <div className="wrap max-w-4xl py-8 md:py-12">
+    <div className="wrap max-w-4xl py-8 lg:py-12">
       <div className="flex items-end justify-between gap-4">
         <h1 className="text-[30px] font-semibold tracking-[-0.04em]">Trips</h1>
         <Link href="/book" className="btn-primary btn-sm">New request</Link>

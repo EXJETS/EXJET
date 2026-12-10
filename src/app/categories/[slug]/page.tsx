@@ -27,9 +27,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   return (
     <>
       <div className="border-b border-platinum bg-mist/60">
-        <div className="wrap py-12 md:py-16">
+        <div className="wrap py-12 lg:py-16">
           <Link href="/search" className="eyebrow hover:text-ink">Charter categories</Link>
-          <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.02em] md:text-[48px]">{c.name} jets</h1>
+          <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.02em] lg:text-[48px]">{c.name} jets</h1>
           <p className="muted mt-3 max-w-2xl text-[17px]">{c.bestFor}.</p>
           <div className="mt-6 flex flex-wrap gap-3 text-[14px]">
             <span className="chip"><Users size={15} /> {c.seats}</span>

@@ -43,7 +43,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <div className="mx-auto max-w-[720px]">
         <Link href="/insights" className="inline-flex items-center gap-1 text-[14px] font-medium text-graphite hover:text-ink"><ChevronLeft size={16} /> Insights</Link>
         <p className="eyebrow mt-6">{a.category}</p>
-        <h1 className="mt-3 text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] md:text-[44px]">{a.title}</h1>
+        <h1 className="mt-3 text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] lg:text-[44px]">{a.title}</h1>
         <p className="mt-4 text-[19px] leading-relaxed text-charcoal">{a.description}</p>
         <p className="mt-4 text-[13px] text-palladium">EXJET Insights · {dateShort(a.publishedAt)} · {a.readMinutes} min read</p>
 

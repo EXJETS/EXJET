@@ -20,7 +20,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
     { label: "Driver's license", done: user.kyc_status === "approved", pending: user.kyc_status === "submitted", detail: kycLabel, href: "/verify/identity" },
   ];
   return (
-    <div className="wrap max-w-3xl py-8 md:py-12">
+    <div className="wrap max-w-3xl py-8 lg:py-12">
       <h1 className="text-[30px] font-semibold tracking-[-0.04em]">{displayName(user)}</h1>
       <p className="muted mt-1">{user.account_type === "business" ? `${user.company_name ?? "Business"} account` : "Individual account"} · Member since {dateShort(user.created_at)}</p>
       {sp.verified && <div className="mt-5"><Notice tone="ok">Thanks. Your license is in review, and you can send trip requests now.</Notice></div>}

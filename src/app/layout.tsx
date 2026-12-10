@@ -5,6 +5,7 @@ import { GeistMono } from "geist/font/mono";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { TabBar } from "@/components/TabBar";
+import { ChromeShell } from "@/components/ChromeShell";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://exjet.com";
 
@@ -41,9 +42,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-US" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="min-h-dvh">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn-primary">Skip to content</a>
-        <Header />
-        <main id="main" className="pb-20 md:pb-0">{children}</main>
-        <Footer />
+        <ChromeShell><Header /></ChromeShell>
+        <main id="main">{children}</main>
+        <ChromeShell><Footer /></ChromeShell>
         <TabBar />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </body>

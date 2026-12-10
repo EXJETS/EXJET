@@ -43,7 +43,7 @@ export default async function AdminRfq({ params, searchParams }: { params: Promi
       {sp.error && <Notice tone="bad">{sp.error}</Notice>}
       {sp.ok && <Notice tone="ok">{sp.ok}</Notice>}
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2">
         <div className="card p-5">
           <h2 className="h3 mb-3">Itinerary</h2>
           <ol className="space-y-2 text-[15px]">

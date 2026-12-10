@@ -29,7 +29,7 @@ export default function AboutPage() {
             </div>
           ))}
         </div>
-        <div className="mt-12 grid gap-8 md:grid-cols-2">
+        <div className="mt-12 grid gap-8 lg:grid-cols-2">
           <div>
             <h2 className="h2">What EXJET is, and is not</h2>
             <p className="mt-3 text-[16px] leading-relaxed text-charcoal">EXJET is a marketplace booking platform. EXJET is not an air carrier and does not operate aircraft. Each flight is operated by the FAA certificated Part 135 operator, or foreign equivalent, named in your quote and contract.</p>

@@ -37,8 +37,8 @@ svg.lucide { stroke-width: 1.5px; flex-shrink: 0; }
 textarea.field { @apply h-auto py-2.5; }
 @utility label { @apply mb-1.5 block text-[13px] font-medium text-graphite; }
 @utility eyebrow { @apply font-mono text-[12px] font-medium uppercase tracking-[0.08em] text-palladium; }
-@utility h1 { @apply text-[36px] leading-[1.05] sm:text-[48px] lg:text-[60px] font-semibold tracking-[-0.045em]; }
-@utility h2 { @apply text-[26px] sm:text-[32px] leading-[1.15] font-semibold tracking-[-0.035em]; }
+@utility h1 { @apply text-[30px] leading-[1.08] sm:text-[40px] lg:text-[60px] lg:leading-[1.04] font-semibold tracking-[-0.045em]; }
+@utility h2 { @apply text-[22px] sm:text-[26px] lg:text-[32px] leading-[1.15] font-semibold tracking-[-0.035em]; }
 @utility h3 { @apply text-[17px] font-semibold tracking-[-0.015em]; }
 @utility muted { @apply text-graphite; }
 @utility code { @apply font-mono tracking-tight; }
@@ -66,3 +66,17 @@ textarea.field { @apply h-auto py-2.5; }
 .leaflet-container { font-family: var(--font-sans); background: #f6f7f8; }
 .exjet-pin { display: grid; place-items: center; }
 .exjet-pin span { display: block; border-radius: 6px; background: #0a0a0a; color: #fff; font: 500 11px/1 var(--font-mono); padding: 5px 6px; box-shadow: 0 2px 8px rgba(0,0,0,.2); white-space: nowrap; }
+
+/* Mobile app layout helpers. Below lg the site behaves like an app: bottom tab bar,
+   full screen sheets and sticky action bars. lg and up is the desktop web layout. */
+@media (max-width: 1023px) {
+  .snap-row { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; }
+  .snap-row::-webkit-scrollbar { display: none; }
+  .snap-row > * { scroll-snap-align: start; flex-shrink: 0; }
+}
+@media (min-width: 640px) and (max-width: 1023px) { .snap-row { margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; } }
+.sheet-enter { animation: sheet-up .22s cubic-bezier(.2,.8,.2,1); }
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sheet-enter { animation: none; } }
+/* 16px fields on phones stop iOS from zooming into the form. */
+@media (max-width: 1023px) { input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px; } }

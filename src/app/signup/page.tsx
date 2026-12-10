@@ -12,7 +12,7 @@ export default async function Signup({ searchParams }: { searchParams: Promise<{
   const safe = next.startsWith("/") && !next.startsWith("//") ? next : "/account";
   if (await currentUser()) redirect(safe);
   return (
-    <div className="wrap grid max-w-5xl gap-10 py-12 md:grid-cols-[1fr_320px] md:py-16">
+    <div className="wrap grid max-w-5xl gap-10 py-12 lg:grid-cols-[1fr_320px] lg:py-16">
       <div>
         <h1 className="text-[30px] font-semibold tracking-[-0.04em]">Create your account</h1>
         <p className="muted mt-1 mb-6">Takes about two minutes. Verified accounts can request any jet on EXJET.</p>

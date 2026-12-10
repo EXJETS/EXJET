@@ -5,20 +5,25 @@ export function Section({ eyebrow, title, intro, href, hrefLabel, children, clas
   eyebrow?: string; title: string; intro?: string; href?: string; hrefLabel?: string; children: React.ReactNode; className?: string;
 }) {
   return (
-    <section className={`wrap py-12 md:py-16 ${className}`}>
-      <div className="mb-6 flex items-end justify-between gap-4 md:mb-8">
+    <section className={`wrap py-10 lg:py-16 ${className}`}>
+      <div className="mb-5 flex items-end justify-between gap-4 lg:mb-8">
         <div className="max-w-2xl">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h2 className="h2 mt-2">{title}</h2>
-          {intro && <p className="muted mt-2 text-[15px]">{intro}</p>}
+          {intro && <p className="muted mt-2 text-[14px] lg:text-[15px]">{intro}</p>}
         </div>
         {href && (
-          <Link href={href} className="btn-secondary btn-sm hidden shrink-0 sm:inline-flex">
-            {hrefLabel ?? "View all"} <ArrowRight size={14} />
+          <Link href={href} className="btn-secondary btn-sm hidden shrink-0 lg:inline-flex">
+            {hrefLabel ?? "View all"} <ArrowRight size={16} />
           </Link>
         )}
       </div>
       {children}
+      {href && (
+        <Link href={href} className="btn-secondary mt-5 w-full lg:hidden">
+          {hrefLabel ?? "View all"} <ArrowRight size={16} />
+        </Link>
+      )}
     </section>
   );
 }
@@ -26,10 +31,10 @@ export function Section({ eyebrow, title, intro, href, hrefLabel, children, clas
 export function PageHead({ eyebrow, title, intro, children }: { eyebrow?: string; title: string; intro?: string; children?: React.ReactNode }) {
   return (
     <div className="bg-grid border-b border-platinum">
-      <div className="wrap py-10 md:py-14">
+      <div className="wrap py-7 lg:py-14">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="mt-2 text-[32px] font-semibold leading-tight tracking-[-0.04em] md:text-[44px]">{title}</h1>
-        {intro && <p className="muted mt-3 max-w-2xl text-[16px] leading-relaxed">{intro}</p>}
+        <h1 className="mt-2 text-[26px] font-semibold leading-tight tracking-[-0.04em] sm:text-[32px] lg:text-[44px]">{title}</h1>
+        {intro && <p className="muted mt-2 max-w-2xl text-[15px] leading-relaxed lg:mt-3 lg:text-[16px]">{intro}</p>}
         {children}
       </div>
     </div>

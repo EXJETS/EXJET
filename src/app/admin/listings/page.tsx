@@ -23,7 +23,7 @@ export default async function AdminListings() {
           const kinds = new Set(l.documents.map((d) => d.kind));
           const complete = REQUIRED.every(([k]) => kinds.has(k));
           return (
-            <div key={l.id} className="card flex flex-col gap-4 p-5 md:flex-row md:items-start md:justify-between">
+            <div key={l.id} className="card flex flex-col gap-4 p-5 lg:flex-row lg:items-start lg:justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <Link href={`/jets-for-sale/${l.slug}`} className="h3 underline-offset-4 hover:underline">{l.year} {l.type}</Link>
