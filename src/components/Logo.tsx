@@ -4,7 +4,7 @@ export function Logo({ light = false, className = "" }: { light?: boolean; class
   return (
     <Link href="/" aria-label="EXJET home" className={`inline-flex items-center ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={light ? "/brand/exjet-mark-light.svg" : "/brand/exjet-mark.svg"} alt="EXJET" width={104} height={36} className="h-8 w-auto" />
+      <img src={light ? "/brand/exjet-chevron-light.svg" : "/brand/exjet-chevron.svg"} alt="EXJET" width={52} height={29} className="h-6 w-auto lg:h-7" />
     </Link>
   );
 }

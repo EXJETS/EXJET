@@ -9,6 +9,6 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#ffffff",
-    icons: [{ src: "/brand/exjet-mark.svg", sizes: "any", type: "image/svg+xml" }],
+    icons: [{ src: "/brand/exjet-chevron-icon.svg", sizes: "any", type: "image/svg+xml" }],
   };
 }
