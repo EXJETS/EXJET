@@ -13,7 +13,7 @@ const PRINCIPLES = [
   ["Marketplace first", "Clients search, compare and book aircraft from certificated operators in one place, with every step tracked."],
   ["Clear roles", "EXJET runs the platform. The operator named in your contract flies the aircraft and holds operational control."],
   ["Automation", "Requests, quotes, messages and documents move automatically, so the team spends its time on the trip, not the inbox."],
-  ["Verified participants", "Clients complete identity checks, and aircraft for sale need proof of ownership, a mandate and records."],
+  ["Verified participants", "Clients confirm their email and phone with a code before any request is sent, and aircraft for sale need proof of ownership, a mandate and records."],
 ];
 
 export default function AboutPage() {

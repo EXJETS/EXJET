@@ -66,7 +66,16 @@ export function verificationState(u: User) {
   const email = !!u.email_verified_at;
   const phone = !!u.phone_verified_at;
   const kyc = u.kyc_status === "submitted" || u.kyc_status === "approved";
-  return { email, phone, kyc, canRequest: email && phone && kyc, nextStep: !email ? "/verify?channel=email" : !phone ? "/verify?channel=phone" : !kyc ? "/verify/identity" : null };
+  // Trip requests (RFQs) need a confirmed email code and phone code. The driver's license
+  // check is only required to list an aircraft for sale.
+  const codes = !email ? "/verify?channel=email" : !phone ? "/verify?channel=phone" : null;
+  return {
+    email, phone, kyc,
+    canRequest: email && phone,
+    nextStep: codes,
+    canList: email && phone && kyc,
+    listNextStep: codes ?? (!kyc ? "/verify/identity" : null),
+  };
 }
 
 export function displayName(u: Pick<User, "first_name" | "last_name" | "email">) {

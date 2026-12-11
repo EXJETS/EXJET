@@ -60,7 +60,7 @@ export async function submitRfq(input: unknown): Promise<BookResult> {
   const user = await currentUser();
   if (!user) return { ok: false, error: "Sign in to send your request.", next: "/login?next=%2Fbook%3Fresume%3D1" };
   const v = verificationState(user);
-  if (!v.canRequest) return { ok: false, error: "Finish verifying your account to send requests.", next: `${v.nextStep}${v.nextStep?.includes("?") ? "&" : "?"}next=%2Fbook%3Fresume%3D1` };
+  if (!v.canRequest) return { ok: false, error: "Confirm the codes sent to your email and phone to send requests.", next: `${v.nextStep}${v.nextStep?.includes("?") ? "&" : "?"}next=%2Fbook%3Fresume%3D1` };
 
   const parsed = Rfq.safeParse(input);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the trip details." };

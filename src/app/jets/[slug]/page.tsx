@@ -115,7 +115,7 @@ export default async function JetPage({ params, searchParams }: { params: Promis
             <ul className="mt-4 space-y-4 text-[15px]">
               <li className="flex gap-3"><FileText size={16} className="mt-1 shrink-0" /><span><b>Contract.</b> <span className="muted">You sign the operator's charter agreement, which names you as the client.</span></span></li>
               <li className="flex gap-3"><Ban size={16} className="mt-1 shrink-0" /><span><b>Cancellation.</b> <span className="muted">Follows the operator's contract and is shown on every quote before you accept.</span></span></li>
-              <li className="flex gap-3"><ShieldCheck size={16} className="mt-1 shrink-0" /><span><b>Verification.</b> <span className="muted">Verified email, phone and identity are required before a request is sent.</span></span></li>
+              <li className="flex gap-3"><ShieldCheck size={16} className="mt-1 shrink-0" /><span><b>Verification.</b> <span className="muted">Your email and phone must be confirmed with a code before a request is sent.</span></span></li>
             </ul>
           </section>
         </div>

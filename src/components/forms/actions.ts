@@ -79,7 +79,7 @@ function slugify(s: string) {
 export async function submitListing(_prev: FormState, fd: FormData): Promise<FormState> {
   const user = await currentUser();
   if (!user) return { ok: false, error: "Sign in to list an aircraft." };
-  if (!verificationState(user).canRequest) return { ok: false, error: "Finish email, phone and identity verification before you list an aircraft." };
+  if (!verificationState(user).canList) return { ok: false, error: "Finish email, phone and identity verification before you list an aircraft." };
   if (fd.get("authority") !== "on") return { ok: false, error: "Confirm that you are authorized to list this aircraft." };
 
   const parsed = listingSchema.safeParse(Object.fromEntries(fd.entries()));

@@ -29,7 +29,7 @@ export async function reviewKyc(form: FormData) {
   if (u) {
     await logEvent(`kyc.${decision}`, null, admin.email, { user: u.email });
     await sendEmail(u.email, decision === "approved" ? "Your EXJET identity check is approved" : "Your EXJET identity check needs another look",
-      decision === "approved" ? "Your identity check is approved. You can request and book trips." : `We could not approve your identity check yet.\n\n${note}\n\nYou can resubmit from your account.`);
+      decision === "approved" ? "Your identity check is approved. You can now list an aircraft for sale." : `We could not approve your identity check yet.\n\n${note}\n\nYou can resubmit from your account.`);
   }
   revalidatePath("/admin/kyc");
   redirect("/admin/kyc");

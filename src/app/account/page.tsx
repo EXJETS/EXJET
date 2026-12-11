@@ -17,13 +17,13 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   const items = [
     { label: "Email", done: v.email, detail: user.email, href: "/verify?channel=email" },
     { label: "Phone", done: v.phone, detail: user.phone ?? "", href: "/verify?channel=phone" },
-    { label: "Driver's license", done: user.kyc_status === "approved", pending: user.kyc_status === "submitted", detail: kycLabel, href: "/verify/identity" },
+    { label: "Driver's license (to list a jet)", done: user.kyc_status === "approved", pending: user.kyc_status === "submitted", detail: kycLabel, href: "/verify/identity" },
   ];
   return (
     <div className="wrap max-w-3xl py-8 lg:py-12">
       <h1 className="text-[30px] font-semibold tracking-[-0.04em]">{displayName(user)}</h1>
       <p className="muted mt-1">{user.account_type === "business" ? `${user.company_name ?? "Business"} account` : "Individual account"} · Member since {dateShort(user.created_at)}</p>
-      {sp.verified && <div className="mt-5"><Notice tone="ok">Thanks. Your license is in review, and you can send trip requests now.</Notice></div>}
+      {sp.verified && <div className="mt-5"><Notice tone="ok">Thanks. Your license is in review. You can list an aircraft once it is approved.</Notice></div>}
 
       <section className="card mt-8 p-6">
         <h2 className="h3">Verification</h2>

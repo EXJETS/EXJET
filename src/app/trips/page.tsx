@@ -45,7 +45,7 @@ export default async function Trips() {
         <h1 className="text-[30px] font-semibold tracking-[-0.04em]">Trips</h1>
         <Link href="/book" className="btn-primary btn-sm">New request</Link>
       </div>
-      {v.nextStep && <div className="mt-5"><Notice tone="warn">Finish verifying your account to send requests. <Link href={v.nextStep} className="font-semibold underline">Continue</Link></Notice></div>}
+      {v.nextStep && <div className="mt-5"><Notice tone="warn">Confirm your email and phone codes to send requests. <Link href={v.nextStep} className="font-semibold underline">Continue</Link></Notice></div>}
       {rows.length === 0 ? (
         <div className="card mt-8 p-10 text-center">
           <Plane size={20} className="mx-auto" />

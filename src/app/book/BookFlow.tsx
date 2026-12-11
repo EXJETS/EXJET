@@ -133,7 +133,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
   const className = d.aircraft && aircraft ? aircraft.name : d.category === "any" ? "Desk recommends" : (svc === "jet" ? CATEGORIES.find((c) => c.slug === d.category)?.short : svcClass?.name) ?? "Not chosen";
   const cargoLine = `${d.cargo.weightLb ? d.cargo.weightLb.toLocaleString() + " lb" : "Weight not set"} · ${d.cargo.pieces} ${d.cargo.pieces === 1 ? "piece" : "pieces"}`;
-  const cta = step < 3 ? "Continue" : pending ? "Sending" : !account.signedIn ? "Log in to send request" : account.nextStep ? "Verify account to send" : "Send request";
+  const cta = step < 3 ? "Continue" : pending ? "Sending" : !account.signedIn ? "Log in to send request" : account.nextStep ? "Confirm codes to send" : "Send request";
 
   const addonList = ADDONS_BY_SERVICE[svc];
   const AddOns = () => (
@@ -530,7 +530,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
               </div>
               <p className="muted mt-4 text-[12px] leading-relaxed">EXJET is a marketplace booking platform, not an air carrier. Each flight is operated by the certificated operator named in your quote, which holds operational control. Cancellation follows the charter contract shown before you accept.</p>
               {!account.signedIn && <p className="mt-3 text-[14px]">You&apos;ll log in or create an account next. Your request is saved on this device.</p>}
-              {account.signedIn && account.nextStep && <p className="mt-3 text-[14px]">One more step: finish verifying your account. Your request is saved on this device.</p>}
+              {account.signedIn && account.nextStep && <p className="mt-3 text-[14px]">One more step: confirm the codes sent to your email and phone. Your request is saved on this device.</p>}
             </section>
           )}
 

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const STEPS = [
   { icon: Search, title: "Search", text: "Enter your route, dates and passengers. Browse aircraft by category, seats, range and amenities." },
-  { icon: UserCheck, title: "Verify once", text: "Create an account and confirm your email, phone and identity. US rules require we know who is booking." },
+  { icon: UserCheck, title: "Verify once", text: "Create an account and confirm your email and phone with a one time code. Requests can only be sent from a confirmed account." },
   { icon: Send, title: "Request quotes", text: "Send one request. It goes to the charter desk and matching operators within minutes." },
   { icon: Scale, title: "Compare", text: "See aircraft type, year, seats, operator safety rating and all in price side by side in your trip." },
   { icon: CheckCircle2, title: "Accept", text: "Accept the quote you want. Other quotes close automatically." },

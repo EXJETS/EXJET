@@ -16,10 +16,10 @@ export default async function ListAircraftPage() {
     <>
       <PageHead eyebrow="Aircraft sales" title="List your aircraft" intro="Listings are reviewed before they go live. We need proof of ownership, a signed mandate if you are not the owner, and maintenance records." />
       <div className="wrap max-w-3xl py-10">
-        {!v.canRequest && v.nextStep ? (
+        {!v.canList && v.listNextStep ? (
           <div className="space-y-4">
             <Notice tone="warn">Verify your email, phone and identity before you list an aircraft. This protects buyers and sellers.</Notice>
-            <Link href={v.nextStep} className="btn-primary">Continue verification</Link>
+            <Link href={v.listNextStep} className="btn-primary">Continue verification</Link>
           </div>
         ) : (
           <ListingForm groups={groups} />

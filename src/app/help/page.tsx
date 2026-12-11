@@ -21,7 +21,7 @@ const GROUPS: { title: string; faqs: [string, string][] }[] = [
   {
     title: "Account and verification",
     faqs: [
-      ["Why do I need to verify my identity?", "We confirm your email, phone and legal name with a driver's license before you can request a trip. This protects clients and operators and supports US rules on knowing who books."],
+      ["Why do I need to confirm my email and phone?", "We send a one time code to your email and to your phone. A request can only be sent once both are confirmed. This protects clients and operators. A driver's license is only needed to list an aircraft for sale."],
       ["Do I need to be 18?", "Yes. You must be 18 or older to create an account."],
       ["How do I delete my account?", "Go to Account, then Privacy, and request deletion. Some records are kept as the law requires."],
     ],

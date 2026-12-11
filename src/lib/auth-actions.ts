@@ -201,7 +201,7 @@ export async function submitIdentityAction(_: FormState, fd: FormData): Promise<
       [user.id, i === 0 ? "drivers_license_front" : "drivers_license_back", m.file, m.size, m.sha256]);
   }
   await onKycSubmitted(user);
-  redirect(next.includes("resume") ? next : `/account?verified=1`);
+  redirect(next.startsWith("/account") ? `/account?verified=1` : next);
 }
 
 export async function updateProfileAction(_: FormState, fd: FormData): Promise<FormState> {

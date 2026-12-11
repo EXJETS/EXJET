@@ -23,9 +23,9 @@ export default async function Identity({ searchParams }: { searchParams: Promise
   if (v.kyc) redirect(next);
   return (
     <div className="wrap max-w-xl py-12 lg:py-16">
-      <Steps at={2} />
+      <Steps at={2} withIdentity />
       <h1 className="text-[28px] font-semibold tracking-[-0.04em]">Verify your identity</h1>
-      <p className="muted mt-1 mb-6">Add your driver's license. Our team reviews it before your first trip is confirmed.</p>
+      <p className="muted mt-1 mb-6">Add your driver's license. It is required to list an aircraft for sale.</p>
       {user.kyc_status === "rejected" && <p className="mb-4 rounded-xl bg-[#f8e6e5] px-4 py-3 text-[14px] text-bad">Your last submission was not approved{user.kyc_note ? `: ${user.kyc_note}` : ""}. Please try again.</p>}
       <IdentityForm next={next} defaults={{ first: user.first_name ?? "", middle: user.middle_name ?? "", last: user.last_name ?? "", dob: isoDate(user.date_of_birth) }} />
     </div>
