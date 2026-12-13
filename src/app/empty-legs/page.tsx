@@ -11,7 +11,7 @@ import { Flash } from "@/app/ops/_ui/bits";
 import { AppPage, PageTitle, SectionHead, PhotoCard, makerPhoto, JET_PLACEHOLDER, dayLabel } from "@/components/mkt/ui";
 import { emptyLegAction } from "@/app/_mkt/traveler-actions";
 
-export const metadata: Metadata = { title: "Empty legs", description: "One way business jet flights as operators release them.", alternates: { canonical: "/empty-legs" } };
+export const metadata: Metadata = { title: "Empty Leg Private Jet Flights", description: "Empty leg private jet flights: one way business jet legs as operators release them, operator named on every leg and confirmed before you pay.", alternates: { canonical: "/empty-legs" } };
 export const dynamic = "force-dynamic";
 
 export default async function EmptyLegs({ searchParams }: { searchParams: Promise<{ from?: string; to?: string; df?: string; dt?: string; seats?: string; ok?: string; err?: string }> }) {
@@ -75,7 +75,7 @@ export default async function EmptyLegs({ searchParams }: { searchParams: Promis
 
 function PublicEmptyLegs() {
   return (
-    <ServiceBrief k="empty-legs" headline="Empty legs" topic="empty-legs" inbox="charter@exjet.com" submitLabel="Register for empty legs"
+    <ServiceBrief guide={{ href: "/insights/empty-leg-flights-explained", title: "How empty legs work" }} serviceType="Empty leg private jet flights" k="empty-legs" headline="Empty legs" topic="empty-legs" inbox="charter@exjet.com" submitLabel="Register for empty legs"
       facts={[
         { title: "One way", body: "Set route, set date." },
         { title: "Operator named", body: "On every leg." },

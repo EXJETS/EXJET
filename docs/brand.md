@@ -2,8 +2,12 @@
 
 Built from EXJET's own identity: the chevron logo and wordmark, and the navy of the
 2026 flight wrap Story. Audience: executives who fly privately. Register: a private
-bank and an airframe maker, quiet, exact, confident. Feel references are for mood
+bank, an airframe maker and an aircraft management firm, quiet, exact, accountable. Feel references are for mood
 only; use no other company's names, marks, imagery or layouts.
+
+Feel references (mood only): Amex, NetJets, Gulfstream, Goldman Sachs, Executive Jet
+Management. From an aircraft manager EXJET takes operational plainness: who operates the
+flight, under which certificate, and what was checked, stated in one line.
 
 ## 1. Voice
 - Address members by title and surname. Say Aircraft, Member, Operator, Flight.

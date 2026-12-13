@@ -4,15 +4,15 @@ import { currentUser } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Dry lease",
-  description: "Dry lease a business jet through EXJET. The aircraft alone, under your operation.",
+  title: "Business Jet Dry Lease",
+  description: "Dry lease a business jet through EXJET. The aircraft alone, under your operational control, quoted by aircraft and term.",
   alternates: { canonical: "/dry-lease" },
 };
 
 export default async function DryLease() {
   const user = await currentUser();
   return (
-    <ServiceBrief k="dry-lease" headline="Dry lease" topic="dry-lease" inbox="sales@exjet.com" submitLabel="Request a dry lease"
+    <ServiceBrief guide={{ href: "/insights/what-is-a-dry-lease", title: "What is a dry lease" }} serviceType="Aircraft dry lease" k="dry-lease" headline="Dry lease" topic="dry-lease" inbox="sales@exjet.com" submitLabel="Request a dry lease"
       facts={[
         { title: "Aircraft only", body: "No crew supplied." },
         { title: "Your operation", body: "The lessee holds operational control." },

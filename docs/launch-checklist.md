@@ -53,14 +53,20 @@ Status: **Done**, **In progress**, **Yours** (waiting on EXJET).
 | Help center, insights articles | Yours | Long form by nature. Approve or cut |
 | Group charter, air cargo pages | Done | Removed; old links redirect to Jet charter |
 
-## 6. SEO basics
+## 6. SEO and AI search
 
 | Item | Status | Note |
 |---|---|---|
 | Titles, descriptions, canonicals | Done | |
 | Sitemap and robots | Done | Previews are never indexed |
-| Structured data | Done | Organization and service JSON-LD |
+| Structured data | Done | Organization, service, article, FAQ and breadcrumb JSON-LD |
 | llms.txt | Done | Six services |
+| llms-full.txt | Done | Full article text for AI answer engines |
+| Insights articles | Done | 12 articles, one guide per service |
+| Keyword plan | Done | docs/seo-plan.md |
+| AI crawler policy | Yours | Allow or block AI training crawlers (all allowed today) |
+| Bing Webmaster Tools | Yours | Verify exjet.com and submit the sitemap |
+| Google Business Profile | Yours | Dallas Fort Worth listing, if EXJET has a public address |
 | Google Search Console | Yours | Verify exjet.com and submit the sitemap |
 
 ## 7. Legal pages

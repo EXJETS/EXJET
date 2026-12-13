@@ -4,15 +4,15 @@ import { currentUser } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Fractional",
-  description: "Fractional ownership of a business jet through EXJET. A share sized to your hours.",
+  title: "Fractional Jet Ownership",
+  description: "Fractional ownership of a business jet through EXJET. A share sized to your annual hours, light jet to ultra long range.",
   alternates: { canonical: "/fractional" },
 };
 
 export default async function Fractional() {
   const user = await currentUser();
   return (
-    <ServiceBrief k="fractional" headline="Fractional" topic="fractional" inbox="sales@exjet.com" submitLabel="Discuss a share"
+    <ServiceBrief guide={{ href: "/insights/how-fractional-jet-ownership-works", title: "How fractional ownership works" }} serviceType="Fractional aircraft ownership" k="fractional" headline="Fractional" topic="fractional" inbox="sales@exjet.com" submitLabel="Discuss a share"
       facts={[
         { title: "Sized to your hours", body: "Share set by annual flying." },
         { title: "Your aircraft class", body: "Light jet to ultra long range." },

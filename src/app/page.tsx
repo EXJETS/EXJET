@@ -169,7 +169,7 @@ export default async function Home() {
 
       <Section eyebrow="Insights" title="Guides for private flyers" href="/insights" hrefLabel="All articles">
         <div className="snap-row lg:grid lg:grid-cols-3 lg:gap-4">
-          {articles.slice(0, 3).map((a) => (
+          {[...articles].sort((x, y) => y.publishedAt.localeCompare(x.publishedAt)).slice(0, 3).map((a) => (
             <Link key={a.slug} href={`/insights/${a.slug}`} className="card card-hover group w-[80%] p-5 sm:w-[46%] lg:w-auto">
               <p className="eyebrow">{a.category} · {a.readMinutes} min</p>
               <h3 className="mt-3 text-[16px] font-semibold leading-snug">{a.title}</h3>
