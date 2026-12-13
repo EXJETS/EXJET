@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BadgePercent, CalendarClock, Check, Gauge, Infinity as InfinityIcon, Plane, ShieldCheck, Users } from "lucide-react";
+import { BadgePercent, CalendarClock, Check, ChevronRight, Gauge, Infinity as InfinityIcon, ShieldCheck, Users } from "lucide-react";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { MEMBERSHIP } from "@/lib/membership";
 import { SITE_URL } from "@/lib/content-helpers";
@@ -8,8 +8,8 @@ import { currentUser } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Private Jet Membership, $25,000 a Year";
-const DESC = "EXJET Membership is $25,000 a year for wholesale private jet charter rates with no hourly cap and no prepaid hour blocks. Apply online from Dallas Fort Worth.";
+const TITLE = "Founding Membership, From $25,000";
+const DESC = "EXJET founding membership for individuals, from $25,000 a year. Wholesale charter rates. No hourly cap. No prepaid hours.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | EXJET` },
@@ -21,10 +21,10 @@ export const metadata: Metadata = {
 };
 
 const INCLUDED = [
-  { icon: BadgePercent, title: "Wholesale charter rates", body: "Members book private jet charter at wholesale rates, quoted on every trip." },
-  { icon: InfinityIcon, title: "No hourly cap", body: "Fly as much or as little as you want. There is no cap on member hours." },
-  { icon: CalendarClock, title: "No prepaid hour blocks", body: "One annual fee. You pay for each flight when you book it, not up front." },
-  { icon: Users, title: "Referral benefit", body: "Members who refer new members receive a reduced membership fee." },
+  { icon: BadgePercent, title: "Wholesale charter rates", body: "Quoted on every trip." },
+  { icon: InfinityIcon, title: "No hourly cap", body: "Fly as often as you choose." },
+  { icon: CalendarClock, title: "No prepaid hour blocks", body: "Pay per flight." },
+  { icon: Users, title: "Referral benefit", body: "Reduced fee for each referral." },
 ];
 
 const COMPARE: [string, string, string][] = [
@@ -35,9 +35,9 @@ const COMPARE: [string, string, string][] = [
 ];
 
 const FAQ = [
-  { q: "How much is EXJET Membership?", a: "EXJET Membership is $25,000 a year. Flights are paid separately, per trip, at member rates." },
-  { q: "Is there a limit on how many hours I can fly?", a: "No. There is no hourly cap and no prepaid block of hours." },
-  { q: "Who operates the flights?", a: "Every flight is operated by the FAA certificated Part 135 operator, or foreign equivalent, named in your quote and contract, which holds operational control." },
+  { q: "How much is EXJET Membership?", a: "From $25,000 a year for individual founding members. Flights billed per trip." },
+  { q: "Is there a limit on how many hours I can fly?", a: "No." },
+  { q: "Who operates the flights?", a: "The Part 135 operator named on your quote." },
   { q: "How do I join?", a: `Send the application on this page. The charter desk replies from ${MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.` },
 ];
 
@@ -65,12 +65,12 @@ export default async function MembershipPage() {
           <div>
             <nav aria-label="Breadcrumb" className="text-[13px] text-white/60"><Link href="/" className="hover:text-white">Home</Link> <span className="mx-1">/</span> <span className="text-white">Membership</span></nav>
             <span className="metal-rule mt-4 hidden lg:block" aria-hidden />
-            <h1 className="h1 mt-4 text-white">Fly private at wholesale rates.</h1>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/75 lg:mt-4 lg:text-[17px]">One annual membership. Wholesale charter rates on every trip, no hourly cap and no prepaid hours.</p>
+            <h1 className="h1 mt-4 text-white">Founding membership.</h1>
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/75 lg:mt-4 lg:text-[17px]">Wholesale rates. No hourly cap. No prepaid hours.</p>
           </div>
           <div className="rounded-lg border border-white/15 bg-white p-5 text-ink lg:p-6">
-            <p className="eyebrow">EXJET Membership</p>
-            <p className="mt-2 flex items-baseline gap-1.5"><span className="figure text-[44px] lg:text-[52px]">{MEMBERSHIP.feeLabel}</span><span className="text-[15px] text-graphite">/ {MEMBERSHIP.period}</span></p>
+            <p className="eyebrow">{MEMBERSHIP.tier}</p>
+            <p className="mt-2 flex items-baseline gap-1.5"><span className="text-[15px] text-graphite">From</span><span className="figure text-[44px] lg:text-[52px]">{MEMBERSHIP.feeLabel}</span><span className="text-[15px] text-graphite">/ {MEMBERSHIP.period}</span></p>
             <p className="muted text-[13px]">Flights billed per trip at member rates.</p>
             <ul className="mt-4 space-y-2 text-[14px]">
               {INCLUDED.map((x) => <li key={x.title} className="flex items-center gap-2"><Check size={16} className="text-navy" />{x.title}</li>)}
@@ -132,7 +132,7 @@ export default async function MembershipPage() {
           <p className="muted mt-2 max-w-xl text-[15px]">The charter desk replies from {MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.</p>
           <div className="mt-6">
             <InquiryForm service="membership" submitLabel="Send application" inboxLabel={MEMBERSHIP.inbox}
-              hidden={{ plan: `${MEMBERSHIP.name}, ${MEMBERSHIP.feeLabel} a ${MEMBERSHIP.period}` }}
+              hidden={{ plan: `${MEMBERSHIP.name}, ${MEMBERSHIP.tier}, from ${MEMBERSHIP.feeLabel} a ${MEMBERSHIP.period}` }}
               fields={[
                 { name: "annual_hours", label: "Hours you fly a year", type: "select", options: ["Under 25", "25 to 50", "50 to 100", "Over 100"] },
                 { name: "aircraft_class", label: "Usual aircraft class", type: "select", options: ["Light", "Midsize", "Super midsize", "Heavy", "Ultra long range", "Not sure"] },
@@ -146,19 +146,19 @@ export default async function MembershipPage() {
           <h3 className="h3">Questions</h3>
           {FAQ.map((f) => (
             <details key={f.q} className="card group p-4">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-medium">{f.q}<Plane size={14} className="shrink-0 text-palladium transition group-open:rotate-90" /></summary>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-medium">{f.q}<ChevronRight size={14} className="shrink-0 text-palladium transition group-open:rotate-90" /></summary>
               <p className="muted mt-2 text-[14px] leading-relaxed">{f.a}</p>
             </details>
           ))}
-          <p className="flex gap-2 pt-2 text-[12px] text-graphite"><ShieldCheck size={14} className="mt-0.5" />EXJET is a marketplace booking platform and does not operate aircraft.</p>
-          <p className="flex gap-2 text-[12px] text-graphite"><Gauge size={14} className="mt-0.5" />Member rates are quoted per trip and exclude 7.5% federal excise tax.</p>
+          <p className="flex gap-2 pt-2 text-[12px] text-graphite"><ShieldCheck size={14} className="mt-0.5" />EXJET does not operate aircraft.</p>
+          <p className="flex gap-2 text-[12px] text-graphite"><Gauge size={14} className="mt-0.5" />Rates exclude 7.5% FET.</p>
         </aside>
       </section>
 
       {/* Sticky apply bar on phones */}
       <div className="fixed inset-x-0 bottom-[calc(60px+env(safe-area-inset-bottom))] z-30 border-t border-platinum bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-3">
-          <div><p className="code font-semibold">{MEMBERSHIP.feeLabel} / {MEMBERSHIP.period}</p><p className="muted text-[12px]">Wholesale rates, no hourly cap</p></div>
+          <div><p className="code font-semibold">From {MEMBERSHIP.feeLabel} / {MEMBERSHIP.period}</p><p className="muted text-[12px]">Wholesale rates, no hourly cap</p></div>
           <a href="#apply" className="btn-primary">Apply</a>
         </div>
       </div>

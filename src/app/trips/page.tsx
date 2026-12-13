@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Plane, ChevronRight, Car, Plus } from "lucide-react";
+import { ChevronRight, Plus } from "lucide-react";
+import { JetChauffeur, JetProfile } from "@/components/icons/jet";
 import { q } from "@/lib/db";
 import { requireUser, verificationState } from "@/lib/session";
 import { RFQ_STATUS, TRIP_TYPES, dateShort, statusTone as tone, type Leg } from "@/lib/format";
@@ -33,7 +34,7 @@ export default async function Trips() {
   const Card = ({ r }: { r: Row }) => (
     <li>
       <Link href={`/trips/${r.ref}`} className="flex min-h-16 items-center gap-3 rounded-lg bg-white p-4 ring-1 ring-platinum transition hover:ring-silver">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mist"><Plane size={16} aria-hidden /></span>
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mist"><JetProfile size={16} aria-hidden /></span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">{r.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</p>
           <p className="truncate text-[13px] text-graphite">{dateShort(r.legs[0]?.date)} · {TRIP_TYPES[r.trip_type]} · {r.passengers} pax · {categoryName(r.category)}</p>
@@ -61,7 +62,7 @@ export default async function Trips() {
                 <Link href={`/trips/${t.ref}`} className="block">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-mist">
                     {t.kind === "chauffeur" ? (
-                      <div className="grid h-full w-full place-items-center bg-mist"><Car size={44} strokeWidth={1.25} className="text-charcoal" aria-hidden /></div>
+                      <div className="grid h-full w-full place-items-center bg-mist"><JetChauffeur size={44} strokeWidth={1.25} className="text-charcoal" aria-hidden /></div>
                     ) : <img src={jetPhoto(null, t.category_pref)} alt="" className="h-full w-full object-cover" />}
                     <span className="absolute left-3 top-3"><StatusPill tone={st.tone}>{st.label}</StatusPill></span>
                   </div>
@@ -80,7 +81,7 @@ export default async function Trips() {
       )}
       {rows.length === 0 && native.length === 0 ? (
         <div className="mt-8 rounded-3xl bg-mist p-8 text-center">
-          <Plane size={22} className="mx-auto" aria-hidden />
+          <JetProfile size={22} className="mx-auto" aria-hidden />
           <p className="mt-3 text-[18px] font-semibold">No trips yet</p>
           <p className="mt-1 text-[14px] text-graphite">Enter your route and choose an aircraft class. Quotes appear here.</p>
           <div className="mt-5 grid gap-2 sm:flex sm:justify-center"><Link href="/book" className="btn-primary h-12! rounded-lg!">Book a jet</Link><Link href="/search" className="btn-secondary h-12! rounded-lg!">View the fleet</Link></div>

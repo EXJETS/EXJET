@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SlidersHorizontal, Plane, CalendarDays, Users } from "lucide-react";
+import { SlidersHorizontal, CalendarDays } from "lucide-react";
+import { CabinSeat, JetProfile } from "@/components/icons/jet";
 import { BookingWidget } from "@/components/BookingWidget";
 import { MobileSearch } from "@/components/MobileSearch";
 import { FilterSheet, type FilterGroup } from "@/components/FilterSheet";
@@ -57,9 +58,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <h1 className="text-[24px] font-light tracking-[-0.04em] lg:mt-2 lg:text-[40px]">{hasTrip ? "Aircraft for your trip" : "Browse the fleet"}</h1>
           {hasTrip ? (
             <div className="mt-3 hidden flex-wrap items-center gap-x-5 gap-y-2 text-[14px] lg:flex">
-              <span className="inline-flex flex-wrap items-center gap-2 font-medium"><Plane size={16} />{t.legs.map((l, i) => <RoutePair key={i} from={l.from} to={l.to} />)}</span>
+              <span className="inline-flex flex-wrap items-center gap-2 font-medium"><JetProfile size={16} />{t.legs.map((l, i) => <RoutePair key={i} from={l.from} to={l.to} />)}</span>
               <span className="muted inline-flex items-center gap-2"><CalendarDays size={16} /> {t.legs.map((l) => l.date ? dateShort(l.date) : "Date needed").join(", ")}</span>
-              <span className="muted inline-flex items-center gap-2"><Users size={16} /> {t.pax} passengers · {TRIP_TYPES[t.trip]}</span>
+              <span className="muted inline-flex items-center gap-2"><CabinSeat size={16} /> {t.pax} passengers · {TRIP_TYPES[t.trip]}</span>
             </div>
           ) : <p className="muted mt-2 hidden max-w-xl text-[15px] lg:block">Pick a specific jet, or enter your trip to compare every class with an estimate.</p>}
           <div className="mt-4 lg:hidden"><MobileSearch initial={widgetInitial} extra={widgetExtra} /></div>

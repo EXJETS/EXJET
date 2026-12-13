@@ -2,7 +2,8 @@
 // chauffeur, stays, empty legs and rewards. White and platinum surfaces, charcoal
 // type, big photos, one action bar at the bottom of the screen on phones.
 import Link from "next/link";
-import { ChevronLeft, BedDouble, Ticket, Trophy, Car, Plane } from "lucide-react";
+import { ChevronLeft, Trophy } from "lucide-react";
+import { BoardingPass, JetChauffeur, JetProfile, JetStay } from "@/components/icons/jet";
 
 /** Page column: phone width first, wider on desktop. Leaves room for the tab bar and action bar. */
 export function AppPage({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
@@ -79,7 +80,7 @@ export function PhotoCard({ photo, alt, badge, title, sub, price, priceNote, chi
 }
 
 /** Quiet artwork for listings that have no photo yet: platinum gradient and the name. Never a stand-in for a real property. */
-const ICONS = { stay: BedDouble, event: Ticket, sport: Trophy, car: Car, jet: Plane } as const;
+const ICONS = { stay: JetStay, event: BoardingPass, sport: Trophy, car: JetChauffeur, jet: JetProfile } as const;
 export type PlaceholderKind = keyof typeof ICONS;
 export function kindIcon(kind?: string | null): PlaceholderKind {
   if (!kind) return "stay";

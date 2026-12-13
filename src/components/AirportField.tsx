@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
-import { MapPin } from "lucide-react";
+import { Runway } from "@/components/icons/jet";
 import { findAirport, searchAirports } from "@/lib/airports";
 
 // Airport combobox. Accepts a known airport by code, city or name, or any
@@ -36,7 +36,7 @@ export function AirportField({ label, value, onChange, placeholder, icon, classN
   return (
     <div ref={ref} className={`relative ${className}`}>
       <label htmlFor={id} className="flex h-full cursor-text items-center gap-3 px-3.5 py-2.5">
-        <span className="text-palladium">{icon ?? <MapPin size={16} />}</span>
+        <span className="text-palladium">{icon ?? <Runway size={16} />}</span>
         <span className="min-w-0 flex-1">
           <span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">{label}</span>
           <input id={id} role="combobox" aria-expanded={open} aria-controls={`${id}-list`} autoComplete="off"

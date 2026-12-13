@@ -1,12 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  LayoutDashboard, UserCheck, Inbox, ClipboardList, Ticket, Landmark, Building2, Car, Mail, Plane, type LucideIcon,
-} from "lucide-react";
+import { LayoutDashboard, UserCheck, Inbox, ClipboardList, Landmark, Building2, Mail } from "lucide-react";
+import { BoardingPass, type IconType, JetChauffeur, JetProfile } from "@/components/icons/jet";
 
 export type StaffLink = { href: string; label: string; icon: string; badge?: number; exact?: boolean };
-const ICONS: Record<string, LucideIcon> = { dash: LayoutDashboard, accounts: UserCheck, requests: ClipboardList, inbox: Inbox, bookings: Ticket, finance: Landmark, directory: Building2, partners: Car, sink: Mail, portal: Plane };
+const ICONS: Record<string, IconType> = { dash: LayoutDashboard, accounts: UserCheck, requests: ClipboardList, inbox: Inbox, bookings: BoardingPass, finance: Landmark, directory: Building2, partners: JetChauffeur, sink: Mail, portal: JetProfile };
 
 export function StaffNav({ links }: { links: StaffLink[] }) {
   const path = usePathname();

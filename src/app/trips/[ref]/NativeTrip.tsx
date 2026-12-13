@@ -41,7 +41,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
         </div>
       </div>
 
-      {sp.new && <div className="mt-4"><Notice tone="ok">Request sent. EXJET reviews it and sends it to verified operators one by one. Each jet that accepts appears here with its quote and photos.</Notice></div>}
+      {sp.new && <div className="mt-4"><Notice tone="ok">Request sent. Quotes appear here as operators accept.</Notice></div>}
       {sp.ok && <div className="mt-4" role="status"><Notice tone="ok">{sp.ok}</Notice></div>}
       {sp.err && <div className="mt-4" role="alert"><Notice tone="bad">{sp.err}</Notice></div>}
 
@@ -53,7 +53,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
           {cards.length === 0 ? (
             <Panel className="py-10 text-center">
               <p className="font-medium">{request?.status === "submitted" ? "EXJET is reviewing your request." : "Waiting for operators to accept."}</p>
-              <p className="mx-auto mt-1 max-w-md text-[14px] text-graphite">Each jet appears here once its operator accepts the trip and EXJET checks the quote. No aircraft is shown as available until an operator confirms.</p>
+              <p className="mx-auto mt-1 max-w-md text-[14px] text-graphite">Aircraft appear here once an operator confirms.</p>
             </Panel>
           ) : own ? <QuoteFeed cards={cards} cmp={cmp} tripRef={trip.ref} sort={sort} /> : <p className="text-[14px] text-graphite">Only the traveler who made this request can pick a jet.</p>}
         </section>

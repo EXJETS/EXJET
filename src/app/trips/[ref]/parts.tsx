@@ -1,6 +1,7 @@
 // Building blocks shared by the trip page and the checkout steps.
 import Link from "next/link";
-import { Car, FileText, CreditCard, Landmark, MapPin, Gift, PenLine, MessageSquare, Plane, BedDouble, Send, Check } from "lucide-react";
+import { FileText, CreditCard, Landmark, MapPin, Gift, PenLine, MessageSquare, Send, Check } from "lucide-react";
+import { type IconType, JetChauffeur, JetProfile, JetStay } from "@/components/icons/jet";
 import { formatMoney } from "@/lib/mkt/money";
 import { StatusPill } from "@/components/Badges";
 import { Notice } from "@/components/Section";
@@ -27,7 +28,7 @@ export function NextStepCard({ d }: { d: TripData }) {
   );
 }
 
-type Item = { key: string; at: string; icon: typeof Plane; title: React.ReactNode; sub: React.ReactNode; detail?: React.ReactNode; state: "done" | "now" | "later" };
+type Item = { key: string; at: string; icon: IconType; title: React.ReactNode; sub: React.ReactNode; detail?: React.ReactNode; state: "done" | "now" | "later" };
 
 /** The whole trip on one vertical timeline: request, flights, cars and stays. */
 export function TripTimeline({ d }: { d: TripData }) {
@@ -45,7 +46,7 @@ export function TripTimeline({ d }: { d: TripData }) {
     const ar = s ? localDateTime(s.arrive_local) : null;
     const fbo = (view?.fbos.filter((f) => f.leg_seq === l.seq) ?? []).sort((x, y) => (x.side === "departure" ? 0 : 1) - (y.side === "departure" ? 0 : 1));
     items.push({
-      key: `leg${l.seq}`, at: `2${s?.depart_local ?? l.departLocal}`, icon: Plane, state: confirmed ? "now" : "later",
+      key: `leg${l.seq}`, at: `2${s?.depart_local ?? l.departLocal}`, icon: JetProfile, state: confirmed ? "now" : "later",
       title: <span>{l.from.city} <span className="font-normal text-graphite">{l.from.code}</span> to {l.to.city} <span className="font-normal text-graphite">{l.to.code}</span></span>,
       sub: `${dp.date} · ${dp.time}${ar ? ` to ${ar.time}` : ""} · ${l.passengers} passengers`,
       detail: fbo.length ? fbo.map((f) => (
@@ -56,12 +57,12 @@ export function TripTimeline({ d }: { d: TripData }) {
   }
   for (const r of view?.rides ?? []) {
     const pd = localDateTime(r.pickup_local);
-    items.push({ key: r.ref, at: `2${r.pickup_local}`, icon: Car, state: r.status === "confirmed" ? "now" : "later", title: r.vehicle,
+    items.push({ key: r.ref, at: `2${r.pickup_local}`, icon: JetChauffeur, state: r.status === "confirmed" ? "now" : "later", title: r.vehicle,
       sub: `${pd.date}, ${pd.time} · ${r.partner} · ${r.included_with_charter ? "Included" : formatMoney(r.traveler_price_minor, r.currency)}`,
       detail: <p className="mt-1 text-[13px] text-charcoal">{r.status === "confirmed" ? "Confirmed" : "Requested"} · {r.pickup.pickupStatus === "confirmed" ? r.pickup.exactPickup : r.pickup.address ?? `${r.pickup.airport}, exact pickup shared once the partner confirms`}</p> });
   }
   for (const h of hosp) {
-    items.push({ key: h.ref, at: `2${h.start_date}T23:59`, icon: BedDouble, state: h.status === "confirmed" ? "now" : "later", title: h.name, sub: `${dayLabel(h.start_date)} · ${h.guests} guests`,
+    items.push({ key: h.ref, at: `2${h.start_date}T23:59`, icon: JetStay, state: h.status === "confirmed" ? "now" : "later", title: h.name, sub: `${dayLabel(h.start_date)} · ${h.guests} guests`,
       detail: h.status === "quoted" ? <Link className="mt-2 inline-flex text-[13px] font-medium underline underline-offset-4" href={`/stays?request=${h.ref}`}>Review quote</Link> : <p className="mt-1 text-[13px] text-graphite">{h.status === "confirmed" ? "Confirmed" : h.status === "requested" ? "Requested" : h.status}</p> });
   }
   items.sort((a, b) => a.at.localeCompare(b.at));
@@ -112,10 +113,10 @@ export function CarSection({ d }: { d: TripData }) {
   if (!b || b.kind !== "charter") return null;
   if (!carChoices.length) {
     const hasCar = (d.view?.rides.length ?? 0) > 0;
-    return <Panel><p className="flex items-center gap-2 font-medium"><Car size={17} aria-hidden /> {hasCar ? "Car added" : "Chauffeur"}</p><p className="mt-1 text-[14px] text-graphite">{hasCar ? "Your car is on the timeline. The partner confirms the exact pickup." : d.selected?.includesChauffeur ? "Your car can be changed with the EXJET desk." : "This quote does not include a car. You can book one from Chauffeur after checkout."}</p></Panel>;
+    return <Panel><p className="flex items-center gap-2 font-medium"><JetChauffeur size={17} aria-hidden /> {hasCar ? "Car added" : "Chauffeur"}</p><p className="mt-1 text-[14px] text-graphite">{hasCar ? "Your car is on the timeline. The partner confirms the exact pickup." : d.selected?.includesChauffeur ? "Your car can be changed with the EXJET desk." : "This quote does not include a car. You can book one from Chauffeur after checkout."}</p></Panel>;
   }
   return (
-    <Disclosure open icon={<Car size={17} aria-hidden />} title="Add your included car" sub="Your quote includes a chauffeur at either end">
+    <Disclosure open icon={<JetChauffeur size={17} aria-hidden />} title="Add your included car" sub="Your quote includes a chauffeur at either end">
       <form action={addCarAction} className="grid gap-3">
         <input type="hidden" name="tripRef" value={trip.ref} /><input type="hidden" name="bookingRef" value={b.ref} />
         <label><span className="label">When</span><select name="where" className="field">{carChoices.map((c) => <option key={`${c.leg.seq}:${c.side}`} value={`${c.leg.seq}:${c.side}`}>{c.side === "departure" ? `Pickup before leg ${c.leg.seq}, to ${c.leg.from.city}` : `Meet after leg ${c.leg.seq}, at ${c.leg.to.city}`}</option>)}</select></label>

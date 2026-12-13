@@ -14,7 +14,7 @@ export default async function ListAircraftPage() {
   const groups = CATEGORIES.map((c) => ({ category: c.name, types: c.types }));
   return (
     <>
-      <PageHead eyebrow="Aircraft sales" title="List your aircraft" intro="Listings are reviewed before they go live. We need proof of ownership, a signed mandate if you are not the owner, and maintenance records." />
+      <PageHead eyebrow="Aircraft sales" title="List your aircraft" intro="Reviewed before it goes live." />
       <div className="wrap max-w-3xl py-10">
         {!v.canList && v.listNextStep ? (
           <div className="space-y-4">

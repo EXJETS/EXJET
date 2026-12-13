@@ -1,15 +1,16 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, PlaneTakeoff, Inbox, IdCard, Tag, Plane, Send, History, Upload } from "lucide-react";
+import { LayoutDashboard, Inbox, IdCard, Tag, Send, History, Upload } from "lucide-react";
+import { JetDeparture, JetProfile } from "@/components/icons/jet";
 
 const LINKS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/rfqs", label: "Charter requests", icon: PlaneTakeoff },
+  { href: "/admin/rfqs", label: "Charter requests", icon: JetDeparture },
   { href: "/admin/inquiries", label: "Inquiries", icon: Inbox },
   { href: "/admin/kyc", label: "Identity review", icon: IdCard },
   { href: "/admin/listings", label: "Sale listings", icon: Tag },
-  { href: "/admin/aircraft", label: "Aircraft", icon: Plane },
+  { href: "/admin/aircraft", label: "Aircraft", icon: JetProfile },
   { href: "/admin/outbox", label: "Outbox", icon: Send },
   { href: "/admin/events", label: "Audit log", icon: History },
   { href: "/admin/import", label: "Data import", icon: Upload },

@@ -1,4 +1,4 @@
-import { Plane, PlaneLanding, PlaneTakeoff, Radio } from "lucide-react";
+import { JetArrival, JetDeparture, JetLive, JetProfile } from "@/components/icons/jet";
 import { flightProvider, type FlightPhase } from "@/lib/flightdata";
 import { Iata } from "./Iata";
 
@@ -12,7 +12,7 @@ export async function FlightStatusCard({ from, to, fromCity, toCity, departLocal
   return (
     <section aria-label="Flight status" className="card overflow-hidden">
       <div className="flex items-center justify-between gap-3 border-b border-platinum px-5 py-3">
-        <p className="label-caps flex items-center gap-2"><Radio size={14} aria-hidden /> Flight status</p>
+        <p className="label-caps flex items-center gap-2"><JetLive size={14} aria-hidden /> Flight status</p>
         <span className="pill bg-mist text-graphite" title="Fixture feed. Not live ADS-B data.">Sample</span>
       </div>
       <div className="px-5 py-4">
@@ -31,7 +31,7 @@ export async function FlightStatusCard({ from, to, fromCity, toCity, departLocal
           <div className="relative h-6" aria-hidden>
             <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-silver" />
             <div className="absolute left-0 top-1/2 h-[2px] -translate-y-1/2 bg-ink" style={{ width: `${Math.round(s.progress * 100)}%` }} />
-            <Plane size={18} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45 fill-ink text-ink" style={{ left: `${Math.round(s.progress * 100)}%` }} />
+            <JetProfile size={18} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 text-ink" style={{ left: `${Math.round(s.progress * 100)}%` }} />
           </div>
           <div className="text-right">
             <Iata code={to} />
@@ -41,9 +41,9 @@ export async function FlightStatusCard({ from, to, fromCity, toCity, departLocal
         </div>
 
         <dl className="mt-5 grid grid-cols-3 gap-3 border-t border-platinum pt-4 text-[12px]">
-          <div><dt className="label-caps flex items-center gap-1"><PlaneTakeoff size={12} aria-hidden /> Depart</dt><dd className="num mt-1 text-[14px] font-semibold text-ink">{t(departLocal)} local</dd></div>
+          <div><dt className="label-caps flex items-center gap-1"><JetDeparture size={12} aria-hidden /> Depart</dt><dd className="num mt-1 text-[14px] font-semibold text-ink">{t(departLocal)} local</dd></div>
           <div><dt className="label-caps">Altitude</dt><dd className="num mt-1 text-[14px] font-semibold text-ink">{s.altitudeFt ? `${s.altitudeFt.toLocaleString("en-US")} ft` : "On ground"}</dd></div>
-          <div className="text-right"><dt className="label-caps flex items-center justify-end gap-1"><PlaneLanding size={12} aria-hidden /> Arrive</dt><dd className="num mt-1 text-[14px] font-semibold text-ink">{t(arriveLocal)} local</dd></div>
+          <div className="text-right"><dt className="label-caps flex items-center justify-end gap-1"><JetArrival size={12} aria-hidden /> Arrive</dt><dd className="num mt-1 text-[14px] font-semibold text-ink">{t(arriveLocal)} local</dd></div>
         </dl>
         <p className="mt-4 text-[11.5px] text-palladium">Sample status from the staging fixture feed. Live ADS-B tracking connects after EXJET selects a provider.</p>
       </div>

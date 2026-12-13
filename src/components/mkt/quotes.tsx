@@ -2,7 +2,8 @@
 // quote with the all in price, and a detail page per jet. Tail numbers,
 // ratings and supplier contacts never appear.
 import Link from "next/link";
-import { Clock, Users, Wifi, Car, Luggage } from "lucide-react";
+import { Clock, Wifi, Luggage } from "lucide-react";
+import { CabinSeat, JetChauffeur } from "@/components/icons/jet";
 import { formatMoney } from "@/lib/mkt/money";
 import type { OfferCard, Comparison } from "@/lib/mkt/offers";
 import { StatusPill } from "@/components/Badges";
@@ -59,12 +60,12 @@ export function QuoteBadges({ card, cmp, overlay = false }: { card: OfferCard; c
 export function QuoteFacts({ c, large = false }: { c: OfferCard; large?: boolean }) {
   const mins = flightMinutes(c);
   const wifi = c.aircraft.amenities.some((a) => /wi-?fi|internet/i.test(a));
-  const facts: [typeof Users, string][] = [
-    [Users, `${c.aircraft.seats} seats`],
-    ...(mins ? [[Clock, hm(mins)] as [typeof Users, string]] : []),
-    ...(c.aircraft.luggageCuft ? [[Luggage, `${c.aircraft.luggageCuft} cu ft`] as [typeof Users, string]] : []),
-    ...(wifi ? [[Wifi, "Wi-Fi"] as [typeof Users, string]] : []),
-    ...(c.includesChauffeur ? [[Car, "Car included"] as [typeof Users, string]] : []),
+  const facts: [typeof CabinSeat, string][] = [
+    [CabinSeat, `${c.aircraft.seats} seats`],
+    ...(mins ? [[Clock, hm(mins)] as [typeof CabinSeat, string]] : []),
+    ...(c.aircraft.luggageCuft ? [[Luggage, `${c.aircraft.luggageCuft} cu ft`] as [typeof CabinSeat, string]] : []),
+    ...(wifi ? [[Wifi, "Wi-Fi"] as [typeof CabinSeat, string]] : []),
+    ...(c.includesChauffeur ? [[JetChauffeur, "Car included"] as [typeof CabinSeat, string]] : []),
   ];
   return (
     <ul className={`flex flex-wrap gap-x-3 gap-y-1 text-graphite ${large ? "text-[14px]" : "text-[13px]"}`}>

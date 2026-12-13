@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { requireMarketplace, optionalActor } from "@/lib/mkt/web";
+import { optionalActor } from "@/lib/mkt/web";
+import { marketplaceEnabled } from "@/lib/mkt/core";
+import { ServiceBrief } from "@/components/ServiceBrief";
 import { searchEmptyLegs, myEmptyLegRequests } from "@/lib/mkt/ground";
 import { formatMoney } from "@/lib/mkt/money";
 import { StatusPill } from "@/components/Badges";
@@ -9,11 +11,12 @@ import { Flash } from "@/app/ops/_ui/bits";
 import { AppPage, PageTitle, SectionHead, PhotoCard, makerPhoto, JET_PLACEHOLDER, dayLabel } from "@/components/mkt/ui";
 import { emptyLegAction } from "@/app/_mkt/traveler-actions";
 
-export const metadata: Metadata = { title: "Empty legs", robots: { index: false } };
+export const metadata: Metadata = { title: "Empty legs", description: "One way business jet flights as operators release them.", alternates: { canonical: "/empty-legs" } };
 export const dynamic = "force-dynamic";
 
 export default async function EmptyLegs({ searchParams }: { searchParams: Promise<{ from?: string; to?: string; df?: string; dt?: string; seats?: string; ok?: string; err?: string }> }) {
-  requireMarketplace();
+  // Public site: register for empty legs. Staging marketplace: the live board below.
+  if (!marketplaceEnabled()) return <PublicEmptyLegs />;
   const sp = await searchParams;
   const actor = await optionalActor();
   const seats = Math.max(Number(sp.seats) || 1, 1);
@@ -22,7 +25,7 @@ export default async function EmptyLegs({ searchParams }: { searchParams: Promis
   const here = `/empty-legs?${new URLSearchParams(Object.entries({ from: sp.from, to: sp.to, df: sp.df, dt: sp.dt, seats: sp.seats }).filter(([, v]) => v) as [string, string][])}`;
   return (
     <AppPage>
-      <PageTitle title="Empty legs" sub="One way repositioning flights at a lower price. Yours once the operator confirms." />
+      <PageTitle title="Empty legs" sub="One way. Operator confirmed." />
       <div className="mt-3"><StagingNote /></div>
       <div className="mt-3"><Flash sp={sp} /></div>
       <form className="mt-5 grid grid-cols-2 gap-3 rounded-lg bg-mist p-4 sm:grid-cols-5 sm:items-end" role="search">
@@ -43,9 +46,9 @@ export default async function EmptyLegs({ searchParams }: { searchParams: Promis
             </li>))}</ul>
         </section>
       )}
-      <SectionHead title={`${legs.length} flight${legs.length === 1 ? "" : "s"}`} sub="Whole aircraft prices, before the fee and taxes." />
+      <SectionHead title={`${legs.length} flight${legs.length === 1 ? "" : "s"}`} sub="Whole aircraft, before fee and taxes." />
       <ul className="space-y-8">
-        {legs.length === 0 && <li className="text-[14px] text-graphite">No open empty legs match. Expired listings are never shown.</li>}
+        {legs.length === 0 && <li className="text-[14px] text-graphite">No open flights match.</li>}
         {legs.map((e) => (
           <li key={e.ref}>
             <PhotoCard
@@ -65,7 +68,23 @@ export default async function EmptyLegs({ searchParams }: { searchParams: Promis
           </li>
         ))}
       </ul>
-      <p className="mt-8 text-[13px] text-graphite">Times can move with the operator&apos;s schedule.</p>
+      <p className="mt-8 text-[13px] text-graphite">Times follow the operator&apos;s schedule.</p>
     </AppPage>
+  );
+}
+
+function PublicEmptyLegs() {
+  return (
+    <ServiceBrief k="empty-legs" headline="Empty legs" topic="empty-legs" inbox="charter@exjet.com" submitLabel="Register for empty legs"
+      facts={[
+        { title: "One way", body: "Set route, set date." },
+        { title: "Operator named", body: "On every leg." },
+        { title: "Confirmed first", body: "By the operator, before you pay." },
+      ]}
+      fields={[
+        { name: "routes", label: "Usual routes" },
+        { name: "aircraft_class", label: "Aircraft class", type: "select", options: ["Any", "Light", "Midsize", "Super midsize", "Heavy", "Ultra long range"] },
+        { name: "passengers", label: "Passengers", type: "number" },
+      ]} />
   );
 }

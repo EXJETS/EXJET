@@ -13,10 +13,10 @@ export function Hero() {
       {/* Phones and tablets */}
       <section className="border-b border-platinum lg:hidden">
         <div className="wrap pb-6 pt-5">
-          <ServicesRow active="jet" className="mb-5" />
+          <ServicesRow active="charter" className="mb-5" />
           <p className="label-caps"><Slogan /></p>
           <h1 className="h1 mt-2">Your aircraft, on demand.</h1>
-          <p className="muted mt-2 text-[15px] leading-relaxed">Choose a route and a class. Certificated operators quote, and EXJET manages the rest.</p>
+          <p className="muted mt-2 text-[15px] leading-relaxed">Business aviation for executives.</p>
           <div className="mt-5"><MobileSearch /></div>
           <div className="relative mt-5 overflow-hidden rounded-lg border border-platinum">
             <picture>
@@ -46,11 +46,9 @@ export function Hero() {
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/80"><Slogan /></p>
               <span className="metal-rule mt-4 block" aria-hidden />
               <h1 className="h1 mt-4 text-white">Your aircraft, on demand.</h1>
-              <p className="mt-3 max-w-md text-[16px] leading-relaxed text-white/75">
-                Business aviation for executives. Choose a route and a class; certificated operators quote, and EXJET manages the rest.
-              </p>
+              <p className="mt-3 max-w-md text-[16px] leading-relaxed text-white/75">Business aviation for executives.</p>
             </div>
-            <ServicesRow active="jet" dark className="mb-4 rounded-lg bg-ink/55 px-1 pt-3 backdrop-blur-md" />
+            {/* The six services sit in the header on desktop; the hero keeps the booking card alone. */}
             <BookingWidget variant="card" />
           </div>
         </div>

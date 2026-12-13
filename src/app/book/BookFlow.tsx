@@ -2,10 +2,8 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import {
-  Check, ChevronDown, ChevronLeft, Circle, Gauge, Luggage, MapPin, Minus, PawPrint, Plus, ShieldCheck,
-  Users, X, Utensils, Car, Wifi, UserRound, Sparkles, Info, Pencil, Package, Truck, FileCheck2, Bus, Building2, Paintbrush, Thermometer, TriangleAlert,
-} from "lucide-react";
+import { Check, ChevronDown, ChevronLeft, Circle, Gauge, Luggage, MapPin, Minus, PawPrint, Plus, ShieldCheck, X, Utensils, Wifi, UserRound, Sparkles, Info, Pencil, Truck, FileCheck2, Bus, Building2, Paintbrush, Thermometer, TriangleAlert } from "lucide-react";
+import { CabinSeat, JetArrival, JetCargo, JetChauffeur, JetDeparture } from "@/components/icons/jet";
 import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
 import { CLASS_SPECS, flightHoursAt, hoursLabel, legEstimates, rateLabel, tripEstimate, usd } from "@/lib/pricing";
 import { ADDONS_BY_SERVICE, classesFor, type ServiceKind } from "@/lib/services";
@@ -29,7 +27,7 @@ type AircraftInfo = { slug: string; name: string; seats: number; category: strin
 const KEY = "exjet_book_draft_v3";
 const BAGS = ["Carry on", "Checked", "Golf bags", "Skis", "Oversize"];
 const ADDON_ICONS: Record<string, typeof Utensils> = {
-  catering: Utensils, car_departure: Car, car_arrival: Car, flight_attendant: UserRound, wifi: Wifi,
+  catering: Utensils, car_departure: JetChauffeur, car_arrival: JetChauffeur, flight_attendant: UserRound, wifi: Wifi,
   ground_transport: Bus, private_terminal: Building2, custom_branding: Paintbrush,
   pickup: Truck, delivery: Truck, customs: FileCheck2, onboard_courier: UserRound, insurance: ShieldCheck,
 };
@@ -278,8 +276,8 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                         <p className="border-b border-platinum px-4 py-3"><RoutePair from={l.from} to={l.to} /></p>
                       ) : (
                         <div className="grid sm:grid-cols-2">
-                          <AirportField label="From" placeholder="City or airport" value={l.from} onChange={(v) => setLeg(i, { from: v })} icon={<Circle size={14} />} className="border-b border-platinum sm:border-r" />
-                          <AirportField label="To" placeholder="City or airport" value={l.to} onChange={(v) => setLeg(i, { to: v })} className="border-b border-platinum" />
+                          <AirportField label="From" placeholder="City or airport" value={l.from} onChange={(v) => setLeg(i, { from: v })} icon={<JetDeparture size={17} />} className="border-b border-platinum sm:border-r" />
+                          <AirportField label="To" placeholder="City or airport" value={l.to} onChange={(v) => setLeg(i, { to: v })} icon={<JetArrival size={17} />} className="border-b border-platinum" />
                         </div>
                       )}
                       <div className="grid grid-cols-2">
@@ -296,7 +294,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                 )}
                 {svc !== "cargo" && (
                   <div className="card flex items-center justify-between gap-4 p-4">
-                    <div className="flex items-center gap-3"><Users size={18} aria-hidden /><div><p className="font-medium">Passengers</p><p className="muted text-[13px]">Adults and children over 2</p></div></div>
+                    <div className="flex items-center gap-3"><CabinSeat size={18} aria-hidden /><div><p className="font-medium">Passengers</p><p className="muted text-[13px]">Adults and children over 2</p></div></div>
                     <Stepper value={d.pax} min={1} max={svc === "airliner" ? 450 : 50} label="passengers" onChange={(n) => up({ pax: n })} />
                   </div>
                 )}
@@ -343,8 +341,8 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                             <div className="flex items-center gap-2"><p className="font-semibold">{c.name}</p>{on && <Check size={16} />}</div>
                             <p className="muted truncate text-[13px]">{c.examples.join(", ")} or similar</p>
                             <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-graphite">
-                              {c.seats ? <span className="inline-flex items-center gap-1"><Users size={13} /> Up to {c.seats}</span> : null}
-                              {c.payloadLb ? <span className="inline-flex items-center gap-1"><Package size={13} /> <span className="code">{c.payloadLb.toLocaleString()} lb</span></span> : null}
+                              {c.seats ? <span className="inline-flex items-center gap-1"><CabinSeat size={13} /> Up to {c.seats}</span> : null}
+                              {c.payloadLb ? <span className="inline-flex items-center gap-1"><JetCargo size={13} /> <span className="code">{c.payloadLb.toLocaleString()} lb</span></span> : null}
                               <span className="inline-flex items-center gap-1"><Gauge size={13} /> <span className="code">{c.rangeNm.toLocaleString()} nm</span></span>
                             </p>
                             {tooSmall && <p className="mt-1 text-[12px] font-medium text-bad">Seats up to about {c.seats}</p>}
@@ -388,7 +386,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                               <div className="flex items-center gap-2"><p className="font-semibold">{c.short}</p>{on && <Check size={16} />}</div>
                               <p className="muted truncate text-[13px]">{c.types.slice(0, 3).join(", ")} or similar</p>
                               <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-graphite">
-                                <span className="inline-flex items-center gap-1"><Users size={13} /> Up to {spec.maxSeats}</span>
+                                <span className="inline-flex items-center gap-1"><CabinSeat size={13} /> Up to {spec.maxSeats}</span>
                                 <span className="inline-flex items-center gap-1"><Luggage size={13} /> {spec.bags} bags</span>
                                 <span className="inline-flex items-center gap-1"><Gauge size={13} /> {spec.rangeNm.toLocaleString()} nm</span>
                               </p>
@@ -530,7 +528,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                 {[
                   [ShieldCheck, svc === "jet" ? "Part 135 operators only" : "Certificated operators only", "Each quote names the operator holding operational control."],
                   [Info, "No charge to request", "You book only when you accept a quote and sign."],
-                  [Users, "Verified accounts", "Email, phone and ID checks protect every trip."],
+                  [ShieldCheck, "Verified accounts", "Email, phone and ID checks protect every trip."],
                 ].map(([Icon, t, s]) => {
                   const I = Icon as typeof ShieldCheck;
                   return <div key={t as string} className="rounded-lg border border-platinum p-3"><I size={16} /><p className="mt-2 text-[13px] font-medium">{t as string}</p><p className="muted text-[12px]">{s as string}</p></div>;

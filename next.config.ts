@@ -5,11 +5,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["@electric-sql/pglite"],
   async redirects() {
-    const old = ["dry-lease", "fractional", "sales-acquisition", "parts", "insurance", "aviation-ai"];
+    const old = ["sales-acquisition", "parts", "insurance", "aviation-ai"];
     return [
       { source: "/services/charter", destination: "/private-jet-charter", permanent: true },
-      { source: "/services/acmi", destination: "/airliner-charter", permanent: true },
-      ...["private-jet-charter", "airliner-charter", "air-cargo-charter"].map((s) => ({ source: `/services/${s}`, destination: `/${s}`, permanent: true })),
+      { source: "/services/acmi", destination: "/private-jet-charter", permanent: true },
+      // EXJET's six services (Dec 13 2026). Group and cargo charter are no longer offered on the site.
+      ...["airliner-charter", "air-cargo-charter"].flatMap((s) => [`/${s}`, `/services/${s}`]).map((source) => ({ source, destination: "/private-jet-charter", permanent: false })),
+      ...["private-jet-charter", "dry-lease", "fractional"].map((s) => ({ source: `/services/${s}`, destination: `/${s}`, permanent: true })),
       ...old.map((s) => ({ source: `/services/${s}`, destination: "/services", permanent: true })),
     ];
   },

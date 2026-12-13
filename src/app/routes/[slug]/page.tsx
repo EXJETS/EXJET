@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronLeft, Clock, Ruler, Plane } from "lucide-react";
+import { ArrowRight, ChevronLeft, Clock, Ruler } from "lucide-react";
+import { JetProfile } from "@/components/icons/jet";
 import { routes, getRoute } from "@/content/routes";
 import { bookHref } from "@/lib/content-helpers";
 import { RouteMap } from "@/components/RouteMap";
@@ -43,7 +44,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             <div className="rounded-lg border border-platinum p-4"><Ruler size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.distanceNm.toLocaleString()} nm</p><p className="muted text-[13px]">Approximate distance</p></div>
             <div className="rounded-lg border border-platinum p-4"><Clock size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.flightTime}</p><p className="muted text-[13px]">Typical in a super midsize</p></div>
-            <div className="rounded-lg border border-platinum p-4"><Plane size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.typicalCategories.length}</p><p className="muted text-[13px]">Categories that fit</p></div>
+            <div className="rounded-lg border border-platinum p-4"><JetProfile size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.typicalCategories.length}</p><p className="muted text-[13px]">Categories that fit</p></div>
           </div>
           <h2 className="h2 mt-12">Aircraft that fit this trip</h2>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -52,7 +53,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
               return slug ? <Link key={c} href={`/categories/${slug}`} className="chip">{c}</Link> : <span key={c} className="chip">{c}</span>;
             })}
           </div>
-          <p className="muted mt-6 text-[13px]">Flight times are typical estimates and change with winds, aircraft and routing. The operator confirms the schedule in your quote.</p>
+          <p className="muted mt-6 text-[13px]">Typical times. The operator confirms the schedule.</p>
         </div>
         <aside className="card self-start overflow-hidden lg:sticky lg:top-24">
           <RouteMap legs={[{ from: r.from.code, to: r.to.code }]} className="h-40 w-full border-b border-platinum" />

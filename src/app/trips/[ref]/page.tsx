@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { ADDON_LABEL, SERVICE_LABEL, cargoSummary, parseService, serviceClassName, type CargoDetails } from "@/lib/services";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft, Check, Plane, Send, ShieldCheck, Users } from "lucide-react";
+import { ChevronLeft, Check, Send, ShieldCheck } from "lucide-react";
+import { CabinSeat, JetProfile } from "@/components/icons/jet";
 import { q, one } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { RFQ_STATUS, TRIP_TYPES, dateShort, dateTime, money, statusTone, type Leg } from "@/lib/format";
@@ -148,13 +149,13 @@ export default async function TripPage({ params, searchParams }: { params: Promi
             <ol className="mt-3 space-y-3">
               {rfq.legs.map((l, i) => (
                 <li key={i} className="flex gap-3 text-[14px]">
-                  <Plane size={16} className="mt-0.5 shrink-0" />
+                  <JetProfile size={16} className="mt-0.5 shrink-0" />
                   <div><RoutePair from={l.from} to={l.to} /><p className="muted">{dateShort(l.date)}{l.time ? ` at ${l.time} local` : ""}</p></div>
                 </li>
               ))}
             </ol>
             <div className="mt-4 space-y-1 border-t border-platinum pt-4 text-[14px]">
-              {svc === "cargo" ? <p>{cargoSummary(rfq.cargo)}</p> : <p className="flex items-center gap-2"><Users size={16} /> {rfq.passengers} passengers</p>}
+              {svc === "cargo" ? <p>{cargoSummary(rfq.cargo)}</p> : <p className="flex items-center gap-2"><CabinSeat size={16} /> {rfq.passengers} passengers</p>}
               {Object.keys(rfq.bags).length > 0 && <p className="muted">Bags: {Object.entries(rfq.bags).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ")}</p>}
               {rfq.pets && <p className="muted">Traveling with a pet</p>}
               {rfq.types?.length ? <p className="muted">Preferred types: {rfq.types.join(", ")}</p> : null}

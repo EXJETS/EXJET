@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Users, Gauge, Clock } from "lucide-react";
+import { ArrowRight, Gauge, Clock } from "lucide-react";
+import { CabinSeat } from "@/components/icons/jet";
 import { CATEGORIES, getCategory } from "@/lib/catalog";
 import { listAircraft } from "@/lib/data";
 import { AircraftCard } from "@/components/AircraftCard";
@@ -32,7 +33,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           <h1 className="mt-2 text-[34px] font-light tracking-[-0.02em] lg:text-[48px]">{c.name} jets</h1>
           <p className="muted mt-3 max-w-2xl text-[17px]">{c.bestFor}.</p>
           <div className="mt-6 flex flex-wrap gap-3 text-[14px]">
-            <span className="chip"><Users size={15} /> {c.seats}</span>
+            <span className="chip"><CabinSeat size={15} /> {c.seats}</span>
             <span className="chip"><Gauge size={15} /> {c.range}</span>
             <span className="chip"><Clock size={15} /> {c.bestFor}</span>
           </div>

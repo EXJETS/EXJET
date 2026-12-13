@@ -1,5 +1,5 @@
 import { CATEGORIES } from "@/lib/catalog";
-import { SERVICE_LINES } from "@/lib/services";
+import { SITE_SERVICES } from "@/lib/site-services";
 import { articles } from "@/content/articles";
 import { routes } from "@/content/routes";
 
@@ -13,7 +13,7 @@ export function GET() {
     "> EXJET is a private jet charter marketplace based in Dallas Fort Worth, Texas. Travelers search aircraft, request quotes from FAA certificated Part 135 operators, and book and track trips online. EXJET is a booking platform. It does not operate aircraft and does not hold operational control; the operator named in each quote and contract does.",
     "",
     "## Services",
-    ...SERVICE_LINES.map((s) => `- [${s.name}](${SITE}/${s.slug}): ${s.seoDescription}`),
+    ...SITE_SERVICES.map((s) => `- [${s.label}](${SITE}${s.href}): ${s.line}`),
     "",
     "## Aircraft categories",
     ...CATEGORIES.map((c) => `- [${c.name}](${SITE}/categories/${c.slug}): ${c.seats} seats, ${c.range}. Best for ${c.bestFor}. Types: ${c.types.join(", ")}.`),
@@ -21,7 +21,7 @@ export function GET() {
     "## Key pages",
     `- [Search jets](${SITE}/search): search one way, round trip and multi leg trips by category and passengers.`,
     `- [Find a flight](${SITE}/find-a-flight): alternate flight search.`,
-    `- [Membership](${SITE}/membership): $25,000 a year for wholesale private jet charter rates, no hourly cap and no prepaid hours.`,
+    `- [Membership](${SITE}/membership): From $25,000 a year for individual founding members. Wholesale charter rates, no hourly cap.`,
     `- [Jets for sale](${SITE}/jets-for-sale): verified aircraft listings.`,
     `- [How it works](${SITE}/how-it-works)`,
     `- [Marketplace disclosure](${SITE}/legal/marketplace)`,

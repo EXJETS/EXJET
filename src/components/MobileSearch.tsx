@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Search, X, Plane, Users, Package } from "lucide-react";
+import { Search, X } from "lucide-react";
+import { type IconType, JetProfile } from "@/components/icons/jet";
 import { BookingWidget } from "./BookingWidget";
 import type { ServiceKind } from "@/lib/services";
 
 type Leg = { from: string; to: string; date: string; time: string };
-const SERVICES: [ServiceKind, string, typeof Plane][] = [["jet", "Private jet", Plane], ["airliner", "Group charter", Users], ["cargo", "Air cargo", Package]];
+const SERVICES: [ServiceKind, string, IconType][] = [["jet", "Jet charter", JetProfile]];
 const TITLE: Record<ServiceKind, string> = { jet: "Book a private jet", airliner: "Charter an airliner", cargo: "Ship air cargo" };
 
 // Phone search, Airbnb style: a "Where to?" pill that opens a full screen
@@ -35,7 +36,7 @@ export function MobileSearch({ service = "jet", showServices = false, initial, e
 
   return (
     <div className="lg:hidden">
-      {showServices && (
+      {showServices && SERVICES.length > 1 && (
         <div role="tablist" aria-label="Service" className={`mb-3 grid grid-cols-3 rounded-lg p-0.5 ${dark ? "bg-white/10" : "bg-mist"}`}>
           {SERVICES.map(([k, label, Icon]) => (
             <button key={k} type="button" role="tab" aria-selected={svc === k} onClick={() => setSvc(k)}

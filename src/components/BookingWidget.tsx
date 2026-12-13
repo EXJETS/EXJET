@@ -1,7 +1,8 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowUpDown, Calendar, Clock, Minus, Plus, Users, X, Circle, MapPin, ArrowRight, Plane, Package } from "lucide-react";
+import { ArrowUpDown, Calendar, Clock, Minus, Plus, X, ArrowRight } from "lucide-react";
+import { CabinSeat, type IconType, JetArrival, JetDeparture, JetProfile } from "@/components/icons/jet";
 import { AirportField } from "./AirportField";
 import type { ServiceKind } from "@/lib/services";
 
@@ -9,7 +10,8 @@ type TripType = "one_way" | "round_trip" | "multi_leg";
 type Leg = { from: string; to: string; date: string; time: string };
 const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
 const TABS: [TripType, string][] = [["one_way", "One way"], ["round_trip", "Round trip"], ["multi_leg", "Multi leg"]];
-const SERVICE_TABS: [ServiceKind, string, typeof Plane][] = [["jet", "Private jet", Plane], ["airliner", "Group charter", Users], ["cargo", "Air cargo", Package]];
+// Jet charter only on the site (EXJET services, Dec 13 2026). Tabs show again if another kind is added.
+const SERVICE_TABS: [ServiceKind, string, IconType][] = [["jet", "Jet charter", JetProfile]];
 const MAX_PAX: Record<ServiceKind, number> = { jet: 50, airliner: 450, cargo: 1 };
 
 // Blacklane style booking widget. "card" stacks fields for the desktop hero;
@@ -69,7 +71,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
   return (
     <form onSubmit={submit} className={sheet ? "flex min-h-full flex-col bg-white" : `rounded-lg border border-platinum bg-white ${bar ? "p-3" : "p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,.45)] sm:p-5"}`}>
       <div className={sheet ? "flex-1 px-4 pt-4" : ""}>
-      {showServices && (
+      {showServices && SERVICE_TABS.length > 1 && (
         <div role="tablist" aria-label="Service" className={sheet ? "mb-4 grid grid-cols-3 rounded-lg bg-mist p-0.5" : "-mx-4 -mt-4 mb-4 grid grid-cols-3 border-b border-platinum sm:-mx-5 sm:-mt-5"}>
           {SERVICE_TABS.map(([k, label, Icon]) => (
             <button key={k} type="button" role="tab" aria-selected={svc === k} onClick={() => chooseService(k)}
@@ -98,8 +100,8 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
                 {legs.length > 2 && <button type="button" aria-label={`Remove leg ${i + 1}`} onClick={() => setLegs(legs.filter((_, j) => j !== i))} className="text-palladium hover:text-ink"><X size={14} /></button>}
               </div>
             )}
-            <AirportField label="From" placeholder="City or airport" value={l.from} onChange={(v) => set(i, { from: v })} icon={<Circle size={14} />} className={`border-b ${cell} ${bar ? "lg:border-b-0 lg:border-r" : ""}`} />
-            <AirportField label="To" placeholder="City or airport" value={l.to} onChange={(v) => set(i, { to: v })} icon={<MapPin size={16} />} className={`border-b ${cell} ${bar ? "lg:border-b-0 lg:border-r" : ""}`} />
+            <AirportField label="From" placeholder="City or airport" value={l.from} onChange={(v) => set(i, { from: v })} icon={<JetDeparture size={17} />} className={`border-b ${cell} ${bar ? "lg:border-b-0 lg:border-r" : ""}`} />
+            <AirportField label="To" placeholder="City or airport" value={l.to} onChange={(v) => set(i, { to: v })} icon={<JetArrival size={17} />} className={`border-b ${cell} ${bar ? "lg:border-b-0 lg:border-r" : ""}`} />
             <button type="button" aria-label="Swap airports" onClick={() => set(i, { from: l.to, to: l.from })}
               className={`absolute right-3 top-[38px] z-10 grid h-8 w-8 place-items-center rounded-full border border-platinum bg-white text-graphite hover:text-ink ${trip === "multi_leg" ? "top-[72px]" : ""} ${bar ? "lg:hidden" : ""}`}>
               <ArrowUpDown size={14} />
@@ -169,7 +171,7 @@ function PaxStepper({ pax, setPax, max, compact = false }: { pax: number; setPax
     <div className={`flex items-center gap-3 ${compact ? "" : "justify-between"}`}>
       {!compact && (
         <span className="flex items-center gap-3">
-          <Users size={16} className="text-palladium" />
+          <CabinSeat size={16} className="text-palladium" />
           <span>
             <span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Passengers</span>
             <span className="text-[15px] font-medium">{pax} {pax === 1 ? "passenger" : "passengers"}</span>
@@ -177,7 +179,7 @@ function PaxStepper({ pax, setPax, max, compact = false }: { pax: number; setPax
         </span>
       )}
       <span className="flex items-center gap-1">
-        {compact && <Users size={14} className="mr-1 text-palladium" />}
+        {compact && <CabinSeat size={14} className="mr-1 text-palladium" />}
         <button type="button" aria-label="Fewer passengers" onClick={() => setPax(Math.max(1, pax - 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist"><Minus size={14} /></button>
         <input type="number" inputMode="numeric" min={1} max={max} aria-label="Passengers" value={pax} onChange={(e) => setPax(parseInt(e.target.value))} className="code w-12 bg-transparent text-center text-[14px] font-medium outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
         <button type="button" aria-label="More passengers" onClick={() => setPax(Math.min(max, pax + 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist"><Plus size={14} /></button>

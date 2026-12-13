@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PlaneTakeoff, Ticket, MessageSquare, CircleUserRound } from "lucide-react";
+import { MessageSquare, CircleUserRound } from "lucide-react";
+import { BoardingPass, JetDeparture } from "@/components/icons/jet";
 import { hideTabBar } from "./chrome-routes";
 
 const TABS = [
-  { href: "/", label: "Book", icon: PlaneTakeoff, match: (p: string) => p === "/" || p.startsWith("/book") || p.startsWith("/search") || p.startsWith("/jets/") || p.startsWith("/categories") || p.startsWith("/empty-legs") || p.startsWith("/chauffeur") || p.startsWith("/stays") },
-  { href: "/trips", label: "Trips", icon: Ticket, match: (p: string) => p.startsWith("/trips") },
+  { href: "/", label: "Book", icon: JetDeparture, match: (p: string) => p === "/" || p.startsWith("/book") || p.startsWith("/search") || p.startsWith("/jets/") || p.startsWith("/categories") || p.startsWith("/empty-legs") || p.startsWith("/chauffeur") || p.startsWith("/stays") },
+  { href: "/trips", label: "Trips", icon: BoardingPass, match: (p: string) => p.startsWith("/trips") },
   { href: "/inbox", label: "Inbox", icon: MessageSquare, match: (p: string) => p.startsWith("/inbox") },
   { href: "/account", label: "Account", icon: CircleUserRound, match: (p: string) => p.startsWith("/account") || p.startsWith("/login") || p.startsWith("/signup") || p.startsWith("/verify") || p.startsWith("/rewards") },
 ];

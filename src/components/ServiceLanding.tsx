@@ -1,12 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Gauge, Luggage, Package, Users } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Gauge, Luggage } from "lucide-react";
+import { CabinSeat, JetCargo } from "@/components/icons/jet";
 import { BookingWidget } from "./BookingWidget";
 import { MobileSearch } from "./MobileSearch";
 import { JetArt } from "./JetArt";
 import { CATEGORIES } from "@/lib/catalog";
 import { CLASS_SPECS, hoursLabel, rateLabel, tripEstimate, usd } from "@/lib/pricing";
-import { SERVICE_LINES, classesFor, type ServiceLine } from "@/lib/services";
+import { classesFor, type ServiceLine } from "@/lib/services";
+import { SITE_SERVICES } from "@/lib/site-services";
 import { routes } from "@/content/routes";
 import { SITE_URL, bookHref } from "@/lib/content-helpers";
 import { RoutePair } from "./Iata";
@@ -27,7 +29,7 @@ export function serviceMetadata(s: ServiceLine): Metadata {
 
 export function ServiceLanding({ s }: { s: ServiceLine }) {
   const url = `${SITE_URL}/${s.slug}`;
-  const others = SERVICE_LINES.filter((x) => x.kind !== s.kind);
+  const others = SITE_SERVICES.filter((x) => x.key !== "charter");
   const classes = classesFor(s.kind);
   const jsonLd = [
     {
@@ -106,16 +108,16 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
                 const spec = CLASS_SPECS[c.slug];
                 return (
                   <Row key={c.slug} name={c.name} art={<JetArt category={c.slug} className="h-12 w-20 rounded-md" />} examples={c.types.slice(0, 3).join(", ")}
-                    cap={<><Users size={13} /> {spec.maxSeats}</>} range={spec.rangeNm} price={rateLabel(c.slug)} href={`/book?category=${c.slug}`} />
+                    cap={<><CabinSeat size={13} /> {spec.maxSeats}</>} range={spec.rangeNm} price={rateLabel(c.slug)} href={`/book?category=${c.slug}`} />
                 );
               })
             : classes.map((c) => (
                 <Row key={c.slug} name={c.name} art={<JetArt kind={s.kind === "cargo" ? "freighter" : "airliner"} scale={c.scale} className="h-12 w-20 rounded-md" />} examples={c.examples.join(", ")}
-                  cap={c.seats ? <><Users size={13} /> {c.seats}</> : <><Package size={13} /> {c.payloadLb?.toLocaleString()} lb</>} range={c.rangeNm} price="Quote on request"
+                  cap={c.seats ? <><CabinSeat size={13} /> {c.seats}</> : <><JetCargo size={13} /> {c.payloadLb?.toLocaleString()} lb</>} range={c.rangeNm} price="Quote on request"
                   href={`/book?service=${s.kind}&category=${c.slug}`} />
               ))}
         </div>
-        <p className="muted mt-3 text-[12px]">{s.kind === "jet" ? "Starting hourly rates before 7.5% federal excise tax. " : "Typical figures. "}Capacity and range vary by aircraft and configuration.</p>
+        <p className="muted mt-3 text-[12px]">{s.kind === "jet" ? "Hourly, before 7.5% FET." : "Typical figures."}</p>
       </section>
 
       {/* Routes, private jets only */}
@@ -123,7 +125,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
         <section className="border-y border-platinum bg-mist">
           <div className="wrap py-10 lg:py-16">
             <p className="eyebrow">Popular routes</p>
-            <h2 className="h2 mt-2">Private jet charter from Dallas</h2>
+            <h2 className="h2 mt-2">From Dallas</h2>
             <div className="mt-8 overflow-hidden rounded-lg border border-platinum bg-white">
               {routes.slice(0, 6).map((r) => {
                 const e = tripEstimate([{ from: r.from.code, to: r.to.code }], "super-midsize");
@@ -144,13 +146,13 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       {/* How it works */}
       <section className="wrap py-10 lg:py-16">
         <p className="eyebrow">How it works</p>
-        <h2 className="h2 mt-2">One request, quotes from certificated operators</h2>
+        <h2 className="h2 mt-2">One request</h2>
         <ol className="mt-8 grid overflow-hidden rounded-lg border border-platinum sm:grid-cols-2 lg:grid-cols-4">
           {(s.kind === "cargo"
-            ? ["Enter the route and ready date", "Choose a freighter class", "Add weight, pieces and dimensions", "Compare quotes and book"]
+            ? ["Route and ready date", "Freighter class", "Weight and dimensions", "Accept a quote"]
             : s.kind === "airliner"
-              ? ["Enter the route and dates", "Choose an airliner class", "Add group size and services", "Compare quotes and book"]
-              : ["Enter the route and dates", "Choose a class and see an estimate", "Add bags, pets and services", "Compare quotes and book"]
+              ? ["Route and dates", "Airliner class", "Group and services", "Accept a quote"]
+              : ["Route and dates", "Class and estimate", "Bags and services", "Accept a quote"]
           ).map((t, i) => (
             <li key={t} className="border-b border-platinum p-5 last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0">
               <span className="code text-[12px] text-palladium">0{i + 1}</span>
@@ -164,8 +166,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       <section className="border-t border-platinum">
         <div className="wrap grid gap-6 py-10 lg:grid-cols-[320px_1fr] lg:gap-8 lg:py-16">
           <div>
-            <p className="eyebrow">Questions</p>
-            <h2 className="h2 mt-2">{s.name} FAQ</h2>
+            <h2 className="h2">Questions</h2>
           </div>
           <div className="divide-y divide-platinum rounded-lg border border-platinum">
             {s.faqs.map((f) => (
@@ -182,15 +183,16 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
 
       {/* Other services */}
       <section className="wrap pb-10 lg:pb-12">
-        <div className="grid gap-3 sm:grid-cols-2">
-          {others.map((o) => (
-            <Link key={o.slug} href={`/${o.slug}`} className="card card-hover group flex items-center justify-between gap-4 p-5">
-              <span><span className="eyebrow block">Also from EXJET</span><span className="mt-1 block text-[16px] font-semibold">{o.name}</span><span className="muted block text-[13px]">{o.intro.split(". ")[0]}.</span></span>
+        <p className="eyebrow">Also from EXJET</p>
+        <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-5">
+          {others.map(({ key, label, href, icon: Icon }) => (
+            <Link key={key} href={href} className="card card-hover group flex items-center justify-between gap-3 p-4">
+              <span className="flex items-center gap-2.5 text-[14px] font-semibold"><Icon size={20} strokeWidth={1.5} className="text-navy" aria-hidden />{label}</span>
               <ArrowUpRight size={16} className="shrink-0 text-palladium group-hover:text-ink" />
             </Link>
           ))}
         </div>
-        <p className="muted mt-6 text-[12px] leading-relaxed">EXJET is a marketplace booking platform, not an air carrier. Each flight is operated by the certificated operator named in your quote, which holds operational control.</p>
+        <p className="muted mt-6 text-[12px] leading-relaxed">EXJET is not an air carrier. The operator named on your quote holds operational control.</p>
       </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Users, Gauge, Timer, MapPin, Check, ShieldCheck, FileText, Ban, ChevronLeft, Building2 } from "lucide-react";
+import { Gauge, Timer, MapPin, Check, ShieldCheck, FileText, Ban, ChevronLeft, Building2 } from "lucide-react";
+import { CabinSeat } from "@/components/icons/jet";
 import { getAircraft, listAircraft } from "@/lib/data";
 import { categoryName, getCategory } from "@/lib/catalog";
 import { Photo } from "@/components/Photo";
@@ -40,7 +41,7 @@ export default async function JetPage({ params, searchParams }: { params: Promis
   const flightHours = a.cruise_kts && a.range_nm ? (a.range_nm / a.cruise_kts).toFixed(1) : null;
 
   const specs = [
-    { icon: Users, label: "Passengers", value: `Up to ${a.seats}` },
+    { icon: CabinSeat, label: "Passengers", value: `Up to ${a.seats}` },
     { icon: Gauge, label: "Range", value: a.range_nm ? `${a.range_nm.toLocaleString()} nm` : "On request" },
     { icon: Timer, label: "Cruise", value: a.cruise_kts ? `${a.cruise_kts} kts` : "On request" },
     { icon: MapPin, label: "Home base", value: a.base_icao ? `${a.base_icao}${a.base_city ? `, ${a.base_city}` : ""}` : "Floating" },

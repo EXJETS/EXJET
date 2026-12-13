@@ -28,8 +28,8 @@ export default async function Stays({ searchParams }: { searchParams: Promise<{ 
   };
   return (
     <AppPage>
-      <PageTitle title="Stays and experiences" sub="Ask a verified partner. Nothing is held until they quote and you accept." />
-      <div className="mt-3"><StagingNote>Every property and event partner here is fictional. No real partnership or ticket allocation is implied.</StagingNote></div>
+      <PageTitle title="Stays and experiences" sub="Verified partners. Held on acceptance." />
+      <div className="mt-3"><StagingNote>Fictional partners. No allocation implied.</StagingNote></div>
       <div className="mt-3"><Flash sp={sp} /></div>
       <nav aria-label="Type" className="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
         {chip("", "All")}{Object.entries(KINDS).map(([k, v]) => chip(k, v))}

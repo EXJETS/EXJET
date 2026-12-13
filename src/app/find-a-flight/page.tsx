@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Mail, PlaneTakeoff } from "lucide-react";
+import { ArrowRight, ShieldCheck, Mail } from "lucide-react";
+import { JetDeparture } from "@/components/icons/jet";
 import { PageHead } from "@/components/Section";
 import { BookingWidget } from "@/components/BookingWidget";
 import { MobileSearch } from "@/components/MobileSearch";
@@ -12,15 +13,15 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { icon: PlaneTakeoff, title: "Tell us the trip", body: "One way, round trip or several legs, with local times, passengers and bags." },
-  { icon: ShieldCheck, title: "EXJET asks verified operators", body: "Our operations team reviews a shortlist of operators whose fleet and authority fit the trip. A match is not a confirmed aircraft." },
-  { icon: Mail, title: "Compare real quotes", body: "Quotes appear once the operator approves them. You see the full price, the operating carrier and the terms before you sign." },
+  { icon: JetDeparture, title: "Tell us the trip", body: "Route, times, passengers." },
+  { icon: ShieldCheck, title: "Verified operators", body: "Matched by fleet and authority." },
+  { icon: Mail, title: "Compare quotes", body: "Price, carrier and terms." },
 ];
 
 export default function FindAFlightPage() {
   return (
     <>
-      <PageHead eyebrow="Find a flight" title="Search aircraft worldwide" intro="Enter your trip and EXJET asks verified operators for quotes. Compare, sign and pay in one place, with one team when plans change." />
+      <PageHead eyebrow="Find a flight" title="Search aircraft worldwide" intro="Quotes from verified operators." />
       <div className="wrap py-8 lg:py-10">
         <div className="lg:hidden"><MobileSearch service="jet" /></div>
         <div className="hidden lg:block"><BookingWidget variant="card" /></div>
@@ -34,7 +35,7 @@ export default function FindAFlightPage() {
           ))}
         </ol>
         <div className="mt-6 flex flex-col gap-3 rounded-lg bg-mist p-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[15px] text-charcoal">Flexible on dates? Empty legs are one way flights an aircraft is already making, priced lower and confirmed by the operator.</p>
+          <p className="text-[15px] text-charcoal">Flexible on dates? See empty legs.</p>
           <Link href="/empty-legs" className="btn-secondary btn-sm shrink-0">See empty legs <ArrowRight size={15} /></Link>
         </div>
       </div>

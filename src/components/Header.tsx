@@ -3,17 +3,11 @@ import { Logo } from "./Logo";
 import { currentUser, displayName } from "@/lib/session";
 import { UserMenu } from "./UserMenu";
 import { MobileMenu } from "./MobileMenu";
+import { SITE_SERVICES } from "@/lib/site-services";
 import { actorFor, isStaff, marketplaceEnabled } from "@/lib/mkt/core";
 
-const NAV = [
-  { href: "/private-jet-charter", label: "Private jets" },
-  { href: "/airliner-charter", label: "Group charter" },
-  { href: "/air-cargo-charter", label: "Air cargo" },
-  { href: "/membership", label: "Membership" },
-  { href: "/search", label: "Fleet" },
-  { href: "/routes", label: "Routes" },
-  { href: "/jets-for-sale", label: "Jets for sale" },
-];
+// Main navigation: the six services, in EXJET's order.
+const NAV = SITE_SERVICES.map((s) => ({ href: s.href, label: s.label }));
 
 export async function Header() {
   const user = await currentUser();
@@ -21,7 +15,7 @@ export async function Header() {
   let extra: [string, string][] = [];
   if (user && marketplaceEnabled()) {
     const a = await actorFor(user);
-    extra = [["/chauffeur", "Chauffeur"], ["/stays", "Hotels and experiences"], ["/empty-legs", "Empty legs"], ["/rewards", "Membership and rewards"],
+    extra = [["/rewards", "Rewards"],
       ...(a.orgs.length ? [["/partner", "Partner portal"] as [string, string]] : []), ...(isStaff(a) ? [["/ops", "EXJET operations"] as [string, string]] : [])];
   }
   return (

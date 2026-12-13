@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Car, Luggage, Users } from "lucide-react";
+import { Luggage } from "lucide-react";
+import { CabinSeat, JetChauffeur } from "@/components/icons/jet";
 import { requireMarketplace, optionalActor } from "@/lib/mkt/web";
 import { airportByCode } from "@/lib/mkt/airports";
 import { vehicleOptions } from "@/lib/mkt/ground";
@@ -24,7 +25,7 @@ export default async function Chauffeur({ searchParams }: { searchParams: Promis
   const first = options[0];
   return (
     <AppPage>
-      <PageTitle title="Chauffeur" sub="Airport transfers, point to point, by the hour or round trip." />
+      <PageTitle title="Chauffeur" sub="Airport, point to point, hourly." />
       <div className="mt-3"><StagingNote /></div>
       <div className="mt-3"><Flash sp={sp} /></div>
       <form className="mt-5 grid grid-cols-2 gap-3 rounded-lg bg-mist p-4 sm:grid-cols-4 sm:items-end" role="search">
@@ -33,7 +34,7 @@ export default async function Chauffeur({ searchParams }: { searchParams: Promis
         <label><span className="label">Bags</span><input name="bags" type="number" inputMode="numeric" min={0} max={20} defaultValue={bags} className="field" /></label>
         <button className="btn-primary col-span-2 h-12! rounded-lg! sm:col-span-4">Show vehicles</button>
       </form>
-      {sp.airport && !airport && <p className="mt-4 text-[14px] text-bad">We could not find that airport. Try its ICAO or IATA code, like KSNA or SNA.</p>}
+      {sp.airport && !airport && <p className="mt-4 text-[14px] text-bad">Airport not found. Try KSNA or SNA.</p>}
       {airport && (
         options.length === 0 ? <p className="mt-6 text-[14px] text-graphite">No verified chauffeur partner covers {airport.name} for {pax} passengers and {bags} bags yet.</p> : (
           <form id="ride-form" action={bookRideAction}>
@@ -45,10 +46,10 @@ export default async function Chauffeur({ searchParams }: { searchParams: Promis
                 <li key={v.id}>
                   <label className="flex cursor-pointer items-center gap-4 rounded-lg bg-white p-4 ring-1 ring-platinum transition has-[:checked]:ring-2 has-[:checked]:ring-ink">
                     <input type="radio" name="vehicleClassId" value={v.id} defaultChecked={i === 0} className="sr-only" />
-                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-mist"><Car size={24} strokeWidth={1.5} aria-hidden /></span>
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-mist"><JetChauffeur size={24} strokeWidth={1.5} aria-hidden /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{v.name}</span>
-                      <span className="mt-0.5 flex items-center gap-3 text-[13px] text-graphite"><span className="inline-flex items-center gap-1"><Users size={13} aria-hidden />{v.passengers}</span><span className="inline-flex items-center gap-1"><Luggage size={13} aria-hidden />{v.luggage}</span><span className="truncate">{v.org_name}</span></span>
+                      <span className="mt-0.5 flex items-center gap-3 text-[13px] text-graphite"><span className="inline-flex items-center gap-1"><CabinSeat size={13} aria-hidden />{v.passengers}</span><span className="inline-flex items-center gap-1"><Luggage size={13} aria-hidden />{v.luggage}</span><span className="truncate">{v.org_name}</span></span>
                     </span>
                     <span className="shrink-0 text-right"><span className="block text-[17px] font-semibold">{formatMoney(v.transfer_minor, v.currency)}</span><span className="block text-[12px] text-graphite">{formatMoney(v.hourly_minor, v.currency)}/h</span></span>
                   </label>
@@ -71,7 +72,7 @@ export default async function Chauffeur({ searchParams }: { searchParams: Promis
                 </div>
               </Disclosure>
             </div>
-            <p className="mt-4 text-[13px] text-graphite">The exact pickup point is shared once the partner confirms. Card payment through the EXPAY sandbox, nothing is charged.</p>
+            <p className="mt-4 text-[13px] text-graphite">Pickup point shared on confirmation. Sandbox, no charge.</p>
           </form>
         )
       )}
