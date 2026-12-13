@@ -23,6 +23,9 @@ export function AirportField({ label, value, onChange, placeholder, icon, classN
 
   function pick(code: string) { onChange(code); setQ(display(code)); setOpen(false); }
   function commit() {
+    // Leaving the field after a pick keeps the pick. Without this, the first
+    // airport in the default list replaced the chosen one on blur.
+    if (value && q === display(value)) return setOpen(false);
     const raw = q.trim().toUpperCase();
     if (/^[A-Z0-9]{3,4}$/.test(raw)) return pick(findAirport(raw)?.code ?? raw);
     if (list[0] && q.trim()) return pick(list[0].code);

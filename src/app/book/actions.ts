@@ -65,7 +65,10 @@ export async function submitRfq(input: unknown): Promise<BookResult> {
   const v = verificationState(user);
   if (!v.canRequest) return { ok: false, error: "Confirm the codes sent to your email and phone to send requests.", next: `${v.nextStep}${v.nextStep?.includes("?") ? "&" : "?"}next=%2Fbook%3Fresume%3D1` };
 
-  const parsed = Rfq.safeParse(input);
+  // The form always carries a blank cargo block. Only a cargo request is checked against it;
+  // before this, every jet and airliner request failed on "Add the total weight of the shipment."
+  const raw = input && typeof input === "object" && (input as { service?: string }).service !== "cargo" ? { ...(input as object), cargo: undefined } : input;
+  const parsed = Rfq.safeParse(raw);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the trip details." };
   const d = parsed.data;
   const today = new Date(Date.now() - 36 * 3600_000).toISOString().slice(0, 10);
