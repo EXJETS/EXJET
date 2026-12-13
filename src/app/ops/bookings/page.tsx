@@ -47,8 +47,8 @@ export default async function OpsBookings({ searchParams }: { searchParams: Prom
           <p className="text-[13px]">{v.fbos.length ? v.fbos.map((f) => `Leg ${f.leg_seq} ${f.side}: ${f.name} (${f.status})`).join(" · ") : "None set."}</p>
           {fboChoices.length > 0 && (
             <form action={fboAction} className="flex flex-wrap gap-2"><Back path={here} /><input type="hidden" name="bookingRef" value={v.booking.ref} />
-              <select name="where" className="field h-9! w-auto text-[13px]" aria-label="Leg and side">{fboChoices.map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}</select>
-              <select name="fboId" className="field h-9! w-auto text-[13px]" aria-label="FBO">{fboChoices.flatMap((c) => c.fbos.map((f) => <option key={`${c.key}${f.id}`} value={f.id}>{c.label}: {f.name}</option>))}</select>
+              <select name="where" className="field h-9! w-auto max-w-full min-w-0 text-[13px]" aria-label="Leg and side">{fboChoices.map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}</select>
+              <select name="fboId" className="field h-9! w-auto max-w-full min-w-0 text-[13px]" aria-label="FBO">{fboChoices.flatMap((c) => c.fbos.map((f) => <option key={`${c.key}${f.id}`} value={f.id}>{c.label}: {f.name}</option>))}</select>
               <button className="btn-secondary btn-sm">Confirm FBO</button></form>
           )}
 
@@ -56,7 +56,7 @@ export default async function OpsBookings({ searchParams }: { searchParams: Prom
           <T head={["Payment", "Method", "Amount", "Status", ""]} rows={pays.map((p) => [p.ref, p.method.replace(/_/g, " "), formatMoney(p.amount_minor, p.currency), p.status,
             fin && p.method === "bank_transfer" && ["requires_action", "pending", "cleared"].includes(p.status) ? (
               <form key={p.ref} action={simulateBankAction} className="flex gap-1"><Back path={here} /><input type="hidden" name="paymentRef" value={p.ref} />
-                <select name="type" className="field h-8! w-auto text-[12px]" aria-label="Sandbox bank event">{p.status === "cleared" ? <option value="payment.returned">Returned</option> : <>{p.status === "requires_action" && <option value="payment.pending">Transfer seen, not cleared</option>}<option value="payment.cleared">Funds cleared</option><option value="payment.failed">Failed</option></>}</select>
+                <select name="type" className="field h-8! w-auto max-w-full min-w-0 text-[12px]" aria-label="Sandbox bank event">{p.status === "cleared" ? <option value="payment.returned">Returned</option> : <>{p.status === "requires_action" && <option value="payment.pending">Transfer seen, not cleared</option>}<option value="payment.cleared">Funds cleared</option><option value="payment.failed">Failed</option></>}</select>
                 <button className="btn-secondary btn-sm">Send sandbox event</button></form>) : null])} empty="No payment started." />
           {v.receipts.length > 0 && <p className="text-[12px] text-graphite">Traveler uploaded {v.receipts.length} receipt(s). A receipt is not proof that funds cleared.</p>}
 

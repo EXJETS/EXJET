@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn-primary">Skip to content</a>
         <ChromeShell><Header /></ChromeShell>
         <main id="main">{children}</main>
-        <ChromeShell><Footer /></ChromeShell>
+        <ChromeShell part="footer"><Footer /></ChromeShell>
         <TabBar />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
       </body>

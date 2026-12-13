@@ -1,11 +1,11 @@
 // Traveler quote comparison. Phones get stacked cards that show the price,
 // first departure and status without opening anything; desktops get an
 // aligned table. Tail numbers, ratings and supplier contacts never appear.
-import { Fragment } from "react";
 import { formatMoney } from "@/lib/mkt/money";
 import type { OfferCard, Comparison } from "@/lib/mkt/offers";
 import { StatusPill } from "@/components/Badges";
 import { localDateTime } from "./status";
+import { PhotoCard, Rows, jetPhoto } from "./ui";
 import { selectOfferAction } from "@/app/trips/[ref]/native-actions";
 
 const TERM_LABEL: Record<string, string> = { cancellation: "Cancellation", payment: "Payment", catering: "Catering", wifi: "Wi-Fi", deicing: "De-icing", waiting: "Waiting time", other: "Other" };
@@ -39,9 +39,9 @@ function Photo({ card }: { card: OfferCard }) {
   );
 }
 
-function Badges({ card, cmp }: { card: OfferCard; cmp: Comparison }) {
+function Badges({ card, cmp, overlay = false }: { card: OfferCard; cmp: Comparison; overlay?: boolean }) {
   return (
-    <span className="flex flex-wrap gap-1">
+    <span className={`flex flex-wrap gap-1 ${overlay ? "[&>*]:bg-white/95 [&>*]:text-ink [&>*]:shadow-sm [&>*]:ring-0" : ""}`}>
       {card.expired && <StatusPill tone="bad">Expired</StatusPill>}
       {card.status === "accepted" && <StatusPill tone="ok">Selected</StatusPill>}
       {cmp.cheapest === card.versionId && <StatusPill tone="dark">Lowest total</StatusPill>}
@@ -57,7 +57,7 @@ function SelectButton({ card, tripRef, canSelect }: { card: OfferCard; tripRef: 
     <form action={selectOfferAction}>
       <input type="hidden" name="tripRef" value={tripRef} />
       <input type="hidden" name="versionId" value={card.versionId} />
-      <button className="btn-primary w-full">Review and sign</button>
+      <button className="btn-primary h-12! w-full rounded-xl! text-[16px]!">Select and review</button>
     </form>
   );
 }
@@ -67,46 +67,42 @@ export function OfferCompare({ cards, cmp, tripRef, canSelect }: { cards: OfferC
   return (
     <div>
       {cmp.basis && <p className="mb-3 text-[13px] text-graphite">Quotes are in different currencies. Lowest total is compared in USD at {cmp.basis.rates.map((r) => `${(r.ratePpm / 1e6).toFixed(4)} USD per ${r.from}`).join(", ")} (sandbox rates).</p>}
-      {/* Phone: stacked cards */}
-      <ul className="space-y-3 lg:hidden">
+      {/* Phone: one big photo card per quote, price first */}
+      <ul className="space-y-8 lg:hidden">
         {cards.map((c) => {
           const first = c.legs[0];
           const dep = first ? localDateTime(first.departLocal, first.departAbbr) : null;
+          const img = c.images.find((i) => i.kind === "exterior") ?? c.images[0];
           return (
-            <li key={c.versionId} className={`card p-4 ${c.expired ? "opacity-70" : ""}`}>
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-[22px] font-semibold tracking-tight">{formatMoney(c.totalMinor, c.currency)}</p>
-                  <p className="text-[12px] text-graphite">Total payable{c.taxStatus === "pending_review" ? ", taxes under review" : ""}</p>
+            <li key={c.versionId} className={c.expired ? "opacity-60" : ""}>
+              <PhotoCard
+                photo={img?.url ?? jetPhoto(c.aircraft.model, c.aircraft.category)} alt={img?.alt ?? `${c.aircraft.manufacturer} ${c.aircraft.model}`} representative={img?.representative !== false}
+                badge={<Badges card={c} cmp={cmp} overlay />}
+                title={`${c.aircraft.manufacturer} ${c.aircraft.model}`}
+                sub={`${c.aircraft.seats} seats${c.aircraft.year ? ` · ${c.aircraft.year}` : ""} · ${c.carrier.name}`}
+                price={formatMoney(c.totalMinor, c.currency)} priceNote={c.taxStatus === "pending_review" ? "taxes under review" : "total, all in"}
+              >
+                <div className="mt-3 flex flex-wrap gap-2 text-[13px]">
+                  {dep && <span className="rounded-full bg-mist px-3 py-1.5">Departs {dep.date}, {dep.time}</span>}
+                  {c.includesChauffeur && <span className="rounded-full bg-mist px-3 py-1.5 font-medium text-charcoal">Chauffeur included</span>}
+                  {c.via && <span className="rounded-full bg-mist px-3 py-1.5">Via {c.via.name}</span>}
                 </div>
-                <div className="text-right">
-                  {dep && <p className="text-[15px] font-semibold">{dep.time}</p>}
-                  {dep && <p className="text-[12px] text-graphite">{dep.date} · {first.from}</p>}
-                </div>
-              </div>
-              <div className="mt-2"><Badges card={c} cmp={cmp} /></div>
-              <p className="mt-3 font-medium">{c.aircraft.manufacturer} {c.aircraft.model}</p>
-              <p className="text-[13px] text-graphite">{c.aircraft.category.replace(/_/g, " ")} · {c.aircraft.seats} seats{c.aircraft.luggageCuft ? ` · ${c.aircraft.luggageCuft} cu ft bags` : ""}{c.aircraft.year ? ` · ${c.aircraft.year}` : ""}</p>
-              <p className="mt-1 text-[13px] text-graphite">Operated by {c.carrier.name}{c.via ? `, quoted through ${c.via.name} (broker)` : ""}</p>
-              {c.includesChauffeur && <p className="mt-1 text-[13px] font-medium text-charcoal">Chauffeur included</p>}
-              <details className="mt-3 text-[13px]">
-                <summary className="cursor-pointer font-medium text-flight">Price, schedule and terms</summary>
-                <div className="mt-2 space-y-2">
-                  <Photo card={c} />
-                  <FloorPlan seats={c.floorPlan.seats} />
-                  <dl className="grid grid-cols-2 gap-y-1">
-                    <dt className="text-graphite">Charter price</dt><dd className="text-right">{formatMoney(c.subtotalMinor, c.currency)}</dd>
-                    <dt className="text-graphite">EXJET fee (4%)</dt><dd className="text-right">{formatMoney(c.feeMinor, c.currency)}</dd>
-                    {c.taxLines.map((t) => (<Fragment key={t.label}><dt className="text-graphite">{t.label}</dt><dd className="text-right">{formatMoney(t.minor, c.currency)}</dd></Fragment>))}
-                    <dt className="font-semibold">Total</dt><dd className="text-right font-semibold">{formatMoney(c.totalMinor, c.currency)}</dd>
-                  </dl>
-                  <ul>{c.legs.map((l) => { const d = localDateTime(l.departLocal, l.departAbbr); const a = localDateTime(l.arriveLocal, l.arriveAbbr); return <li key={l.seq}>Leg {l.seq}: {l.from} {d.date} {d.time} to {l.to} {a.time}</li>; })}</ul>
-                  {c.includesChauffeur && <p>Chauffeur: Included</p>}
-                  {Object.entries(c.terms).map(([k, v]) => <p key={k}><span className="font-medium">{TERM_LABEL[k] ?? k}:</span> {v}</p>)}
-                  <p className="text-graphite">Quote valid until {new Date(c.validUntil).toUTCString().slice(5, 22)} UTC.</p>
-                </div>
-              </details>
-              <div className="mt-3"><SelectButton card={c} tripRef={tripRef} canSelect={canSelect} /></div>
+                <details className="group mt-3 text-[14px] [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex h-11 cursor-pointer list-none items-center justify-between border-b border-platinum font-medium">Price, schedule and terms <span aria-hidden className="text-[20px] text-palladium transition group-open:rotate-45">+</span></summary>
+                  <div className="space-y-3 pt-3">
+                    <Rows rows={[
+                      { label: "Charter price", value: formatMoney(c.subtotalMinor, c.currency) },
+                      { label: "EXJET fee (4%)", value: formatMoney(c.feeMinor, c.currency) },
+                      ...c.taxLines.map((t) => ({ label: t.label, value: formatMoney(t.minor, c.currency), muted: true })),
+                    ]} total={{ label: "Total", value: formatMoney(c.totalMinor, c.currency) }} />
+                    <ul className="space-y-1 text-graphite">{c.legs.map((l) => { const d = localDateTime(l.departLocal, l.departAbbr); const a = localDateTime(l.arriveLocal, l.arriveAbbr); return <li key={l.seq}><span className="font-medium text-ink">{l.from} to {l.to}</span> · {d.date}, {d.time} to {a.time}</li>; })}</ul>
+                    <FloorPlan seats={c.floorPlan.seats} />
+                    {Object.entries(c.terms).map(([k, v]) => <p key={k}><span className="font-medium">{TERM_LABEL[k] ?? k}:</span> {v}</p>)}
+                    <p className="text-[13px] text-graphite">Quote valid until {new Date(c.validUntil).toUTCString().slice(5, 22)} UTC.</p>
+                  </div>
+                </details>
+                <div className="mt-4"><SelectButton card={c} tripRef={tripRef} canSelect={canSelect} /></div>
+              </PhotoCard>
             </li>
           );
         })}

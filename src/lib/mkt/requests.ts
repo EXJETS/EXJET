@@ -124,10 +124,17 @@ export async function tripForActor(actor: Actor, tripRef: string) {
 }
 
 export async function myTrips(actor: Actor) {
-  return q<{ ref: string; kind: string; trip_type: string | null; created_at: string; request_status: string | null; booking_ref: string | null; booking_status: string | null; payment_status: string | null; route: string | null; first_depart: string | null }>(
+  return q<{ ref: string; kind: string; trip_type: string | null; created_at: string; request_status: string | null; booking_ref: string | null; booking_status: string | null; payment_status: string | null; route: string | null; first_depart: string | null; last_depart: string | null; cities: string[] | null; passengers: number | null; category_pref: string | null; ride_count: number; first_ride: string | null }>(
     `select t.ref, t.kind, t.trip_type, t.created_at, r.status request_status, b.ref booking_ref, b.booking_status, b.payment_status,
             (select string_agg(coalesce(fa.icao, fa.iata) || ' to ' || coalesce(ta.icao, ta.iata), ', ' order by l.seq) from mkt_legs l join mkt_airports fa on fa.id = l.from_airport_id join mkt_airports ta on ta.id = l.to_airport_id where l.trip_id = t.id) route,
-            (select min(l.depart_local) from mkt_legs l where l.trip_id = t.id) first_depart
+            (select min(l.depart_local) from mkt_legs l where l.trip_id = t.id) first_depart,
+            (select max(l.depart_local) from mkt_legs l where l.trip_id = t.id) last_depart,
+            (select jsonb_agg(x.c order by x.o) from (select fa.city c, l.seq * 2 o from mkt_legs l join mkt_airports fa on fa.id = l.from_airport_id where l.trip_id = t.id
+               union all select ta.city, l.seq * 2 + 1 from mkt_legs l join mkt_airports ta on ta.id = l.to_airport_id where l.trip_id = t.id) x) cities,
+            (select max(l.passengers) from mkt_legs l where l.trip_id = t.id) passengers,
+            r.category_pref,
+            (select count(*)::int from chauffeur_rides g where g.trip_id = t.id) ride_count,
+            (select vc.name || '|' || g.pickup_local || '|' || coalesce(g.pickup->>'airport', '') from chauffeur_rides g join vehicle_classes vc on vc.id = g.vehicle_class_id where g.trip_id = t.id order by g.pickup_local limit 1) first_ride
        from mkt_trips t left join mkt_requests r on r.trip_id = t.id
        left join lateral (select * from bookings b where b.trip_id = t.id and b.booking_status <> 'cancelled' order by b.created_at desc limit 1) b on true
       where t.user_id = $1 order by t.created_at desc`,
