@@ -12,7 +12,7 @@ import { type Actor, MktError, audit, conflict, forbidden, invalid, isStaff, mem
 import { bpsOf, convert, formatBps, formatMoney, sum } from "./money";
 import { feeRule } from "./rules";
 import { eligibleSupplierIds, legsForTrip } from "./requests";
-import { CONTRACT_V1, renderTemplate } from "./contract-text";
+import { renderTemplate } from "./contract-text";
 
 export type BookingRow = {
   id: string; ref: string; trip_id: string; user_id: string; kind: "charter" | "chauffeur"; offer_version_id: string | null;
@@ -406,6 +406,17 @@ export async function recordChange(actor: Actor, bookingRef: string, input: { ki
 }
 
 // ------------------------------------------------------------------ FBOs
+/** A traveler asks for a change. Operations handle it; nothing changes until they confirm. */
+export async function requestChangeByTraveler(actor: Actor, bookingRef: string, note: string) {
+  const b = await bookingForActor(actor, bookingRef);
+  if (b.user_id !== actor.userId) throw forbidden("Only the traveler can request a change here");
+  const text = note.trim().slice(0, 1000);
+  if (text.length < 5) throw invalid("Describe the change");
+  await q("insert into ops_flags (kind, booking_id, trip_id, entity, entity_id, detail) values ('traveler_change_request',$1,$2,'booking',$1,$3)", [b.id, b.trip_id, text]);
+  await audit(actor, "booking.change_requested", "booking", b.id, {});
+  return { ok: true };
+}
+
 export async function fbosForAirport(airportId: string) {
   return q<{ id: string; name: string; hours: string | null; services: string[]; pickup_instructions: string | null; fictional: boolean }>("select id, name, hours, services, pickup_instructions, fictional from fbos where airport_id = $1 order by name", [airportId]);
 }

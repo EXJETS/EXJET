@@ -10,6 +10,7 @@ import { categoryName } from "@/lib/catalog";
 import { StatusPill } from "@/components/Badges";
 import { Notice } from "@/components/Section";
 import { acceptQuote, sendMessage, cancelRequest } from "./actions";
+import { NativeTrip } from "./NativeTrip";
 
 export const metadata: Metadata = { title: "Trip", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -26,8 +27,9 @@ const ERRORS: Record<string, string> = {
   cancel: "This trip can no longer be withdrawn online. Message the desk.",
 };
 
-export default async function TripPage({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ err?: string; new?: string; accepted?: string }> }) {
+export default async function TripPage({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ err?: string; new?: string; accepted?: string; ok?: string }> }) {
   const [{ ref }, sp] = await Promise.all([params, searchParams]);
+  if (/^TRP-/.test(ref)) return <NativeTrip tripRef={ref} sp={sp as { ok?: string; err?: string; new?: string }} />;
   const user = await requireUser(`/trips/${ref}`);
   const rfq = await one<Rfq>(
     `select r.*, a.type as aircraft_type, a.slug as aircraft_slug from rfqs r left join aircraft a on a.id = r.aircraft_id

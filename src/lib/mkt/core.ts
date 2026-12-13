@@ -5,9 +5,9 @@ import { q, one } from "../db";
 import type { User } from "../session";
 
 // ---------------------------------------------------------------- flag
-// The native marketplace intake is a staging feature. The approved Avinode
-// widget stays the only live RFQ entry point. The flag is off in production
-// unless someone sets EXJET_MARKETPLACE=on there on purpose.
+// The native marketplace (EXJET's own charter intake, quoting and EXPAY) is a
+// staging feature. It is off in production unless someone sets
+// EXJET_MARKETPLACE=on there on purpose, after EXJET approves deployment.
 export function marketplaceEnabled() {
   const v = process.env.EXJET_MARKETPLACE;
   if (v === "on") return true;

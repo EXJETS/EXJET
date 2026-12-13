@@ -7,6 +7,9 @@ import { refCode } from "@/lib/security";
 import { onRfqCreated } from "@/lib/automation";
 import { CATEGORIES, APPROVED_TYPES } from "@/lib/catalog";
 import { ADDONS_BY_SERVICE, classesFor } from "@/lib/services";
+import { actorFor, marketplaceEnabled } from "@/lib/mkt/core";
+import { airportByCode } from "@/lib/mkt/airports";
+import { createCharterRequest } from "@/lib/mkt/requests";
 
 const Leg = z.object({
   from: z.string().regex(/^[A-Z0-9]{3,4}$/, "Use a 3 or 4 letter airport code"),
@@ -78,8 +81,16 @@ export async function submitRfq(input: unknown): Promise<BookResult> {
   }
 
   // Simple abuse guard: at most 10 requests per user per hour.
-  const recent = await one<{ n: number }>("select count(*)::int as n from rfqs where user_id = $1 and created_at > now() - interval '1 hour'", [user.id]);
-  if ((recent?.n ?? 0) >= 10) return { ok: false, error: "You have sent several requests in the last hour. Our desk will be in touch shortly." };
+  const recent = await one<{ n: number | string }>(`select (select count(*) from rfqs where user_id = $1 and created_at > now() - interval '1 hour')${marketplaceEnabled() ? " + (select count(*) from mkt_trips where user_id = $1 and created_at > now() - interval '1 hour')" : ""} as n`, [user.id]);
+  if (Number(recent?.n ?? 0) >= 10) return { ok: false, error: "You have sent several requests in the last hour. Our desk will be in touch shortly." };
+
+  // Native EXJET intake (staging): when every airport is in the EXJET airport
+  // database, the request goes to EXJET operations for an operator shortlist.
+  if (marketplaceEnabled() && d.service === "jet") {
+    const native = await nativeRequest(user, d);
+    if ("error" in native) return { ok: false, error: native.error };
+    if (native.tripRef) redirect(`/trips/${native.tripRef}?new=1`);
+  }
 
   const ref = refCode("EXJ");
   const bags = Object.fromEntries(Object.entries(d.bags).filter(([, n]) => n > 0));
@@ -90,4 +101,30 @@ export async function submitRfq(input: unknown): Promise<BookResult> {
       JSON.stringify(d.types), JSON.stringify([...new Set(d.addons)]), d.service, d.service === "cargo" && d.cargo ? JSON.stringify(d.cargo) : null]);
   await onRfqCreated(row.id, user);
   redirect(`/trips/${ref}?new=1`);
+}
+
+type Parsed = z.infer<typeof Rfq>;
+
+async function nativeRequest(user: NonNullable<Awaited<ReturnType<typeof currentUser>>>, d: Parsed): Promise<{ tripRef: string | null } | { error: string }> {
+  const legs = [];
+  for (const l of d.legs) {
+    const from = await airportByCode(l.from);
+    const to = await airportByCode(l.to);
+    if (!from || !to) return { tripRef: null }; // not in the native airport data yet: use the existing desk flow
+    legs.push({
+      fromAirportId: from.id, toAirportId: to.id, departLocal: `${l.date}T${l.time || "09:00"}`, passengers: d.pax,
+      luggage: { checked: Object.values(d.bags).reduce((a, b) => a + b, 0), carryOn: 0 },
+      chauffeurPickup: d.addons.includes("car_departure"), chauffeurDropoff: d.addons.includes("car_arrival"),
+    });
+  }
+  try {
+    const actor = await actorFor(user);
+    const res = await createCharterRequest(actor, {
+      tripType: d.trip, legs, categoryPref: d.category || undefined,
+      notes: [d.notes, d.pets ? "Travelling with pets." : ""].filter(Boolean).join(" ") || undefined,
+    });
+    return { tripRef: res.tripRef };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Check the trip details." };
+  }
 }
