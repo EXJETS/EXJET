@@ -9,7 +9,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:migrate": "tsx scripts/db.ts migrate",
+    "db:status": "tsx scripts/db.ts status",
+    "db:seed": "tsx scripts/db.ts seed",
+    "import": "tsx scripts/db.ts import",
+    "check": "npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
@@ -26,12 +34,18 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@playwright/test": "^1.63.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/leaflet": "1.9",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "15.5",
     "tailwindcss": "^4.3.5",
-    "typescript": "5.8"
+    "tsx": "^4.23.16",
+    "typescript": "5.8",
+    "vitest": "^3.2.7"
   }
 }

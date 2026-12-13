@@ -15,7 +15,7 @@ function secret() {
 }
 
 export type User = {
-  id: string; email: string; role: "client" | "admin"; account_type: string;
+  id: string; email: string; role: "client" | "admin" | "ops" | "finance" | "supplier"; account_type: string;
   first_name: string | null; middle_name: string | null; last_name: string | null; company_name: string | null;
   phone: string | null; date_of_birth: string | null;
   email_verified_at: string | null; phone_verified_at: string | null;
