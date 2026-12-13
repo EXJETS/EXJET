@@ -7,7 +7,9 @@ export default defineConfig({
     include: ["tests/unit/**/*.test.ts"],
     environment: "node",
     pool: "forks",
-    poolOptions: { forks: { singleFork: true } },
+    // Each file runs in its own process, so each gets a fresh in-memory database.
+    isolate: true,
+    fileParallelism: false,
     testTimeout: 60_000,
     hookTimeout: 120_000,
     env: { PGLITE_DIR: "memory", EXJET_MARKETPLACE: "on", AUTH_SECRET: "test-secret-test-secret-test-secret-00", EXPAY_SANDBOX_WEBHOOK_SECRET: "whsec_test_only" },
