@@ -24,7 +24,7 @@ export default async function AdminOutbox() {
               <span><span className="font-semibold">{m.subject}</span><span className="muted block text-[13px]">To {m.to_addr} · {dateTime(m.created_at)}</span></span>
               <StatusPill tone={m.status === "sent" ? "ok" : m.status === "failed" ? "bad" : "warn"}>{m.status.replace("_", " ")}</StatusPill>
             </summary>
-            <pre className="mt-3 whitespace-pre-wrap rounded-xl bg-mist p-3 font-sans text-[14px]">{m.body}</pre>
+            <pre className="mt-3 whitespace-pre-wrap rounded-lg bg-mist p-3 font-sans text-[14px]">{m.body}</pre>
             {m.error && <p className="mt-2 text-[13px] text-bad">{m.error}</p>}
             {m.status !== "sent" && (
               <form action={retryOutbox} className="mt-3"><input type="hidden" name="id" value={m.id} /><button className="btn-secondary btn-sm">Try sending again</button></form>

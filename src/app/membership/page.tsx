@@ -24,7 +24,7 @@ const INCLUDED = [
   { icon: BadgePercent, title: "Wholesale charter rates", body: "Members book private jet charter at wholesale rates, quoted on every trip." },
   { icon: InfinityIcon, title: "No hourly cap", body: "Fly as much or as little as you want. There is no cap on member hours." },
   { icon: CalendarClock, title: "No prepaid hour blocks", body: "One annual fee. You pay for each flight when you book it, not up front." },
-  { icon: Users, title: "Referral discounts", body: "Members who refer new members receive a discount on their membership." },
+  { icon: Users, title: "Referral benefit", body: "Members who refer new members receive a reduced membership fee." },
 ];
 
 const COMPARE: [string, string, string][] = [
@@ -65,11 +65,11 @@ export default async function MembershipPage() {
         <div className="wrap grid gap-6 py-8 lg:grid-cols-[1fr_400px] lg:items-center lg:gap-12 lg:py-20">
           <div>
             <nav aria-label="Breadcrumb" className="text-[13px] text-white/60"><Link href="/" className="hover:text-white">Home</Link> <span className="mx-1">/</span> <span className="text-white">Membership</span></nav>
-            <span className="gold-rule mt-4 hidden lg:block" aria-hidden />
+            <span className="metal-rule mt-4 hidden lg:block" aria-hidden />
             <h1 className="h1 mt-4 text-white">Fly private at wholesale rates.</h1>
             <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/75 lg:mt-4 lg:text-[17px]">One annual membership. Wholesale charter rates on every trip, no hourly cap and no prepaid hours.</p>
           </div>
-          <div className="rounded-xl border border-white/15 bg-white p-5 text-ink lg:p-6">
+          <div className="rounded-lg border border-white/15 bg-white p-5 text-ink lg:p-6">
             <p className="eyebrow">EXJET Membership</p>
             <p className="mt-2 flex items-baseline gap-1.5"><span className="code text-[40px] font-semibold tracking-[-0.03em] lg:text-[44px]">{MEMBERSHIP.feeLabel}</span><span className="text-[15px] text-graphite">/ {MEMBERSHIP.period}</span></p>
             <p className="muted text-[13px]">Flights billed per trip at member rates.</p>

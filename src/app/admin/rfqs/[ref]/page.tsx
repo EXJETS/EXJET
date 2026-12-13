@@ -60,7 +60,7 @@ export default async function AdminRfq({ params, searchParams }: { params: Promi
             <dt className="muted">Quote target</dt><dd>{r.sla_due_at ? dateTime(r.sla_due_at) : ""}</dd>
             <dt className="muted">Routed to</dt><dd>{r.inbox}</dd>
           </dl>
-          {r.notes && <p className="mt-4 rounded-xl bg-mist p-3 text-[14px]">{r.notes}</p>}
+          {r.notes && <p className="mt-4 rounded-lg bg-mist p-3 text-[14px]">{r.notes}</p>}
         </div>
         <div className="card p-5">
           <h2 className="h3 mb-3">Client</h2>

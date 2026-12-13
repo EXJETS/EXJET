@@ -5,7 +5,7 @@ import { BookingWidget } from "./BookingWidget";
 import type { ServiceKind } from "@/lib/services";
 
 type Leg = { from: string; to: string; date: string; time: string };
-const SERVICES: [ServiceKind, string, typeof Plane][] = [["jet", "Private jet", Plane], ["airliner", "Airliner", Users], ["cargo", "Air cargo", Package]];
+const SERVICES: [ServiceKind, string, typeof Plane][] = [["jet", "Private jet", Plane], ["airliner", "Group charter", Users], ["cargo", "Air cargo", Package]];
 const TITLE: Record<ServiceKind, string> = { jet: "Book a private jet", airliner: "Charter an airliner", cargo: "Ship air cargo" };
 
 // Phone search, Airbnb style: a "Where to?" pill that opens a full screen

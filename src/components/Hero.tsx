@@ -1,6 +1,8 @@
 import { BookingWidget } from "./BookingWidget";
 import { MobileSearch } from "./MobileSearch";
 import { rateLabel } from "@/lib/pricing";
+import { ServicesRow } from "./ServicesRow";
+import { Slogan } from "./Slogan";
 
 // Two layouts. Phones get an app screen: headline, service switch and a
 // "Where to?" search pill on top, the G700 as a card below. Desktop gets the
@@ -11,13 +13,12 @@ export function Hero() {
       {/* Phones and tablets */}
       <section className="border-b border-platinum lg:hidden">
         <div className="wrap pb-6 pt-5">
-          <p className="inline-flex items-center gap-2 rounded-full border border-platinum px-3 py-1 text-[12px] font-medium">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#3fb67a]" /> Global Access On-Demand.
-          </p>
-          <h1 className="h1 mt-3">Your private jet, on demand.</h1>
-          <p className="muted mt-2 text-[15px] leading-relaxed">Pick a route, choose a class and see an estimate in seconds.</p>
-          <div className="mt-5"><MobileSearch showServices /></div>
-          <div className="relative mt-5 overflow-hidden rounded-xl border border-platinum">
+          <ServicesRow active="jet" className="mb-5" />
+          <p className="label-caps"><Slogan /></p>
+          <h1 className="h1 mt-2">Your aircraft, on demand.</h1>
+          <p className="muted mt-2 text-[15px] leading-relaxed">Choose a route and a class. Certificated operators quote, and EXJET manages the rest.</p>
+          <div className="mt-5"><MobileSearch /></div>
+          <div className="relative mt-5 overflow-hidden rounded-lg border border-platinum">
             <picture>
               <source srcSet="/images/hero-g700-mobile.webp" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -42,16 +43,15 @@ export function Hero() {
         <div className="wrap grid min-h-[720px] grid-cols-[440px_1fr] items-center gap-8 py-16">
           <div>
             <div className="mb-6 text-white">
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[12px] font-medium backdrop-blur">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#3fb67a]" /> Global Access On-Demand.
-              </p>
-              <span className="gold-rule mt-4 block" aria-hidden />
-              <h1 className="h1 mt-4 text-white">Your private jet, on demand.</h1>
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/80"><Slogan /></p>
+              <span className="metal-rule mt-4 block" aria-hidden />
+              <h1 className="h1 mt-4 text-white">Your aircraft, on demand.</h1>
               <p className="mt-3 max-w-md text-[16px] leading-relaxed text-white/75">
-                Pick your route, choose an aircraft class and see an estimate in seconds. Certificated operators quote the rest.
+                Business aviation for executives. Choose a route and a class; certificated operators quote, and EXJET manages the rest.
               </p>
             </div>
-            <BookingWidget variant="card" showServices />
+            <ServicesRow active="jet" dark className="mb-4 rounded-lg bg-ink/55 px-1 pt-3 backdrop-blur-md" />
+            <BookingWidget variant="card" />
           </div>
         </div>
       </section>

@@ -11,6 +11,7 @@ import { StatusPill } from "@/components/Badges";
 import { Notice } from "@/components/Section";
 import { acceptQuote, sendMessage, cancelRequest } from "./actions";
 import { NativeTrip } from "./NativeTrip";
+import { RoutePair } from "@/components/Iata";
 
 export const metadata: Metadata = { title: "Trip", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -27,9 +28,9 @@ const ERRORS: Record<string, string> = {
   cancel: "This trip can no longer be withdrawn online. Message the desk.",
 };
 
-export default async function TripPage({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ err?: string; new?: string; accepted?: string; ok?: string; sort?: string }> }) {
+export default async function TripPage({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ err?: string; new?: string; accepted?: string; ok?: string; sort?: string; flight?: string }> }) {
   const [{ ref }, sp] = await Promise.all([params, searchParams]);
-  if (/^TRP-/.test(ref)) return <NativeTrip tripRef={ref} sp={sp as { ok?: string; err?: string; new?: string; sort?: string }} />;
+  if (/^TRP-/.test(ref)) return <NativeTrip tripRef={ref} sp={sp as { ok?: string; err?: string; new?: string; sort?: string; flight?: string }} />;
   const user = await requireUser(`/trips/${ref}`);
   const rfq = await one<Rfq>(
     `select r.*, a.type as aircraft_type, a.slug as aircraft_slug from rfqs r left join aircraft a on a.id = r.aircraft_id
@@ -122,7 +123,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
               <ul className="space-y-3">
                 {msgs.map((m) => (
                   <li key={m.id} className={`flex ${m.sender === "client" ? "justify-end" : "justify-start"}`}>
-                    <div className={`max-w-[85%] rounded-xl px-4 py-2.5 text-[14px] leading-relaxed ${m.sender === "client" ? "bg-ink text-white" : m.sender === "exjet" ? "bg-mist" : "bg-white ring-1 ring-platinum text-charcoal"}`}>
+                    <div className={`max-w-[85%] rounded-lg px-4 py-2.5 text-[14px] leading-relaxed ${m.sender === "client" ? "bg-ink text-white" : m.sender === "exjet" ? "bg-mist" : "bg-white ring-1 ring-platinum text-charcoal"}`}>
                       <p className={`text-[11px] font-semibold uppercase tracking-wider ${m.sender === "client" ? "text-white/60" : "text-palladium"}`}>{m.sender === "client" ? "You" : m.sender === "exjet" ? "EXJET desk" : "Update"} · {dateTime(m.created_at)}</p>
                       <p className="mt-0.5 whitespace-pre-wrap">{m.body}</p>
                     </div>
@@ -148,7 +149,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
               {rfq.legs.map((l, i) => (
                 <li key={i} className="flex gap-3 text-[14px]">
                   <Plane size={16} className="mt-0.5 shrink-0" />
-                  <div><p className="code font-medium">{l.from} → {l.to}</p><p className="muted">{dateShort(l.date)}{l.time ? ` at ${l.time} local` : ""}</p></div>
+                  <div><RoutePair from={l.from} to={l.to} /><p className="muted">{dateShort(l.date)}{l.time ? ` at ${l.time} local` : ""}</p></div>
                 </li>
               ))}
             </ol>

@@ -41,7 +41,7 @@ export function SectionHead({ title, sub, id }: { title: string; sub?: string; i
 
 /** Soft surface used for grouped content. No heavy borders. */
 export function Panel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-2xl bg-white p-4 ring-1 ring-platinum sm:p-5 ${className}`}>{children}</div>;
+  return <div className={`rounded-lg bg-white p-4 ring-1 ring-platinum sm:p-5 ${className}`}>{children}</div>;
 }
 
 /** Big photo card in the Airbnb and Turo style: photo on top, price visible, short facts. */
@@ -50,7 +50,7 @@ export function PhotoCard({ photo, alt, badge, title, sub, price, priceNote, chi
   price?: React.ReactNode; priceNote?: React.ReactNode; children?: React.ReactNode; href?: string; representative?: boolean; kind?: PlaceholderKind;
 }) {
   const media = (
-    <div className={`relative overflow-hidden rounded-2xl bg-mist ${photo ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[16/9]"}`}>
+    <div className={`relative overflow-hidden rounded-lg bg-mist ${photo ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[16/9]"}`}>
       {photo ? <img src={photo} alt={alt ?? ""} loading="lazy" className="h-full w-full object-cover" /> : <Placeholder kind={kind} />}
       {badge && <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">{badge}</div>}
       {photo && representative && <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal backdrop-blur">Representative photo</span>}
@@ -126,7 +126,7 @@ export function Progress({ steps, step }: { steps: string[]; step: number }) {
  */
 export function ActionBar({ children, label, note, flush }: { children: React.ReactNode; label?: React.ReactNode; note?: React.ReactNode; flush?: boolean }) {
   return (
-    <div className={`${flush ? "pb-safe bottom-0" : "bottom-[calc(57px+env(safe-area-inset-bottom))]"} fixed inset-x-0 z-30 border-t border-platinum bg-white/95 px-4 py-3 backdrop-blur-md lg:static lg:mt-8 lg:rounded-2xl lg:border lg:px-5`}>
+    <div className={`${flush ? "pb-safe bottom-0" : "bottom-[calc(57px+env(safe-area-inset-bottom))]"} fixed inset-x-0 z-30 border-t border-platinum bg-white/95 px-4 py-3 backdrop-blur-md lg:static lg:mt-8 lg:rounded-lg lg:border lg:px-5`}>
       <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
         {(label || note) && (
           <div className="min-w-0">
@@ -143,7 +143,7 @@ export function ActionBar({ children, label, note, flush }: { children: React.Re
 /** A collapsible row that opens in place, used for terms, extras and forms. */
 export function Disclosure({ title, sub, children, open = false, icon }: { title: React.ReactNode; sub?: React.ReactNode; children: React.ReactNode; open?: boolean; icon?: React.ReactNode }) {
   return (
-    <details open={open} className="group rounded-2xl bg-white ring-1 ring-platinum [&_summary::-webkit-details-marker]:hidden">
+    <details open={open} className="group rounded-lg bg-white ring-1 ring-platinum [&_summary::-webkit-details-marker]:hidden">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3">
         {icon && <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mist text-charcoal">{icon}</span>}
         <span className="min-w-0 flex-1">

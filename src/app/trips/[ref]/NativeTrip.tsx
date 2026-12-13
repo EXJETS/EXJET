@@ -11,13 +11,18 @@ import { formatMoney } from "@/lib/mkt/money";
 import { PAYMENT_LABEL } from "@/components/mkt/status";
 import { loadTrip } from "./trip-data";
 import { NextStepCard, TripTimeline, ExtrasSection, ChangeSection } from "./parts";
+import { FlightStatusCard } from "@/components/FlightStatus";
+import { parsePhase } from "@/lib/flightdata";
 
-export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: string; err?: string; new?: string; sort?: string } }) {
+export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: string; err?: string; new?: string; sort?: string; flight?: string } }) {
   const d = await loadTrip(tripRef);
   const { trip, request, b, cards, cmp, status, own, title, subline, heroPhoto, heroPlaceholder, selected, checkout, view } = d;
   const sort = (SORTS.find(([k]) => k === sp.sort)?.[0] ?? "price") as SortKey;
   const base = `/trips/${encodeURIComponent(trip.ref)}`;
   const lastPay = view?.payments.at(-1);
+  const confirmed = b?.booking_status === "confirmed" || b?.booking_status === "completed";
+  const leg0 = d.legs[0];
+  const sched0 = leg0 ? view?.schedule.find((x) => x.seq === leg0.seq) : undefined;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-32 pt-2 sm:px-6 lg:pb-16 lg:pt-8">
@@ -25,7 +30,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
 
       <div className="mt-2 flex items-start gap-4">
         {heroPhoto && b && (
-          <div className="relative hidden aspect-[4/3] w-40 shrink-0 overflow-hidden rounded-2xl bg-mist sm:block">
+          <div className="relative hidden aspect-[4/3] w-40 shrink-0 overflow-hidden rounded-lg bg-mist sm:block">
             <img src={heroPhoto} alt={selected ? `${selected.aircraft.manufacturer} ${selected.aircraft.model}` : "Private jet"} className="h-full w-full object-cover" />
           </div>
         )}
@@ -56,6 +61,12 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
 
       <div className={b ? "grid gap-10 lg:grid-cols-[1fr_360px]" : ""}>
         <div className="min-w-0">
+          {confirmed && leg0 && (
+            <div className="mt-8">
+              <FlightStatusCard from={leg0.from.code} to={leg0.to.code} fromCity={leg0.from.city} toCity={leg0.to.city}
+                departLocal={sched0?.depart_local ?? leg0.departLocal} arriveLocal={sched0?.arrive_local ?? null} phase={parsePhase(sp.flight)} />
+            </div>
+          )}
           <SectionHead id="itin" title="Your trip" />
           <div className={b ? "" : "max-w-3xl"}><TripTimeline d={d} /></div>
 
@@ -71,13 +82,13 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
         {b && checkout && (
           <aside className="lg:pt-9">
             <div className="rounded-3xl bg-white p-5 ring-1 ring-platinum lg:sticky lg:top-24">
-              {heroPhoto && <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-2xl bg-mist sm:hidden lg:block"><img src={heroPhoto} alt="" className="h-full w-full object-cover" /><span className="absolute bottom-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-medium">{heroPlaceholder ? "Photos on request" : "Representative photo"}</span></div>}
+              {heroPhoto && <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-lg bg-mist sm:hidden lg:block"><img src={heroPhoto} alt="" className="h-full w-full object-cover" /><span className="absolute bottom-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-medium">{heroPlaceholder ? "Photos on request" : "Representative photo"}</span></div>}
               {selected && <p className="font-semibold">{selected.aircraft.manufacturer} {selected.aircraft.model}</p>}
               {selected && <p className="text-[13px] text-graphite">{selected.aircraft.seats} seats · {selected.carrier.name}</p>}
               <div className="mt-4 flex items-baseline justify-between border-t border-platinum pt-4"><span className="text-[14px] text-graphite">Total</span><span className="text-[20px] font-semibold">{formatMoney(checkout.total_minor, checkout.currency)}</span></div>
               <div className="mt-1 flex items-baseline justify-between text-[14px]"><span className="text-graphite">Payment</span><span>{lastPay ? PAYMENT_LABEL[lastPay.status] ?? lastPay.status : b.signature_status === "signed" ? "Due" : "After signing"}</span></div>
               <div className="mt-1 flex items-baseline justify-between text-[14px]"><span className="text-graphite">Agreement</span><span>{b.signature_status === "signed" ? "Signed" : b.signature_status === "needs_reacceptance" ? "Sign again" : "Not signed"}</span></div>
-              {own && <Link href={`${base}/checkout`} className="btn-secondary mt-4 h-11! w-full rounded-xl!">{b.payment_status === "unpaid" ? "Open checkout" : "Price, agreement and payment"}</Link>}
+              {own && <Link href={`${base}/checkout`} className="btn-secondary mt-4 h-11! w-full rounded-lg!">{b.payment_status === "unpaid" ? "Open checkout" : "Price, agreement and payment"}</Link>}
             </div>
           </aside>
         )}

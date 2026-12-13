@@ -28,14 +28,14 @@ export default async function SandboxCard({ params }: { params: Promise<{ ref: s
         <p className="mt-1 text-[40px] font-semibold leading-none tracking-[-0.03em]">{formatMoney(p.amount_minor, p.currency)}</p>
         <p className="mt-6 text-[13px] text-silver">Payment {p.ref}{p.booking_ref ? ` · booking ${p.booking_ref}` : ""}</p>
       </div>
-      <p className="mt-4 rounded-2xl bg-mist p-4 text-[14px] text-charcoal">Test page. No card number is collected and no money moves. In production a regulated payment provider hosts this step.</p>
+      <p className="mt-4 rounded-lg bg-mist p-4 text-[14px] text-charcoal">Test page. No card number is collected and no money moves. In production a regulated payment provider hosts this step.</p>
       {p.status === "requires_action" ? (
         <div className="mt-5 grid gap-2">
-          <form action={cardOutcomeAction}><input type="hidden" name="ref" value={ref} /><input type="hidden" name="outcome" value="approve" /><button className="btn-primary h-12! w-full rounded-xl! text-[16px]!">Approve test payment</button></form>
-          <form action={cardOutcomeAction}><input type="hidden" name="ref" value={ref} /><input type="hidden" name="outcome" value="decline" /><button className="btn-secondary h-12! w-full rounded-xl!">Decline</button></form>
+          <form action={cardOutcomeAction}><input type="hidden" name="ref" value={ref} /><input type="hidden" name="outcome" value="approve" /><button className="btn-primary h-12! w-full rounded-lg! text-[16px]!">Approve test payment</button></form>
+          <form action={cardOutcomeAction}><input type="hidden" name="ref" value={ref} /><input type="hidden" name="outcome" value="decline" /><button className="btn-secondary h-12! w-full rounded-lg!">Decline</button></form>
         </div>
       ) : <p className="mt-5 text-[17px] font-medium">This payment is {p.status === "cleared" ? "approved" : p.status.replace(/_/g, " ")}.</p>}
-      {p.trip_ref && <a href={`/trips/${p.trip_ref}/checkout?step=4`} className="btn-secondary mt-3 h-12! w-full rounded-xl!">Back to your trip</a>}
+      {p.trip_ref && <a href={`/trips/${p.trip_ref}/checkout?step=4`} className="btn-secondary mt-3 h-12! w-full rounded-lg!">Back to your trip</a>}
     </div>
   );
 }

@@ -22,7 +22,7 @@ export function NextStepCard({ d }: { d: TripData }) {
         <p className="mt-1 text-[19px] font-semibold tracking-[-0.01em]">{n.title}</p>
         <p className={`mt-1 text-[14px] leading-snug ${dark ? "text-[#d5dbe5]" : "text-graphite"}`}>{n.body}</p>
       </div>
-      {n.href && n.cta && <Link href={n.href} className={`btn h-12! shrink-0 rounded-xl! px-6! text-[15px]! ${dark ? "bg-white text-ink hover:bg-mist" : "btn-primary"}`}>{n.cta}</Link>}
+      {n.href && n.cta && <Link href={n.href} className={`btn h-12! shrink-0 rounded-lg! px-6! text-[15px]! ${dark ? "bg-white text-ink hover:bg-mist" : "btn-primary"}`}>{n.cta}</Link>}
     </div>
   );
 }
@@ -101,7 +101,7 @@ export function PricePanel({ d }: { d: TripData }) {
       {checkout.fx && <p className="mt-2 text-[13px] text-graphite">You pay {formatMoney(checkout.pay_total_minor, checkout.pay_currency)} at {(checkout.fx.ratePpm / 1e6).toFixed(6)} {checkout.fx.to} per {checkout.fx.from}, sandbox rate as of {checkout.fx.asOf.slice(0, 16).replace("T", " ")} UTC.</p>}
       <p className="mt-3 text-[13px] text-graphite">One fee only, with no card surcharge.{b.payment_status === "unpaid" ? ` Price held until ${new Date(checkout.valid_until).toUTCString().slice(5, 22)} UTC.` : ""}</p>
       {(d.expiredCheckout || checkout.status !== "open") && b.payment_status === "unpaid" && (
-        <form action={reviewPriceAction} className="mt-3"><input type="hidden" name="bookingRef" value={b.ref} /><button className="btn-secondary h-12! w-full rounded-xl!">Get the latest price</button></form>
+        <form action={reviewPriceAction} className="mt-3"><input type="hidden" name="bookingRef" value={b.ref} /><button className="btn-secondary h-12! w-full rounded-lg!">Get the latest price</button></form>
       )}
     </Panel>
   );
@@ -121,7 +121,7 @@ export function CarSection({ d }: { d: TripData }) {
         <label><span className="label">When</span><select name="where" className="field">{carChoices.map((c) => <option key={`${c.leg.seq}:${c.side}`} value={`${c.leg.seq}:${c.side}`}>{c.side === "departure" ? `Pickup before leg ${c.leg.seq}, to ${c.leg.from.city}` : `Meet after leg ${c.leg.seq}, at ${c.leg.to.city}`}</option>)}</select></label>
         <label><span className="label">Vehicle</span><select name="vehicleClassId" className="field">{[...new Map(carChoices.flatMap((c) => c.options).map((o) => [o.id, o])).values()].map((o) => <option key={o.id} value={o.id}>{o.name}, {o.passengers} seats, {o.org_name}</option>)}</select></label>
         <label><span className="label">Address (optional)</span><input name="address" className="field" placeholder="Hotel or home address" /></label>
-        <button className="btn-secondary h-12! rounded-xl!">Add car</button>
+        <button className="btn-secondary h-12! rounded-lg!">Add car</button>
       </form>
     </Disclosure>
   );
@@ -142,7 +142,7 @@ export function SignSection({ d }: { d: TripData }) {
           </Disclosure>
           <Panel>
             <p className="flex items-center gap-2 font-medium"><PenLine size={17} aria-hidden /> Sign</p>
-            <label className="mt-3 flex items-start gap-3 text-[14px]"><input type="checkbox" name="agreed" className="mt-0.5 h-5 w-5 shrink-0 accent-[#0b1a33]" required /> I have read the agreement, including the operating carrier, EXJET&apos;s role and the cancellation terms, and I accept it.</label>
+            <label className="mt-3 flex items-start gap-3 text-[14px]"><input type="checkbox" name="agreed" className="mt-0.5 h-5 w-5 shrink-0 accent-[#0a1f44]" required /> I have read the agreement, including the operating carrier, EXJET&apos;s role and the cancellation terms, and I accept it.</label>
             <label className="mt-3 block"><span className="label">Type your full name</span><input name="signedName" className="field" autoComplete="name" required minLength={3} /></label>
             {checkout.tax_status !== "provided" && <p className="mt-2 text-[13px] text-warn">You can sign once taxes are confirmed.</p>}
           </Panel>
@@ -167,7 +167,7 @@ export function PaySection({ d }: { d: TripData }) {
           {(b.kind === "charter" ? ["bank_transfer", "card"] : ["card", "bank_transfer"]).map((m, i) => (
             <form key={m} id={i === 0 ? "pay-form" : undefined} action={payAction}>
               <input type="hidden" name="bookingRef" value={b.ref} /><input type="hidden" name="method" value={m} />
-              <button className={`flex w-full items-center gap-3 rounded-2xl p-4 text-left transition ${i === 0 ? "bg-white ring-2 ring-ink" : "bg-white ring-1 ring-platinum hover:ring-silver"}`}>
+              <button className={`flex w-full items-center gap-3 rounded-lg p-4 text-left transition ${i === 0 ? "bg-white ring-2 ring-ink" : "bg-white ring-1 ring-platinum hover:ring-silver"}`}>
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mist">{m === "card" ? <CreditCard size={18} aria-hidden /> : <Landmark size={18} aria-hidden />}</span>
                 <span className="min-w-0">
                   <span className="block font-medium">{m === "card" ? "Card" : "Bank transfer"}{i === 0 ? " · recommended" : ""}</span>
@@ -189,7 +189,7 @@ export function PaySection({ d }: { d: TripData }) {
               <p className="mt-2 text-[14px]">Reference <span className="code font-semibold">{p.instructions.reference}</span> · {p.instructions.beneficiary}</p>
               <p className="mt-1 text-[13px] text-graphite">{p.instructions.note}</p>
             </>)}
-            {p.method === "card" && p.status === "requires_action" && p.instructions.hostedPath && <Link href={p.instructions.hostedPath} className="btn-primary mt-3 h-12! w-full rounded-xl!">Continue to the secure card page</Link>}
+            {p.method === "card" && p.status === "requires_action" && p.instructions.hostedPath && <Link href={p.instructions.hostedPath} className="btn-primary mt-3 h-12! w-full rounded-lg!">Continue to the secure card page</Link>}
           </Panel>
         ))}
       </div>
@@ -199,7 +199,7 @@ export function PaySection({ d }: { d: TripData }) {
             <form action={receiptAction} className="grid gap-3" encType="multipart/form-data">
               <input type="hidden" name="bookingRef" value={b.ref} />
               <input type="file" name="receipt" accept=".pdf,.png,.jpg,.jpeg" className="w-full text-[14px]" aria-label="Receipt file" />
-              <button className="btn-secondary h-11! rounded-xl!">Upload</button>
+              <button className="btn-secondary h-11! rounded-lg!">Upload</button>
               <p className="text-[13px] text-graphite">A receipt does not clear the payment. Funds count only when the bank reports them.</p>
             </form>
           </Disclosure>
@@ -232,7 +232,7 @@ export function ExtrasSection({ d, back }: { d: TripData; back?: string }) {
               <PhotoCard key={s.ref} kind={kindIcon(s.kind)} title={s.name} sub={`${({ hotel: "Hotel", resort: "Resort", villa: "Villa", f1_hospitality: "F1 hospitality", sports: "Sports", private_event: "Private event" } as Record<string, string>)[s.kind] ?? "Experience"} · ${s.market}`} badge={s.fictional ? <span className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-medium">Fictional</span> : null}>
                 {asked ? <p className="mt-2 text-[13px] text-graphite">Requested · {asked.status}</p> : (
                   <details className="group mt-2 [&_summary::-webkit-details-marker]:hidden">
-                    <summary className="btn-secondary h-11! w-full cursor-pointer list-none rounded-xl!">Ask for dates</summary>
+                    <summary className="btn-secondary h-11! w-full cursor-pointer list-none rounded-lg!">Ask for dates</summary>
                     <form action={hotelAction} className="mt-3 grid gap-2">
                       <input type="hidden" name="tripRef" value={trip.ref} /><input type="hidden" name="listingRef" value={s.ref} />{back && <input type="hidden" name="back" value={back} />}
                       <div className="grid grid-cols-2 gap-2">
@@ -240,7 +240,7 @@ export function ExtrasSection({ d, back }: { d: TripData; back?: string }) {
                         <label><span className="label">To</span><input type="date" name="endDate" className="field" defaultValue={legs.at(-1)?.departLocal.slice(0, 10)} /></label>
                       </div>
                       <label><span className="label">Guests</span><input type="number" min={1} name="guests" className="field" defaultValue={legs[0]?.passengers ?? 1} /></label>
-                      <button className="btn-primary h-11! rounded-xl!">Request</button>
+                      <button className="btn-primary h-11! rounded-lg!">Request</button>
                     </form>
                   </details>
                 )}
@@ -254,7 +254,7 @@ export function ExtrasSection({ d, back }: { d: TripData; back?: string }) {
           <p className="flex items-center gap-2 font-medium"><Gift size={17} aria-hidden />Member perks{points ? <span className="font-normal text-graphite"> · {points.available.toLocaleString()} points, {points.pending.toLocaleString()} pending</span> : null}</p>
           <ul className="mt-3 space-y-2">
             {perks.map((p) => (
-              <li key={p.code} className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 ring-1 ring-platinum">
+              <li key={p.code} className="flex items-center justify-between gap-3 rounded-lg bg-white px-4 py-3 ring-1 ring-platinum">
                 <span className="min-w-0 text-[14px]"><span className="block font-medium">{p.title}</span><span className="text-graphite">{p.partner} · {p.pointsCost ? `${p.pointsCost.toLocaleString()} points` : "Partner funded"}</span></span>
                 <form action={perkAction} className="shrink-0">
                   <input type="hidden" name="tripRef" value={trip.ref} /><input type="hidden" name="perkCode" value={p.code} /><input type="hidden" name="key" value={`${trip.ref}:${p.code}`} />{back && <input type="hidden" name="back" value={back} />}
@@ -282,7 +282,7 @@ export function ChangeSection({ d }: { d: TripData }) {
           <input type="hidden" name="bookingRef" value={b.ref} />
           <label className="sr-only" htmlFor="note">Describe the change</label>
           <textarea id="note" name="note" rows={2} className="field" placeholder="For example, move the return to Sunday afternoon" required minLength={5} />
-          <button className="btn-secondary h-11! rounded-xl!">Send to operations</button>
+          <button className="btn-secondary h-11! rounded-lg!">Send to operations</button>
         </form>
       </Disclosure>
     </div>

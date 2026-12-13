@@ -49,7 +49,7 @@ export default async function Accounts({ searchParams }: { searchParams: Promise
                   <li className={`chip ${u.email_verified_at ? "" : "opacity-60"}`}>{u.email_verified_at ? <Check size={12} aria-hidden /> : <Mail size={12} aria-hidden />} Email {u.email_verified_at ? "confirmed" : "not confirmed"}</li>
                   <li className={`chip ${u.phone_verified_at ? "" : "opacity-60"}`}>{u.phone_verified_at ? <Check size={12} aria-hidden /> : <Phone size={12} aria-hidden />} Phone {u.phone_verified_at ? "confirmed" : "not confirmed"}</li>
                 </ul>
-                {u.approval_note && view !== "pending" && <p className="mt-3 rounded-xl bg-mist p-3 text-[13px] text-graphite">Note: {u.approval_note}</p>}
+                {u.approval_note && view !== "pending" && <p className="mt-3 rounded-lg bg-mist p-3 text-[13px] text-graphite">Note: {u.approval_note}</p>}
                 {canDecide && view !== "approved" && (
                   <form action={decideAccountAction} className="mt-4 grid gap-2">
                     <input type="hidden" name="userId" value={u.id} />

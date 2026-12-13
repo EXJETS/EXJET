@@ -9,7 +9,7 @@ type TripType = "one_way" | "round_trip" | "multi_leg";
 type Leg = { from: string; to: string; date: string; time: string };
 const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
 const TABS: [TripType, string][] = [["one_way", "One way"], ["round_trip", "Round trip"], ["multi_leg", "Multi leg"]];
-const SERVICE_TABS: [ServiceKind, string, typeof Plane][] = [["jet", "Private jet", Plane], ["airliner", "Airliner", Users], ["cargo", "Air cargo", Package]];
+const SERVICE_TABS: [ServiceKind, string, typeof Plane][] = [["jet", "Private jet", Plane], ["airliner", "Group charter", Users], ["cargo", "Air cargo", Package]];
 const MAX_PAX: Record<ServiceKind, number> = { jet: 50, airliner: 450, cargo: 1 };
 
 // Blacklane style booking widget. "card" stacks fields for the desktop hero;
@@ -67,7 +67,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
   const cell = "border-platinum";
 
   return (
-    <form onSubmit={submit} className={sheet ? "flex min-h-full flex-col bg-white" : `rounded-xl border border-platinum bg-white ${bar ? "p-3" : "p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,.45)] sm:p-5"}`}>
+    <form onSubmit={submit} className={sheet ? "flex min-h-full flex-col bg-white" : `rounded-lg border border-platinum bg-white ${bar ? "p-3" : "p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,.45)] sm:p-5"}`}>
       <div className={sheet ? "flex-1 px-4 pt-4" : ""}>
       {showServices && (
         <div role="tablist" aria-label="Service" className={sheet ? "mb-4 grid grid-cols-3 rounded-lg bg-mist p-0.5" : "-mx-4 -mt-4 mb-4 grid grid-cols-3 border-b border-platinum sm:-mx-5 sm:-mt-5"}>
@@ -91,7 +91,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
 
       <div className="space-y-2">
         {shown.map((l, i) => (
-          <div key={i} className={`relative rounded-xl border border-platinum ${bar ? "lg:grid lg:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
+          <div key={i} className={`relative rounded-lg border border-platinum ${bar ? "lg:grid lg:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
             {trip === "multi_leg" && (
               <div className={`flex items-center justify-between border-b ${cell} px-3.5 py-1.5 ${bar ? "lg:col-span-4" : ""}`}>
                 <span className="eyebrow">Leg {i + 1}</span>
@@ -112,7 +112,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
         ))}
 
         {trip === "round_trip" && (
-          <div className={`grid grid-cols-2 rounded-xl border border-platinum ${bar ? "lg:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
+          <div className={`grid grid-cols-2 rounded-lg border border-platinum ${bar ? "lg:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
             <div className={`col-span-2 flex items-center border-b ${cell} px-3.5 py-2.5 text-[13px] text-graphite ${bar ? "lg:col-span-2 lg:border-b-0 lg:border-r" : ""}`}>
               <ArrowRight size={14} className="mr-2 rotate-180" /> Return {legs[0].to || "destination"} to {legs[0].from || "origin"}
             </div>
@@ -127,7 +127,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
           </button>
         )}
 
-        {!bar && svc !== "cargo" && <div className="rounded-xl border border-platinum px-3.5 py-2"><PaxStepper pax={pax} setPax={setPax} max={MAX_PAX[svc]} /></div>}
+        {!bar && svc !== "cargo" && <div className="rounded-lg border border-platinum px-3.5 py-2"><PaxStepper pax={pax} setPax={setPax} max={MAX_PAX[svc]} /></div>}
       </div>
 
       {error && <p role="alert" className="mt-3 text-[13px] font-medium text-bad">{error}</p>}

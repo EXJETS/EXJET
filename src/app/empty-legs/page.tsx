@@ -25,19 +25,19 @@ export default async function EmptyLegs({ searchParams }: { searchParams: Promis
       <PageTitle title="Empty legs" sub="One way repositioning flights at a lower price. Yours once the operator confirms." />
       <div className="mt-3"><StagingNote /></div>
       <div className="mt-3"><Flash sp={sp} /></div>
-      <form className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-mist p-4 sm:grid-cols-5 sm:items-end" role="search">
+      <form className="mt-5 grid grid-cols-2 gap-3 rounded-lg bg-mist p-4 sm:grid-cols-5 sm:items-end" role="search">
         <label><span className="label">From</span><input name="from" defaultValue={sp.from} className="field" placeholder="City or code" /></label>
         <label><span className="label">To</span><input name="to" defaultValue={sp.to} className="field" placeholder="Anywhere" /></label>
         <label><span className="label">Earliest</span><input type="date" name="df" defaultValue={sp.df} className="field" /></label>
         <label><span className="label">Latest</span><input type="date" name="dt" defaultValue={sp.dt} className="field" /></label>
         <label className="col-span-2 sm:col-span-1"><span className="label">Seats</span><input type="number" inputMode="numeric" min={1} max={19} name="seats" defaultValue={seats} className="field" /></label>
-        <button className="btn-primary col-span-2 h-12! rounded-xl! sm:col-span-5">Search</button>
+        <button className="btn-primary col-span-2 h-12! rounded-lg! sm:col-span-5">Search</button>
       </form>
       {mine.length > 0 && (
         <section>
           <SectionHead title="Your requests" />
           <ul className="space-y-2">{mine.map((r) => (
-            <li key={r.ref} className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3 ring-1 ring-platinum text-[14px]">
+            <li key={r.ref} className="flex items-center justify-between gap-3 rounded-lg bg-white px-4 py-3 ring-1 ring-platinum text-[14px]">
               <span className="min-w-0"><span className="block font-medium">Flight {r.leg_ref}</span><span className="text-graphite">{r.passengers} passengers</span></span>
               <StatusPill tone={r.status === "operator_confirmed" ? "ok" : r.status === "requested" ? "neutral" : "warn"}>{r.status === "operator_confirmed" ? "Confirmed" : r.status === "requested" ? "Waiting" : r.status}</StatusPill>
             </li>))}</ul>
@@ -59,8 +59,8 @@ export default async function EmptyLegs({ searchParams }: { searchParams: Promis
               {actor ? (
                 <form action={emptyLegAction} className="mt-3 grid grid-cols-[96px_1fr] items-end gap-2"><input type="hidden" name="back" value={here} /><input type="hidden" name="ref" value={e.ref} />
                   <label><span className="label">Passengers</span><input type="number" inputMode="numeric" name="passengers" min={1} max={e.seats} defaultValue={Math.min(seats, e.seats)} className="field" /></label>
-                  <button className="btn-primary h-12! rounded-xl!">Request this flight</button></form>
-              ) : <Link href={`/login?next=${encodeURIComponent(here)}`} className="btn-secondary mt-3 h-11! w-full rounded-xl!">Sign in to request</Link>}
+                  <button className="btn-primary h-12! rounded-lg!">Request this flight</button></form>
+              ) : <Link href={`/login?next=${encodeURIComponent(here)}`} className="btn-secondary mt-3 h-11! w-full rounded-lg!">Sign in to request</Link>}
             </PhotoCard>
           </li>
         ))}

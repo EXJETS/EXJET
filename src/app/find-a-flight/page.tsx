@@ -33,7 +33,7 @@ export default function FindAFlightPage() {
             </li>
           ))}
         </ol>
-        <div className="mt-6 flex flex-col gap-3 rounded-xl bg-mist p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-3 rounded-lg bg-mist p-5 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[15px] text-charcoal">Flexible on dates? Empty legs are one way flights an aircraft is already making, priced lower and confirmed by the operator.</p>
           <Link href="/empty-legs" className="btn-secondary btn-sm shrink-0">See empty legs <ArrowRight size={15} /></Link>
         </div>

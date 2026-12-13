@@ -32,11 +32,11 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
   const price = formatMoney(c.totalMinor, c.currency);
 
   const action = chosen ? (
-    <Link href={`${base}/checkout`} className="btn-primary h-12! w-full rounded-xl! text-[16px]!">Continue checkout</Link>
+    <Link href={`${base}/checkout`} className="btn-primary h-12! w-full rounded-lg! text-[16px]!">Continue checkout</Link>
   ) : canSelect ? (
     <form action={selectOfferAction} className="w-full">
       <input type="hidden" name="tripRef" value={d.trip.ref} /><input type="hidden" name="versionId" value={c.versionId} />
-      <button className="btn-primary h-12! w-full rounded-xl! text-[16px]!">Select this jet</button>
+      <button className="btn-primary h-12! w-full rounded-lg! text-[16px]!">Select this jet</button>
     </form>
   ) : null;
 
@@ -98,7 +98,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
                 {c.legs.map((l) => {
                   const dp = localDateTime(l.departLocal), ar = localDateTime(l.arriveLocal);
                   return (
-                    <li key={l.seq} className="rounded-2xl bg-mist p-4">
+                    <li key={l.seq} className="rounded-lg bg-mist p-4">
                       <p className="text-[13px] font-medium text-graphite">{dp.date}</p>
                       <div className="mt-2 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
                         <div><p className="text-[20px] font-semibold tracking-tight sm:text-[22px]">{dp.time}</p><p className="text-[13px] text-graphite">{l.from}{l.departAbbr ? ` · ${l.departAbbr}` : ""}</p></div>

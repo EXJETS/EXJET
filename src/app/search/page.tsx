@@ -10,6 +10,7 @@ import { CATEGORIES, AMENITIES, categoryName } from "@/lib/catalog";
 import { listAircraft } from "@/lib/data";
 import { parseTrip, tripQuery } from "@/lib/trip";
 import { dateShort, TRIP_TYPES } from "@/lib/format";
+import { RoutePair } from "@/components/Iata";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -56,7 +57,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <h1 className="text-[24px] font-semibold tracking-[-0.04em] lg:mt-2 lg:text-[40px]">{hasTrip ? "Aircraft for your trip" : "Browse the fleet"}</h1>
           {hasTrip ? (
             <div className="mt-3 hidden flex-wrap items-center gap-x-5 gap-y-2 text-[14px] lg:flex">
-              <span className="code inline-flex items-center gap-2 font-medium"><Plane size={16} /> {t.legs.map((l) => `${l.from} → ${l.to}`).join(", ")}</span>
+              <span className="inline-flex flex-wrap items-center gap-2 font-medium"><Plane size={16} />{t.legs.map((l, i) => <RoutePair key={i} from={l.from} to={l.to} />)}</span>
               <span className="muted inline-flex items-center gap-2"><CalendarDays size={16} /> {t.legs.map((l) => l.date ? dateShort(l.date) : "Date needed").join(", ")}</span>
               <span className="muted inline-flex items-center gap-2"><Users size={16} /> {t.pax} passengers · {TRIP_TYPES[t.trip]}</span>
             </div>

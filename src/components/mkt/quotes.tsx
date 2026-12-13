@@ -100,8 +100,8 @@ export function QuoteFeed({ cards, cmp, tripRef, sort }: { cards: OfferCard[]; c
           const photo = quotePhotos(c)[0];
           return (
             <li key={c.versionId} className={c.expired ? "opacity-60" : ""}>
-              <Link href={`${base}/quotes/${c.versionId}`} className="group block rounded-2xl focus-visible:outline-offset-4">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-mist">
+              <Link href={`${base}/quotes/${c.versionId}`} className="group block rounded-lg focus-visible:outline-offset-4">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-mist">
                   <img src={photo.url} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
                   <div className="absolute left-3 top-3"><QuoteBadges card={c} cmp={cmp} overlay /></div>
                   {photo.representative && <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal backdrop-blur">{photo.placeholder ? "Photos on request" : "Representative photo"}</span>}

@@ -11,6 +11,7 @@ import { routes } from "@/content/routes";
 import { articles } from "@/content/articles";
 import { SERVICE_ICONS, bookHref } from "@/lib/content-helpers";
 import { CLASS_SPECS, hoursLabel, rateLabel, tripEstimate, usd } from "@/lib/pricing";
+import { RoutePair } from "@/components/Iata";
 
 export const dynamic = "force-dynamic";
 
@@ -80,7 +81,7 @@ export default async function Home() {
         <div className="wrap py-10 lg:py-20">
           <p className="eyebrow">How it works</p>
           <h2 className="h2 mt-2 max-w-xl">Booked in four steps</h2>
-          <ol className="mt-8 grid overflow-hidden rounded-xl border border-platinum bg-white sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid overflow-hidden rounded-lg border border-platinum bg-white sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s, i) => (
               <li key={s.title} className="border-b border-platinum p-4 last:border-b-0 lg:p-6 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0">
                 <div className="flex items-center justify-between">
@@ -97,13 +98,13 @@ export default async function Home() {
       </section>
 
       <Section eyebrow="Popular routes" title="Where clients fly from Dallas" intro="Estimated for a super midsize jet. Pick a date to see quotes." href="/routes" hrefLabel="All routes">
-        <div className="overflow-hidden rounded-xl border border-platinum">
+        <div className="overflow-hidden rounded-lg border border-platinum">
           {routes.slice(0, 6).map((r) => {
             const e = tripEstimate([{ from: r.from.code, to: r.to.code }], "super-midsize");
             return (
               <div key={r.slug} className="flex items-center justify-between gap-4 border-b border-platinum px-4 py-3.5 last:border-b-0 hover:bg-mist">
                 <Link href={`/routes/${r.slug}`} className="min-w-0 flex-1 sm:grid sm:grid-cols-[180px_1fr_140px] sm:items-center sm:gap-4">
-                  <p className="code flex items-center gap-2 text-[15px] font-medium">{r.from.code} <ArrowRight size={13} className="text-palladium" /> {r.to.code}</p>
+                  <p className="flex items-center"><RoutePair from={r.from.code} to={r.to.code} /></p>
                   <p className="muted truncate text-[13px]">{r.from.city} to {r.to.city}{e.hours ? ` · ${hoursLabel(e.hours)}` : ""}</p>
                   <p className="code hidden text-right text-[13px] sm:block">{e.total ? `est. ${usd(e.total)}` : ""}</p>
                 </Link>
@@ -153,7 +154,7 @@ export default async function Home() {
       </section>
 
       <section className="wrap py-10 lg:py-16">
-        <div className="flex flex-col-reverse overflow-hidden rounded-xl border border-charcoal bg-ink text-white lg:grid lg:grid-cols-2 lg:items-stretch">
+        <div className="flex flex-col-reverse overflow-hidden rounded-lg border border-charcoal bg-ink text-white lg:grid lg:grid-cols-2 lg:items-stretch">
           <div className="p-6 lg:p-12">
             <p className="eyebrow text-white/50">Jets for sale</p>
             <h2 className="h2 mt-2 text-white">Buy or sell an approved aircraft type</h2>
@@ -181,7 +182,7 @@ export default async function Home() {
       </Section>
 
       <section className="wrap pb-6">
-        <div className="bg-grid flex flex-col items-stretch justify-between gap-6 rounded-xl border border-platinum p-6 lg:flex-row lg:items-center lg:p-10">
+        <div className="bg-grid flex flex-col items-stretch justify-between gap-6 rounded-lg border border-platinum p-6 lg:flex-row lg:items-center lg:p-10">
           <div>
             <h2 className="h2">Where are you flying next?</h2>
             <p className="muted mt-2">See an estimate for every class in seconds. No charge to request.</p>

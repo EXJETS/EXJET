@@ -69,7 +69,7 @@ export default async function JetPage({ params, searchParams }: { params: Promis
 
       {/* Gallery: slider on phones, mosaic on larger screens */}
       <div className="-mx-4 mt-4 overflow-hidden border-y border-platinum sm:-mx-6 lg:hidden"><PhotoSlider photos={photos} alt={a.type} category={a.category as CategorySlug} /></div>
-      <div className="mt-5 hidden h-[460px] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-xl lg:grid">
+      <div className="mt-5 hidden h-[460px] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-lg lg:grid">
         <div className="col-span-2 row-span-2"><Photo src={photos[0]} alt={`${a.type} exterior`} label="Exterior" ratio="h-full" className="h-full" /></div>
         {["Cabin", "Cabin seating", "Galley", "Floor plan"].map((l, i) => (
           <div key={l}><Photo src={photos[i + 1]} alt={`${a.type} ${l.toLowerCase()}`} label={l} ratio="h-full" className="h-full" /></div>

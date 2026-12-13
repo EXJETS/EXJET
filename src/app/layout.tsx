@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/urbanist";
 import "./globals.css";
-import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -11,12 +11,12 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://exjet.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: { default: "EXJET | Private jet charter marketplace", template: "%s | EXJET" },
-  description: "Book a private jet the way you book a car: pick your route, choose an aircraft class, see an estimate and get quotes from certificated operators.",
+  title: { default: "EXJET | Business aviation charter for executives", template: "%s | EXJET" },
+  description: "Business aviation charter for executives. Private jet, group charter, empty legs, chauffeur and accommodations. Global Access, On-Demand.",
   applicationName: "EXJET",
   openGraph: { type: "website", siteName: "EXJET", images: ["/images/hero-g700-1280.webp"] },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/brand/exjet-chevron-icon.svg" },
+  icons: { icon: "/brand/exjet-icon.svg" },
   robots: process.env.VERCEL_ENV === "production" ? undefined : { index: false, follow: false },
 };
 
@@ -39,7 +39,7 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-US" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en-US" className={GeistMono.variable}>
       <body className="min-h-dvh">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 btn-primary">Skip to content</a>
         <ChromeShell><Header /></ChromeShell>

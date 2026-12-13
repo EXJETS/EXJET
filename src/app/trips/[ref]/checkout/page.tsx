@@ -32,18 +32,18 @@ export default async function Checkout({ params, searchParams }: { params: Promi
   const photo = selected ? quotePhotos(selected)[0] : null;
   const showPay = d.canPay && !d.intent?.status.match(/pending|requires_action/);
 
-  const btn = "btn-primary h-12! rounded-xl! px-6! text-[16px]!";
+  const btn = "btn-primary h-12! rounded-lg! px-6! text-[16px]!";
   const bar: { note: string; cta: React.ReactNode } | null =
     step === 1 ? { note: "Total, 4% fee and taxes included", cta: <Link href={href(2)} className={btn}>Continue</Link> }
     : step === 2 ? { note: d.carChoices.length ? "Car optional" : "Nothing else needed", cta: <Link href={href(3)} className={btn}>Continue</Link> }
     : step === 3 ? (d.signing ? { note: "Sign to continue", cta: <button form="sign-form" className={btn} disabled={checkout.tax_status !== "provided"}>Sign agreement</button> }
       : signed ? { note: "Agreement signed", cta: <Link href={href(4)} className={btn}>Continue to pay</Link> } : null)
     : showPay ? { note: b.kind === "charter" ? "Bank transfer recommended for jets" : "Card recommended", cta: <button form="pay-form" className={btn}>Pay</button> }
-    : { note: "See your trip", cta: <Link href={base} className="btn-secondary h-12! rounded-xl! px-6! text-[16px]!">Back to trip</Link> };
+    : { note: "See your trip", cta: <Link href={base} className="btn-secondary h-12! rounded-lg! px-6! text-[16px]!">Back to trip</Link> };
 
   const summary = (
     <div className="rounded-3xl bg-white p-5 ring-1 ring-platinum">
-      {photo && <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-2xl bg-mist"><img src={photo.url} alt={photo.alt} className="h-full w-full object-cover" /></div>}
+      {photo && <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-lg bg-mist"><img src={photo.url} alt={photo.alt} className="h-full w-full object-cover" /></div>}
       {selected && <p className="text-[17px] font-semibold">{selected.aircraft.manufacturer} {selected.aircraft.model}</p>}
       <p className="text-[14px] text-graphite">{d.title} · {d.subline}</p>
       {selected && <div className="mt-2"><QuoteFacts c={selected} /></div>}

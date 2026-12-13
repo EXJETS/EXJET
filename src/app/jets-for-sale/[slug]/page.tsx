@@ -44,7 +44,7 @@ export default async function SaleDetail({ params }: { params: Promise<{ slug: s
       <p className="muted mt-1">{categoryName(l.category)}{l.location ? ` · ${l.location}` : ""}</p>
       {l.sample && <div className="mt-4"><Notice tone="warn">This is placeholder data for the test version. It is not a real aircraft offer.</Notice></div>}
 
-      <div className="mt-6 grid gap-2 overflow-hidden rounded-xl lg:grid-cols-[2fr_1fr]">
+      <div className="mt-6 grid gap-2 overflow-hidden rounded-lg lg:grid-cols-[2fr_1fr]">
         <Photo src={l.photos[0]} alt={`${title} exterior`} label="Exterior" ratio="aspect-[16/10]" />
         <div className="hidden grid-rows-2 gap-2 lg:grid">
           <Photo src={l.photos[1]} alt={`${title} cabin`} label="Cabin" ratio="h-full" />
@@ -67,7 +67,7 @@ export default async function SaleDetail({ params }: { params: Promise<{ slug: s
               <h2 className="h2">Inspections</h2>
               <ul className="mt-4 space-y-2">
                 {l.inspections.map((i) => (
-                  <li key={i.name} className="flex items-center justify-between rounded-xl bg-mist px-4 py-3 text-[15px]">
+                  <li key={i.name} className="flex items-center justify-between rounded-lg bg-mist px-4 py-3 text-[15px]">
                     <span className="flex items-center gap-2">{/complied|current|done|complete/i.test(i.status) ? <CheckCircle2 size={17} className="text-ok" /> : <CircleDashed size={17} />} {i.name}</span>
                     <span className="muted text-[14px]">{i.status}</span>
                   </li>

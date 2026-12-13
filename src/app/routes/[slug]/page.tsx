@@ -7,6 +7,7 @@ import { bookHref } from "@/lib/content-helpers";
 import { RouteMap } from "@/components/RouteMap";
 import { hoursLabel, tripEstimate, usd } from "@/lib/pricing";
 import { CATEGORIES } from "@/lib/catalog";
+import { RoutePair } from "@/components/Iata";
 
 export function generateStaticParams() {
   return routes.map((r) => ({ slug: r.slug }));
@@ -56,7 +57,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
         <aside className="card self-start overflow-hidden lg:sticky lg:top-24">
           <RouteMap legs={[{ from: r.from.code, to: r.to.code }]} className="h-40 w-full border-b border-platinum" />
           <div className="p-5">
-          <p className="code text-[16px] font-semibold">{r.from.code} → {r.to.code}</p>
+          <RoutePair from={r.from.code} to={r.to.code} />
           <p className="muted mt-1 text-[13px]">One way estimates by class, with 7.5% FET.</p>
           <ul className="mt-4 divide-y divide-platinum rounded-lg border border-platinum text-[13px]">
             {CATEGORIES.map((c) => {
@@ -73,7 +74,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {others.map((o) => (
           <Link key={o.slug} href={`/routes/${o.slug}`} className="flex items-center justify-between rounded-lg border border-platinum px-4 py-3 hover:border-ink">
-            <span className="font-medium">{o.from.city} to {o.to.city}</span><span className="code muted text-[13px]">{o.from.code} → {o.to.code}</span>
+            <span className="font-medium">{o.from.city} to {o.to.city}</span><RoutePair from={o.from.code} to={o.to.code} />
           </Link>
         ))}
       </div>

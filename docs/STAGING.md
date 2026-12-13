@@ -87,6 +87,19 @@ or RFQs.
 8. EXPAY and finance shows GMV, fee revenue, payment costs, included car cost,
    supplier payables, tax and the payout queue, per currency.
 
+## Brand on this branch
+
+Palladium Navy: ink navy `#0A1F44` with white and metal, flight blue for actions,
+green only for live status, yellow only for departure and arrival codes. Type is
+Urbanist. Tokens live in `src/app/globals.css` (`@theme`), and the mark in
+`src/components/BrandMark.tsx` and `public/brand/`. Switching to another direction
+means changing those tokens and the mark; pages use the tokens, not raw colors.
+
+## Flight status
+
+Confirmed trips show a Sample flight status card from the fixture feed. See
+`docs/flight-data.md`. Release steps are in `docs/release-checklist.md`.
+
 ## Checks
 
 ```bash

@@ -3,6 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { Logo } from "./Logo";
 import { CATEGORIES } from "@/lib/catalog";
 import { SERVICE_LINES } from "@/lib/services";
+import { Slogan } from "./Slogan";
 
 // Desktop: five columns. Phones: each column folds into a row you tap open,
 // so the footer stays short above the tab bar.
@@ -26,7 +27,7 @@ export function Footer() {
       <div className="wrap hidden gap-10 py-12 lg:grid lg:grid-cols-5">
         <div className="space-y-3">
           <Logo />
-          <p className="text-[13px] muted">Global Access On-Demand.™</p>
+          <p className="text-[13px] muted"><Slogan /></p>
           <p className="code text-[13px] muted">charter@exjet.com<br />sales@exjet.com</p>
         </div>
         {cols.map((c) => (
@@ -41,7 +42,7 @@ export function Footer() {
       <div className="wrap py-6 lg:hidden">
         <div className="flex items-center justify-between">
           <Logo />
-          <p className="text-[12px] muted">Global Access On-Demand.™</p>
+          <p className="text-[12px] muted"><Slogan /></p>
         </div>
         <div className="mt-4 divide-y divide-platinum border-y border-platinum">
           {cols.map((c) => (

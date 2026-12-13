@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  ArrowRight, Check, ChevronDown, ChevronLeft, Circle, Gauge, Luggage, MapPin, Minus, PawPrint, Plus, ShieldCheck,
+  Check, ChevronDown, ChevronLeft, Circle, Gauge, Luggage, MapPin, Minus, PawPrint, Plus, ShieldCheck,
   Users, X, Utensils, Car, Wifi, UserRound, Sparkles, Info, Pencil, Package, Truck, FileCheck2, Bus, Building2, Paintbrush, Thermometer, TriangleAlert,
 } from "lucide-react";
 import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
@@ -14,6 +14,7 @@ import { AirportField } from "@/components/AirportField";
 import { RouteMap } from "@/components/RouteMap";
 import { JetArt } from "@/components/JetArt";
 import { submitRfq } from "./actions";
+import { Iata, RoutePair } from "@/components/Iata";
 
 type TripType = "one_way" | "round_trip" | "multi_leg";
 type Leg = { from: string; to: string; date: string; time: string };
@@ -169,9 +170,9 @@ export function BookFlow({ initial, aircraft, account, resume }: {
               <li key={i} className="grid grid-cols-[16px_1fr] gap-x-3">
                 <span className="flex flex-col items-center pt-1"><Circle size={10} /><span className="my-1 w-px flex-1 bg-silver" /><MapPin size={12} /></span>
                 <div className="min-w-0 text-[13px]">
-                  <p className="truncate"><span className="code font-medium">{l.from || "----"}</span> <span className="muted">{a?.name ?? ""}</span></p>
+                  <p className="truncate"><Iata code={l.from} /> <span className="muted">{a?.name ?? ""}</span></p>
                   <p className="muted my-1 text-[12px]">{l.date ? new Date(l.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "Date not set"}{l.time ? ` · ${l.time}` : ""}{e?.hours ? ` · ${hoursLabel(e.hours)}` : ""}</p>
-                  <p className="truncate"><span className="code font-medium">{l.to || "----"}</span> <span className="muted">{b?.name ?? ""}</span></p>
+                  <p className="truncate"><Iata code={l.to} /> <span className="muted">{b?.name ?? ""}</span></p>
                 </div>
               </li>
             );
@@ -274,7 +275,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                         )}
                       </div>
                       {isReturn ? (
-                        <p className="code border-b border-platinum px-4 py-3 text-[14px]">{l.from || "----"} → {l.to || "----"}</p>
+                        <p className="border-b border-platinum px-4 py-3"><RoutePair from={l.from} to={l.to} /></p>
                       ) : (
                         <div className="grid sm:grid-cols-2">
                           <AirportField label="From" placeholder="City or airport" value={l.from} onChange={(v) => setLeg(i, { from: v })} icon={<Circle size={14} />} className="border-b border-platinum sm:border-r" />
@@ -506,7 +507,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                 {d.legs.map((l, i) => (
                   <div key={i} className="flex items-center justify-between gap-4 p-4">
                     <span className="muted">Flight {i + 1}</span>
-                    <span className="text-right"><span className="code font-medium">{l.from} <ArrowRight size={12} className="inline" /> {l.to}</span><span className="muted block text-[12px]">{l.date}{l.time ? ` at ${l.time}` : ""}</span></span>
+                    <span className="text-right"><RoutePair from={l.from} to={l.to} /><span className="muted block text-[12px]">{l.date}{l.time ? ` at ${l.time}` : ""}</span></span>
                   </div>
                 ))}
                 <ReviewRow k={svc === "cargo" ? "Freighter" : "Aircraft"} v={className} onEdit={() => setStep(1)} />
@@ -539,7 +540,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
               {!account.signedIn && <p className="mt-3 text-[14px]">You&apos;ll log in or create an account next. Your request is saved on this device.</p>}
               {account.signedIn && account.nextStep?.startsWith("/verify") && <p className="mt-3 text-[14px]">One more step: confirm the codes sent to your email and phone. Your request is saved on this device.</p>}
               {held && (
-                <div className="mt-4 rounded-xl border border-[#ecd9ad] bg-[#fbf3e3] p-4 text-[14px] text-charcoal" role="status">
+                <div className="mt-4 rounded-lg border border-[#ecd9ad] bg-[#fbf3e3] p-4 text-[14px] text-charcoal" role="status">
                   <p className="font-semibold text-warn">{account.approval === "declined" ? "This account was not approved for requests" : "Your account is under review"}</p>
                   <p className="mt-1">{account.approval === "declined" ? "Message the EXJET desk if you think this is a mistake." : "EXJET approves every account before its first request. Your trip is saved on this device, so you can send it the moment you are approved."}</p>
                   <Link href="/account/status" className="mt-2 inline-block font-medium underline underline-offset-4">See account status</Link>

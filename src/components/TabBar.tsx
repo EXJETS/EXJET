@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Compass, Ticket, MessageSquare, CircleUserRound } from "lucide-react";
+import { PlaneTakeoff, Ticket, MessageSquare, CircleUserRound } from "lucide-react";
 import { hideTabBar } from "./chrome-routes";
 
 const TABS = [
-  { href: "/", label: "Explore", icon: Compass, match: (p: string) => p === "/" || p.startsWith("/search") || p.startsWith("/jets/") || p.startsWith("/categories") || p.startsWith("/empty-legs") || p.startsWith("/chauffeur") || p.startsWith("/stays") },
+  { href: "/", label: "Book", icon: PlaneTakeoff, match: (p: string) => p === "/" || p.startsWith("/book") || p.startsWith("/search") || p.startsWith("/jets/") || p.startsWith("/categories") || p.startsWith("/empty-legs") || p.startsWith("/chauffeur") || p.startsWith("/stays") },
   { href: "/trips", label: "Trips", icon: Ticket, match: (p: string) => p.startsWith("/trips") },
   { href: "/inbox", label: "Inbox", icon: MessageSquare, match: (p: string) => p.startsWith("/inbox") },
   { href: "/account", label: "Account", icon: CircleUserRound, match: (p: string) => p.startsWith("/account") || p.startsWith("/login") || p.startsWith("/signup") || p.startsWith("/verify") || p.startsWith("/rewards") },
@@ -22,7 +22,7 @@ export function TabBar() {
           return (
             <li key={href}>
               <Link href={href} aria-current={on ? "page" : undefined} className={`flex flex-col items-center gap-1 pb-1.5 pt-2 text-[11px] font-medium ${on ? "text-ink" : "text-palladium"}`}>
-                <Icon size={21} strokeWidth={on ? 1.9 : 1.5} />
+                <Icon size={21} strokeWidth={on ? 1.9 : 1.5} className={on ? "text-flight-bright" : ""} />
                 {label}
               </Link>
             </li>

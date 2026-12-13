@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { StaffNav, type StaffLink } from "./StaffNav";
+import { ExjetWordmark } from "../BrandMark";
 
 /**
  * The staff workspace: a desktop tool with a dark sidebar, kept apart from the
@@ -9,10 +10,9 @@ import { StaffNav, type StaffLink } from "./StaffNav";
 export function StaffShell({ title, who, links, children, note }: { title: string; who: string; links: StaffLink[]; children: React.ReactNode; note?: React.ReactNode }) {
   return (
     <div className="min-h-dvh bg-mist lg:grid lg:grid-cols-[248px_1fr]">
-      <aside className="hidden flex-col gap-6 bg-charcoal px-4 py-5 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh">
+      <aside className="hidden flex-col gap-6 bg-navy px-4 py-5 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh">
         <div className="flex items-center gap-2 px-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/exjet-chevron-light.svg" alt="EXJET" width={52} height={29} className="h-6 w-auto" />
+          <ExjetWordmark dark size={20} />
           <span className="text-[13px] font-medium text-[#aab3c2]">{title}</span>
         </div>
         <div className="flex-1 overflow-y-auto"><StaffNav links={links} /></div>
@@ -23,8 +23,7 @@ export function StaffShell({ title, who, links, children, note }: { title: strin
       </aside>
       <div className="min-w-0">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-platinum bg-white px-4 lg:hidden">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/exjet-chevron.svg" alt="EXJET" width={52} height={29} className="h-5 w-auto" />
+          <ExjetWordmark size={18} />
           <span className="truncate text-[14px] font-semibold">{title}</span>
           <Link href="/" className="ml-auto text-[13px] font-medium text-graphite">Exit</Link>
         </header>

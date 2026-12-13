@@ -14,11 +14,11 @@ export function UserMenu({ name, admin, extra = [] }: { name: string; admin: boo
   return (
     <div className="relative" ref={ref}>
       <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Account menu"
-        className="grid h-8 w-8 place-items-center rounded-full bg-[conic-gradient(from_180deg,#0b1a33,#1f4fa3,#c6cbd3,#0b1a33)] text-[11px] font-semibold text-white ring-2 ring-white">
+        className="grid h-8 w-8 place-items-center rounded-full bg-navy text-[11px] font-semibold text-white ring-2 ring-white">
         {initials}
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl border border-platinum bg-white py-1.5 text-[14px] shadow-[0_8px_30px_-8px_rgba(0,0,0,.2)]">
+        <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-lg border border-platinum bg-white py-1.5 text-[14px] shadow-[0_8px_30px_-8px_rgba(0,0,0,.2)]">
           <p className="truncate px-3 py-2 font-medium">{name}</p>
           <div className="divider my-1" />
           {[

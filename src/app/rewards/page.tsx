@@ -47,7 +47,7 @@ export default async function Rewards({ searchParams }: { searchParams: Promise<
           <div className="text-[14px]">
             <div className="flex items-center justify-between gap-3"><p className="font-medium">{m.plan.name}</p><StatusPill tone={m.active ? "ok" : "warn"}>{m.active ? "Active" : m.status.replace(/_/g, " ")}</StatusPill></div>
             {m.active && <p className="mt-1 text-graphite">{m.use_scope.replace(/_/g, " ")} use. {m.renews ? "Renews with a new invoice." : "Does not renew automatically."}</p>}
-            {m.active && <form action={autoRenewAction} className="mt-3"><input type="hidden" name="renews" value={m.renews ? "0" : "1"} /><button className="btn-secondary h-11! w-full rounded-xl!">{m.renews ? "Turn off renewal" : "Turn on renewal"}</button></form>}
+            {m.active && <form action={autoRenewAction} className="mt-3"><input type="hidden" name="renews" value={m.renews ? "0" : "1"} /><button className="btn-secondary h-11! w-full rounded-lg!">{m.renews ? "Turn off renewal" : "Turn on renewal"}</button></form>}
           </div>
         ) : plan && (
           <form action={enrollAction} className="space-y-3 text-[14px]">
@@ -57,11 +57,11 @@ export default async function Rewards({ searchParams }: { searchParams: Promise<
               <label><span className="label">Use</span><select name="useScope" className="field"><option value="personal_and_business">Both</option><option value="personal">Personal</option><option value="business">Business</option></select></label>
               <label><span className="label">Pay by</span><select name="method" className="field"><option value="bank_transfer">Bank transfer</option><option value="card">Card</option></select></label>
             </div>
-            <button className="btn-primary h-12! w-full rounded-xl!">Start membership</button>
+            <button className="btn-primary h-12! w-full rounded-lg!">Start membership</button>
           </form>
         )}
         {openInv && (
-          <div className="mt-4 rounded-xl bg-mist p-3 text-[14px]">
+          <div className="mt-4 rounded-lg bg-mist p-3 text-[14px]">
             <p className="font-medium">Invoice {formatMoney(openInv.amount_minor, openInv.currency)} · {openInv.status}</p>
             <p className="text-[13px] text-graphite">Membership starts when the payment clears.</p>
             {intents.map((i) => (
@@ -69,8 +69,8 @@ export default async function Rewards({ searchParams }: { searchParams: Promise<
             ))}
             {intents.every((i) => ["failed", "returned", "cancelled"].includes(i.status)) && (
               <div className="mt-3 grid grid-cols-2 gap-2">
-                <form action={payInvoiceAction}><input type="hidden" name="invoiceId" value={openInv.id} /><input type="hidden" name="method" value="bank_transfer" /><button className="btn-secondary h-11! w-full rounded-xl!">Pay by bank transfer</button></form>
-                <form action={payInvoiceAction}><input type="hidden" name="invoiceId" value={openInv.id} /><input type="hidden" name="method" value="card" /><button className="btn-secondary h-11! w-full rounded-xl!">Pay by card</button></form>
+                <form action={payInvoiceAction}><input type="hidden" name="invoiceId" value={openInv.id} /><input type="hidden" name="method" value="bank_transfer" /><button className="btn-secondary h-11! w-full rounded-lg!">Pay by bank transfer</button></form>
+                <form action={payInvoiceAction}><input type="hidden" name="invoiceId" value={openInv.id} /><input type="hidden" name="method" value="card" /><button className="btn-secondary h-11! w-full rounded-lg!">Pay by card</button></form>
               </div>
             )}
           </div>
@@ -79,7 +79,7 @@ export default async function Rewards({ searchParams }: { searchParams: Promise<
 
       <SectionHead id="perks" title="Partner perks" />
       <ul className="space-y-3">{perks.map((p) => (
-        <li key={p.code} className="rounded-2xl bg-white p-4 ring-1 ring-platinum text-[14px]">
+        <li key={p.code} className="rounded-lg bg-white p-4 ring-1 ring-platinum text-[14px]">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0"><p className="font-medium">{p.title}</p><p className="text-[13px] text-graphite">{p.partner}{p.fictional ? ", fictional" : ""}{p.remaining !== null ? ` · ${p.remaining} left` : ""}{p.membersOnly ? " · members" : ""}</p></div>
             <p className="shrink-0 text-right font-semibold">{p.pointsCost ? `${p.pointsCost.toLocaleString("en-US")} pts` : "Free"}</p>
@@ -87,9 +87,9 @@ export default async function Rewards({ searchParams }: { searchParams: Promise<
           <p className="mt-2 text-charcoal">{p.description}</p>
           <form action={redeemAction} className="mt-3 grid grid-cols-[1fr_auto] items-end gap-2"><input type="hidden" name="code" value={p.code} /><input type="hidden" name="nonce" value={nonce} />
             <label><span className="label">For trip</span><select name="tripRef" className="field"><option value="">No trip</option>{trips.map((t) => <option key={t.ref} value={t.ref}>{t.ref}</option>)}</select></label>
-            <button className="btn-secondary h-12! rounded-xl! px-4!">Request perk</button></form>
+            <button className="btn-secondary h-12! rounded-lg! px-4!">Request perk</button></form>
         </li>))}</ul>
-      {reds.length > 0 && <><SectionHead title="Your perk requests" /><ul className="space-y-2 text-[14px]">{reds.map((r) => <li key={r.ref} className="flex justify-between gap-3 rounded-2xl bg-mist px-4 py-3"><span className="min-w-0 truncate">{r.title}</span><span className="shrink-0 text-graphite">{r.status} · {r.points_spent} pts</span></li>)}</ul></>}
+      {reds.length > 0 && <><SectionHead title="Your perk requests" /><ul className="space-y-2 text-[14px]">{reds.map((r) => <li key={r.ref} className="flex justify-between gap-3 rounded-lg bg-mist px-4 py-3"><span className="min-w-0 truncate">{r.title}</span><span className="shrink-0 text-graphite">{r.status} · {r.points_spent} pts</span></li>)}</ul></>}
       {hist.length > 0 && (
         <div className="mt-9"><Disclosure title="Points history" sub={`${hist.length} entr${hist.length === 1 ? "y" : "ies"}`}>
           <ul className="space-y-2 text-[13px]">{hist.slice(0, 20).map((h, i) => <li key={i} className="flex justify-between gap-3"><span className="min-w-0">{dayLabel(h.created_at)} · {h.note}</span><span className="shrink-0 font-medium">{h.points > 0 ? "+" : ""}{h.points.toLocaleString("en-US")}</span></li>)}</ul>

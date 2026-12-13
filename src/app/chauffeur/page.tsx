@@ -27,11 +27,11 @@ export default async function Chauffeur({ searchParams }: { searchParams: Promis
       <PageTitle title="Chauffeur" sub="Airport transfers, point to point, by the hour or round trip." />
       <div className="mt-3"><StagingNote /></div>
       <div className="mt-3"><Flash sp={sp} /></div>
-      <form className="mt-5 grid grid-cols-2 gap-3 rounded-2xl bg-mist p-4 sm:grid-cols-4 sm:items-end" role="search">
+      <form className="mt-5 grid grid-cols-2 gap-3 rounded-lg bg-mist p-4 sm:grid-cols-4 sm:items-end" role="search">
         <label className="col-span-2"><span className="label">Airport</span><input name="airport" defaultValue={sp.airport ?? ""} className="field" placeholder="SNA or KSNA" required autoCapitalize="characters" /></label>
         <label><span className="label">Passengers</span><input name="pax" type="number" inputMode="numeric" min={1} max={14} defaultValue={pax} className="field" /></label>
         <label><span className="label">Bags</span><input name="bags" type="number" inputMode="numeric" min={0} max={20} defaultValue={bags} className="field" /></label>
-        <button className="btn-primary col-span-2 h-12! rounded-xl! sm:col-span-4">Show vehicles</button>
+        <button className="btn-primary col-span-2 h-12! rounded-lg! sm:col-span-4">Show vehicles</button>
       </form>
       {sp.airport && !airport && <p className="mt-4 text-[14px] text-bad">We could not find that airport. Try its ICAO or IATA code, like KSNA or SNA.</p>}
       {airport && (
@@ -43,9 +43,9 @@ export default async function Chauffeur({ searchParams }: { searchParams: Promis
               <p className="mt-1 text-[14px] text-graphite">{airport.name}. Prices before the 4% EXJET fee and taxes.</p>
               <ul className="mt-4 space-y-3">{options.map((v, i) => (
                 <li key={v.id}>
-                  <label className="flex cursor-pointer items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-platinum transition has-[:checked]:ring-2 has-[:checked]:ring-ink">
+                  <label className="flex cursor-pointer items-center gap-4 rounded-lg bg-white p-4 ring-1 ring-platinum transition has-[:checked]:ring-2 has-[:checked]:ring-ink">
                     <input type="radio" name="vehicleClassId" value={v.id} defaultChecked={i === 0} className="sr-only" />
-                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[radial-gradient(120%_90%_at_30%_20%,#ffffff_0%,#e5e8ed_60%,#c6cbd3_100%)]"><Car size={24} strokeWidth={1.5} aria-hidden /></span>
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-[radial-gradient(120%_90%_at_30%_20%,#ffffff_0%,#e5e8ed_60%,#c6cbd3_100%)]"><Car size={24} strokeWidth={1.5} aria-hidden /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{v.name}</span>
                       <span className="mt-0.5 flex items-center gap-3 text-[13px] text-graphite"><span className="inline-flex items-center gap-1"><Users size={13} aria-hidden />{v.passengers}</span><span className="inline-flex items-center gap-1"><Luggage size={13} aria-hidden />{v.luggage}</span><span className="truncate">{v.org_name}</span></span>
@@ -55,7 +55,7 @@ export default async function Chauffeur({ searchParams }: { searchParams: Promis
                 </li>))}</ul>
             </fieldset>
             <h2 className="mt-9 text-[20px] font-semibold tracking-tight">Ride details</h2>
-            <div className="mt-3 grid gap-3 rounded-2xl bg-white p-4 ring-1 ring-platinum sm:grid-cols-2">
+            <div className="mt-3 grid gap-3 rounded-lg bg-white p-4 ring-1 ring-platinum sm:grid-cols-2">
               <label><span className="label">Ride type</span><select name="mode" className="field"><option value="airport_transfer">Airport transfer</option><option value="round_trip">Round trip</option><option value="hourly">By the hour</option><option value="city_to_city">Point to point</option></select></label>
               <label><span className="label">Direction</span><select name="direction" className="field"><option value="from_airport">From the airport</option><option value="to_airport">To the airport</option></select></label>
               <label className="sm:col-span-2"><span className="label">Address</span><input name="address" className="field" placeholder="Hotel, home or office" /></label>
@@ -77,7 +77,7 @@ export default async function Chauffeur({ searchParams }: { searchParams: Promis
       )}
       {airport && first && (
         <ActionBar label={`From ${formatMoney(first.transfer_minor, first.currency)}`} note="Full total before you sign">
-          {actor ? <button form="ride-form" className="btn-primary h-12! rounded-xl! px-6! text-[16px]!">Review price</button> : <Link className="btn-primary h-12! rounded-xl! px-6!" href={`/login?next=${encodeURIComponent(`/chauffeur?airport=${sp.airport}&pax=${pax}&bags=${bags}`)}`}>Sign in to book</Link>}
+          {actor ? <button form="ride-form" className="btn-primary h-12! rounded-lg! px-6! text-[16px]!">Review price</button> : <Link className="btn-primary h-12! rounded-lg! px-6!" href={`/login?next=${encodeURIComponent(`/chauffeur?airport=${sp.airport}&pax=${pax}&bags=${bags}`)}`}>Sign in to book</Link>}
         </ActionBar>
       )}
     </AppPage>

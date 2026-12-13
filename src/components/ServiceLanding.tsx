@@ -9,6 +9,7 @@ import { CLASS_SPECS, hoursLabel, rateLabel, tripEstimate, usd } from "@/lib/pri
 import { SERVICE_LINES, classesFor, type ServiceLine } from "@/lib/services";
 import { routes } from "@/content/routes";
 import { SITE_URL, bookHref } from "@/lib/content-helpers";
+import { RoutePair } from "./Iata";
 
 // Builds each landing page's metadata from its service line, so every page
 // has its own title, description, canonical URL and social card.
@@ -70,7 +71,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
             <nav aria-label="Breadcrumb" className="text-[13px] text-white/60">
               <Link href="/" className="hover:text-white">Home</Link> <span className="mx-1">/</span> <Link href="/services" className="hover:text-white">Services</Link> <span className="mx-1">/</span> <span className="text-white">{s.name}</span>
             </nav>
-            <span className="gold-rule mt-4 hidden lg:block" aria-hidden />
+            <span className="metal-rule mt-4 hidden lg:block" aria-hidden />
             <h1 className="h1 mt-4 text-white">{s.headline}</h1>
             <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/75 lg:mt-4 lg:text-[17px]">{s.intro}</p>
             <ul className="mt-6 hidden max-w-xl gap-2 sm:grid-cols-2 lg:grid">
@@ -98,7 +99,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       <section className="wrap py-10 lg:py-16">
         <p className="eyebrow">{s.kind === "cargo" ? "Freighter classes" : "Aircraft classes"}</p>
         <h2 className="h2 mt-2">{s.kind === "jet" ? "From light jets to ultra long range" : s.kind === "airliner" ? "From regional jets to large widebodies" : "From express freighters to outsize lift"}</h2>
-        <div className="mt-8 overflow-hidden rounded-xl border border-platinum">
+        <div className="mt-8 overflow-hidden rounded-lg border border-platinum">
           <div className="hidden grid-cols-[1.4fr_1.6fr_120px_120px_150px] gap-4 border-b border-platinum bg-mist px-4 py-2.5 text-[12px] font-medium uppercase tracking-[0.06em] text-palladium lg:grid">
             <span>Class</span><span>Example aircraft</span><span>{s.kind === "cargo" ? "Payload" : "Seats"}</span><span>Range</span><span className="text-right">{s.kind === "jet" ? "From" : "Price"}</span>
           </div>
@@ -125,13 +126,13 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
           <div className="wrap py-10 lg:py-16">
             <p className="eyebrow">Popular routes</p>
             <h2 className="h2 mt-2">Private jet charter from Dallas</h2>
-            <div className="mt-8 overflow-hidden rounded-xl border border-platinum bg-white">
+            <div className="mt-8 overflow-hidden rounded-lg border border-platinum bg-white">
               {routes.slice(0, 6).map((r) => {
                 const e = tripEstimate([{ from: r.from.code, to: r.to.code }], "super-midsize");
                 return (
                   <div key={r.slug} className="flex items-center justify-between gap-4 border-b border-platinum px-4 py-3 last:border-b-0">
                     <Link href={`/routes/${r.slug}`} className="min-w-0 flex-1 hover:underline">
-                      <span className="code font-medium">{r.from.code} → {r.to.code}</span> <span className="muted block text-[13px] lg:inline">{r.from.city} to {r.to.city}{e.hours ? ` · ${hoursLabel(e.hours)}` : ""}{e.total ? ` · est. ${usd(e.total)}` : ""}</span>
+                      <RoutePair from={r.from.code} to={r.to.code} /> <span className="muted block text-[13px] lg:inline">{r.from.city} to {r.to.city}{e.hours ? ` · ${hoursLabel(e.hours)}` : ""}{e.total ? ` · est. ${usd(e.total)}` : ""}</span>
                     </Link>
                     <Link href={bookHref(r.from.code, r.to.code)} className="btn-secondary btn-sm shrink-0">Book</Link>
                   </div>
@@ -146,7 +147,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       <section className="wrap py-10 lg:py-16">
         <p className="eyebrow">How it works</p>
         <h2 className="h2 mt-2">One request, quotes from certificated operators</h2>
-        <ol className="mt-8 grid overflow-hidden rounded-xl border border-platinum sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-8 grid overflow-hidden rounded-lg border border-platinum sm:grid-cols-2 lg:grid-cols-4">
           {(s.kind === "cargo"
             ? ["Enter the route and ready date", "Choose a freighter class", "Add weight, pieces and dimensions", "Compare quotes and book"]
             : s.kind === "airliner"
@@ -168,7 +169,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
             <p className="eyebrow">Questions</p>
             <h2 className="h2 mt-2">{s.name} FAQ</h2>
           </div>
-          <div className="divide-y divide-platinum rounded-xl border border-platinum">
+          <div className="divide-y divide-platinum rounded-lg border border-platinum">
             {s.faqs.map((f) => (
               <details key={f.q} className="group p-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium">

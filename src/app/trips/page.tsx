@@ -32,7 +32,7 @@ export default async function Trips() {
   const past = rows.filter((r) => !upcoming.includes(r));
   const Card = ({ r }: { r: Row }) => (
     <li>
-      <Link href={`/trips/${r.ref}`} className="flex min-h-16 items-center gap-3 rounded-2xl bg-white p-4 ring-1 ring-platinum transition hover:ring-silver">
+      <Link href={`/trips/${r.ref}`} className="flex min-h-16 items-center gap-3 rounded-lg bg-white p-4 ring-1 ring-platinum transition hover:ring-silver">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mist"><Plane size={16} aria-hidden /></span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">{r.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</p>
@@ -83,7 +83,7 @@ export default async function Trips() {
           <Plane size={22} className="mx-auto" aria-hidden />
           <p className="mt-3 text-[18px] font-semibold">No trips yet</p>
           <p className="mt-1 text-[14px] text-graphite">Enter your route and choose an aircraft class. Quotes appear here.</p>
-          <div className="mt-5 grid gap-2 sm:flex sm:justify-center"><Link href="/book" className="btn-primary h-12! rounded-xl!">Book a jet</Link><Link href="/search" className="btn-secondary h-12! rounded-xl!">View the fleet</Link></div>
+          <div className="mt-5 grid gap-2 sm:flex sm:justify-center"><Link href="/book" className="btn-primary h-12! rounded-lg!">Book a jet</Link><Link href="/search" className="btn-secondary h-12! rounded-lg!">View the fleet</Link></div>
         </div>
       ) : rows.length === 0 ? null : (
         <>

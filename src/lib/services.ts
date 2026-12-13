@@ -122,7 +122,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     kind: "airliner",
     slug: "airliner-charter",
     name: "Airliner charter",
-    nav: "Airliners",
+    nav: "Group charter",
     seoTitle: "Airliner Charter | Group Charter Flights for 50 to 450 Passengers",
     seoDescription: "Charter a full airliner for teams, tours, events and corporate groups. Regional jets to Boeing 777s, quoted by certificated airlines and charter operators.",
     keywords: ["airliner charter", "group charter flight", "charter a Boeing 737", "sports team charter", "corporate group charter"],
@@ -182,7 +182,7 @@ export function parseService(v: unknown): ServiceKind {
 
 export type CargoDetails = { weightLb: number; pieces: number; length: number; width: number; height: number; commodity: string; dg: boolean; temp: boolean };
 
-export const SERVICE_LABEL: Record<ServiceKind, string> = { jet: "Private jet charter", airliner: "Airliner charter", cargo: "Air cargo charter" };
+export const SERVICE_LABEL: Record<ServiceKind, string> = { jet: "Private jet charter", airliner: "Group charter", cargo: "Air cargo charter" };
 
 export function cargoSummary(c: CargoDetails | null | undefined) {
   if (!c) return "";

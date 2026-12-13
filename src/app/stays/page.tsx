@@ -38,16 +38,16 @@ export default async function Stays({ searchParams }: { searchParams: Promise<{ 
         <section>
           <SectionHead title="Your requests" />
           <ul className="space-y-3">{mine.map((h) => (
-            <li key={h.ref} id={h.ref} className={`rounded-2xl bg-white p-4 ring-1 ${sp.request === h.ref ? "ring-2 ring-ink" : "ring-platinum"}`}>
+            <li key={h.ref} id={h.ref} className={`rounded-lg bg-white p-4 ring-1 ${sp.request === h.ref ? "ring-2 ring-ink" : "ring-platinum"}`}>
               <div className="flex items-start justify-between gap-3"><span className="min-w-0 font-medium">{h.name}</span><StatusPill tone={h.status === "confirmed" ? "ok" : h.status === "quoted" ? "warn" : "neutral"}>{h.status === "quoted" ? "Quote ready" : h.status === "requested" ? "Requested" : h.status.replace(/_/g, " ")}</StatusPill></div>
               <p className="mt-0.5 text-[13px] text-graphite">{dayLabel(h.start_date)} to {dayLabel(h.end_date)} · {h.guests} guests{h.supplier_confirmation ? ` · confirmation ${h.supplier_confirmation}` : ""}</p>
               {h.status === "quoted" && h.quote_minor && h.currency && (
-                <div className="mt-3 rounded-xl bg-mist p-3">
+                <div className="mt-3 rounded-lg bg-mist p-3">
                   <p className="text-[22px] font-semibold tracking-tight">{formatMoney(Number(h.quote_minor) + Number(h.tax_minor ?? 0) + Number(h.fee_minor ?? 0), h.currency)}</p>
                   <p className="text-[13px] text-graphite">Partner price {formatMoney(h.quote_minor, h.currency)}{Number(h.tax_minor ?? 0) ? `, taxes ${formatMoney(h.tax_minor!, h.currency)}` : ""}{Number(h.fee_minor ?? 0) ? `, EXJET fee ${formatMoney(h.fee_minor!, h.currency)}` : ", no EXJET fee"}. {h.quote_terms}. Paid to the partner under these terms in this release.</p>
                   <div className="mt-3 grid grid-cols-2 gap-2">
-                    <form action={stayAcceptAction}><input type="hidden" name="ref" value={h.ref} /><button className="btn-primary h-11! w-full rounded-xl!">Accept quote</button></form>
-                    <form action={stayDeclineAction}><input type="hidden" name="ref" value={h.ref} /><button className="btn-secondary h-11! w-full rounded-xl!">Withdraw</button></form>
+                    <form action={stayAcceptAction}><input type="hidden" name="ref" value={h.ref} /><button className="btn-primary h-11! w-full rounded-lg!">Accept quote</button></form>
+                    <form action={stayDeclineAction}><input type="hidden" name="ref" value={h.ref} /><button className="btn-secondary h-11! w-full rounded-lg!">Withdraw</button></form>
                   </div>
                 </div>
               )}
@@ -58,7 +58,7 @@ export default async function Stays({ searchParams }: { searchParams: Promise<{ 
       <form className="mb-5 flex gap-2" role="search">
         {sp.kind && <input type="hidden" name="kind" value={sp.kind} />}
         <input name="market" defaultValue={sp.market} className="field flex-1" placeholder="City or market" aria-label="Market" />
-        <button className="btn-secondary h-12! rounded-xl! px-5!">Search</button>
+        <button className="btn-secondary h-12! rounded-lg! px-5!">Search</button>
       </form>
       <ul className="space-y-8">
         {list.length === 0 && <li className="text-[14px] text-graphite">No listings match.</li>}
@@ -75,17 +75,17 @@ export default async function Stays({ searchParams }: { searchParams: Promise<{ 
               <p className="mt-2 line-clamp-2 text-[14px] text-charcoal">{l.description}</p>
               {l.availability === "unavailable" ? null : actor ? (
                 <details className="group mt-3 [&_summary::-webkit-details-marker]:hidden">
-                  <summary className="btn-secondary h-11! w-full cursor-pointer list-none rounded-xl!">Check availability</summary>
+                  <summary className="btn-secondary h-11! w-full cursor-pointer list-none rounded-lg!">Check availability</summary>
                   <form action={stayRequestAction} className="mt-3 grid grid-cols-2 gap-2"><input type="hidden" name="back" value="/stays" /><input type="hidden" name="listingRef" value={l.ref} />
                     <label><span className="label">From</span><input type="date" name="startDate" min={today} className="field" required /></label>
                     <label><span className="label">To</span><input type="date" name="endDate" min={today} className="field" /></label>
                     <label><span className="label">Guests</span><input type="number" name="guests" min={1} max={l.capacity ?? 50} defaultValue={2} className="field" /></label>
                     {l.categories?.length ? <label><span className="label">Category</span><select name="category" className="field">{l.categories.map((c) => <option key={c}>{c}</option>)}</select></label> : <span />}
                     {l.conditions && <p className="col-span-2 text-[13px] text-graphite">{l.conditions}</p>}
-                    <button className="btn-primary col-span-2 h-11! rounded-xl!">Ask for availability</button>
+                    <button className="btn-primary col-span-2 h-11! rounded-lg!">Ask for availability</button>
                   </form>
                 </details>
-              ) : <Link className="btn-secondary mt-3 h-11! w-full rounded-xl!" href="/login?next=/stays">Sign in to ask</Link>}
+              ) : <Link className="btn-secondary mt-3 h-11! w-full rounded-lg!" href="/login?next=/stays">Sign in to ask</Link>}
             </PhotoCard>
           </li>
         ))}
