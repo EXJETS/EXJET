@@ -21,6 +21,7 @@ export type User = {
   email_verified_at: string | null; phone_verified_at: string | null;
   kyc_status: "not_started" | "submitted" | "approved" | "rejected"; kyc_note: string | null;
   sms_consent_at: string | null; terms_accepted_at: string | null; created_at: string; marketing_opt_in: boolean;
+  approval_status?: "pending" | "approved" | "declined"; approved_at?: string | null; approval_note?: string | null;
 };
 
 export async function createSession(userId: string) {
@@ -69,10 +70,14 @@ export function verificationState(u: User) {
   // Trip requests (RFQs) need a confirmed email code and phone code. The driver's license
   // check is only required to list an aircraft for sale.
   const codes = !email ? "/verify?channel=email" : !phone ? "/verify?channel=phone" : null;
+  // Every account is reviewed by EXJET operations before it can send requests.
+  // Staff accounts are never held for review.
+  const approval: "pending" | "approved" | "declined" = u.role !== "client" ? "approved" : (u.approval_status ?? "approved");
+  const approved = approval === "approved";
   return {
-    email, phone, kyc,
-    canRequest: email && phone,
-    nextStep: codes,
+    email, phone, kyc, approval, approved,
+    canRequest: email && phone && approved,
+    nextStep: codes ?? (approved ? null : "/account/status"),
     canList: email && phone && kyc,
     listNextStep: codes ?? (!kyc ? "/verify/identity" : null),
   };

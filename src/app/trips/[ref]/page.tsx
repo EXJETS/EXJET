@@ -27,9 +27,9 @@ const ERRORS: Record<string, string> = {
   cancel: "This trip can no longer be withdrawn online. Message the desk.",
 };
 
-export default async function TripPage({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ err?: string; new?: string; accepted?: string; ok?: string }> }) {
+export default async function TripPage({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ err?: string; new?: string; accepted?: string; ok?: string; sort?: string }> }) {
   const [{ ref }, sp] = await Promise.all([params, searchParams]);
-  if (/^TRP-/.test(ref)) return <NativeTrip tripRef={ref} sp={sp as { ok?: string; err?: string; new?: string }} />;
+  if (/^TRP-/.test(ref)) return <NativeTrip tripRef={ref} sp={sp as { ok?: string; err?: string; new?: string; sort?: string }} />;
   const user = await requireUser(`/trips/${ref}`);
   const rfq = await one<Rfq>(
     `select r.*, a.type as aircraft_type, a.slug as aircraft_slug from rfqs r left join aircraft a on a.id = r.aircraft_id

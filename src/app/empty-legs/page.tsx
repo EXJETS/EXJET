@@ -6,7 +6,7 @@ import { formatMoney } from "@/lib/mkt/money";
 import { StatusPill } from "@/components/Badges";
 import { StagingNote } from "@/components/mkt/Fictional";
 import { Flash } from "@/app/ops/_ui/bits";
-import { AppPage, PageTitle, SectionHead, PhotoCard, jetPhoto, dayLabel } from "@/components/mkt/ui";
+import { AppPage, PageTitle, SectionHead, PhotoCard, makerPhoto, JET_PLACEHOLDER, dayLabel } from "@/components/mkt/ui";
 import { emptyLegAction } from "@/app/_mkt/traveler-actions";
 
 export const metadata: Metadata = { title: "Empty legs", robots: { index: false } };
@@ -49,7 +49,7 @@ export default async function EmptyLegs({ searchParams }: { searchParams: Promis
         {legs.map((e) => (
           <li key={e.ref}>
             <PhotoCard
-              photo={jetPhoto(e.model, e.category)} alt={e.model} representative
+              photo={makerPhoto(e.model, null, e.category) ?? JET_PLACEHOLDER} alt={e.model} representative
               badge={<span className="rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-sm">{e.seats} seats</span>}
               title={`${e.from_city} to ${e.to_city}`}
               sub={`${e.model} · ${dayLabel(e.window_start)} to ${dayLabel(e.window_end)}`}

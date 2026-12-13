@@ -205,3 +205,13 @@ export async function resolveFlagAction(f: FormData) {
     await audit(actor, "ops_flag.resolved", "ops_flag", str(f, "id"), {});
   });
 }
+
+export async function decideAccountAction(f: FormData) {
+  const actor = await actionActor("/ops/accounts");
+  const decision = str(f, "decision") === "declined" ? "declined" : "approved";
+  await run("/ops/accounts", "", async () => {
+    const { decideAccount } = await import("@/lib/mkt/approval");
+    const email = await decideAccount(actor, str(f, "userId"), decision, str(f, "note"));
+    return decision === "approved" ? `${email} approved. They can now send trip requests.` : `${email} declined.`;
+  });
+}

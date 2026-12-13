@@ -169,10 +169,11 @@ const VEHICLES: [string, "sedan" | "suv" | "van" | "sprinter", string, number, n
   ["azur", "van", "Van VIP", 7, 7, "EUR", 26000, 15000, 3],
 ];
 
-export const DEMO_USERS: { email: string; role: "client" | "admin" | "ops" | "finance" | "supplier"; first: string; last: string; label: string }[] = [
+export const DEMO_USERS: { email: string; role: "client" | "admin" | "ops" | "finance" | "supplier"; first: string; last: string; label: string; approval?: "pending" | "declined" }[] = [
   { email: "traveler@example.test", role: "client", first: "Avery", last: "Demo", label: "Traveler (verified email and phone)" },
   { email: "traveler2@example.test", role: "client", first: "Jordan", last: "Demo", label: "Second traveler (access control checks)" },
-  { email: "newtraveler@example.test", role: "client", first: "Riley", last: "Unverified", label: "Traveler with unverified phone" },
+  { email: "newtraveler@example.test", role: "client", first: "Riley", last: "Unverified", label: "Traveler with unverified phone, awaiting approval", approval: "pending" },
+  { email: "applicant@example.test", role: "client", first: "Quinn", last: "Applicant", label: "Traveler awaiting EXJET approval", approval: "pending" },
   { email: "ops@example.test", role: "ops", first: "Morgan", last: "Ops", label: "EXJET operations" },
   { email: "verifier@example.test", role: "ops", first: "Casey", last: "Verifier", label: "EXJET operations (second reviewer)" },
   { email: "finance@example.test", role: "finance", first: "Taylor", last: "Finance", label: "EXJET finance" },
@@ -218,17 +219,17 @@ async function seedBody(db: Db) {
 
   const pw = await hashPassword(DEMO_PASSWORD);
   const userId: Record<string, string> = {};
-  const mkUser = async (email: string, role: string, first: string, last: string, phoneVerified = true) => {
+  const mkUser = async (email: string, role: string, first: string, last: string, phoneVerified = true, approval = "approved") => {
     const r = await one<{ id: string }>(
-      `insert into users (email, password_hash, role, first_name, last_name, phone, date_of_birth, email_verified_at, phone_verified_at, terms_version, terms_accepted_at, sms_consent_at)
-       values ($1,$2,$3,$4,$5,'+15555550100','1980-01-01',now(),$6,'staging',now(),now())
+      `insert into users (email, password_hash, role, first_name, last_name, phone, date_of_birth, email_verified_at, phone_verified_at, terms_version, terms_accepted_at, sms_consent_at, approval_status, approved_at)
+       values ($1,$2,$3,$4,$5,'+15555550100','1980-01-01',now(),$6,'staging',now(),now(),$7,case when $7 = 'approved' then now() end)
        on conflict (email) do update set role = excluded.role returning id`,
-      [email, pw, role, first, last, phoneVerified ? new Date().toISOString() : null],
+      [email, pw, role, first, last, phoneVerified ? new Date().toISOString() : null, approval],
     );
     userId[email] = r.id;
     return r.id;
   };
-  for (const u of DEMO_USERS) await mkUser(u.email, u.role, u.first, u.last, u.email !== "newtraveler@example.test");
+  for (const u of DEMO_USERS) await mkUser(u.email, u.role, u.first, u.last, u.email !== "newtraveler@example.test", u.approval ?? "approved");
 
   const orgId: Record<string, string> = {};
   for (const o of ORGS) {

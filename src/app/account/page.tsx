@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Check, Circle, Clock } from "lucide-react";
 import { requireUser, verificationState, displayName } from "@/lib/session";
 import { Notice } from "@/components/Section";
+import { ApprovalCard } from "@/components/auth/ApprovalCard";
 import { ProfileForm, PasswordForm, DeleteForm } from "@/components/auth/AccountForms";
 import { dateShort } from "@/lib/format";
 
@@ -25,7 +26,9 @@ export default async function Account({ searchParams }: { searchParams: Promise<
       <p className="muted mt-1">{user.account_type === "business" ? `${user.company_name ?? "Business"} account` : "Individual account"} · Member since {dateShort(user.created_at)}</p>
       {sp.verified && <div className="mt-5"><Notice tone="ok">Thanks. Your license is in review. You can list an aircraft once it is approved.</Notice></div>}
 
-      <section className="card mt-8 p-6">
+      <div className="mt-6"><ApprovalCard approval={v.approval} codesDone={v.email && v.phone} /></div>
+
+      <section className="card mt-6 p-6">
         <h2 className="h3">Verification</h2>
         <ul className="mt-4 divide-y divide-platinum">
           {items.map((i) => (

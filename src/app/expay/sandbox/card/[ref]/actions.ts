@@ -7,7 +7,7 @@ export async function cardOutcomeAction(f: FormData) {
   const ref = str(f, "ref");
   const actor = await actionActor(`/expay/sandbox/card/${ref}`);
   const t = await one<{ trip_ref: string | null }>("select t.ref trip_ref from payment_intents p left join bookings b on b.id = p.booking_id left join mkt_trips t on t.id = b.trip_id where p.provider_ref = $1", [ref]);
-  const back = t?.trip_ref ? `/trips/${t.trip_ref}#pay` : "/membership";
+  const back = t?.trip_ref ? `/trips/${t.trip_ref}/checkout?step=4` : "/membership";
   await run(back, "Test card payment processed.", async () => {
     const { outcome } = await completeSandboxCard(actor, ref, str(f, "outcome") === "approve" ? "approve" : "decline");
     const r = (outcome as { result?: string }).result;

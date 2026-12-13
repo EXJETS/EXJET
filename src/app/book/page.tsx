@@ -20,7 +20,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
     <BookFlow
         initial={{ service: a ? "jet" : parseService(sp.service), trip: t.trip, pax: t.pax, category: a?.category ?? t.category, legs: t.legs.map((l) => ({ from: l.from, to: l.to, date: l.date, time: l.time ?? "" })) }}
         aircraft={a && a.active ? { slug: a.slug, name: `${a.year ?? ""} ${a.manufacturer} ${a.type}`.trim(), seats: a.seats, category: a.category, photo: a.photos[0] ?? null, sample: a.sample } : null}
-        account={{ signedIn: !!user, nextStep: v?.nextStep ?? null, email: user?.email ?? null }}
+        account={{ signedIn: !!user, nextStep: v?.nextStep ?? null, email: user?.email ?? null, approval: v?.approval ?? null }}
         resume={sp.resume === "1"}
       />
   );

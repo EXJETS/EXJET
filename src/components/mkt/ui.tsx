@@ -124,9 +124,9 @@ export function Progress({ steps, step }: { steps: string[]; step: number }) {
  * The one main action for the screen. Phones: pinned above the tab bar.
  * Desktop: sits inline at the end of the content.
  */
-export function ActionBar({ children, label, note }: { children: React.ReactNode; label?: React.ReactNode; note?: React.ReactNode }) {
+export function ActionBar({ children, label, note, flush }: { children: React.ReactNode; label?: React.ReactNode; note?: React.ReactNode; flush?: boolean }) {
   return (
-    <div className="fixed inset-x-0 bottom-[calc(57px+env(safe-area-inset-bottom))] z-30 border-t border-platinum bg-white/95 px-4 py-3 backdrop-blur-md lg:static lg:mt-8 lg:rounded-2xl lg:border lg:px-5">
+    <div className={`${flush ? "pb-safe bottom-0" : "bottom-[calc(57px+env(safe-area-inset-bottom))]"} fixed inset-x-0 z-30 border-t border-platinum bg-white/95 px-4 py-3 backdrop-blur-md lg:static lg:mt-8 lg:rounded-2xl lg:border lg:px-5`}>
       <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
         {(label || note) && (
           <div className="min-w-0">
@@ -187,10 +187,22 @@ export function CardRow({ children }: { children: React.ReactNode }) {
 }
 
 /** Representative photo for an aircraft, by model family or size. Always labelled as representative where shown. */
+/** Neutral platinum image for a jet with no photo of its own maker. */
+export const JET_PLACEHOLDER = "/images/jet-placeholder.svg";
+
+/** A repo photo only when it shows the same manufacturer, so a Falcon never wears a Gulfstream picture. */
+export function makerPhoto(manufacturer: string, model?: string | null, category?: string | null): string | null {
+  const url = jetPhoto(`${manufacturer} ${model ?? ""}`, category);
+  const owner = /gulfstream|g700/.test(url) ? "gulfstream" : /bombardier/.test(url) ? "bombardier" : "";
+  const who = `${manufacturer} ${model ?? ""}`.toLowerCase();
+  const same = owner === "gulfstream" ? /gulfstream|\bg\d{3}/.test(who) : owner === "bombardier" ? /bombardier|challenger|global/.test(who) : false;
+  return same ? url : null;
+}
+
 export function jetPhoto(model?: string | null, category?: string | null) {
   const m = `${model ?? ""} ${category ?? ""}`.toLowerCase();
   if (/global|ultra|long/.test(m)) return "/images/bombardier-global-8000-coast.webp";
-  if (/gulfstream|\bg\d{3}|heavy|large|falcon/.test(m)) return "/images/gulfstream-g700-water.webp";
+  if (/gulfstream|\bg\d{3}|heavy|large|falcon/.test(m) && !/challenger|bombardier/.test(m)) return "/images/gulfstream-g700-water.webp";
   if (/challenger|midsize|citation|praetor|legacy|light/.test(m)) return "/images/bombardier-challenger-3500-water.webp";
   return "/images/hero-g700-800.webp";
 }

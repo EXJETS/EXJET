@@ -35,7 +35,7 @@ export default async function SandboxCard({ params }: { params: Promise<{ ref: s
           <form action={cardOutcomeAction}><input type="hidden" name="ref" value={ref} /><input type="hidden" name="outcome" value="decline" /><button className="btn-secondary h-12! w-full rounded-xl!">Decline</button></form>
         </div>
       ) : <p className="mt-5 text-[17px] font-medium">This payment is {p.status === "cleared" ? "approved" : p.status.replace(/_/g, " ")}.</p>}
-      {p.trip_ref && <a href={`/trips/${p.trip_ref}#pay`} className="btn-secondary mt-3 h-12! w-full rounded-xl!">Back to your trip</a>}
+      {p.trip_ref && <a href={`/trips/${p.trip_ref}/checkout?step=4`} className="btn-secondary mt-3 h-12! w-full rounded-xl!">Back to your trip</a>}
     </div>
   );
 }

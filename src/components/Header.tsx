@@ -39,6 +39,7 @@ export async function Header() {
           {user ? (
             <>
               <Link href="/trips" className="btn-ghost btn-sm hidden lg:inline-flex">Trips</Link>
+              <Link href="/inbox" className="btn-ghost btn-sm hidden lg:inline-flex">Inbox</Link>
               <UserMenu name={displayName(user)} admin={user.role === "admin"} extra={extra} />
             </>
           ) : (

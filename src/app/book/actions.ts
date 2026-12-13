@@ -63,6 +63,8 @@ export async function submitRfq(input: unknown): Promise<BookResult> {
   const user = await currentUser();
   if (!user) return { ok: false, error: "Sign in to send your request.", next: "/login?next=%2Fbook%3Fresume%3D1" };
   const v = verificationState(user);
+  if (v.email && v.phone && v.approval === "pending") return { ok: false, error: "Your account is under review by EXJET. Your trip is saved, and you can send it once you are approved.", next: "/account/status" };
+  if (v.email && v.phone && v.approval === "declined") return { ok: false, error: "This account was not approved for requests. Message the EXJET desk if you think this is a mistake.", next: "/account/status" };
   if (!v.canRequest) return { ok: false, error: "Confirm the codes sent to your email and phone to send requests.", next: `${v.nextStep}${v.nextStep?.includes("?") ? "&" : "?"}next=%2Fbook%3Fresume%3D1` };
 
   // The form always carries a blank cargo block. Only a cargo request is checked against it;

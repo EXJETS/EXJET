@@ -35,7 +35,7 @@ export async function bookRideAction(f: FormData) {
       passengers: Number(str(f, "passengers") || 1), luggage: Number(str(f, "luggage") || 0), notes: str(f, "notes") || undefined,
     });
     await prepareCheckout(actor, res.bookingRef);
-    return `/trips/${res.tripRef}?new=1#checkout`;
+    return `/trips/${res.tripRef}/checkout?step=1`;
   });
 }
 

@@ -32,14 +32,14 @@ const ADDON_ICONS: Record<string, typeof Utensils> = {
   ground_transport: Bus, private_terminal: Building2, custom_branding: Paintbrush,
   pickup: Truck, delivery: Truck, customs: FileCheck2, onboard_courier: UserRound, insurance: ShieldCheck,
 };
-const STEPS_BY: Record<ServiceKind, string[]> = { jet: ["Route", "Aircraft", "Details", "Review"], airliner: ["Route", "Airliner", "Group", "Review"], cargo: ["Route", "Freighter", "Shipment", "Review"] };
+const STEPS_BY: Record<ServiceKind, string[]> = { jet: ["Trip", "Cabin", "Details", "Review"], airliner: ["Trip", "Airliner", "Group", "Review"], cargo: ["Route", "Freighter", "Shipment", "Review"] };
 const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
 const TRIP_LABEL: Record<TripType, string> = { one_way: "One way", round_trip: "Round trip", multi_leg: "Multi leg" };
 
 export function BookFlow({ initial, aircraft, account, resume }: {
   initial: { service: ServiceKind; trip: TripType; pax: number; category: string; legs: Leg[] };
   aircraft: AircraftInfo;
-  account: { signedIn: boolean; nextStep: string | null; email: string | null };
+  account: { signedIn: boolean; nextStep: string | null; email: string | null; approval?: "pending" | "approved" | "declined" | null };
   resume: boolean;
 }) {
   const router = useRouter();
@@ -133,7 +133,8 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
   const className = d.aircraft && aircraft ? aircraft.name : d.category === "any" ? "Desk recommends" : (svc === "jet" ? CATEGORIES.find((c) => c.slug === d.category)?.short : svcClass?.name) ?? "Not chosen";
   const cargoLine = `${d.cargo.weightLb ? d.cargo.weightLb.toLocaleString() + " lb" : "Weight not set"} · ${d.cargo.pieces} ${d.cargo.pieces === 1 ? "piece" : "pieces"}`;
-  const cta = step < 3 ? "Continue" : pending ? "Sending" : !account.signedIn ? "Log in to send request" : account.nextStep ? "Confirm codes to send" : "Send request";
+  const held = account.signedIn && !account.nextStep?.startsWith("/verify") && (account.approval === "pending" || account.approval === "declined");
+  const cta = step < 3 ? "Continue" : pending ? "Sending" : !account.signedIn ? "Log in to send request" : held ? (account.approval === "declined" ? "Not approved for requests" : "Waiting for approval") : account.nextStep ? "Confirm codes to send" : "Send request";
 
   const addonList = ADDONS_BY_SERVICE[svc];
   const AddOns = () => (
@@ -240,8 +241,8 @@ export function BookFlow({ initial, aircraft, account, resume }: {
       <div className="border-b border-platinum lg:hidden">
         <button type="button" onClick={() => setSummaryOpen(!summaryOpen)} className="wrap flex w-full items-center justify-between py-3 text-left">
           <span className="min-w-0">
-            <span className="code block truncate text-[14px] font-medium">{d.legs.map((l) => `${l.from || "----"} → ${l.to || "----"}`).join(" · ")}</span>
-            <span className="muted block text-[12px]">{svc === "cargo" ? cargoLine : `${d.pax} pax`} · {className}{est.total ? ` · est. ${usd(est.total)}` : ""}</span>
+            <span className="block truncate text-[14px] font-medium">{d.legs.some((l) => l.from || l.to) ? d.legs.map((l) => `${l.from || "Where from"} → ${l.to || "Where to"}`).join(" · ") : "Your trip"}</span>
+            <span className="muted block text-[12px]">{svc === "cargo" ? cargoLine : `${d.pax} ${d.pax === 1 ? "passenger" : "passengers"}`}{className === "Not chosen" ? "" : ` · ${className}`}{est.total ? ` · est. ${usd(est.total)}` : ""}</span>
           </span>
           <ChevronDown size={16} className={`transition ${summaryOpen ? "rotate-180" : ""}`} />
         </button>
@@ -253,7 +254,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
           {step === 0 && (
             <section>
               <h1 className="h2">Where are you flying?</h1>
-              <p className="muted mt-1 text-[15px]">Add every flight in your trip. Times are local to the departure airport.</p>
+              <p className="muted mt-1 text-[15px]">Route, dates and passengers. Operators reply with jets and quotes; times are local to each departure airport.</p>
               <div role="tablist" className="mt-5 inline-flex rounded-lg bg-mist p-0.5">
                 {(Object.keys(TRIP_LABEL) as TripType[]).map((t) => (
                   <button key={t} type="button" role="tab" aria-selected={d.trip === t} onClick={() => setTrip(t)}
@@ -291,6 +292,12 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                 })}
                 {d.trip === "multi_leg" && d.legs.length < 8 && (
                   <button type="button" className="btn-secondary w-full" onClick={() => up({ legs: [...d.legs, { ...blank(), from: d.legs[d.legs.length - 1].to }] })}><Plus size={14} /> Add another flight</button>
+                )}
+                {svc !== "cargo" && (
+                  <div className="card flex items-center justify-between gap-4 p-4">
+                    <div className="flex items-center gap-3"><Users size={18} aria-hidden /><div><p className="font-medium">Passengers</p><p className="muted text-[13px]">Adults and children over 2</p></div></div>
+                    <Stepper value={d.pax} min={1} max={svc === "airliner" ? 450 : 50} label="passengers" onChange={(n) => up({ pax: n })} />
+                  </div>
                 )}
               </div>
             </section>
@@ -461,8 +468,8 @@ export function BookFlow({ initial, aircraft, account, resume }: {
               </div>
               <div className="card divide-y divide-platinum">
                 <div className="flex items-center justify-between gap-4 p-4">
-                  <div><p className="font-medium">Passengers</p><p className="muted text-[13px]">Every passenger goes on the manifest before departure.</p></div>
-                  <Stepper value={d.pax} min={1} max={svc === "airliner" ? 450 : 50} label="passengers" onChange={(n) => up({ pax: n })} />
+                  <div><p className="font-medium">{d.pax} {d.pax === 1 ? "passenger" : "passengers"}</p><p className="muted text-[13px]">Names go on the manifest before departure.</p></div>
+                  <button type="button" onClick={() => setStep(0)} className="text-[13px] font-medium underline underline-offset-4">Change</button>
                 </div>
                 <div className="p-4">
                   <p className="font-medium">Luggage</p>
@@ -530,7 +537,14 @@ export function BookFlow({ initial, aircraft, account, resume }: {
               </div>
               <p className="muted mt-4 text-[12px] leading-relaxed">EXJET is a marketplace booking platform, not an air carrier. Each flight is operated by the certificated operator named in your quote, which holds operational control. Cancellation follows the charter contract shown before you accept.</p>
               {!account.signedIn && <p className="mt-3 text-[14px]">You&apos;ll log in or create an account next. Your request is saved on this device.</p>}
-              {account.signedIn && account.nextStep && <p className="mt-3 text-[14px]">One more step: confirm the codes sent to your email and phone. Your request is saved on this device.</p>}
+              {account.signedIn && account.nextStep?.startsWith("/verify") && <p className="mt-3 text-[14px]">One more step: confirm the codes sent to your email and phone. Your request is saved on this device.</p>}
+              {held && (
+                <div className="mt-4 rounded-xl border border-[#ecd9ad] bg-[#fbf3e3] p-4 text-[14px] text-charcoal" role="status">
+                  <p className="font-semibold text-warn">{account.approval === "declined" ? "This account was not approved for requests" : "Your account is under review"}</p>
+                  <p className="mt-1">{account.approval === "declined" ? "Message the EXJET desk if you think this is a mistake." : "EXJET approves every account before its first request. Your trip is saved on this device, so you can send it the moment you are approved."}</p>
+                  <Link href="/account/status" className="mt-2 inline-block font-medium underline underline-offset-4">See account status</Link>
+                </div>
+              )}
             </section>
           )}
 
@@ -538,7 +552,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
           <div className="mt-6 hidden items-center justify-between lg:flex">
             {step > 0 ? <button type="button" className="btn-ghost" onClick={() => { setError(""); setStep(step - 1); }}><ChevronLeft size={16} /> Back</button> : <span />}
-            <button type="button" className="btn-primary btn-lg" disabled={pending} onClick={step < 3 ? next : send}>{cta}</button>
+            <button type="button" className="btn-primary btn-lg" disabled={pending || (step === 3 && held)} onClick={step < 3 ? next : send}>{cta}</button>
           </div>
         </div>
 
@@ -549,10 +563,10 @@ export function BookFlow({ initial, aircraft, account, resume }: {
       <div className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-platinum bg-white lg:hidden">
         <div className="wrap flex items-center justify-between gap-3 py-3">
           <div className="min-w-0">
-            <p className="code text-[15px] font-semibold">{est.total ? usd(est.total) : svc !== "jet" || cls ? "Quote" : "No class yet"}</p>
-            <p className="muted text-[12px]">{est.total ? "Estimated total" : "Final price from operators"}</p>
+            <p className="text-[15px] font-semibold">{est.total ? usd(est.total) : "Free to request"}</p>
+            <p className="muted text-[12px]">{est.total ? "Estimate. Operators quote the final price" : "Operators reply with jets and prices"}</p>
           </div>
-          <button type="button" className="btn-primary" disabled={pending} onClick={step < 3 ? next : send}>{cta}</button>
+          <button type="button" className="btn-primary" disabled={pending || (step === 3 && held)} onClick={step < 3 ? next : send}>{cta}</button>
         </div>
       </div>
     </div>
