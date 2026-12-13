@@ -64,7 +64,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
 
         <div className="mt-5 lg:mt-3 lg:flex lg:items-end lg:justify-between lg:gap-6">
           <div className="min-w-0">
-            <h1 className="text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] lg:text-[36px]">{jetName(c)}</h1>
+            <h1 className="text-[28px] font-light leading-[1.1] tracking-[-0.03em] lg:text-[36px]">{jetName(c)}</h1>
             <p className="mt-1.5 text-[15px] text-graphite">{c.aircraft.year ? `${c.aircraft.year} · ` : ""}{c.aircraft.category.replace(/-/g, " ")} · operated by {c.carrier.name}</p>
           </div>
           <div className="mt-2 hidden lg:block"><QuoteBadges card={c} cmp={d.cmp} /></div>
@@ -76,7 +76,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
             const p = photos[i];
             return (
               <div key={i} className={`relative bg-mist ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
-                {p ? <img src={p.url} alt={p.alt} className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center bg-gradient-to-br from-mist to-platinum text-[12px] text-palladium">{i === 1 ? "Cabin photo on request" : i === 2 ? "Galley" : i === 3 ? "Seating" : "Baggage"}</div>}
+                {p ? <img src={p.url} alt={p.alt} className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center bg-mist text-[12px] text-palladium">{i === 1 ? "Cabin photo on request" : i === 2 ? "Galley" : i === 3 ? "Seating" : "Baggage"}</div>}
                 {i === 0 && p?.representative && <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal">{p.placeholder ? "Photos on request" : "Representative photo"}</span>}
               </div>
             );

@@ -16,7 +16,7 @@ export default async function AccountStatus({ searchParams }: { searchParams: Pr
   return (
     <div className="wrap max-w-md py-10 lg:py-16">
       <p className="eyebrow">Welcome, {user.first_name ?? displayName(user)}</p>
-      <h1 className="mt-2 text-[28px] font-semibold tracking-[-0.04em]">{v.approved ? "You are all set" : v.approval === "declined" ? "Account status" : "Thanks for joining EXJET"}</h1>
+      <h1 className="mt-2 text-[28px] font-light tracking-[-0.04em]">{v.approved ? "You are all set" : v.approval === "declined" ? "Account status" : "Thanks for joining EXJET"}</h1>
       <div className="mt-6"><ApprovalCard approval={v.approval} codesDone={v.email && v.phone} /></div>
       <div className="mt-6 grid gap-2">
         {v.canRequest ? <Link href="/book" className="btn-primary btn-lg w-full">Request a jet</Link> : <Link href={next === "/account/status" ? "/" : next} className="btn-primary btn-lg w-full">Keep exploring</Link>}

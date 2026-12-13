@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   applicationName: "EXJET",
   openGraph: { type: "website", siteName: "EXJET", images: ["/images/hero-g700-1280.webp"] },
   twitter: { card: "summary_large_image" },
-  icons: { icon: "/brand/exjet-icon.svg" },
+  icons: { icon: [{ url: "/brand/exjet-icon.svg", type: "image/svg+xml" }, { url: "/brand/exjet-app-icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/brand/apple-touch-icon.png" },
   robots: process.env.VERCEL_ENV === "production" ? undefined : { index: false, follow: false },
 };
 

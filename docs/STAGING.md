@@ -89,11 +89,15 @@ or RFQs.
 
 ## Brand on this branch
 
-Palladium Navy: ink navy `#0A1F44` with white and metal, flight blue for actions,
-green only for live status, yellow only for departure and arrival codes. Type is
-Urbanist. Tokens live in `src/app/globals.css` (`@theme`), and the mark in
-`src/components/BrandMark.tsx` and `public/brand/`. Switching to another direction
-means changing those tokens and the mark; pages use the tokens, not raw colors.
+EXJET's own identity: the chevron logo and EXJET wordmark (official vector in
+`public/brand/exjet-wordmark.svg`; lockup, chevron and white versions beside it;
+app icons from EXJET's navy chevron file) and the navy of the 2026 flight wrap.
+Ink navy `#0A1F44` with white and metal, green only for live status, yellow only
+for departure and arrival codes. Urbanist, light display sizes, tracked small caps,
+tabular figures, no decorative gradients or textures. Logo components are in
+`src/components/BrandMark.tsx`, tokens in `src/app/globals.css`. The six brand
+areas (voice, tone, colors, font, icons and assets, graphic design) are in
+`docs/brand.md`.
 
 ## Flight status
 

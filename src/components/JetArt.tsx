@@ -15,7 +15,7 @@ export function JetArt({ category, kind = "jet", scale, className = "", label, d
   const fill = dark ? "#0a1f44" : "#ffffff";
   const soft = dark ? "#2b2d31" : "#e7e8ea";
   return (
-    <div role="img" aria-label={label ?? "Aircraft illustration"} className={`relative grid place-items-center overflow-hidden ${dark ? "" : "bg-grid bg-mist"} ${className}`}>
+    <div role="img" aria-label={label ?? "Aircraft illustration"} className={`relative grid place-items-center overflow-hidden ${dark ? "" : "bg-mist"} ${className}`}>
       <svg viewBox="0 0 260 90" className="w-[88%]" aria-hidden>
         <g transform={`translate(${130 - 125 * s} ${48 - 44 * s}) scale(${s})`} fill="none" stroke={ink} strokeWidth={1.6 / s} strokeLinejoin="round">
           {kind === "jet" ? (

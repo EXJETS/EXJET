@@ -81,7 +81,7 @@ export default async function Checkout({ params, searchParams }: { params: Promi
           {sp.err && <div role="alert"><Notice tone="bad">{sp.err}</Notice></div>}
 
           {step === 1 && (<>
-            <h1 className="text-[26px] font-semibold tracking-[-0.03em] lg:text-[30px]">Review your trip</h1>
+            <h1 className="text-[26px] font-light tracking-[-0.03em] lg:text-[30px]">Review your trip</h1>
             <div className="lg:hidden">{summary}</div>
             <div className="rounded-3xl bg-white p-5 ring-1 ring-platinum"><TripTimeline d={d} /></div>
             <h2 className="pt-2 text-[18px] font-semibold">Price</h2>
@@ -89,7 +89,7 @@ export default async function Checkout({ params, searchParams }: { params: Promi
           </>)}
 
           {step === 2 && (<>
-            <h1 className="text-[26px] font-semibold tracking-[-0.03em] lg:text-[30px]">Extras</h1>
+            <h1 className="text-[26px] font-light tracking-[-0.03em] lg:text-[30px]">Extras</h1>
             <p className="text-[15px] text-graphite">Add your car now. Stays and perks are requests to partners and never block your flight.</p>
             <CarSection d={d} />
             <h2 className="pt-4 text-[18px] font-semibold">Stays and perks</h2>
@@ -97,13 +97,13 @@ export default async function Checkout({ params, searchParams }: { params: Promi
           </>)}
 
           {step === 3 && (<>
-            <h1 className="text-[26px] font-semibold tracking-[-0.03em] lg:text-[30px]">Agreement</h1>
+            <h1 className="text-[26px] font-light tracking-[-0.03em] lg:text-[30px]">Agreement</h1>
             <p className="text-[15px] text-graphite">The operator named in the agreement flies your trip and holds operational control. EXJET is the booking platform.</p>
             <SignSection d={d} />
           </>)}
 
           {step === 4 && (<>
-            <h1 className="text-[26px] font-semibold tracking-[-0.03em] lg:text-[30px]">Pay</h1>
+            <h1 className="text-[26px] font-light tracking-[-0.03em] lg:text-[30px]">Pay</h1>
             <p className="text-[15px] text-graphite">Through EXPAY. Your jet is held once funds clear and the operator confirms.</p>
             <PaySection d={d} />
           </>)}

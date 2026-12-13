@@ -26,7 +26,7 @@ export function ServicesRow({ active = "jet", dark = false, className = "" }: { 
           <Link key={key} href={href} aria-current={sel ? "page" : undefined}
             className={`relative flex flex-none flex-col items-center gap-1.5 px-3 pb-3 pt-1 text-[12px] sm:flex-1 sm:px-2 font-semibold transition-colors ${
               dark ? (sel ? "text-white" : "text-white/70 hover:text-white") : (sel ? "text-ink" : "text-graphite hover:text-ink")}`}>
-            <Icon size={22} strokeWidth={1.5} className={sel ? (dark ? "text-white" : "text-flight-bright") : ""} aria-hidden />
+            <Icon size={22} strokeWidth={1.5} className={sel ? (dark ? "text-white" : "text-navy") : ""} aria-hidden />
             <span className="whitespace-nowrap">{label}</span>
             {sel && <span className={`absolute inset-x-4 bottom-0 h-[2px] rounded-full ${dark ? "bg-white" : "bg-ink"}`} aria-hidden />}
           </Link>

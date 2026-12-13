@@ -58,7 +58,7 @@ export default async function JetPage({ params, searchParams }: { params: Promis
 
       <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-[28px] font-semibold tracking-[-0.04em] lg:text-[36px]">{a.year ? `${a.year} ` : ""}{a.manufacturer} {a.type}</h1>
+          <h1 className="text-[28px] font-light tracking-[-0.04em] lg:text-[36px]">{a.year ? `${a.year} ` : ""}{a.manufacturer} {a.type}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-3 text-[15px]">
             <span className="muted">{categoryName(a.category)} jet</span>
             <SafetyBadge tier={a.safety_tier} />

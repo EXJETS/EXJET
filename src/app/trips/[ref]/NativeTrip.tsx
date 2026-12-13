@@ -36,7 +36,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
         )}
         <div className="min-w-0 flex-1">
           <StatusPill tone={status.tone}>{status.label}</StatusPill>
-          <h1 className="mt-2 text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] lg:text-[36px]">{title}</h1>
+          <h1 className="mt-2 text-[28px] font-light leading-[1.1] tracking-[-0.03em] lg:text-[36px]">{title}</h1>
           {subline && <p className="mt-1.5 text-[15px] text-graphite">{subline}</p>}
         </div>
       </div>

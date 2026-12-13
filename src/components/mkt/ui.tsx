@@ -21,7 +21,7 @@ export function PageTitle({ title, sub, aside }: { title: React.ReactNode; sub?:
   return (
     <div className="mt-2 flex items-start justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] lg:text-[36px]">{title}</h1>
+        <h1 className="text-[28px] font-light leading-[1.1] tracking-[-0.03em] lg:text-[36px]">{title}</h1>
         {sub && <p className="mt-1.5 text-[15px] text-graphite">{sub}</p>}
       </div>
       {aside}
@@ -90,7 +90,7 @@ export function kindIcon(kind?: string | null): PlaceholderKind {
 export function Placeholder({ kind = "stay" }: { label?: string; kind?: PlaceholderKind }) {
   const Icon = ICONS[kind];
   return (
-    <div className="relative grid h-full w-full place-items-center bg-[radial-gradient(120%_100%_at_20%_0%,#ffffff_0%,#eef0f3_50%,#d9dee5_100%)]">
+    <div className="relative grid h-full w-full place-items-center bg-mist">
       <span className="grid h-16 w-16 place-items-center rounded-full bg-white/80 shadow-sm ring-1 ring-platinum"><Icon size={26} strokeWidth={1.5} className="text-charcoal" aria-hidden /></span>
       <span className="absolute bottom-3 right-3 text-[11px] font-medium text-palladium">Partner photo to come</span>
     </div>

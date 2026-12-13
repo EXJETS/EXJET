@@ -61,7 +61,7 @@ export default async function Trips() {
                 <Link href={`/trips/${t.ref}`} className="block">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-mist">
                     {t.kind === "chauffeur" ? (
-                      <div className="grid h-full w-full place-items-center bg-[radial-gradient(120%_90%_at_30%_20%,#ffffff_0%,#e5e8ed_55%,#c6cbd3_100%)]"><Car size={44} strokeWidth={1.25} className="text-charcoal" aria-hidden /></div>
+                      <div className="grid h-full w-full place-items-center bg-mist"><Car size={44} strokeWidth={1.25} className="text-charcoal" aria-hidden /></div>
                     ) : <img src={jetPhoto(null, t.category_pref)} alt="" className="h-full w-full object-cover" />}
                     <span className="absolute left-3 top-3"><StatusPill tone={st.tone}>{st.label}</StatusPill></span>
                   </div>

@@ -61,7 +61,6 @@ export default async function MembershipPage() {
     <>
       {/* Hero: price card under the copy on phones, beside it on desktop */}
       <section className="relative isolate overflow-hidden border-b border-platinum bg-ink text-white">
-        <div className="absolute inset-0 -z-10 opacity-[0.08] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]" />
         <div className="wrap grid gap-6 py-8 lg:grid-cols-[1fr_400px] lg:items-center lg:gap-12 lg:py-20">
           <div>
             <nav aria-label="Breadcrumb" className="text-[13px] text-white/60"><Link href="/" className="hover:text-white">Home</Link> <span className="mx-1">/</span> <span className="text-white">Membership</span></nav>
@@ -71,10 +70,10 @@ export default async function MembershipPage() {
           </div>
           <div className="rounded-lg border border-white/15 bg-white p-5 text-ink lg:p-6">
             <p className="eyebrow">EXJET Membership</p>
-            <p className="mt-2 flex items-baseline gap-1.5"><span className="code text-[40px] font-semibold tracking-[-0.03em] lg:text-[44px]">{MEMBERSHIP.feeLabel}</span><span className="text-[15px] text-graphite">/ {MEMBERSHIP.period}</span></p>
+            <p className="mt-2 flex items-baseline gap-1.5"><span className="figure text-[44px] lg:text-[52px]">{MEMBERSHIP.feeLabel}</span><span className="text-[15px] text-graphite">/ {MEMBERSHIP.period}</span></p>
             <p className="muted text-[13px]">Flights billed per trip at member rates.</p>
             <ul className="mt-4 space-y-2 text-[14px]">
-              {INCLUDED.map((x) => <li key={x.title} className="flex items-center gap-2"><Check size={16} className="text-flight" />{x.title}</li>)}
+              {INCLUDED.map((x) => <li key={x.title} className="flex items-center gap-2"><Check size={16} className="text-navy" />{x.title}</li>)}
             </ul>
             <a href="#apply" className="btn-primary btn-lg mt-5 w-full">Apply for membership</a>
           </div>
@@ -105,7 +104,7 @@ export default async function MembershipPage() {
             {COMPARE.map(([row, m, c]) => (
               <div key={row} className="card p-4">
                 <p className="text-[12px] font-medium uppercase tracking-[0.06em] text-palladium">{row}</p>
-                <p className="mt-2 flex gap-2 text-[14px]"><Check size={16} className="mt-0.5 text-flight" /><span><b>EXJET:</b> {m}</span></p>
+                <p className="mt-2 flex gap-2 text-[14px]"><Check size={16} className="mt-0.5 text-navy" /><span><b>EXJET:</b> {m}</span></p>
                 <p className="muted mt-1 pl-6 text-[14px]">Jet card: {c}</p>
               </div>
             ))}
@@ -117,7 +116,7 @@ export default async function MembershipPage() {
             {COMPARE.map(([row, m, c]) => (
               <div key={row} className="grid grid-cols-[200px_1fr_1fr] border-b border-platinum text-[15px] last:border-b-0">
                 <span className="px-5 py-4 font-medium">{row}</span>
-                <span className="flex items-center gap-2 px-5 py-4"><Check size={16} className="text-flight" />{m}</span>
+                <span className="flex items-center gap-2 px-5 py-4"><Check size={16} className="text-navy" />{m}</span>
                 <span className="muted px-5 py-4">{c}</span>
               </div>
             ))}

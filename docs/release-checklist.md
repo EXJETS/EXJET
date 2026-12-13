@@ -5,7 +5,7 @@ or an action from EXJET; nothing in this branch has been deployed to production.
 
 ## Done on this branch
 
-- [x] Brand: Palladium Navy (ink navy #0A1F44, flight blue, palladium, platinum, white), Urbanist type, new X mark, app icon. Live status green, departure and arrival codes yellow. Lucide icons.
+- [x] Brand: EXJET's own chevron logo and wordmark everywhere (header, footer, staff, card concept, favicon, app icons); navy identity from the 2026 flight wrap; Urbanist; executive rules in `docs/brand.md`. Live status green, departure and arrival codes yellow. Lucide icons.
 - [x] Executive design standard applied across customer, partner and staff pages: 8px corners, hairlines, small tracked labels, tabular figures.
 - [x] Services row on home and booking: Private jet, Group charter, Empty legs, Chauffeur, Accommodations.
 - [x] Marketplace: request, operator quotes, compare, select, contract, checkout; chauffeur; stays and events; membership and points.
@@ -25,7 +25,7 @@ or an action from EXJET; nothing in this branch has been deployed to production.
 - [ ] Choose a live flight data provider (docs/flight-data.md).
 - [ ] Say where the FAA operator file lives (private storage, not this public repo) before importing it.
 - [ ] Confirm the remaining jet age rule details.
-- [ ] Trademark check on the EXJET mark and "Global Access, On-Demand." before wider use.
+- [ ] Trademark check on "Global Access, On-Demand." before wider use.
 - [ ] Card program: any issuer or network name and terms only after a signed agreement.
 - [ ] Legal review of charter terms, EXPAY sandbox wording and privacy policy before production.
 - [ ] Approve a production release. Turning on `EXJET_MARKETPLACE=on` in production is EXJET's call.

@@ -63,9 +63,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
             <img src={s.heroImage} alt="" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_30%] opacity-80" />
             <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/60 to-ink lg:bg-gradient-to-r lg:from-ink/90 lg:via-ink/50 lg:to-transparent" />
           </>
-        ) : (
-          <div className="absolute inset-0 -z-10 opacity-[0.12] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]" />
-        )}
+        ) : null}
         <div className="wrap grid gap-6 py-8 lg:grid-cols-[1fr_440px] lg:items-center lg:gap-10 lg:py-20">
           <div>
             <nav aria-label="Breadcrumb" className="text-[13px] text-white/60">

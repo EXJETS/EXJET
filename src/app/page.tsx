@@ -182,7 +182,7 @@ export default async function Home() {
       </Section>
 
       <section className="wrap pb-6">
-        <div className="bg-grid flex flex-col items-stretch justify-between gap-6 rounded-lg border border-platinum p-6 lg:flex-row lg:items-center lg:p-10">
+        <div className="flex flex-col items-stretch justify-between gap-6 rounded-lg border border-platinum p-6 lg:flex-row lg:items-center lg:p-10">
           <div>
             <h2 className="h2">Where are you flying next?</h2>
             <p className="muted mt-2">See an estimate for every class in seconds. No charge to request.</p>

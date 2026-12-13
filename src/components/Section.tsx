@@ -30,10 +30,10 @@ export function Section({ eyebrow, title, intro, href, hrefLabel, children, clas
 
 export function PageHead({ eyebrow, title, intro, children }: { eyebrow?: string; title: string; intro?: string; children?: React.ReactNode }) {
   return (
-    <div className="bg-grid border-b border-platinum">
+    <div className="border-b border-platinum">
       <div className="wrap py-7 lg:py-14">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="mt-2 text-[26px] font-semibold leading-tight tracking-[-0.04em] sm:text-[32px] lg:text-[44px]">{title}</h1>
+        <h1 className="mt-2 text-[26px] font-light leading-tight tracking-[-0.04em] sm:text-[32px] lg:text-[44px]">{title}</h1>
         {intro && <p className="muted mt-2 max-w-2xl text-[15px] leading-relaxed lg:mt-3 lg:text-[16px]">{intro}</p>}
         {children}
       </div>
