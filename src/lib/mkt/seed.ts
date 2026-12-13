@@ -3,6 +3,7 @@
 // person, contact and price below is FICTIONAL and marked so in the data and
 // the interface. Contacts use the reserved example.test domain and 555-01xx
 // numbers. Registrations start with N0, which the FAA never issues.
+import { classifyModel, evaluate, DEFAULT_RULE } from "./eligibility";
 import type { Db } from "../db";
 import { hashPassword } from "../security";
 import { marketplaceEnabled } from "./core";
@@ -101,7 +102,7 @@ const FBOS: [airport: string, name: string, services: string[], pickup: string][
   ["MMSD", "Cabo Private Terminal Services", ["Customs and immigration", "Lounge"], "Drivers wait outside the private terminal arrivals door."],
 ];
 
-type Org = { key: string; kind: "operator" | "broker" | "chauffeur"; legal: string; trade: string; country: string; region?: string; status: "verified" | "pending_verification"; approved: boolean; cert?: { authority: string; number: string; scope: string[] }; bases: string[]; areas: string[]; users: [string, string][] };
+type Org = { key: string; kind: "operator" | "broker" | "chauffeur" | "hotel" | "experience"; legal: string; trade: string; country: string; region?: string; status: "verified" | "pending_verification"; approved: boolean; cert?: { authority: string; number: string; scope: string[] }; bases: string[]; areas: string[]; users: [string, string][] };
 const ORGS: Org[] = [
   { key: "northstar", kind: "operator", legal: "Northstar Charter Air LLC (Fictional)", trade: "Northstar Charter Air", country: "US", region: "TX", status: "verified", approved: true, cert: { authority: "FAA Part 135", number: "FICT135N", scope: ["on_demand_passenger"] }, bases: ["KDAL", "KSNA"], areas: ["United States", "Mexico", "Caribbean"], users: [["northstar.owner@example.test", "owner"], ["northstar.agent@example.test", "agent"], ["northstar.dispatch@example.test", "dispatcher"]] },
   { key: "pacific", kind: "operator", legal: "Pacific Meridian Aviation Inc (Fictional)", trade: "Pacific Meridian", country: "US", region: "CA", status: "verified", approved: true, cert: { authority: "FAA Part 135", number: "FICT135P", scope: ["on_demand_passenger"] }, bases: ["KVNY", "KSNA"], areas: ["United States", "Canada", "Mexico"], users: [["pacific.owner@example.test", "owner"], ["pacific.agent@example.test", "agent"]] },
@@ -112,6 +113,10 @@ const ORGS: Org[] = [
   { key: "coastline", kind: "chauffeur", legal: "Coastline Chauffeured Cars LLC (Fictional)", trade: "Coastline Chauffeured", country: "US", region: "CA", status: "verified", approved: true, bases: ["KSNA", "KVNY"], areas: ["Orange County", "Los Angeles"], users: [["coastline.dispatch@example.test", "owner"]] },
   { key: "hudson", kind: "chauffeur", legal: "Hudson Black Car Group LLC (Fictional)", trade: "Hudson Black Car", country: "US", region: "NJ", status: "verified", approved: true, bases: ["KTEB", "KHPN"], areas: ["New York"], users: [["hudson.dispatch@example.test", "owner"]] },
   { key: "metroplex", kind: "chauffeur", legal: "Metroplex Executive Transport LLC (Fictional)", trade: "Metroplex Executive", country: "US", region: "TX", status: "verified", approved: true, bases: ["KDAL", "KADS"], areas: ["Dallas Fort Worth"], users: [["metroplex.dispatch@example.test", "owner"]] },
+  { key: "solstice", kind: "hotel", legal: "Solstice Harbor Resort LLC (Fictional)", trade: "Solstice Harbor Resort", country: "US", region: "CA", status: "verified", approved: true, bases: [], areas: ["Orange County"], users: [["solstice.owner@example.test", "owner"]] },
+  { key: "cotedor", kind: "hotel", legal: "Hôtel Côte d'Or Riviera SAS (Fictional)", trade: "Hôtel Côte d'Or", country: "FR", status: "verified", approved: true, bases: [], areas: ["Côte d'Azur"], users: [["cotedor.owner@example.test", "owner"]] },
+  { key: "gridline", kind: "experience", legal: "Gridline Hospitality Ltd (Fictional)", trade: "Gridline Hospitality", country: "GB", status: "verified", approved: true, bases: [], areas: ["Monaco", "Europe"], users: [["gridline.owner@example.test", "owner"]] },
+  { key: "grandstand", kind: "experience", legal: "Grandstand Private Events LLC (Fictional)", trade: "Grandstand Private Events", country: "US", region: "TX", status: "verified", approved: true, bases: [], areas: ["Dallas Fort Worth"], users: [["grandstand.owner@example.test", "owner"]] },
   { key: "azur", kind: "chauffeur", legal: "Azur Prestige Drivers SARL (Fictional)", trade: "Azur Prestige", country: "FR", status: "verified", approved: true, bases: ["LFMN"], areas: ["Côte d'Azur", "Monaco"], users: [["azur.dispatch@example.test", "owner"]] },
 ];
 
@@ -125,8 +130,15 @@ const MODELS: Model[] = [
   ["Gulfstream", "G450", "heavy", 14, 169, 4350, 476, []],
   ["Dassault", "Falcon 2000LX", "heavy", 10, 134, 4000, 470, []],
   ["Gulfstream", "G700", "ultra-long-range", 16, 195, 7750, 516, [{ url: "/images/gulfstream-g700-water.webp", kind: "exterior", representative: true, alt: "Gulfstream G700 exterior, representative image" }]],
+  ["Learjet", "Learjet 35A", "light", 7, 40, 2000, 420, []],
   ["Bombardier", "Global 8000", "ultra-long-range", 16, 195, 8000, 516, [{ url: "/images/bombardier-global-8000-coast.webp", kind: "exterior", representative: true, alt: "Global 8000 exterior, representative image" }]],
 ];
+
+// FAA style make/model/series code per seed model, used by the age rule.
+const MODEL_CODES: Record<string, string> = {
+  "Phenom 300": "EMB-505", "Citation XLS+": "CE-560-560XLS+", "Citation X": "CE-750", "Challenger 350": "BD-100-1A10", "Challenger 3500": "BD-100-1A10",
+  G450: "G-IV-X", "Falcon 2000LX": "DASSAULT-FALCON-2000LX", G700: "GVIII-G700", "Global 8000": "BD-700-2A12", "Learjet 35A": "LR-35-A",
+};
 
 // [org key, model, serial, registration, year, seats, amenities]
 const UNITS: [string, string, string, string, number, number, string[]][] = [
@@ -140,6 +152,8 @@ const UNITS: [string, string, string, string, number, number, string[]][] = [
   ["aurelia", "Global 8000", "FICT-90001", "G-FICT", 2025, 16, ["Starlink", "Flat bed seats", "Flight attendant"]],
   ["aurelia", "Falcon 2000LX", "FICT-27001", "G-FICU", 2015, 10, ["Wi-Fi", "Full galley"]],
   ["riviera", "Citation XLS+", "FICT-56222", "F-FICT", 2017, 8, ["Wi-Fi"]],
+  // Built before 2000 and not an exception family: stays in the database, never offered.
+  ["northstar", "Learjet 35A", "FICT-35999", "N0XJ04", 1985, 7, ["Enclosed lavatory"]],
 ];
 
 // [org key, class, name, pax, bags, currency, transfer, hourly, min hours]
@@ -233,7 +247,10 @@ async function seedBody(db: Db) {
     }
     for (const b of o.bases) await db.query("insert into org_bases (org_id, airport_id) values ($1,$2) on conflict do nothing", [r.id, apId[b]]);
     const domain = o.key + ".example.test";
-    await db.query("insert into org_contacts (org_id, purpose, name, email, phone) values ($1,$2,$3,$4,'+1 555 0101')", [r.id, o.kind === "chauffeur" ? "dispatch" : "quoting", o.kind === "chauffeur" ? "Dispatch" : "Quoting desk", `${o.kind === "chauffeur" ? "dispatch" : "quotes"}@${domain}`]);
+    const verified = o.status === "verified";
+    await db.query(
+      "insert into org_contacts (org_id, purpose, name, email, phone, is_quote_desk, verification_status, verified_at, source) values ($1,$2,$3,$4,'+1 555 0101',$5,$6,$7,'staging_seed')",
+      [r.id, ["operator", "broker"].includes(o.kind) ? "charter_desk" : "fulfillment", ["operator", "broker"].includes(o.kind) ? "Charter desk" : "Reservations", `${["operator", "broker"].includes(o.kind) ? "quotes" : "reservations"}@${domain}`, ["operator", "broker"].includes(o.kind), verified ? "verified" : "unverified", verified ? new Date().toISOString() : null]);
     await db.query("insert into org_contacts (org_id, purpose, name, email, phone) values ($1,'finance','Accounts',$2,'+1 555 0102')", [r.id, `accounts@${domain}`]);
     for (const [email, role] of o.users) {
       const [first, lastRaw] = email.split("@")[0].split(".");
@@ -259,12 +276,18 @@ async function seedBody(db: Db) {
     );
     modelId[model] = r.id;
   }
+  for (const [model, code] of Object.entries(MODEL_CODES)) {
+    const info = classifyModel(code);
+    await db.query("update aircraft_models set family = $2, launch_year = $3, kind = $4 where id = $1", [modelId[model], info.family, info.launchYear, info.kind]);
+    await db.query("insert into aircraft_model_codes (code, model_id, source) values ($1,$2,'staging_seed') on conflict do nothing", [`SEED:${model.toUpperCase()}`, modelId[model]]);
+  }
   for (const [org, model, serial, reg, year, seats, amen] of UNITS) {
     const m = MODELS.find((x) => x[1] === model)!;
+    const el = evaluate(classifyModel(MODEL_CODES[model]), year, DEFAULT_RULE);
     const r = await one<{ id: string }>(
-      `insert into aircraft_units (model_id, serial_number, current_registration, year, seats, luggage_cuft, amenities, photos, operator_org_id, marketplace_status, fictional, source, verification_status, last_checked_at)
-       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,true,'staging_seed','verified',now()) returning id`,
-      [modelId[model], serial, reg, year, seats, m[4], JSON.stringify(amen), JSON.stringify(m[7]), orgId[org], org === "lakeshore" ? "pending" : "approved"],
+      `insert into aircraft_units (model_id, serial_number, current_registration, year, seats, luggage_cuft, amenities, photos, operator_org_id, marketplace_status, fictional, source, verification_status, last_checked_at, source_model_code, eligibility_status, eligibility_basis, eligibility_reason, eligibility_checked_at)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,true,'staging_seed','verified',now(),$11,$12,$13,$14,now()) returning id`,
+      [modelId[model], serial, reg, year, seats, m[4], JSON.stringify(amen), JSON.stringify(m[7]), orgId[org], org === "lakeshore" ? "pending" : "approved", MODEL_CODES[model], el.eligible ? "eligible" : "ineligible", el.basis, el.reason],
     );
     await db.query("insert into aircraft_registrations (aircraft_id, registration, country, valid_from) values ($1,$2,$3,'2020-01-01')", [r.id, reg, reg.startsWith("N") ? "US" : reg.startsWith("G") ? "GB" : "FR"]);
     await db.query("insert into aircraft_operator_history (aircraft_id, org_id, valid_from) values ($1,$2,'2020-01-01')", [r.id, orgId[org]]);
@@ -306,6 +329,35 @@ async function seedBody(db: Db) {
       [`EL-FICT${i + 1}`, orgId[org], modelId[model], apId[from], apId[to], day(ws), day(we), seats, cur, price, restrictions, expires],
     );
   }
+
+  // Hotels and experiences. All partners are fictional; no partnership,
+  // availability or ticket allocation is implied.
+  const listingId: Record<string, string> = {};
+  const LISTINGS: [string, string, string, string, string, string, string[], string, string[], number | null, string, number | null, string, string, string][] = [
+    ["HSP-FICT1", "solstice", "hotel", "Solstice Harbor Resort", "Orange County", "US", ["KSNA"], "Fictional oceanfront resort 20 minutes from John Wayne Airport.", ["Ocean view king", "Two bedroom suite"], 6, "USD", 95000, "Fictional partner inventory feed (staging)", "confirmed_inventory", "Fictional listing for staging. Rates and rooms are examples."],
+    ["HSP-FICT2", "cotedor", "villa", "Villa Côte d'Or", "Côte d'Azur", "FR", ["LFMN", "LFMD"], "Fictional five bedroom villa above Villefranche, with staff.", ["Whole villa"], 10, "EUR", 1800000, "On request from partner", "on_request", "Fictional listing. Minimum seven nights in summer."],
+    ["HSP-FICT3", "gridline", "f1_hospitality", "Monaco race weekend terrace", "Monaco", "MC", ["LFMN"], "Fictional race weekend hospitality terrace overlooking the harbor.", ["Saturday and Sunday", "Sunday only"], 40, "GBP", 450000, "On request from partner", "on_request", "Fictional listing. No ticket allocation is held or implied. Availability is confirmed only by the partner."],
+    ["HSP-FICT4", "grandstand", "sports", "Private suite, home game night", "Dallas Fort Worth", "US", ["KDAL", "KADS"], "Fictional private suite for a home game, catering included.", ["Suite for 12"], 12, "USD", 1500000, "On request from partner", "on_request", "Fictional listing. No ticket allocation is held or implied."],
+  ];
+  for (const [lref, org, kind, name, market, country, aps, desc, cats, cap, cur, from, src, avail, cond] of LISTINGS) {
+    const r = await one<{ id: string }>(
+      `insert into hospitality_listings (ref, org_id, kind, name, market, country, airport_codes, description, categories, capacity, currency, from_price_minor, inventory_source, inventory_expires_at, availability_status, conditions, fictional)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,true) returning id`,
+      [lref, orgId[org], kind, name, market, country, JSON.stringify(aps), desc, JSON.stringify(cats), cap, cur, from, src, avail === "confirmed_inventory" ? new Date(Date.now() + 7 * 86400_000).toISOString() : null, avail, cond]);
+    listingId[lref] = r.id;
+  }
+  const PERKS: [string, string, string | null, string, string, string, string, string, number, number, number][] = [
+    ["PERK-HOTEL-UPGRADE", "solstice", "HSP-FICT1", "Room upgrade and late checkout", "One category upgrade at check-in when available, and checkout at 4 PM.", "hotel", "partner", "USD", 0, 0, 50],
+    ["PERK-EVENT-ACCESS", "gridline", "HSP-FICT3", "Pit lane walk request", "A request for a guided pit lane walk during the race weekend, subject to partner confirmation.", "event", "shared", "GBP", 25000, 5000, 10],
+    ["PERK-ARRIVAL-CAR", "coastline", null, "Arrival car in Orange County", "One airport transfer in an executive sedan on arrival at SNA.", "ground", "exjet", "USD", 18500, 2500, 20],
+  ];
+  for (const [code, org, l, title, desc, kind, funded, cur, cost, pts, qty] of PERKS)
+    await db.query(
+      `insert into perks (code, partner_org_id, listing_id, title, description, kind, funded_by, exjet_cost_currency, exjet_cost_minor, points_cost, members_only, quantity_total, conditions, fictional)
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,true,$11,'Fictional staging perk. Partner confirms each redemption.',true)`,
+      [code, orgId[org], l ? listingId[l] : null, title, desc, kind, funded, cur, cost, pts, qty]);
+  // The main demo traveler is an active member in staging (no payment taken).
+  await db.query("insert into memberships (ref, user_id, plan_code, status, starts_on, ends_on) values ('MEM-DEMO01',$1,'individual_annual','active',current_date,(current_date + interval '12 months')::date)", [userId["traveler@example.test"]]);
 
   await db.query("insert into contract_templates (code, version, title, body) values ('charter_booking', 1, $1, $2) on conflict do nothing", [CONTRACT_V1.title, CONTRACT_V1.body]);
   await db.query("insert into contract_templates (code, version, title, body) values ('chauffeur_booking', 1, $1, $2) on conflict do nothing", ["EXJET chauffeur booking terms (staging draft)", CONTRACT_V1.chauffeur]);

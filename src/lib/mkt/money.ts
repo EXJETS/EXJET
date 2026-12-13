@@ -39,14 +39,17 @@ export function formatMoney(minor: number | string | bigint, currency: string, o
   }).format(n / 10 ** e);
 }
 
-// Integer percentage in basis points with round half up. 500 bps = 5%.
+// Integer percentage in basis points with round half up. 400 bps = 4%.
 export function bpsOf(minor: number, bps: number) {
   assertMinor(minor);
   if (minor < 0) throw new Error("bpsOf expects a non negative amount");
   return Math.floor((minor * bps + 5000) / 10000);
 }
 
-export const MARKETPLACE_FEE_BPS = 500;
+// The fee rate is configurable per product in fee_rules (see rules.ts).
+// Staging default: 400 bps = 4% on charter and paid ground bookings.
+export const DEFAULT_FEE_BPS = 400;
+export const formatBps = (bps: number) => `${(bps / 100).toFixed(bps % 100 ? 2 : 0)}%`;
 
 export function sum(values: number[]) {
   return values.reduce((a, b) => assertMinor(a + b), 0);

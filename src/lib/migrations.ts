@@ -5,12 +5,16 @@ import { createHash } from "node:crypto";
 import type { Db } from "./db";
 import { SCHEMA_SQL } from "./schema";
 import { MARKETPLACE_SQL } from "./mkt/schema";
+import { SCHEMA4_SQL } from "./mkt/schema4";
+import { MANIFEST_SQL } from "./mkt/schema3";
 
 export type Migration = { id: string; name: string; sql: string };
 
 export const MIGRATIONS: Migration[] = [
   { id: "0001", name: "base_platform", sql: SCHEMA_SQL },
   { id: "0002", name: "marketplace_expay", sql: MARKETPLACE_SQL },
+  { id: "0003", name: "manifests", sql: MANIFEST_SQL },
+  { id: "0004", name: "operator_db_rfq_hospitality_membership", sql: SCHEMA4_SQL },
 ];
 
 function checksum(sql: string) {

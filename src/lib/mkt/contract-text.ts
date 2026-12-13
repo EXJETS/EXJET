@@ -23,7 +23,7 @@ The operating carrier is {{carrier_name}} (authority: {{carrier_authority}}), wh
 
 4. Price
 Operator's quoted price: {{subtotal}}
-EXJET marketplace and payment fee (5% of the quoted price): {{fee}}
+EXJET marketplace and payment fee ({{fee_rate}} of the eligible pre-tax quoted subtotal, no other EXPAY or card surcharge): {{fee}}
 Taxes provided by the operator: {{taxes}}
 Total payable: {{total}}
 {{fx_clause}}
@@ -55,7 +55,7 @@ Ride
 
 Price
 Partner's quoted price: {{subtotal}}
-EXJET marketplace and payment fee (5% of the quoted price): {{fee}}
+EXJET marketplace and payment fee ({{fee_rate}} of the eligible pre-tax quoted subtotal, no other EXPAY or card surcharge): {{fee}}
 Taxes provided by the partner: {{taxes}}
 Total payable: {{total}}
 {{fx_clause}}
