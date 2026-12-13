@@ -27,7 +27,7 @@ export default async function Rewards({ searchParams }: { searchParams: Promise<
   return (
     <div className="wrap max-w-3xl py-8 lg:py-12">
       <h1 className="text-[30px] font-semibold tracking-[-0.04em]">Membership and rewards</h1>
-      <div className="mt-4"><StagingNote>Staging. Membership payments run on the EXPAY sandbox, points are demo points with no cash value, and perks come from fictional partners.</StagingNote></div>
+      <div className="mt-4"><StagingNote>Membership payments run on the EXPAY sandbox, points are demo points with no cash value, and perks come from fictional partners.</StagingNote></div>
       <div className="mt-4"><Flash sp={sp} /></div>
 
       <section id="membership" className="card mt-6 p-4 lg:p-6">

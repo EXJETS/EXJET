@@ -25,7 +25,7 @@ export default async function Stays({ searchParams }: { searchParams: Promise<{ 
     <div className="wrap max-w-4xl py-8 lg:py-12">
       <h1 className="text-[30px] font-semibold tracking-[-0.04em]">Hotels and experiences</h1>
       <p className="muted mt-1 text-[15px]">Ask a verified partner for availability. Nothing is held until the partner quotes, you accept, and the partner confirms.</p>
-      <div className="mt-4"><StagingNote>Staging. Every property and event partner here is fictional. No real partnership or ticket allocation is implied.</StagingNote></div>
+      <div className="mt-4"><StagingNote>Every property and event partner here is fictional. No real partnership or ticket allocation is implied.</StagingNote></div>
       <div className="mt-4"><Flash sp={sp} /></div>
       {mine.length > 0 && (
         <section className="mt-6"><h2 className="h3 mb-2">Your requests</h2>

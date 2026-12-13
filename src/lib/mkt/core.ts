@@ -3,12 +3,14 @@
 import { randomInt } from "node:crypto";
 import { q, one } from "../db";
 import type { User } from "../session";
+import { marketplaceDbAllowed } from "./dbguard";
 
 // ---------------------------------------------------------------- flag
 // The native marketplace (EXJET's own charter intake, quoting and EXPAY) is a
 // staging feature. It is off in production unless someone sets
 // EXJET_MARKETPLACE=on there on purpose, after EXJET approves deployment.
 export function marketplaceEnabled() {
+  if (!marketplaceDbAllowed()) return false;
   const v = process.env.EXJET_MARKETPLACE;
   if (v === "on") return true;
   if (v === "off") return false;

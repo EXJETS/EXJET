@@ -88,6 +88,7 @@ export function OfferCompare({ cards, cmp, tripRef, canSelect }: { cards: OfferC
               <p className="mt-3 font-medium">{c.aircraft.manufacturer} {c.aircraft.model}</p>
               <p className="text-[13px] text-graphite">{c.aircraft.category.replace(/_/g, " ")} · {c.aircraft.seats} seats{c.aircraft.luggageCuft ? ` · ${c.aircraft.luggageCuft} cu ft bags` : ""}{c.aircraft.year ? ` · ${c.aircraft.year}` : ""}</p>
               <p className="mt-1 text-[13px] text-graphite">Operated by {c.carrier.name}{c.via ? `, quoted through ${c.via.name} (broker)` : ""}</p>
+              {c.includesChauffeur && <p className="mt-1 text-[13px] font-medium text-charcoal">Chauffeur included</p>}
               <details className="mt-3 text-[13px]">
                 <summary className="cursor-pointer font-medium text-flight">Price, schedule and terms</summary>
                 <div className="mt-2 space-y-2">

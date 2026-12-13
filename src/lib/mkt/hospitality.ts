@@ -119,8 +119,8 @@ export async function declineHospitality(actor: Actor, requestRef: string, reaso
 }
 
 export async function myHospitality(actor: Actor, tripId?: string) {
-  return q<{ ref: string; name: string; kind: string; status: string; start_date: string; end_date: string; guests: number; currency: string | null; quote_minor: string | null; tax_minor: string | null; fee_minor: string | null; quote_terms: string | null; quote_valid_until: string | null; supplier_confirmation: string | null; fictional: boolean; perk_redemption_id: string | null }>(
-    `select h.ref, l.name, l.kind, h.status, h.start_date, h.end_date, h.guests, h.currency, h.quote_minor, h.tax_minor, h.fee_minor, h.quote_terms, h.quote_valid_until, h.supplier_confirmation, l.fictional, h.perk_redemption_id
+  return q<{ ref: string; name: string; kind: string; status: string; start_date: string; end_date: string; guests: number; currency: string | null; quote_minor: string | null; tax_minor: string | null; fee_minor: string | null; quote_terms: string | null; quote_valid_until: string | null; supplier_confirmation: string | null; fictional: boolean; perk_redemption_id: string | null; listing_id: string }>(
+    `select h.ref, h.listing_id, l.name, l.kind, h.status, h.start_date, h.end_date, h.guests, h.currency, h.quote_minor, h.tax_minor, h.fee_minor, h.quote_terms, h.quote_valid_until, h.supplier_confirmation, l.fictional, h.perk_redemption_id
        from hospitality_requests h join hospitality_listings l on l.id = h.listing_id where h.user_id = $1 and ($2::uuid is null or h.trip_id = $2) order by h.created_at desc`,
     [actor.userId, tripId ?? null]);
 }

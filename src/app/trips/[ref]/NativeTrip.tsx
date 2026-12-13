@@ -52,7 +52,12 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
       ]).map(async (x) => ({ ...x, options: await vehicleOptions({ airportId: x.airportId, passengers: x.leg.passengers }) })))
     : [];
   const stays = b ? (await listings({})).filter((l) => legs.some((leg) => l.airports.includes(leg.to.code))) : [];
-  const perks = b ? await perkCatalog(actor) : [];
+  // A perk tied to one property or event shows only once this trip has a request there, and is attached to that request.
+  const perks = b ? (await perkCatalog(actor)).flatMap((p) => {
+    if (!p.listingId) return [{ ...p, requestRef: null as string | null }];
+    const h = hosp.find((x) => x.listing_id === p.listingId && !["declined", "cancelled", "expired"].includes(x.status));
+    return h ? [{ ...p, requestRef: h.ref }] : [];
+  }) : [];
   const points = b ? await pointsBalance(actor.userId) : null;
   const redemptions = b ? await myRedemptions(actor) : [];
 
@@ -91,7 +96,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
               <li key={l.seq} className="py-3">
                 <p className="font-medium">Leg {l.seq}: {l.from.code} {l.from.city} → {l.to.code} {l.to.city}</p>
                 <p className="text-[14px] text-graphite">{d.date}, {d.time} local · {l.passengers} passengers · {l.luggage.checked} bags{s ? ` · arrives ${localDateTime(s.arrive_local).time} local` : ""}</p>
-                {fbo.map((f) => (
+                {[...fbo].sort((a, b) => (a.side === "departure" ? 0 : 1) - (b.side === "departure" ? 0 : 1)).map((f) => (
                   <p key={f.side} className="mt-1 text-[13px]"><MapPin size={13} className="mr-1 inline" aria-hidden />{f.side === "departure" ? "Departs from" : "Arrives at"} {f.name}{f.fictional ? " (fictional)" : ""} · {f.status === "confirmed" ? "Confirmed" : "To be confirmed"}{f.status === "confirmed" && f.pickup_instructions ? `. ${f.pickup_instructions}` : ""}</p>
                 ))}
               </li>
@@ -155,7 +160,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
             <form action={signAction} className="mt-5 space-y-3">
               <input type="hidden" name="bookingRef" value={b.ref} /><input type="hidden" name="checkoutId" value={checkout.id} /><input type="hidden" name="contractId" value={contract.id} />
               <details open className="rounded-lg border border-platinum">
-                <summary className="cursor-pointer px-3 py-2 font-medium"><FileText size={15} className="mr-1 inline" aria-hidden />Charter agreement (version {checkout.version})</summary>
+                <summary className="cursor-pointer px-3 py-2 font-medium"><FileText size={15} className="mr-1 inline" aria-hidden />{b.kind === "charter" ? "Charter agreement" : "Booking terms"} (version {checkout.version})</summary>
                 <pre className="max-h-80 overflow-auto whitespace-pre-wrap px-3 pb-3 font-sans text-[13px] leading-relaxed text-charcoal">{contract.rendered.replace("{{signed_at}}", "on signature")}</pre>
               </details>
               <label className="flex items-start gap-2 text-[14px]"><input type="checkbox" name="agreed" className="mt-1" required /> I have read the agreement, including the operating carrier, EXJET&apos;s role and the cancellation terms, and I accept it.</label>
@@ -232,7 +237,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
                     <span><span className="font-medium">{p.title}</span> · {p.partner}{p.fictional ? " (fictional)" : ""} · {p.pointsCost ? `${p.pointsCost.toLocaleString()} points` : "Partner funded, no points"}</span>
                     <form action={perkAction}>
                       <input type="hidden" name="tripRef" value={trip.ref} /><input type="hidden" name="perkCode" value={p.code} /><input type="hidden" name="key" value={`${trip.ref}:${p.code}`} />
-                      {hosp[0] && <input type="hidden" name="hospitalityRequestRef" value={hosp[0].ref} />}
+                      {p.requestRef && <input type="hidden" name="hospitalityRequestRef" value={p.requestRef} />}
                       <button className="btn-secondary btn-sm">Request perk</button>
                     </form>
                   </li>
@@ -247,7 +252,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
       {b && own && (
         <section id="changes" aria-labelledby="ch" className="card mt-6 p-4 lg:p-6">
           <h2 id="ch" className="h3">Need to change something?</h2>
-          {view?.changes.length ? <ul className="mt-2 text-[13px]">{view.changes.map((c) => <li key={ts(c.created_at)}>{ts(c.created_at)} UTC · {c.kind} change{c.material ? ", needs your acceptance" : ""}</li>)}</ul> : null}
+          {view?.changes.length ? <ul className="mt-2 text-[13px]">{view.changes.map((c) => <li key={ts(c.created_at)}>{ts(c.created_at)} UTC · {({ checkout_superseded: "Price updated before you signed", schedule: "Schedule change from the operator", offer_revised: "Operator revised the quote", passengers: "Passenger change", other: "Change" } as Record<string, string>)[c.kind] ?? c.kind.replace(/_/g, " ")}{c.material ? ", needs your acceptance" : ""}</li>)}</ul> : null}
           <form action={changeAction} className="mt-3 flex flex-col gap-2 sm:flex-row">
             <input type="hidden" name="bookingRef" value={b.ref} />
             <label className="sr-only" htmlFor="note">Describe the change</label>

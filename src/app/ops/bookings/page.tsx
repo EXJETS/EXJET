@@ -54,9 +54,9 @@ export default async function OpsBookings({ searchParams }: { searchParams: Prom
 
           <H>Payments</H>
           <T head={["Payment", "Method", "Amount", "Status", ""]} rows={pays.map((p) => [p.ref, p.method.replace(/_/g, " "), formatMoney(p.amount_minor, p.currency), p.status,
-            fin && p.method === "bank_transfer" && ["pending", "cleared"].includes(p.status) ? (
+            fin && p.method === "bank_transfer" && ["requires_action", "pending", "cleared"].includes(p.status) ? (
               <form key={p.ref} action={simulateBankAction} className="flex gap-1"><Back path={here} /><input type="hidden" name="paymentRef" value={p.ref} />
-                <select name="type" className="field h-8! w-auto text-[12px]" aria-label="Sandbox bank event">{p.status === "pending" ? <><option value="payment.cleared">Funds cleared</option><option value="payment.failed">Failed</option></> : <option value="payment.returned">Returned</option>}</select>
+                <select name="type" className="field h-8! w-auto text-[12px]" aria-label="Sandbox bank event">{p.status === "cleared" ? <option value="payment.returned">Returned</option> : <>{p.status === "requires_action" && <option value="payment.pending">Transfer seen, not cleared</option>}<option value="payment.cleared">Funds cleared</option><option value="payment.failed">Failed</option></>}</select>
                 <button className="btn-secondary btn-sm">Send sandbox event</button></form>) : null])} empty="No payment started." />
           {v.receipts.length > 0 && <p className="text-[12px] text-graphite">Traveler uploaded {v.receipts.length} receipt(s). A receipt is not proof that funds cleared.</p>}
 

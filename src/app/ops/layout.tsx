@@ -14,7 +14,7 @@ export default async function OpsLayout({ children }: { children: React.ReactNod
         <div><p className="eyebrow">EXJET operations · {a.role}</p><h1 className="text-[26px] font-semibold tracking-tight">Marketplace console</h1></div>
       </div>
       <OpsNav />
-      <div className="my-4"><StagingNote>Staging. Data is fictional or imported for testing. Email goes to a sink, payments use the EXPAY sandbox, and nothing reaches a real operator, traveler or bank.</StagingNote></div>
+      <div className="my-4"><StagingNote>Data is fictional or imported for testing. Email goes to a sink, payments use the EXPAY sandbox, and nothing reaches a real operator, traveler or bank.</StagingNote></div>
       {children}
     </div>
   );

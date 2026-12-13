@@ -103,7 +103,7 @@ export async function simulateBankAction(f: FormData) {
   await run(back(f, "/ops/bookings"), "", async () => {
     if (!isFinance(actor)) throw forbidden("Finance only");
     const type = str(f, "type");
-    if (!["payment.cleared", "payment.returned", "payment.failed"].includes(type)) throw invalid("Unknown event");
+    if (!["payment.pending", "payment.cleared", "payment.returned", "payment.failed"].includes(type)) throw invalid("Unknown event");
     const p = await one<{ provider_ref: string }>("select provider_ref from payment_intents where ref = $1", [str(f, "paymentRef")]);
     if (!p) throw invalid("Unknown payment");
     const { outcome } = await sandboxEvent(type, p.provider_ref);

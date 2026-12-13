@@ -142,7 +142,7 @@ export async function perkCatalog(actor: Actor | null, now = new Date()) {
     `select p.*, coalesce(o.trade_name, o.legal_name) partner_name from perks p join organizations o on o.id = p.partner_org_id
       where p.active and (p.valid_to is null or p.valid_to >= $1::date) and (p.valid_from is null or p.valid_from <= $1::date) order by p.kind, p.title`, [now.toISOString().slice(0, 10)]);
   return rows.filter((p) => member || !p.members_only || (actor && isStaff(actor))).map((p) => ({
-    code: p.code, title: p.title, description: p.description, kind: p.kind, partner: p.partner_name, pointsCost: p.points_cost, membersOnly: p.members_only,
+    code: p.code, listingId: p.listing_id ?? null, title: p.title, description: p.description, kind: p.kind, partner: p.partner_name, pointsCost: p.points_cost, membersOnly: p.members_only,
     remaining: p.quantity_total === null ? null : Math.max(p.quantity_total - p.quantity_redeemed, 0), conditions: p.conditions, fictional: p.fictional, fundedBy: p.funded_by,
   }));
 }

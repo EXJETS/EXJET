@@ -7,14 +7,15 @@ import { SCHEMA_SQL } from "./schema";
 import { MARKETPLACE_SQL } from "./mkt/schema";
 import { SCHEMA4_SQL } from "./mkt/schema4";
 import { MANIFEST_SQL } from "./mkt/schema3";
+import { marketplaceDbAllowed } from "./mkt/dbguard";
 
-export type Migration = { id: string; name: string; sql: string };
+export type Migration = { id: string; name: string; sql: string; marketplace?: boolean };
 
 export const MIGRATIONS: Migration[] = [
   { id: "0001", name: "base_platform", sql: SCHEMA_SQL },
-  { id: "0002", name: "marketplace_expay", sql: MARKETPLACE_SQL },
-  { id: "0003", name: "manifests", sql: MANIFEST_SQL },
-  { id: "0004", name: "operator_db_rfq_hospitality_membership", sql: SCHEMA4_SQL },
+  { id: "0002", marketplace: true, name: "marketplace_expay", sql: MARKETPLACE_SQL },
+  { id: "0003", marketplace: true, name: "manifests", sql: MANIFEST_SQL },
+  { id: "0004", marketplace: true, name: "operator_db_rfq_hospitality_membership", sql: SCHEMA4_SQL },
 ];
 
 function checksum(sql: string) {
@@ -28,6 +29,7 @@ export async function runMigrations(db: Db, opts: { log?: (s: string) => void } 
   const byId = new Map(done.map((r) => [r.id, r.checksum]));
   const applied: string[] = [];
   for (const m of MIGRATIONS) {
+    if (m.marketplace && !marketplaceDbAllowed()) continue;
     const sum = checksum(m.sql);
     const prev = byId.get(m.id);
     if (prev) {
