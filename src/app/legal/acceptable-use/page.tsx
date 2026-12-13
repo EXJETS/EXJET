@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalDoc, type LegalSection } from "@/components/forms/LegalDoc";
 
-export const metadata: Metadata = { title: "Acceptable use policy", description: "Rules for using the EXJET marketplace.", alternates: { canonical: "/legal/acceptable-use" } };
+export const metadata: Metadata = { title: "Acceptable use policy", description: "Rules for using EXJET: accurate identities and listings, no scraping or booking around the platform, how breaches are enforced and how to report misuse.", alternates: { canonical: "/legal/acceptable-use" } };
 
 const SECTIONS: LegalSection[] = [
   { title: "You may not", body: [[

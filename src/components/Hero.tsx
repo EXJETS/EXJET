@@ -45,7 +45,7 @@ export function Hero() {
             <div className="mb-6 text-white">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white/80"><Slogan /></p>
               <span className="metal-rule mt-4 block" aria-hidden />
-              <h1 className="h1 mt-4 text-white">Your aircraft, on demand.</h1>
+              <p role="heading" aria-level={1} className="h1 mt-4 text-white">Your aircraft, on demand.</p>
               <p className="mt-3 max-w-md text-[16px] leading-relaxed text-white/75">Business aviation for executives.</p>
             </div>
             {/* The six services sit in the header on desktop; the hero keeps the booking card alone. */}

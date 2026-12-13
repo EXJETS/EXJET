@@ -9,7 +9,8 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://exjet.com";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
+  // Fixed content date: a lastmod that changes on every build tells crawlers nothing.
+  const now = new Date("2026-12-13");
   const url = (path: string, priority = 0.6, lastModified: Date = now): MetadataRoute.Sitemap[number] => ({ url: `${SITE}${path}`, lastModified, priority });
   const statics = [
     url("/", 1), url("/search", 0.9), url("/find-a-flight", 0.8), url("/services", 0.8),
@@ -18,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   const cats = CATEGORIES.map((c) => url(`/categories/${c.slug}`, 0.8));
   const svcs = SITE_SERVICES.map((s) => url(s.href, 0.9));
-  const arts = articles.map((a) => url(`/insights/${a.slug}`, 0.6, new Date(a.publishedAt)));
+  const arts = articles.map((a) => url(`/insights/${a.slug}`, 0.6, new Date(a.updatedAt ?? a.publishedAt)));
   const rts = routes.map((r) => url(`/routes/${r.slug}`, 0.6));
   let jets: MetadataRoute.Sitemap = [];
   let sales: MetadataRoute.Sitemap = [];

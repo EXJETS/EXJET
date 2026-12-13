@@ -62,7 +62,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
         {s.heroImage ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.heroImage} alt="" fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_30%] opacity-80" />
+            <img src={s.heroImage} alt={s.heroAlt ?? ""} fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_30%] opacity-80" />
             <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/60 to-ink lg:bg-gradient-to-r lg:from-ink/90 lg:via-ink/50 lg:to-transparent" />
           </>
         ) : null}

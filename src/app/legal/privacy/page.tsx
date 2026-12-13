@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalDoc, type LegalSection } from "@/components/forms/LegalDoc";
 
-export const metadata: Metadata = { title: "Privacy policy", description: "How EXJET collects, uses and protects personal information, and how to use your privacy rights.", alternates: { canonical: "/legal/privacy" } };
+export const metadata: Metadata = { title: "Privacy policy", description: "What personal information EXJET collects, how it is used, shared, kept and secured, and your choices and US state privacy rights.", alternates: { canonical: "/legal/privacy" } };
 
 const SECTIONS: LegalSection[] = [
   { title: "Information we collect", body: [[

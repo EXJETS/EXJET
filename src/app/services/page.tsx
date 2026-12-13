@@ -3,16 +3,24 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SITE_SERVICES } from "@/lib/site-services";
 import { PageHead } from "@/components/Section";
+import { JsonLd, absUrl, breadcrumbs } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Jet charter, empty legs, dry lease, fractional, membership and aircraft for sale.",
+  description: "EXJET business aviation services: private jet charter, empty leg flights, aircraft dry lease, fractional ownership, founding membership and aircraft for sale.",
   alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
+  const list = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "EXJET services",
+    itemListElement: SITE_SERVICES.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.label, url: absUrl(s.href) })),
+  };
   return (
     <>
+      <JsonLd data={[list, breadcrumbs([["Services", "/services"]])]} />
       <PageHead eyebrow="Services" title="Six services. One desk." />
       <div className="wrap grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-3 lg:py-14">
         {SITE_SERVICES.map(({ key, label, href, line, icon: Icon }) => (

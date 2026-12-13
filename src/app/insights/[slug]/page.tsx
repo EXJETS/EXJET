@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: a.title, description: a.description, keywords: a.keywords,
     alternates: { canonical: `/insights/${a.slug}` },
-    openGraph: { type: "article", title: a.title, description: a.description, publishedTime: a.publishedAt },
+    openGraph: { type: "article", title: a.title, description: a.description, publishedTime: a.publishedAt, modifiedTime: a.updatedAt ?? a.publishedAt, url: `/insights/${a.slug}`, siteName: "EXJET", images: ["/images/hero-g700-1280.webp"] },
   };
 }
 

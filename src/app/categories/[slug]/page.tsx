@@ -6,6 +6,7 @@ import { CabinSeat } from "@/components/icons/jet";
 import { CATEGORIES, getCategory } from "@/lib/catalog";
 import { listAircraft } from "@/lib/data";
 import { AircraftCard } from "@/components/AircraftCard";
+import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
+      <JsonLd data={breadcrumbs([["Charter categories", "/search"], [`${c.name} jets`, `/categories/${c.slug}`]])} />
       <div className="border-b border-platinum bg-mist/60">
         <div className="wrap py-12 lg:py-16">
           <Link href="/search" className="eyebrow hover:text-ink">Charter categories</Link>

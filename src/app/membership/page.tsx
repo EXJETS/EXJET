@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: DESC,
   keywords: ["private jet membership", "jet membership", "private jet club", "wholesale private jet rates", "jet card alternative", "Dallas private jet membership"],
   alternates: { canonical: "/membership" },
-  openGraph: { title: `${TITLE} | EXJET`, description: DESC, url: "/membership", type: "website" },
+  openGraph: { title: `${TITLE} | EXJET`, description: DESC, url: "/membership", type: "website", siteName: "EXJET", images: ["/images/hero-g700-1280.webp"] },
   twitter: { card: "summary_large_image", title: `${TITLE} | EXJET`, description: DESC },
 };
 

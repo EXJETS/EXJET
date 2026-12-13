@@ -6,7 +6,7 @@ import { InquiryForm } from "@/components/forms/InquiryForm";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact EXJET. Charter: charter@exjet.com. Aircraft sales, dry lease and fractional: sales@exjet.com.",
+  description: "Contact EXJET in Dallas Fort Worth. Private jet charter: charter@exjet.com. Aircraft sales, dry lease and fractional ownership: sales@exjet.com.",
   alternates: { canonical: "/contact" },
 };
 

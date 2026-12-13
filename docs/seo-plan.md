@@ -67,7 +67,41 @@ Direction to act on: membership and jet card comparisons, fractional, empty legs
 
 One article every two weeks keeps the section current.
 
-## 6. Measure
+## 7. Domain score and ranking
+
+Domain Authority (Moz) and Domain Rating (Ahrefs) are third party scores built mostly from backlinks. Google does not use them. Google ranks on relevance, links from trusted sites, page experience and E-E-A-T (experience, expertise, authority, trust). AI answer engines cite pages they can crawl, parse and trust.
+
+On staging, every page now passes:
+
+| Check | Result |
+|---|---|
+| Pages in sitemap | 51, all 200 |
+| Unique title and description | 51 of 51 |
+| Title 65 chars or less, description 110 to 165 | 51 of 51 |
+| Canonical URL | 51 of 51 |
+| One H1 | 51 of 51 |
+| Social card image | 51 of 51 |
+| Broken internal links | 0 of 76 |
+| Structured data | Organization and WebSite sitewide; Service, Article, FAQ, Blog, ItemList, Breadcrumb by page |
+| Sitemap dates | Real content dates, not build time |
+| Largest paint, layout shift | Under 0.6 s and under 0.04 locally; recheck on production with PageSpeed Insights |
+
+What raises the score from here is off site and is EXJET's to approve:
+
+| Lever | Why it counts |
+|---|---|
+| Google Search Console and Bing Webmaster Tools | Indexing, errors and real query data. Bing also feeds ChatGPT search and Copilot |
+| Google Business Profile, Dallas Fort Worth | Local results and the knowledge panel |
+| Same name, address and email everywhere | Entity trust for Google and AI |
+| LinkedIn company page, then sameAs in the schema | Ties the brand entity together. Add only profiles EXJET owns |
+| Industry listings: NBAA, regional aviation associations, chamber of commerce | Trusted, relevant links |
+| Press: one data led story a quarter (for example charter demand out of DFW) | Earned links from aviation and business press |
+| Guest guides on partner sites (FBOs, wealth advisors, event organizers) | Relevant links and referral traffic |
+| One new guide every two weeks from section 5 | Topical authority |
+
+Not done, by policy: buying links, link exchanges, private blog networks, keyword stuffing, mass AI pages or fake reviews. Google's spam policies penalize all of them, and a penalty is far harder to undo than slow growth.
+
+## 8. Measure
 
 - Google Search Console and Bing Webmaster Tools: impressions, clicks, queries per page.
 - Analytics: visits referred by AI tools (chatgpt.com, perplexity.ai, claude.ai, gemini.google.com).

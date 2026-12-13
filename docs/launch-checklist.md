@@ -59,7 +59,8 @@ Status: **Done**, **In progress**, **Yours** (waiting on EXJET).
 |---|---|---|
 | Titles, descriptions, canonicals | Done | |
 | Sitemap and robots | Done | Previews are never indexed |
-| Structured data | Done | Organization, service, article, FAQ and breadcrumb JSON-LD |
+| Structured data | Done | Organization, WebSite, Service, Article, FAQ, Blog, ItemList and Breadcrumb JSON-LD |
+| Technical audit, 51 pages | Done | Unique titles, canonicals, one H1, social cards, 0 broken links |
 | llms.txt | Done | Six services |
 | llms-full.txt | Done | Full article text for AI answer engines |
 | Insights articles | Done | 12 articles, one guide per service |
@@ -68,6 +69,7 @@ Status: **Done**, **In progress**, **Yours** (waiting on EXJET).
 | Bing Webmaster Tools | Yours | Verify exjet.com and submit the sitemap |
 | Google Business Profile | Yours | Dallas Fort Worth listing, if EXJET has a public address |
 | Google Search Console | Yours | Verify exjet.com and submit the sitemap |
+| Backlinks and listings | Yours | Plan in docs/seo-plan.md section 7; no paid links |
 
 ## 7. Legal pages
 

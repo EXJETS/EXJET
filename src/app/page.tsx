@@ -17,6 +17,8 @@ import { RoutePair } from "@/components/Iata";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 const TRUST = [
   { icon: ShieldCheck, title: "Part 135 operators only", body: "Operator named on every quote." },
   { icon: FileCheck2, title: "Safety rated", body: "Ratings on every listing." },

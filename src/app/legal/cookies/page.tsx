@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalDoc, type LegalSection } from "@/components/forms/LegalDoc";
 
-export const metadata: Metadata = { title: "Cookie policy", description: "The cookies EXJET uses and how to control them.", alternates: { canonical: "/legal/cookies" } };
+export const metadata: Metadata = { title: "Cookie policy", description: "The cookies EXJET uses on exjet.com: strictly necessary cookies, third party content, analytics and advertising, and how to control them.", alternates: { canonical: "/legal/cookies" } };
 
 const SECTIONS: LegalSection[] = [
   { title: "Strictly necessary cookies", body: ["We use a secure session cookie named exjet_session to keep you signed in. It expires after 12 hours. The site cannot work without it, so it cannot be turned off."] },

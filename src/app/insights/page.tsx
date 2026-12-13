@@ -3,6 +3,7 @@ import Link from "next/link";
 import { articles } from "@/content/articles";
 import { PageHead } from "@/components/Section";
 import { dateShort } from "@/lib/format";
+import { JsonLd, absUrl, breadcrumbs } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Insights",
@@ -13,8 +14,17 @@ export const metadata: Metadata = {
 export default function InsightsPage() {
   const sorted = [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   const [lead, ...rest] = sorted;
+  const blog = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: "EXJET Insights",
+    url: absUrl("/insights"),
+    publisher: { "@id": absUrl("/#organization") },
+    blogPost: sorted.map((a) => ({ "@type": "BlogPosting", headline: a.title, url: absUrl(`/insights/${a.slug}`), datePublished: a.publishedAt, dateModified: a.updatedAt ?? a.publishedAt })),
+  };
   return (
     <>
+      <JsonLd data={[blog, breadcrumbs([["Insights", "/insights"]])]} />
       <PageHead eyebrow="Insights" title="Guides for private aviation" intro="Plain answers on charter, aircraft, ownership and the industry." />
       <div className="wrap py-12">
         {lead && (

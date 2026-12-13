@@ -12,7 +12,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://exjet.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: "EXJET | Business aviation charter for executives", template: "%s | EXJET" },
-  description: "Business aviation charter for executives. Private jet, group charter, empty legs, chauffeur and accommodations. Global Access, On-Demand.",
+  description: "Business aviation for executives: private jet charter, empty legs, dry lease, fractional ownership, membership and aircraft for sale. Global Access, On-Demand.",
   applicationName: "EXJET",
   openGraph: { type: "website", siteName: "EXJET", images: ["/images/hero-g700-1280.webp"] },
   twitter: { card: "summary_large_image" },
@@ -25,16 +25,30 @@ export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width"
 const orgJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${SITE}/#organization`,
   name: "EXJET",
+  alternateName: "Executive Jet",
+  slogan: "Global Access, On-Demand.",
   url: SITE,
   logo: `${SITE}/brand/exjet-wordmark.svg`,
-  description: "Private jet charter marketplace and business aviation services based in Dallas Fort Worth, Texas.",
+  description: "Business aviation company based in Dallas Fort Worth, Texas: private jet charter, empty legs, dry lease, fractional ownership, membership and aircraft for sale.",
+  knowsAbout: ["Private jet charter", "Empty leg flights", "Aircraft dry lease", "Fractional jet ownership", "Business aviation", "Aircraft sales"],
   areaServed: "Worldwide",
   address: { "@type": "PostalAddress", addressLocality: "Dallas", addressRegion: "TX", addressCountry: "US" },
   contactPoint: [
     { "@type": "ContactPoint", contactType: "charter", email: "charter@exjet.com" },
     { "@type": "ContactPoint", contactType: "sales", email: "sales@exjet.com" },
   ],
+};
+
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE}/#website`,
+  name: "EXJET",
+  url: SITE,
+  inLanguage: "en-US",
+  publisher: { "@id": `${SITE}/#organization` },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -46,7 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <ChromeShell part="footer"><Footer /></ChromeShell>
         <TabBar />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([orgJsonLd, siteJsonLd]) }} />
       </body>
     </html>
   );

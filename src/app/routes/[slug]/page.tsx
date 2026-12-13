@@ -9,6 +9,7 @@ import { RouteMap } from "@/components/RouteMap";
 import { hoursLabel, tripEstimate, usd } from "@/lib/pricing";
 import { CATEGORIES } from "@/lib/catalog";
 import { RoutePair } from "@/components/Iata";
+import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 
 export function generateStaticParams() {
   return routes.map((r) => ({ slug: r.slug }));
@@ -34,6 +35,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   const others = routes.filter((x) => x.slug !== r.slug).slice(0, 6);
   return (
     <div className="wrap py-10">
+      <JsonLd data={breadcrumbs([["Routes", "/routes"], [`${r.from.city} to ${r.to.city}`, `/routes/${r.slug}`]])} />
       <Link href="/routes" className="inline-flex items-center gap-1 text-[14px] font-medium text-graphite hover:text-ink"><ChevronLeft size={16} /> Routes</Link>
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
         <div>

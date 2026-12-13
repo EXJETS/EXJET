@@ -85,6 +85,7 @@ export type ServiceLine = {
   headline: string;
   intro: string;
   heroImage: string | null;
+  heroAlt?: string;
   points: { title: string; body: string }[];
   uses: string[];
   faqs: Faq[];
@@ -103,6 +104,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     headline: "Book a private jet on demand.",
     intro: "Light jets to ultra long range. Quoted within hours.",
     heroImage: "/images/hero-g700-1280.webp",
+    heroAlt: "Gulfstream G700 in flight over turquoise water",
     points: [
       { title: "Six classes", body: "Light to VIP airliner." },
       { title: "Estimates up front", body: "Flight time and price before you ask." },
