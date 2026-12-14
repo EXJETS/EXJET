@@ -64,7 +64,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
 
         <div className="mt-5 lg:mt-3 lg:flex lg:items-end lg:justify-between lg:gap-6">
           <div className="min-w-0">
-            <h1 className="text-[28px] font-light leading-[1.1] tracking-[-0.03em] lg:text-[36px]">{jetName(c)}</h1>
+            <h1 className="text-[21px] leading-[1.2] lg:text-[25px] font-display tracking-[0.01em]">{jetName(c)}</h1>
             <p className="mt-1.5 text-[15px] text-graphite">{c.aircraft.year ? `${c.aircraft.year} · ` : ""}{c.aircraft.category.replace(/-/g, " ")} · operated by {c.carrier.name}</p>
           </div>
           <div className="mt-2 hidden lg:block"><QuoteBadges card={c} cmp={d.cmp} /></div>

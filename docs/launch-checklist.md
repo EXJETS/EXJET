@@ -10,7 +10,7 @@ Status: **Done**, **In progress**, **Yours** (waiting on EXJET).
 |---|---|---|
 | Logo | Done | Chevron and EXJET wordmark, `public/brand/*.svg` |
 | Colors | Done | Navy, white, metal. Green live, yellow departure and arrival |
-| Type | Done | Urbanist |
+| Type | Done | Michroma for wordmark and display, Inter for text |
 | Voice and tone | Done | Executive, short. Brand guidelines page |
 
 ## 2. Icons

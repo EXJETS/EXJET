@@ -56,7 +56,7 @@ export function ServiceBrief({ k, headline, facts, topic, inbox, submitLabel, fi
        <div className="wrap grid gap-10 py-12 lg:grid-cols-[1fr_340px] lg:gap-16 lg:py-24">
         <div className="rounded-lg bg-white p-5 ring-1 ring-platinum lg:p-10">
           <p className="eyebrow">{svc.label}</p>
-          <h2 className="mt-3 text-[28px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[40px]">{submitLabel}</h2>
+          <h2 className="mt-3 text-[21px] leading-[1.2] lg:text-[28px] font-display tracking-[0.01em]">{submitLabel}</h2>
           <div className="mt-6">
             <InquiryForm service={topic} submitLabel={submitLabel} inboxLabel={inbox} fields={fields} defaults={defaults ?? {}} />
           </div>
@@ -78,7 +78,7 @@ export function ServiceBrief({ k, headline, facts, topic, inbox, submitLabel, fi
 
       <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">Also from EXJET</p>
-        <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">One desk for all of it</h2>
+        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">One desk for all of it</h2>
         <div className="mt-8"><ServiceTiles exclude={k} compact /></div>
       </section>
       {note && <p className="wrap muted -mt-6 pb-4 text-[12px] lg:-mt-14">{note}</p>}

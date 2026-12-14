@@ -22,17 +22,17 @@ export function Footer() {
     </ul>
   );
   return (
-    <footer className="mt-16 bg-night pb-[calc(72px+env(safe-area-inset-bottom))] text-white lg:mt-24 lg:pb-0">
+    <footer className="mt-16 bg-navy pb-[calc(72px+env(safe-area-inset-bottom))] text-white lg:mt-24 lg:pb-0">
       {/* Desktop */}
       <div className="wrap hidden gap-10 pb-14 pt-20 lg:grid lg:grid-cols-5">
-        <div className="space-y-3">
-          <Logo light />
+        <div className="space-y-4">
+          <Logo light className="[&_svg]:h-[18px]" />
           <p className="text-[13px] text-white/60"><Slogan /></p>
           <p className="code text-[13px] text-white/60">charter@exjet.com<br />sales@exjet.com</p>
         </div>
         {cols.map((c) => (
           <div key={c.title}>
-            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">{c.title}</p>
+            <p className="eyebrow-light mb-5">{c.title}</p>
             {links(c, "text-[13px]")}
           </div>
         ))}

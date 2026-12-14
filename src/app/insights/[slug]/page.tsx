@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: a.title, description: a.description, keywords: a.keywords,
     alternates: { canonical: `/insights/${a.slug}` },
-    openGraph: { type: "article", title: a.title, description: a.description, publishedTime: a.publishedAt, modifiedTime: a.updatedAt ?? a.publishedAt, url: `/insights/${a.slug}`, siteName: "EXJET", images: ["/images/hero-g700-1280.webp"] },
+    openGraph: { type: "article", title: a.title, description: a.description, publishedTime: a.publishedAt, modifiedTime: a.updatedAt ?? a.publishedAt, url: `/insights/${a.slug}`, siteName: "EXJET", images: ["/brand/exjet-og.jpg"] },
   };
 }
 
@@ -53,7 +53,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <div className="mx-auto max-w-[720px]">
         <Link href="/insights" className="inline-flex items-center gap-1 text-[14px] font-medium text-graphite hover:text-ink"><ChevronLeft size={16} /> Insights</Link>
         <p className="eyebrow mt-6">{a.category}</p>
-        <h1 className="mt-3 text-[32px] font-light leading-[1.12] tracking-[-0.02em] lg:text-[44px]">{a.title}</h1>
+        <h1 className="mt-3 text-[24px] leading-[1.12] lg:text-[28px] font-display tracking-[0.01em]">{a.title}</h1>
         <p className="mt-4 text-[19px] leading-relaxed text-charcoal">{a.description}</p>
         <p className="mt-4 text-[13px] text-palladium">EXJET Insights · <time dateTime={a.publishedAt}>{dateShort(a.publishedAt)}</time>{a.updatedAt && a.updatedAt !== a.publishedAt ? <> · Updated <time dateTime={a.updatedAt}>{dateShort(a.updatedAt)}</time></> : null} · {a.readMinutes} min read</p>
         {a.summary && (

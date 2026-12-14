@@ -23,7 +23,7 @@ export function PageTitle({ title, sub, aside }: { title: React.ReactNode; sub?:
   return (
     <div className="mt-2 flex items-start justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-[28px] font-light leading-[1.1] tracking-[-0.03em] lg:text-[36px]">{title}</h1>
+        <h1 className="text-[21px] leading-[1.2] lg:text-[25px] font-display tracking-[0.01em]">{title}</h1>
         {sub && <p className="mt-1.5 text-[15px] text-graphite">{sub}</p>}
       </div>
       {aside}

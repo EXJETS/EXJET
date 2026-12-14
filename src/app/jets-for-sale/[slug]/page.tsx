@@ -38,7 +38,7 @@ export default async function SaleDetail({ params }: { params: Promise<{ slug: s
     <div className="wrap py-8">
       <Link href="/jets-for-sale" className="inline-flex items-center gap-1 text-[14px] font-medium text-graphite hover:text-ink"><ChevronLeft size={16} /> Jets for sale</Link>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <h1 className="text-[30px] font-light tracking-[-0.02em] lg:text-[40px]">{title}</h1>
+        <h1 className="text-[23px] lg:text-[28px] font-display tracking-[0.01em]">{title}</h1>
         {l.sample && <SampleBadge />}
       </div>
       <p className="muted mt-1">{categoryName(l.category)}{l.location ? ` · ${l.location}` : ""}</p>

@@ -139,7 +139,7 @@ export default async function Home() {
           <div className="p-6 lg:p-14">
             <p className="eyebrow-light">Aircraft for sale</p>
             <span className="metal-rule mt-5 block" aria-hidden />
-            <h2 className="mt-5 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[44px]">Buy or sell, in confidence.</h2>
+            <h2 className="mt-5 text-[23px] leading-[1.2] lg:text-[28px] font-display tracking-[0.01em]">Buy or sell, in confidence.</h2>
             <p className="mt-3 text-[15px] text-white/70">Verified ownership and records on every listing.</p>
             <ul className="mt-8 divide-y divide-white/10 border-y border-white/10 text-[14px]">
               {OFF_MARKET.map((a) => <li key={a.type} className="flex items-center justify-between gap-3 py-3"><span>{a.year} {a.type}</span><span className="inline-flex items-center gap-1.5 text-white/60"><Lock size={13} /> Off market</span></li>)}

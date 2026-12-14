@@ -25,7 +25,7 @@ export default async function QuotePage({ params, searchParams }: { params: Prom
   return (
     <div className="wrap max-w-3xl py-8">
       <p className="eyebrow">EXJET RFQ {v.rfqRef}</p>
-      <h1 className="mt-1 text-[26px] font-light tracking-tight">Quote for {v.orgName}</h1>
+      <h1 className="mt-1 text-[20px] font-display tracking-[0.01em]">Quote for {v.orgName}</h1>
       <div className="mt-3"><StagingNote>This link is for testing with fictional partners. Nothing here is sent to a real operator or traveler.</StagingNote></div>
       {sp.ok && <div className="mt-4" role="status"><Notice tone="ok">{sp.ok}</Notice></div>}
       {sp.err && <div className="mt-4" role="alert"><Notice tone="bad">{sp.err}</Notice></div>}

@@ -45,7 +45,7 @@ export function EditorialHero({ eyebrow, title, intro, visual, crumbs, children,
           <div className="max-w-4xl">
             {eyebrow && <p className="eyebrow-light">{eyebrow}</p>}
             <span className="metal-rule mt-5 block" aria-hidden />
-            <h1 className={`mt-5 ${tall ? "display" : "text-[40px] font-extralight leading-[1.02] tracking-[-0.03em] sm:text-[52px] lg:text-[64px]"}`}>{title}</h1>
+            <h1 className={`mt-5 ${tall ? "display" : "font-display text-[26px] leading-[1.2] tracking-[0.01em] sm:text-[32px] lg:text-[42px]"}`}>{title}</h1>
             {intro && <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-white/75 lg:mt-5 lg:text-[19px]">{intro}</p>}
           </div>
         </div>
@@ -67,7 +67,7 @@ function PhoneVisual({ visual }: { visual?: ServiceVisual }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={visual.alt} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         {/* Legibility fade for the copy, below the aircraft only. */}
-        <div className="absolute inset-x-0 bottom-0 h-[42%] bg-[linear-gradient(to_top,#07112a_8%,rgba(7,17,42,.7)_45%,rgba(7,17,42,0))]" aria-hidden />
+        <div className="absolute inset-x-0 bottom-0 h-[42%] bg-[linear-gradient(to_top,#041a31_8%,rgba(4,26,49,.7)_45%,rgba(4,26,49,0))]" aria-hidden />
       </div>
     );
   }
@@ -82,7 +82,7 @@ function BleedVisual({ photo }: { photo: Extract<ServiceVisual, { kind: "photo" 
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={photo.src} srcSet={photo.srcSet} sizes="100vw" alt="" aria-hidden fetchPriority="high" className="h-full w-full object-cover" style={{ objectPosition: photo.position ?? "100% 0%" }} />
       {/* Scrim over open water only: bottom half and the left third. */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_top,#07112a_0%,rgba(7,17,42,.72)_24%,rgba(7,17,42,0)_50%),linear-gradient(to_right,rgba(7,17,42,.55),rgba(7,17,42,0)_36%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,#041a31_0%,rgba(4,26,49,.72)_24%,rgba(4,26,49,0)_50%),linear-gradient(to_right,rgba(4,26,49,.55),rgba(4,26,49,0)_36%)]" />
     </div>
   );
 }
@@ -117,11 +117,11 @@ export function ServiceArt({ k, className = "", frame = 1.25 }: { k: SiteService
   if (v.kind === "art") return <div className={`grid h-full w-full place-items-center px-6 pb-16 ${className}`}><JetArt dark category={v.category} className="w-full" label="" /></div>;
   return (
     <div className={`grid h-full w-full place-items-center px-10 pb-20 ${className}`} aria-hidden>
-      <div className="aspect-[1.586] w-full max-w-[260px] rounded-[12px] bg-navy p-[7%] shadow-[0_24px_50px_-20px_rgba(0,0,0,.8)] ring-1 ring-white/15 transition duration-500 group-hover:-translate-y-1">
+      <div className="aspect-[1.586] w-full max-w-[260px] rounded-[12px] bg-navy p-[7%] shadow-[0_24px_50px_-20px_rgba(0,0,0,.8)] ring-1 ring-silver/25 transition duration-500 group-hover:-translate-y-1">
         <div className="flex h-full flex-col justify-between">
-          <ExjetLockup height={10} className="text-white" />
+          <ExjetLockup height={9} className="text-silver" />
           <div className="h-[20%] w-[14%] rounded-[4px] bg-metal" />
-          <p className="text-[8px] font-bold uppercase tracking-[0.18em] text-metal">Founding member</p>
+          <p className="font-display text-[7px] uppercase tracking-[0.22em] text-silver">Founding member</p>
         </div>
       </div>
     </div>
@@ -135,8 +135,8 @@ export function ServiceTiles({ exclude, compact = false }: { exclude?: SiteServi
     <div className={compact ? "snap-row lg:grid lg:grid-cols-5 lg:gap-4" : "snap-row lg:grid lg:grid-cols-3 lg:gap-5"}>
       {list.map(({ key, label, href, line, icon: Icon }) => (
         <Link key={key} href={href} className={`tile group ${compact ? "aspect-[4/5] w-[62%] sm:w-[36%] lg:w-auto" : "aspect-[4/5] w-[80%] sm:w-[46%] lg:aspect-[5/6] lg:w-auto"}`}>
-          <div className={`absolute inset-x-0 top-0 -z-10 ${SERVICE_VISUALS[key].kind === "photo" ? "h-[64%]" : "bottom-0"}`}><ServiceArt k={key} frame={0.8 / 0.64} />{SERVICE_VISUALS[key].kind === "photo" && <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,#07112a,rgba(7,17,42,0))]" aria-hidden />}</div>
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(7,17,42,.92)_0%,rgba(7,17,42,.35)_45%,rgba(7,17,42,0)_70%)]" aria-hidden />
+          <div className={`absolute inset-x-0 top-0 -z-10 ${SERVICE_VISUALS[key].kind === "photo" ? "h-[64%]" : "bottom-0"}`}><ServiceArt k={key} frame={0.8 / 0.64} />{SERVICE_VISUALS[key].kind === "photo" && <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,#041a31,rgba(4,26,49,0))]" aria-hidden />}</div>
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(4,26,49,.92)_0%,rgba(4,26,49,.35)_45%,rgba(4,26,49,0)_70%)]" aria-hidden />
           <div className="mt-auto p-5 lg:p-7">
             <Icon size={compact ? 22 : 26} strokeWidth={1.5} className="text-white/80" aria-hidden />
             <p className={`mt-3 font-light tracking-[-0.015em] ${compact ? "text-[19px]" : "text-[24px] lg:text-[28px]"}`}>{label}</p>
@@ -187,7 +187,7 @@ export function ClosingCta({ title = "Where are you flying next?", line = "No ch
     <section className="wrap pt-12 lg:pt-24">
       <div className="border-t border-ink pt-10 lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10 lg:pt-14">
         <div>
-          <h2 className="text-[34px] font-extralight leading-[1.05] tracking-[-0.03em] lg:text-[56px]">{title}</h2>
+          <h2 className="text-[24px] leading-[1.2] lg:text-[36px] font-display tracking-[0.01em]">{title}</h2>
           <p className="muted mt-3 text-[15px]">{line}</p>
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:flex">

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/urbanist";
+import "@fontsource-variable/inter";
+import "@fontsource/michroma/400.css";
 import "./globals.css";
 import { GeistMono } from "geist/font/mono";
 import { Header } from "@/components/Header";
@@ -14,13 +15,13 @@ export const metadata: Metadata = {
   title: { default: "EXJET | Business aviation charter for executives", template: "%s | EXJET" },
   description: "Business aviation for executives: private jet charter, empty legs, dry lease, fractional ownership, membership and aircraft for sale. Global Access, On-Demand.",
   applicationName: "EXJET",
-  openGraph: { type: "website", siteName: "EXJET", images: ["/images/hero-g700-1280.webp"] },
+  openGraph: { type: "website", siteName: "EXJET", images: [{ url: "/brand/exjet-og.jpg", width: 1200, height: 630, alt: "EXJET. Global Access, On-Demand." }] },
   twitter: { card: "summary_large_image" },
   icons: { icon: [{ url: "/brand/exjet-icon.svg", type: "image/svg+xml" }, { url: "/brand/exjet-app-icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/brand/apple-touch-icon.png" },
   robots: process.env.VERCEL_ENV === "production" ? undefined : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#06213e", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -30,7 +31,7 @@ const orgJsonLd = {
   alternateName: "Executive Jet",
   slogan: "Global Access, On-Demand.",
   url: SITE,
-  logo: `${SITE}/brand/exjet-wordmark.svg`,
+  logo: `${SITE}/brand/exjet-logo.png`,
   description: "Business aviation company based in Dallas Fort Worth, Texas: private jet charter, empty legs, dry lease, fractional ownership, membership and aircraft for sale.",
   knowsAbout: ["Private jet charter", "Empty leg flights", "Aircraft dry lease", "Fractional jet ownership", "Business aviation", "Aircraft sales"],
   areaServed: "Worldwide",

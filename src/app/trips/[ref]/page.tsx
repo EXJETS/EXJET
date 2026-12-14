@@ -52,7 +52,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
       <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="eyebrow">Trip {rfq.ref}</p>
-          <h1 className="mt-1 text-[26px] font-light tracking-[-0.04em] lg:text-[34px]">{rfq.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</h1>
+          <h1 className="mt-1 text-[20px] lg:text-[24px] font-display tracking-[0.01em]">{rfq.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</h1>
           <p className="muted mt-1">{SERVICE_LABEL[svc]} · {TRIP_TYPES[rfq.trip_type]} · {svc === "cargo" ? `${rfq.cargo?.weightLb.toLocaleString() ?? 0} lb` : `${rfq.passengers} passengers`} · {rfq.aircraft_type ?? clsName}</p>
         </div>
         <StatusPill tone={statusTone(rfq.status)}>{RFQ_STATUS[rfq.status]?.label}</StatusPill>

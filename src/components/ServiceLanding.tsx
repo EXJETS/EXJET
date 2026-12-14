@@ -23,7 +23,7 @@ export function serviceMetadata(s: ServiceLine): Metadata {
     description: s.seoDescription,
     keywords: s.keywords,
     alternates: { canonical: url },
-    openGraph: { type: "website", url, title: s.seoTitle, description: s.seoDescription, siteName: "EXJET", images: [s.heroImage ?? "/images/hero-g700-1280.webp"] },
+    openGraph: { type: "website", url, title: s.seoTitle, description: s.seoDescription, siteName: "EXJET", images: ["/brand/exjet-og.jpg"] },
     twitter: { card: "summary_large_image", title: s.seoTitle, description: s.seoDescription },
   };
 }
@@ -79,7 +79,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       {/* Classes */}
       <section className="wrap border-t border-platinum py-12 lg:py-24">
         <p className="eyebrow">{s.kind === "cargo" ? "Freighter classes" : "Aircraft classes"}</p>
-        <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">{s.kind === "jet" ? "From light jets to ultra long range" : s.kind === "airliner" ? "From regional jets to large widebodies" : "From express freighters to outsize lift"}</h2>
+        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">{s.kind === "jet" ? "From light jets to ultra long range" : s.kind === "airliner" ? "From regional jets to large widebodies" : "From express freighters to outsize lift"}</h2>
         <div className="mt-10 border-t border-ink">
           <div className="hidden grid-cols-[1.4fr_1.6fr_120px_120px_150px] gap-4 border-b border-platinum px-0 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-palladium lg:grid">
             <span>Class</span><span>Example aircraft</span><span>{s.kind === "cargo" ? "Payload" : "Seats"}</span><span>Range</span><span className="text-right">{s.kind === "jet" ? "From" : "Price"}</span>
@@ -106,7 +106,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
         <section className="bg-mist">
           <div className="wrap py-12 lg:py-24">
             <p className="eyebrow">Popular routes</p>
-            <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">From Dallas</h2>
+            <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">From Dallas</h2>
             <div className="mt-10 grid grid-cols-1 border-t border-ink lg:grid-cols-2 lg:gap-x-10">
               {routes.slice(0, 6).map((r) => {
                 const e = tripEstimate([{ from: r.from.code, to: r.to.code }], "super-midsize");
@@ -127,7 +127,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       {/* How it works */}
       <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">How it works</p>
-        <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">One request</h2>
+        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">One request</h2>
         <div className="mt-10">
           <Steps steps={(s.kind === "cargo"
             ? ["Route and ready date", "Freighter class", "Weight and dimensions", "Accept a quote"]
@@ -143,7 +143,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
         <div className="wrap grid gap-6 py-12 lg:grid-cols-[360px_1fr] lg:gap-10 lg:py-24">
           <div>
             <p className="eyebrow">Questions</p>
-            <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">Before you fly</h2>
+            <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">Before you fly</h2>
           </div>
           <div className="divide-y divide-platinum border-y border-ink">
             {s.faqs.map((f) => (
@@ -161,7 +161,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       {/* Other services */}
       <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">Also from EXJET</p>
-        <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">One desk for all of it</h2>
+        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">One desk for all of it</h2>
         <div className="mt-8"><ServiceTiles exclude="charter" compact /></div>
         <p className="muted mt-8 text-[12px] leading-relaxed">EXJET is not an air carrier. The operator named on your quote holds operational control.</p>
       </section>

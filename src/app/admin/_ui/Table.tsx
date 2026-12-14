@@ -18,7 +18,7 @@ export function AdminTitle({ title, intro, children }: { title: string; intro?: 
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-[28px] font-light tracking-[-0.02em]">{title}</h1>
+        <h1 className="text-[21px] font-display tracking-[0.01em]">{title}</h1>
         {intro && <p className="muted mt-1 max-w-2xl text-[15px]">{intro}</p>}
       </div>
       {children}

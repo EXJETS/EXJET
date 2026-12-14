@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: DESC,
   keywords: ["private jet membership", "jet membership", "private jet club", "wholesale private jet rates", "jet card alternative", "Dallas private jet membership"],
   alternates: { canonical: "/membership" },
-  openGraph: { title: `${TITLE} | EXJET`, description: DESC, url: "/membership", type: "website", siteName: "EXJET", images: ["/images/hero-g700-1280.webp"] },
+  openGraph: { title: `${TITLE} | EXJET`, description: DESC, url: "/membership", type: "website", siteName: "EXJET", images: ["/brand/exjet-og.jpg"] },
   twitter: { card: "summary_large_image", title: `${TITLE} | EXJET`, description: DESC },
 };
 
@@ -67,7 +67,7 @@ export default async function MembershipPage() {
             <nav aria-label="Breadcrumb" className="text-[13px] text-white/60"><Link href="/" className="hover:text-white">Home</Link> <span className="mx-1.5">/</span> <span className="text-white">Membership</span></nav>
             <p className="eyebrow-light mt-10 lg:mt-20">{MEMBERSHIP.tier}</p>
             <span className="metal-rule mt-5 block" aria-hidden />
-            <h1 className="mt-5 text-[40px] font-extralight leading-[1.02] tracking-[-0.03em] sm:text-[52px] lg:text-[72px]">Founding membership.</h1>
+            <h1 className="mt-5 text-[28px] leading-[1.2] sm:text-[33px] lg:text-[46px] font-display tracking-[0.01em]">Founding membership.</h1>
             <p className="mt-4 text-[16px] text-white/75 lg:text-[19px]">Wholesale rates. No hourly cap. No prepaid hours.</p>
             <p className="mt-10 flex items-baseline gap-2 border-t border-white/15 pt-6"><span className="text-[15px] text-white/60">From</span><span className="figure text-[56px] lg:text-[88px]">{MEMBERSHIP.feeLabel}</span><span className="text-[15px] text-white/60">/ {MEMBERSHIP.period}</span></p>
             <p className="text-[13px] text-white/55">Flights billed per trip at member rates.</p>
@@ -83,7 +83,7 @@ export default async function MembershipPage() {
       {/* What's included: hairline ledger */}
       <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">What you get</p>
-        <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">Membership, without the hour blocks</h2>
+        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">Membership, without the hour blocks</h2>
         <div className="mt-10 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-platinum">
           {INCLUDED.map(({ icon: Icon, title, body }) => (
             <div key={title} className="border-b border-platinum py-6 sm:pr-6 lg:border-b-0 lg:px-8 lg:py-8 lg:first:pl-0">
@@ -99,7 +99,7 @@ export default async function MembershipPage() {
       <section id="compare" className="scroll-mt-14 bg-mist lg:scroll-mt-[72px]">
         <div className="wrap py-12 lg:py-24">
           <p className="eyebrow">Compare</p>
-          <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">Membership vs a jet card</h2>
+          <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">Membership vs a jet card</h2>
           <div className="mt-8 divide-y divide-platinum border-y border-ink lg:hidden">
             {COMPARE.map(([row, m, c]) => (
               <div key={row} className="py-5">
@@ -128,7 +128,7 @@ export default async function MembershipPage() {
       <section id="apply" className="wrap grid scroll-mt-14 gap-10 py-12 lg:scroll-mt-[72px] lg:grid-cols-[1fr_380px] lg:gap-16 lg:py-24">
         <div className="rounded-lg p-0 lg:p-10 lg:ring-1 lg:ring-platinum">
           <p className="eyebrow">Apply</p>
-          <h2 className="mt-3 text-[28px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[40px]">Apply for membership</h2>
+          <h2 className="mt-3 text-[21px] leading-[1.2] lg:text-[28px] font-display tracking-[0.01em]">Apply for membership</h2>
           <p className="muted mt-2 max-w-xl text-[15px]">The charter desk replies from {MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.</p>
           <div className="mt-6">
             <InquiryForm service="membership" submitLabel="Send application" inboxLabel={MEMBERSHIP.inbox}

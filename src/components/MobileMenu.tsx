@@ -15,7 +15,7 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
   return (
     <>
       <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}
-        className="grid h-8 w-8 place-items-center rounded-md border border-platinum lg:hidden">
+        className="grid h-8 w-8 place-items-center rounded-md border border-white/25 text-white lg:hidden">
         {open ? <X size={16} /> : <Menu size={16} />}
       </button>
       {open && (
@@ -23,7 +23,7 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
           <nav aria-label="Mobile" className="wrap py-4">
             <ul className="divide-y divide-platinum">
               {items.map((n) => (
-                <li key={n.href}><Link href={n.href} className="flex h-12 items-center text-[16px] font-medium">{n.label}</Link></li>
+                <li key={n.href}><Link href={n.href} className="flex h-12 items-center text-[16px] font-medium text-ink">{n.label}</Link></li>
               ))}
               {[["/how-it-works", "How it works"], ["/find-a-flight", "Find a flight"], ["/insights", "Insights"], ["/help", "Help center"], ["/contact", "Contact"]].map(([href, label]) => (
                 <li key={href}><Link href={href} className="flex h-12 items-center text-[16px] text-graphite">{label}</Link></li>

@@ -5,7 +5,7 @@ or an action from EXJET; nothing in this branch has been deployed to production.
 
 ## Done on this branch
 
-- [x] Brand: EXJET's own chevron logo and wordmark everywhere (header, footer, staff, card concept, favicon, app icons); navy identity from the 2026 flight wrap; Urbanist; executive rules in `docs/brand.md`. Live status green, departure and arrival codes yellow. Lucide icons.
+- [x] Brand: EXJET's Michroma wordmark everywhere (header, footer, staff, card concept, favicon, app icons, social card); navy #06213E with silver accents; Michroma display with Inter text; executive rules in `docs/brand.md`. Live status green, departure and arrival codes yellow. Lucide icons.
 - [x] Executive design standard applied across customer, partner and staff pages: 8px corners, hairlines, small tracked labels, tabular figures.
 - [x] Services row on home and booking: Private jet, Group charter, Empty legs, Chauffeur, Accommodations.
 - [x] Marketplace: request, operator quotes, compare, select, contract, checkout; chauffeur; stays and events; membership and points.

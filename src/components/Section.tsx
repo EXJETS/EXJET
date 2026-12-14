@@ -36,7 +36,7 @@ export function PageHead({ eyebrow, title, intro, children }: { eyebrow?: string
       <div className="wrap py-10 lg:pb-20 lg:pt-24">
         {eyebrow && <p className="eyebrow-light">{eyebrow}</p>}
         <span className="metal-rule mt-5 block" aria-hidden />
-        <h1 className="mt-5 text-[34px] font-extralight leading-[1.05] tracking-[-0.03em] sm:text-[44px] lg:text-[64px]">{title}</h1>
+        <h1 className="mt-5 text-[24px] leading-[1.2] sm:text-[28px] lg:text-[41px] font-display tracking-[0.01em]">{title}</h1>
         {intro && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/70 lg:mt-5 lg:text-[18px]">{intro}</p>}
         {children}
       </div>

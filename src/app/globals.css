@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
-/* EXJET brand system (Dec 2026), from EXJET's own identity: the chevron logo and the
-   2026 flight wrap. Ink navy, white and metal; bright colour only for status (green
-   for live and confirmed, yellow for departure and arrival airports). Urbanist, light
-   display sizes, widely tracked small caps, hairline rules, tabular figures, 8 px
-   corners, no decorative gradients or textures, quiet motion. Feel references:
-   private banking, heritage aviation, airframe makers. See docs/brand.md. */
+/* EXJET brand system (Dec 14 2026). Wordmark: EXJET in Michroma, wide tracked, white on
+   navy #06213E, silver #C7CCD2 for premium accents. Feel: investment bank. Restrained navy
+   and white, generous whitespace, sharp hierarchy, hairline rules, square 3 to 4 px
+   corners, flat surfaces, few colours. Michroma for the wordmark, display headings and
+   tracked small caps; Inter for everything you read and every figure. Bright colour only
+   for status: green for live and confirmed, yellow for departure and arrival codes.
+   Feel references only, never their marks: Goldman Sachs, Morgan Stanley, Lazard,
+   NetJets, Gulfstream, EJM. See docs/brand.md. */
 @theme {
-  --font-sans: "Urbanist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Michroma", "Inter Variable", ui-sans-serif, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --color-ink: #0a1f44;
-  --color-navy: #0a1f44;
-  --color-night: #07112a;
-  --color-navy-800: #14305f;
-  --color-navy-700: #1b3b73;
+  --color-ink: #06213e;
+  --color-navy: #06213e;
+  --color-night: #041a31;
+  --color-navy-800: #0b2b4e;
+  --color-navy-700: #123862;
   --color-flight: #2558e6;
   --color-flight-bright: #2f6bff;
   --color-metal: #a9afb7;
@@ -21,60 +24,66 @@
   --color-graphite: #5d6672;
   --color-palladium: #858c97;
   --color-silver: #c7ccd2;
-  --color-platinum: #e6e7e8;
-  --color-mist: #f3f4f6;
+  --color-platinum: #e4e6e9;
+  --color-mist: #f4f5f7;
   --color-ok: #16794a;
   --color-live: #16a34a;
   --color-depart: #ffc72c;
   --color-warn: #8f6200;
   --color-bad: #b3261e;
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
 }
 
 html { -webkit-text-size-adjust: 100%; }
 :focus-visible { outline: 2px solid #2558e6; outline-offset: 2px; }
 body { @apply bg-white text-ink antialiased; font-feature-settings: "tnum" 0; }
-::selection { background: #2558e6; color: #fff; }
+::selection { background: #06213e; color: #fff; }
 a { text-underline-offset: 3px; }
 svg.lucide { stroke-width: 1.5px; flex-shrink: 0; }
 
 @utility wrap { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-4 h-10 text-[14px] font-medium tracking-[0.01em] transition-colors duration-150 active:scale-[.99] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap select-none; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-5 h-10 text-[14px] font-medium tracking-[0.01em] transition-colors duration-150 active:scale-[.99] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap select-none; }
 @utility btn-primary { @apply btn bg-navy text-white hover:bg-navy-700; }
 @utility btn-secondary { @apply btn bg-white text-ink border border-platinum hover:bg-mist hover:border-silver; }
 @utility btn-ghost { @apply btn bg-transparent text-ink hover:bg-mist; }
 @utility btn-sm { @apply h-8! px-3! text-[13px]!; }
 @utility btn-lg { @apply h-12! px-6! text-[15px]!; }
-@utility card { @apply rounded-lg border border-platinum bg-white shadow-[0_1px_2px_rgba(0,0,0,.04)]; }
-@utility card-hover { @apply transition hover:border-silver hover:shadow-[0_4px_16px_-6px_rgba(0,0,0,.12)]; }
+@utility card { @apply rounded-lg border border-platinum bg-white; }
+@utility card-hover { @apply transition hover:border-ink/40; }
 @utility field { @apply block w-full rounded-md border border-platinum bg-white px-3 h-10 text-[14px] outline-none transition placeholder:text-palladium hover:border-silver focus:border-flight focus:ring-[3px] focus:ring-flight/15; }
 textarea.field { @apply h-auto py-2.5; }
 @utility label { @apply mb-1.5 block text-[13px] font-medium text-graphite; }
-@utility eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-graphite; }
-@utility h1 { @apply text-[32px] leading-[1.08] sm:text-[42px] lg:text-[60px] lg:leading-[1.04] font-light tracking-[-0.02em]; }
-@utility h2 { @apply text-[24px] sm:text-[28px] lg:text-[34px] leading-[1.15] font-light tracking-[-0.015em]; }
-@utility h3 { @apply text-[17px] font-medium tracking-[-0.005em]; }
-@utility figure { @apply font-extralight tracking-[-0.03em] leading-none; font-variant-numeric: tabular-nums; }
+@utility eyebrow { @apply font-display text-[10px] font-normal uppercase tracking-[0.22em] text-graphite; }
+@utility h1 { @apply font-display text-[24px] leading-[1.2] sm:text-[30px] lg:text-[40px] lg:leading-[1.15] font-normal tracking-[0.01em]; }
+@utility h2 { @apply font-display text-[20px] sm:text-[24px] lg:text-[30px] leading-[1.25] font-normal tracking-[0.01em]; }
+@utility h3 { @apply text-[17px] font-semibold tracking-[-0.01em]; }
+@utility figure { @apply font-light tracking-[-0.03em] leading-none; font-variant-numeric: tabular-nums; }
 @utility muted { @apply text-graphite; }
-@utility display { @apply text-[40px] leading-[1.02] sm:text-[56px] lg:text-[80px] lg:leading-[0.98] font-extralight tracking-[-0.035em]; }
+@utility display { @apply font-display text-[25px] leading-[1.22] sm:text-[36px] lg:text-[50px] lg:leading-[1.14] font-normal tracking-[0.01em]; }
 @utility btn-light { @apply btn bg-white text-ink hover:bg-platinum; }
 @utility btn-outline-light { @apply btn border border-white/30 text-white hover:border-white hover:bg-white/5; }
-@utility eyebrow-light { @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-white/60; }
+@utility eyebrow-light { @apply font-display text-[10px] font-normal uppercase tracking-[0.22em] text-silver; }
 @utility tile { @apply relative isolate flex flex-col overflow-hidden rounded-lg bg-night text-white; }
 @utility code { @apply font-sans; font-variant-numeric: tabular-nums; letter-spacing: 0; }
 @utility num { font-variant-numeric: tabular-nums; }
 @utility iata { @apply inline-flex items-center rounded-[6px] bg-depart px-1.5 h-[22px] font-sans text-[13px] font-bold tracking-[0.04em] text-navy; font-variant-numeric: tabular-nums; }
 @utility live-dot { @apply inline-block h-2 w-2 rounded-full bg-live shadow-[0_0_0_3px_rgba(22,163,74,.2)]; }
-@utility label-caps { @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-graphite; }
+@utility label-caps { @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-graphite; }
 @utility chip { @apply inline-flex items-center gap-1.5 rounded-full border border-platinum bg-white px-3 h-8 text-[13px] font-medium text-charcoal transition hover:border-silver hover:bg-mist; }
 @utility chip-on { @apply bg-navy! text-white! border-navy!; }
-@utility metal-rule { @apply h-px w-10 bg-metal; }
+@utility metal-rule { @apply h-px w-10 bg-silver; }
 @utility link { @apply text-navy underline decoration-metal underline-offset-4 hover:decoration-navy; }
 @utility pill { @apply inline-flex items-center gap-1 rounded-full px-2 h-5 text-[11px] font-medium; }
 @utility kbd { @apply inline-flex h-5 items-center rounded border border-platinum bg-mist px-1.5 font-mono text-[11px] text-graphite; }
 @utility divider { @apply border-t border-platinum; }
 @utility prose-exjet {
   & p { @apply my-4 leading-[1.75] text-[16px] text-charcoal; }
-  & h2 { @apply mt-10 mb-3 text-[24px] font-light tracking-[-0.015em]; }
+  & h2 { @apply mt-10 mb-3 font-display text-[19px] leading-[1.3] tracking-[0.01em]; }
   & ul { @apply my-4 list-disc pl-6 space-y-2 text-[16px] text-charcoal; }
   & blockquote { @apply my-6 border-l-2 border-ink pl-5 text-lg text-ink; }
 }
@@ -86,7 +95,7 @@ textarea.field { @apply h-auto py-2.5; }
 /* Leaflet route map */
 .leaflet-container { font-family: var(--font-sans); background: #f3f4f6; }
 .exjet-pin { display: grid; place-items: center; }
-.exjet-pin span { display: block; border-radius: 6px; background: #ffc72c; color: #0a1f44; font: 700 11px/1 var(--font-sans); letter-spacing: .04em; padding: 5px 6px; box-shadow: 0 2px 8px rgba(0,0,0,.2); white-space: nowrap; }
+.exjet-pin span { display: block; border-radius: 3px; background: #ffc72c; color: #06213e; font: 700 11px/1 var(--font-sans); letter-spacing: .04em; padding: 5px 6px; box-shadow: 0 2px 8px rgba(0,0,0,.2); white-space: nowrap; }
 
 /* Mobile app layout helpers. Below lg the site behaves like an app: bottom tab bar,
    full screen sheets and sticky action bars. lg and up is the desktop web layout. */

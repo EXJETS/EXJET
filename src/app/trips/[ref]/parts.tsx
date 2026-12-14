@@ -143,7 +143,7 @@ export function SignSection({ d }: { d: TripData }) {
           </Disclosure>
           <Panel>
             <p className="flex items-center gap-2 font-medium"><PenLine size={17} aria-hidden /> Sign</p>
-            <label className="mt-3 flex items-start gap-3 text-[14px]"><input type="checkbox" name="agreed" className="mt-0.5 h-5 w-5 shrink-0 accent-[#0a1f44]" required /> I have read the agreement, including the operating carrier, EXJET&apos;s role and the cancellation terms, and I accept it.</label>
+            <label className="mt-3 flex items-start gap-3 text-[14px]"><input type="checkbox" name="agreed" className="mt-0.5 h-5 w-5 shrink-0 accent-[#06213e]" required /> I have read the agreement, including the operating carrier, EXJET&apos;s role and the cancellation terms, and I accept it.</label>
             <label className="mt-3 block"><span className="label">Type your full name</span><input name="signedName" className="field" autoComplete="name" required minLength={3} /></label>
             {checkout.tax_status !== "provided" && <p className="mt-2 text-[13px] text-warn">You can sign once taxes are confirmed.</p>}
           </Panel>
