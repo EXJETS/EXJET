@@ -31,7 +31,7 @@ export function PhotoSlider({ photos, alt, category, labels = ["Exterior", "Cabi
           <div key={j} className="w-full shrink-0 snap-start snap-always">
             {s || !category || j > 0
               ? <Photo src={s} alt={`${alt}, photo ${j + 1}`} label={photos.length ? undefined : labels[j] ?? "Photo"} />
-              : <JetArt category={category} className="aspect-[4/3]" label="Exterior" />}
+              : <JetArt category={category} type={alt} className="aspect-[4/3]" label="Exterior" />}
           </div>
         ))}
       </div>

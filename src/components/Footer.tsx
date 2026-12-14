@@ -3,7 +3,6 @@ import { ChevronDown } from "@/components/icons";
 import { Logo } from "./Logo";
 import { CATEGORIES } from "@/lib/catalog";
 import { SITE_SERVICES } from "@/lib/site-services";
-import { Slogan } from "./Slogan";
 
 // Desktop: five columns. Phones: each column folds into a row you tap open,
 // so the footer stays short above the tab bar.
@@ -27,7 +26,8 @@ export function Footer() {
       <div className="wrap hidden gap-10 pb-14 pt-20 lg:grid lg:grid-cols-5">
         <div className="space-y-4">
           <Logo light className="[&_svg]:h-[18px]" />
-          <p className="text-[13px] text-white/60"><Slogan /></p>
+          <span aria-hidden className="block h-px w-10 bg-white/30" />
+          <p className="whitespace-nowrap font-display text-[8.5px] uppercase tracking-[0.24em] text-[#C9CED6]">Global Access On-Demand</p>
           <p className="code text-[13px] text-white/60">charter@exjet.com<br />sales@exjet.com</p>
         </div>
         {cols.map((c) => (
@@ -40,9 +40,9 @@ export function Footer() {
 
       {/* Phones and tablets */}
       <div className="wrap py-8 lg:hidden">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
           <Logo light />
-          <p className="text-[12px] text-white/60"><Slogan /></p>
+          <span className="border-l border-white/25 pl-4 font-display text-[8.5px] uppercase tracking-[0.24em] text-[#C9CED6]">Global Access On-Demand</span>
         </div>
         <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
           {cols.map((c) => (

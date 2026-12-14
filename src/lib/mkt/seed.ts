@@ -122,12 +122,12 @@ const ORGS: Org[] = [
 
 type Model = [manufacturer: string, model: string, category: string, seats: number, luggage: number, range: number, cruise: number, images: { url: string; kind: string; representative: boolean; alt: string }[]];
 const MODELS: Model[] = [
-  ["Embraer", "Phenom 300", "light", 7, 74, 1970, 450, []],
-  ["Cessna", "Citation XLS+", "midsize", 8, 90, 2100, 441, []],
+  ["Embraer", "Phenom 300", "light", 7, 74, 1970, 450, [{ url: "/images/embraer-phenom-300-water.webp", kind: "exterior", representative: true, alt: "Phenom 300 exterior, representative image" }]],
+  ["Cessna", "Citation XLS+", "midsize", 8, 90, 2100, 441, [{ url: "/images/cessna-citation-xls-mountains.webp", kind: "exterior", representative: true, alt: "Citation XLS+ exterior, representative image" }]],
   ["Cessna", "Citation X", "super-midsize", 8, 82, 3070, 527, []],
   ["Bombardier", "Challenger 350", "super-midsize", 9, 106, 3200, 470, []],
   ["Bombardier", "Challenger 3500", "super-midsize", 10, 106, 3400, 470, [{ url: "/images/bombardier-challenger-3500-water.webp", kind: "exterior", representative: true, alt: "Challenger 3500 exterior, representative image" }]],
-  ["Gulfstream", "G450", "heavy", 14, 169, 4350, 476, []],
+  ["Gulfstream", "G450", "heavy", 14, 169, 4350, 476, [{ url: "/images/gulfstream-g450-coast.webp", kind: "exterior", representative: true, alt: "Gulfstream G450 exterior, representative image" }]],
   ["Dassault", "Falcon 2000LX", "heavy", 10, 134, 4000, 470, []],
   ["Gulfstream", "G700", "ultra-long-range", 16, 195, 7750, 516, [{ url: "/images/gulfstream-g700-water.webp", kind: "exterior", representative: true, alt: "Gulfstream G700 exterior, representative image" }]],
   ["Learjet", "Learjet 35A", "light", 7, 40, 2000, 420, []],

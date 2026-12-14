@@ -316,7 +316,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                 <div className="card mt-5 flex flex-col gap-4 p-3 sm:flex-row sm:items-center">
                   <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg sm:w-48">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {aircraft.photo ? <img src={aircraft.photo} alt={aircraft.name} className="h-full w-full object-cover" /> : <JetArt category={aircraft.category as CategorySlug} className="h-full" />}
+                    {aircraft.photo ? <img src={aircraft.photo} alt={aircraft.name} className="h-full w-full object-cover" /> : <JetArt category={aircraft.category as CategorySlug} type={aircraft.name} className="h-full" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="eyebrow">Selected aircraft</p>

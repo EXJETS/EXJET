@@ -22,7 +22,7 @@ export function ListingCard({ href, photo, category, alt, flags, strip, eyebrow,
           // eslint-disable-next-line @next/next/no-img-element
           <img src={fit.src} alt={alt} loading="lazy" className={`h-full w-full transition duration-700 group-hover:scale-[1.02] ${fit.fit === "cover" ? "object-cover" : "object-contain"}`} style={{ objectPosition: fit.position }} />
         ) : (
-          <div className="grid h-full place-items-center px-6"><JetArt dark category={category} className="w-full !bg-transparent" label={alt} /></div>
+          <div className="grid h-full place-items-center px-6"><JetArt dark category={category} type={alt} className="w-full !bg-transparent" label={alt} /></div>
         )}
         {flags && <div className="absolute left-0 top-0 flex gap-px">{flags}</div>}
         {strip && <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-night/90 px-3 py-2 text-[12px] text-white backdrop-blur-sm">{strip}</div>}

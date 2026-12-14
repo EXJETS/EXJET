@@ -35,13 +35,17 @@ function make(name: string, body: ReactNode) {
 // Squared ring, the set's stand in for a circle (the wordmark has no rounds).
 const RING = <path d="M8 3.5h8l4.5 4.5v8L16 20.5H8L3.5 16V8z" />;
 
-// Business jet in profile, nose right: T tail, rear engine, chamfered nose,
-// swept wing, square cabin windows.
+// Business jet in profile, nose right, drawn like the actual aircraft: pointed
+// nose, cockpit glass, oval cabin windows, rear engine on the crown, swept wing
+// with winglet, swept T tail.
 const JET = (
   <>
-    <path d="M1.5 13.5h18l3-1.75-3-1.75h-11L5 5H3l.5 5h-2z" />
-    <path d="M2 5h4.5M7.5 7.5H12v1.6H7.5zM9.6 9.1v.9" />
-    <path d="M10.5 13.5l3 3h3l-1.5-3" />
+    <path d="M2 10.3 17.6 10c2.4 0 4.4 1.2 5 2.3-.4.8-1.8 1.2-3.6 1.2H9.2L2.4 11.4z" strokeLinejoin="round" />
+    <path d="M2.3 10.3 2.6 5.2h1.6l2.4 5" strokeLinejoin="round" />
+    <path d="M1.2 5.3 6.4 4.8" />
+    <path d="M6.8 8.1h3.3c.5 0 1 .45 1 .95s-.5.95-1 .95H6.8z" strokeLinejoin="round" />
+    <path d="M15.4 13.5 10.4 15.9H8.6l2.8-2.4M8.9 15.9l-.9-1.4" strokeLinejoin="round" />
+    <path d="M19.9 11.3h1.2M12.8 11.7h.2M14.8 11.7h.2M16.8 11.7h.2" strokeLinecap="round" />
   </>
 );
 const jetAt = (x: number, y: number, s = 1) => <g transform={`translate(${x} ${y}) scale(${s})`}>{JET}</g>;
@@ -147,8 +151,10 @@ export const JetArrival = make("arrival", <><g transform="translate(0 -1) rotate
 export const JetLive = make("live", <>{jetAt(0, 4)}<path d="M16.5 2.5h5v5M16.5 5H19v2.5" /></>);
 export const JetGroup = make("group", (
   <>
-    <path d="M1.5 13.5H19l3.5-1.5-2.5-1.5H6.5L3 5.5H1.5l.5 5H1.5z" />
-    <path d="M7 12h.8M9.5 12h.8M12 12h.8M14.5 12h.8M17 12h.5M9 13.5l2 1.5M10 15h4v2h-4z" />
+    <path d="M1.8 10.9 18.4 10c2.1 0 3.7 1 4.2 2-.4.9-1.8 1.5-3.6 1.5H7.4L2.1 11.8z" strokeLinejoin="round" />
+    <path d="M2.1 10.8 2.3 4.6h1.5l3.6 5.7M1 10.6l4.2-.4" strokeLinejoin="round" />
+    <path d="M14.6 13.5 9.4 16.7H7.9l3.4-3.2M11 15.1h3.2c.5 0 .9.35.9.8s-.4.8-.9.8H11z" strokeLinejoin="round" />
+    <path d="M20 11.2h1.3M7.6 11.6h.3M9.1 11.6h.3M10.6 11.6h.3M12.1 11.6h.3M13.6 11.6h.3M15.1 11.6h.3M16.6 11.6h.3M18.1 11.6h.3" strokeLinecap="round" />
   </>
 ));
 export const JetEmptyLeg = make("empty-leg", <>{jetAt(0, -3.5)}<path d="M21 18.5H4M7 15.5l-3 3 3 3" /></>);

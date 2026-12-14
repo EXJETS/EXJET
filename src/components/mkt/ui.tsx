@@ -192,19 +192,39 @@ export function CardRow({ children }: { children: React.ReactNode }) {
 /** Neutral platinum image for a jet with no photo of its own maker. */
 export const JET_PLACEHOLDER = "/images/jet-placeholder.svg";
 
-/** A repo photo only when it shows the same manufacturer, so a Falcon never wears a Gulfstream picture. */
+/** A repo photo only when it shows that exact model, so a Falcon never wears a Gulfstream picture. */
 export function makerPhoto(manufacturer: string, model?: string | null, category?: string | null): string | null {
   const url = jetPhoto(`${manufacturer} ${model ?? ""}`, category);
-  const owner = /gulfstream|g700/.test(url) ? "gulfstream" : /bombardier/.test(url) ? "bombardier" : "";
   const who = `${manufacturer} ${model ?? ""}`.toLowerCase();
-  const same = owner === "gulfstream" ? /gulfstream|\bg\d{3}/.test(who) : owner === "bombardier" ? /bombardier|challenger|global/.test(who) : false;
-  return same ? url : null;
+  // A photo shows only its own model, never another type that looks alike.
+  const own: [RegExp, RegExp][] = [
+    [/g700|hero-g700/, /g ?700/],
+    [/g550/, /g ?550/],
+    [/g450/, /g ?450/],
+    [/challenger-3500/, /challenger 3500/],
+    [/global-8000/, /global 8000/],
+    [/phenom-300/, /phenom 300/],
+    [/citation-xls/, /citation xls(\+| plus)/],
+    [/falcon-2000/, /falcon 2000(s|lxs)?(?![a-z0-9])/],
+    [/bbj/, /bbj max|737 max/],
+  ];
+  const hit = own.find(([u]) => u.test(url));
+  return hit && hit[1].test(who) ? url : null;
 }
 
 export function jetPhoto(model?: string | null, category?: string | null) {
   const m = `${model ?? ""} ${category ?? ""}`.toLowerCase();
+  // A class with no model named shows that class's own photo.
+  const byClass: Record<string, string> = { light: "/images/embraer-phenom-300-water.webp", midsize: "/images/cessna-citation-xls-mountains.webp", heavy: "/images/gulfstream-g450-coast.webp", "ultra-long-range": "/images/gulfstream-g550-hills.webp", vip: "/images/boeing-bbj-clouds.webp" };
+  if (!model && byClass[m.trim()]) return byClass[m.trim()];
+  if (/phenom 300/.test(m)) return "/images/embraer-phenom-300-water.webp";
+  if (/g ?550/.test(m)) return "/images/gulfstream-g550-hills.webp";
+  if (/g ?450/.test(m)) return "/images/gulfstream-g450-coast.webp";
+  if (/citation xls(\+| plus)/.test(m)) return "/images/cessna-citation-xls-mountains.webp";
+  if (/falcon 2000(s|lxs)?(?![a-z0-9])/.test(m)) return "/images/dassault-falcon-2000-mountains.webp";
+  if (/bbj max|737 max/.test(m)) return "/images/boeing-bbj-clouds.webp";
   if (/global|ultra|long/.test(m)) return "/images/bombardier-global-8000-coast.webp";
-  if (/gulfstream|\bg\d{3}|heavy|large|falcon/.test(m) && !/challenger|bombardier/.test(m)) return "/images/gulfstream-g700-water.webp";
+  if (/gulfstream|\bg\d{3}|heavy|large/.test(m) && !/challenger|bombardier/.test(m)) return "/images/gulfstream-g700-water.webp";
   if (/challenger|midsize|citation|praetor|legacy|light/.test(m)) return "/images/bombardier-challenger-3500-water.webp";
   return "/images/hero-g700-800.webp";
 }

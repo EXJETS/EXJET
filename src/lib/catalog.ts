@@ -30,7 +30,7 @@ export const CATEGORIES: Category[] = [
     seats: "7 to 9 seats",
     range: "About 2,000 to 3,000 nm",
     bestFor: "Two to four hour trips with a stand up cabin",
-    types: ["Citation Excel", "Citation XL", "Citation XLS", "Citation Latitude", "Legacy 450", "Praetor 500"],
+    types: ["Citation XLS+", "Citation XLS", "Citation Excel", "Citation XL", "Citation Latitude", "Legacy 450", "Praetor 500"],
   },
   {
     slug: "super-midsize",
@@ -53,8 +53,8 @@ export const CATEGORIES: Category[] = [
     range: "About 3,500 to 4,500 nm",
     bestFor: "Transatlantic with one stop, large groups",
     types: [
-      "Challenger 604", "Challenger 605", "Challenger 650", "Gulfstream GIV-SP", "Gulfstream G350",
-      "Gulfstream G450", "Falcon 2000", "Falcon 900", "Legacy 600", "Legacy 650",
+      "Gulfstream G450", "Falcon 2000", "Challenger 605", "Challenger 604", "Challenger 650",
+      "Gulfstream GIV-SP", "Gulfstream G350", "Falcon 900", "Legacy 600", "Legacy 650",
     ],
   },
   {
@@ -65,7 +65,7 @@ export const CATEGORIES: Category[] = [
     range: "5,500 nm and beyond",
     bestFor: "Intercontinental nonstop",
     types: [
-      "Gulfstream GV", "Gulfstream G500", "Gulfstream G550", "Gulfstream G650", "Gulfstream G700",
+      "Gulfstream G550", "Gulfstream G650", "Gulfstream GV", "Gulfstream G500", "Gulfstream G700",
       "Gulfstream G800", "Global Express", "Global 5000", "Global 6000", "Global 6500", "Global 7500",
       "Global 8000", "Falcon 6X", "Falcon 7X", "Falcon 8X",
     ],
@@ -77,7 +77,7 @@ export const CATEGORIES: Category[] = [
     seats: "16 to 50+ seats",
     range: "Varies by configuration",
     bestFor: "Delegations, teams and executive groups",
-    types: ["Challenger 800", "Challenger 850", "Lineage 1000", "Boeing Business Jet", "Airbus ACJ"],
+    types: ["Boeing Business Jet", "Airbus ACJ", "Lineage 1000", "Challenger 850", "Challenger 800"],
   },
 ];
 

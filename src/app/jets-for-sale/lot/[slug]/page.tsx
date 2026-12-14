@@ -48,7 +48,7 @@ export default async function LotPage({ params }: { params: Promise<{ slug: stri
           {fit ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={fit.src} alt={lotTitle(lot)} className={`h-full w-full ${fit.fit === "cover" ? "object-cover" : "object-contain"}`} style={{ objectPosition: fit.position }} />
-          ) : <div className="grid h-full place-items-center px-10"><JetArt dark category={lot.category} className="w-full !bg-transparent" label={lotTitle(lot)} /></div>}
+          ) : <div className="grid h-full place-items-center px-10"><JetArt dark category={lot.category} type={lotTitle(lot)} className="w-full !bg-transparent" label={lotTitle(lot)} /></div>}
         </div>
         <div className="hidden flex-col bg-night p-5 text-white lg:flex">
           <p className="text-[11px] uppercase tracking-[0.18em] text-silver">Photo set</p>

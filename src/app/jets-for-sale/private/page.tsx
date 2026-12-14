@@ -25,7 +25,7 @@ export default function PrivateSalesPage() {
           {a && (
             <article className="border border-platinum">
               <div className="relative grid aspect-[16/9] place-items-center bg-night px-10">
-                <JetArt dark category={a.category} className="w-full !bg-transparent" label={`${a.year} ${a.type}`} />
+                <JetArt dark category={a.category} type={a.type} className="w-full !bg-transparent" label={`${a.year} ${a.type}`} />
                 <div className="absolute left-0 top-0 flex gap-px"><Flag tone="navy">Off market</Flag></div>
               </div>
               <div className="p-5 lg:p-7">
