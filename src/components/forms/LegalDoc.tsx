@@ -19,7 +19,7 @@ export function LegalDoc({ title, path, intro, sections }: { title: string; path
         </ul>
       </nav>
       <article className="max-w-[760px]">
-        <p className="inline-flex rounded-full bg-[#fbf1dc] px-3 py-1 text-[12px] font-semibold text-warn">Draft for attorney review · Version {TERMS_VERSION}</p>
+        <p className="inline-flex rounded-sm bg-[#fbf1dc] px-3 py-1 text-[12px] font-semibold text-warn">Draft for attorney review · Version {TERMS_VERSION}</p>
         <h1 className="mt-4 text-[24px] lg:text-[28px] font-display tracking-[0.01em]">{title}</h1>
         <p className="mt-2 text-[13px] text-palladium">Effective {TERMS_VERSION}. EXJET LLC, Fort Worth, Texas.</p>
         <p className="mt-6 text-[17px] leading-relaxed text-charcoal">{intro}</p>

@@ -20,7 +20,7 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={[list, breadcrumbs([["Services", "/services"]])]} />
-      <PageHead eyebrow="Services" title="Six services. One desk." />
+      <PageHead eyebrow="Services" title="Three services. One desk." />
       <div className="wrap py-10 lg:py-16"><ServiceTiles /></div>
       <ClosingCta />
     </>

@@ -74,12 +74,30 @@ export default async function JetPage({ params, searchParams }: { params: Promis
 
       {/* Gallery: slider on phones, mosaic on larger screens */}
       <div className="-mx-4 mt-4 overflow-hidden border-y border-platinum sm:-mx-6 lg:hidden"><PhotoSlider photos={photos} alt={a.type} category={a.category as CategorySlug} /></div>
-      <div className="mt-5 hidden h-[460px] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-lg lg:grid">
-        <div className="col-span-2 row-span-2"><Photo src={photos[0]} alt={`${a.type} exterior`} label="Exterior" ratio="h-full" className="h-full" /></div>
-        {["Cabin", "Cabin seating", "Galley", "Floor plan"].map((l, i) => (
-          <div key={l}><Photo src={photos[i + 1]} alt={`${a.type} ${l.toLowerCase()}`} label={l} ratio="h-full" className="h-full" /></div>
-        ))}
-      </div>
+      {photos.length >= 5 ? (
+        <div className="mt-5 hidden h-[460px] grid-cols-4 grid-rows-2 gap-2 overflow-hidden lg:grid">
+          <div className="col-span-2 row-span-2"><Photo src={photos[0]} alt={`${a.type} exterior`} label="Exterior" ratio="h-full" className="h-full" /></div>
+          {["Cabin", "Cabin seating", "Galley", "Floor plan"].map((l, i) => (
+            <div key={l}><Photo src={photos[i + 1]} alt={`${a.type} ${l.toLowerCase()}`} label={l} ratio="h-full" className="h-full" /></div>
+          ))}
+        </div>
+      ) : (
+        <div className="mt-5 hidden h-[460px] grid-cols-[minmax(0,3fr)_minmax(0,1fr)] gap-2 lg:grid">
+          <Photo src={photos[0]} alt={`${a.manufacturer} ${a.type}`} label="Exterior" ratio="h-full" className="h-full" />
+          <div className="flex flex-col justify-between bg-night p-6 text-white">
+            <div>
+              <p className="eyebrow-light">Photo set</p>
+              <span className="mt-4 block h-px w-8 bg-silver" />
+              <ul className="mt-6 divide-y divide-white/10 border-y border-white/10 text-[13px]">
+                {["Exterior", "Cabin", "Cabin seating", "Galley", "Floor plan"].map((l, i) => (
+                  <li key={l} className="flex items-center justify-between py-2.5"><span>{l}</span><span className="text-white/50">{i < photos.length ? "Shown" : "With quote"}</span></li>
+                ))}
+              </ul>
+            </div>
+            <p className="text-[12px] leading-relaxed text-white/60">The operator shares the full photo set of this tail with your quote.</p>
+          </div>
+        </div>
+      )}
 
       <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-[1fr_380px] lg:gap-10">
         <div className="min-w-0 space-y-10">

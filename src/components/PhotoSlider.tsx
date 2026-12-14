@@ -7,7 +7,7 @@ import { JetArt } from "./JetArt";
 
 /** Swipe on touch screens (scroll snap), arrow buttons on hover for mouse users. */
 export function PhotoSlider({ photos, alt, category, labels = ["Exterior", "Cabin", "Cabin", "Floor plan"] }: { photos: string[]; alt: string; category?: CategorySlug; labels?: string[] }) {
-  const slides: (string | null)[] = photos.length ? photos : [null, null, null];
+  const slides: (string | null)[] = photos.length ? photos : [null];
   const [i, setI] = useState(0);
   const track = useRef<HTMLDivElement>(null);
   const goTo = (n: number) => {

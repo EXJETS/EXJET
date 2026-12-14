@@ -48,18 +48,18 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
           {photos.map((p, i) => (
             <li key={i} className="relative aspect-[4/3] w-full shrink-0 snap-start bg-mist">
               <img src={p.url} alt={p.alt} className="h-full w-full object-cover" loading={i ? "lazy" : "eager"} />
-              <span className="absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white">{i + 1} / {photos.length}</span>
+              <span className="absolute bottom-3 right-3 rounded-sm bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white">{i + 1} / {photos.length}</span>
             </li>
           ))}
         </ul>
         <Link href={`${base}#quotes`} aria-label="Back to quotes" className="absolute left-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/95 shadow-md"><ChevronLeft size={20} aria-hidden /></Link>
         <div className="absolute right-4 top-4"><QuoteBadges card={c} cmp={d.cmp} overlay /></div>
-        {photos[0]?.representative && <span className="absolute bottom-3 left-4 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal">{photos[0].placeholder ? "Photos on request" : "Representative photos"}</span>}
+        {photos[0]?.representative && <span className="absolute bottom-3 left-4 rounded-sm bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal">{photos[0].placeholder ? "Photos on request" : "Representative photos"}</span>}
       </div>
 
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="hidden pt-6 lg:block">
-          <Link href={`${base}#quotes`} className="-ml-2 inline-flex h-10 items-center gap-1 rounded-full px-2 text-[15px] font-medium text-charcoal hover:bg-mist"><ChevronLeft size={20} aria-hidden /> All quotes for {d.title}</Link>
+          <Link href={`${base}#quotes`} className="-ml-2 inline-flex h-10 items-center gap-1 rounded-sm px-2 text-[15px] font-medium text-charcoal hover:bg-mist"><ChevronLeft size={20} aria-hidden /> All quotes for {d.title}</Link>
         </div>
 
         <div className="mt-5 lg:mt-3 lg:flex lg:items-end lg:justify-between lg:gap-6">
@@ -77,7 +77,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
             return (
               <div key={i} className={`relative bg-mist ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
                 {p ? <img src={p.url} alt={p.alt} className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center bg-mist text-[12px] text-palladium">{i === 1 ? "Cabin photo on request" : i === 2 ? "Galley" : i === 3 ? "Seating" : "Baggage"}</div>}
-                {i === 0 && p?.representative && <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal">{p.placeholder ? "Photos on request" : "Representative photo"}</span>}
+                {i === 0 && p?.representative && <span className="absolute bottom-3 left-3 rounded-sm bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal">{p.placeholder ? "Photos on request" : "Representative photo"}</span>}
               </div>
             );
           })}

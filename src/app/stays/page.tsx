@@ -24,7 +24,7 @@ export default async function Stays({ searchParams }: { searchParams: Promise<{ 
   const today = new Date().toISOString().slice(0, 10);
   const chip = (k: string, label: string) => {
     const on = (sp.kind ?? "") === k;
-    return <Link key={k || "all"} href={k ? `/stays?kind=${k}` : "/stays"} className={`shrink-0 rounded-full px-4 py-2 text-[14px] font-medium ${on ? "bg-ink text-white" : "bg-mist text-charcoal"}`}>{label}</Link>;
+    return <Link key={k || "all"} href={k ? `/stays?kind=${k}` : "/stays"} className={`shrink-0 rounded-sm px-4 py-2 text-[14px] font-medium ${on ? "bg-ink text-white" : "bg-mist text-charcoal"}`}>{label}</Link>;
   };
   return (
     <AppPage>
@@ -68,7 +68,7 @@ export default async function Stays({ searchParams }: { searchParams: Promise<{ 
               kind={kindIcon(l.kind)}
               title={l.name}
               sub={`${KIND_ONE[l.kind] ?? l.kind} · ${l.market} · ${l.partner}`}
-              badge={<span className="rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-sm">{AVAIL[l.availability] ?? l.availability}</span>}
+              badge={<span className="rounded-sm bg-white/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-sm">{AVAIL[l.availability] ?? l.availability}</span>}
               price={l.fromPriceMinor ? formatMoney(l.fromPriceMinor, l.currency) : undefined}
               priceNote={l.fromPriceMinor ? "from, indicative" : undefined}
             >

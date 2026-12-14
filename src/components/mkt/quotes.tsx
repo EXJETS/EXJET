@@ -106,8 +106,8 @@ export function QuoteFeed({ cards, cmp, tripRef, sort }: { cards: OfferCard[]; c
                 <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-mist">
                   <img src={photo.url} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" style={{ objectPosition: fitPhoto(photo.url, 4 / 3).position }} />
                   <div className="absolute left-3 top-3"><QuoteBadges card={c} cmp={cmp} overlay /></div>
-                  {photo.representative && <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal backdrop-blur">{photo.placeholder ? "Photos on request" : "Representative photo"}</span>}
-                  {c.images.length > 1 && <span className="absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white">{c.images.length} photos</span>}
+                  {photo.representative && <span className="absolute bottom-3 left-3 rounded-sm bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal backdrop-blur">{photo.placeholder ? "Photos on request" : "Representative photo"}</span>}
+                  {c.images.length > 1 && <span className="absolute bottom-3 right-3 rounded-sm bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white">{c.images.length} photos</span>}
                 </div>
                 <div className="mt-3 flex items-start justify-between gap-3">
                   <div className="min-w-0">

@@ -50,11 +50,18 @@ export default async function LotPage({ params }: { params: Promise<{ slug: stri
             <img src={fit.src} alt={lotTitle(lot)} className={`h-full w-full ${fit.fit === "cover" ? "object-cover" : "object-contain"}`} style={{ objectPosition: fit.position }} />
           ) : <div className="grid h-full place-items-center px-10"><JetArt dark category={lot.category} className="w-full !bg-transparent" label={lotTitle(lot)} /></div>}
         </div>
-        <div className="hidden grid-cols-2 gap-2 lg:grid">
-          {views.slice(0, 4).map((v) => <div key={v} className="grid place-items-center border border-platinum bg-mist text-[12px] uppercase tracking-[0.14em] text-palladium">{v}</div>)}
+        <div className="hidden flex-col bg-night p-5 text-white lg:flex">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-silver">Photo set</p>
+          <div className="mt-2 h-px w-10 bg-silver/60" />
+          <ul className="mt-4 divide-y divide-white/10 text-[13px]">
+            {views.map((v, i) => (
+              <li key={v} className="flex items-center justify-between py-2.5"><span>{v}</span><span className="text-[12px] text-silver">{i === 0 && fit ? "Shown" : "When the lot opens"}</span></li>
+            ))}
+          </ul>
+          <p className="mt-auto pt-4 text-[12px] leading-relaxed text-silver">The seller supplies the full photo set and records when a real lot opens.</p>
         </div>
       </div>
-      <p className="wrap mt-2 text-[12px] text-palladium">Gallery: {views.join(", ")}. Photos are supplied by the seller when a real lot opens.</p>
+      <p className="wrap mt-2 text-[12px] text-palladium lg:hidden">Photo set: {views.join(", ")}. The seller supplies it when a real lot opens.</p>
 
       <div className="wrap grid gap-10 py-8 lg:grid-cols-[1fr_380px] lg:gap-14 lg:py-12">
         <div className="min-w-0 space-y-10">

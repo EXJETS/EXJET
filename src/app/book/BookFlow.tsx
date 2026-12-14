@@ -224,7 +224,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
             {STEPS.map((s, i) => (
               <li key={s} className="flex shrink-0 items-center gap-2">
                 <button type="button" disabled={i > step} onClick={() => setStep(i)}
-                  className={`flex items-center gap-2 rounded-full px-2.5 py-1 text-[13px] font-medium ${i === step ? "bg-ink text-white" : i < step ? "text-ink hover:bg-mist" : "text-palladium"}`}>
+                  className={`flex items-center gap-2 rounded-sm px-2.5 py-1 text-[13px] font-medium ${i === step ? "bg-ink text-white" : i < step ? "text-ink hover:bg-mist" : "text-palladium"}`}>
                   <span className={`grid h-5 w-5 place-items-center rounded-full text-[11px] ${i === step ? "bg-white text-ink" : i < step ? "bg-ink text-white" : "border border-silver"}`}>{i < step ? <Check size={12} /> : i + 1}</span>
                   {s}
                 </button>

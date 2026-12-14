@@ -230,7 +230,7 @@ export function ExtrasSection({ d, back }: { d: TripData; back?: string }) {
           {stays.map((s) => {
             const asked = hosp.find((h) => h.name === s.name && !["declined", "cancelled", "expired"].includes(h.status));
             return (
-              <PhotoCard key={s.ref} kind={kindIcon(s.kind)} title={s.name} sub={`${({ hotel: "Hotel", resort: "Resort", villa: "Villa", f1_hospitality: "F1 hospitality", sports: "Sports", private_event: "Private event" } as Record<string, string>)[s.kind] ?? "Experience"} · ${s.market}`} badge={s.fictional ? <span className="rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-medium">Fictional</span> : null}>
+              <PhotoCard key={s.ref} kind={kindIcon(s.kind)} title={s.name} sub={`${({ hotel: "Hotel", resort: "Resort", villa: "Villa", f1_hospitality: "F1 hospitality", sports: "Sports", private_event: "Private event" } as Record<string, string>)[s.kind] ?? "Experience"} · ${s.market}`} badge={s.fictional ? <span className="rounded-sm bg-white/95 px-2.5 py-1 text-[11px] font-medium">Fictional</span> : null}>
                 {asked ? <p className="mt-2 text-[13px] text-graphite">Requested · {asked.status}</p> : (
                   <details className="group mt-2 [&_summary::-webkit-details-marker]:hidden">
                     <summary className="btn-secondary h-11! w-full cursor-pointer list-none rounded-lg!">Ask for dates</summary>

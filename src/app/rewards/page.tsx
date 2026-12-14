@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { requireMarketplace, pageActor } from "@/lib/mkt/web";
 import { membershipView } from "@/lib/mkt/membership";
+import { SHOWN_SERVICE_KEYS } from "@/lib/site-services";
 import { pointsBalance, pointsHistory, perkCatalog, myRedemptions } from "@/lib/mkt/loyalty";
 import { myTrips } from "@/lib/mkt/requests";
 import { q } from "@/lib/db";
@@ -24,23 +25,26 @@ export default async function Rewards({ searchParams }: { searchParams: Promise<
   const openInv = mv.invoices.find((i) => i.status !== "paid");
   const intents = openInv ? await q<{ ref: string; method: string; status: string; instructions: Record<string, string> }>("select ref, method, status, instructions from payment_intents where membership_invoice_id = $1 order by created_at desc", [openInv.id]) : [];
   const nonce = Date.now();
+  // Membership is hidden on the site for now (Dec 14 2026); its section returns when it is shown again.
+  const showMembership = SHOWN_SERVICE_KEYS.includes("membership");
   return (
     <AppPage>
-      <PageTitle title="Rewards" sub="Membership, points and partner perks." />
+      <PageTitle title="Rewards" sub={showMembership ? "Membership, points and partner perks." : "Points and partner perks."} />
       <div className="mt-3"><StagingNote>Sandbox payments. Demo points with no cash value. Fictional partners.</StagingNote></div>
       <div className="mt-3"><Flash sp={sp} /></div>
 
-      <section id="points" className="mt-5 rounded-3xl bg-ink p-5 text-white">
+      <section id="points" className="mt-5 bg-ink p-5 text-white">
         <p className="text-[13px] font-medium text-silver">Points available</p>
         <p className="mt-1 text-[40px] font-semibold leading-none tracking-[-0.03em]">{bal.available.toLocaleString("en-US")}</p>
         <p className="mt-2 text-[14px] text-silver">{bal.pending.toLocaleString("en-US")} pending until your trip is completed</p>
-        <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-3 text-[14px]">
+        {showMembership && <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-3 text-[14px]">
           <span>{m ? (m.active ? "Active member" : m.status.replace(/_/g, " ")) : "Not a member yet"}</span>
           {m?.active && <span className="text-silver">until {dayLabel(m.ends_on)}</span>}
-        </div>
+        </div>}
       </section>
       <p className="mt-2 text-[12px] text-graphite">No cash value, no cash out. Points from a refunded booking are reversed.</p>
 
+      {showMembership && (<>
       <SectionHead id="membership" title="Membership" />
       <Panel>
         {m ? (
@@ -76,6 +80,8 @@ export default async function Rewards({ searchParams }: { searchParams: Promise<
           </div>
         )}
       </Panel>
+
+      </>)}
 
       <SectionHead id="perks" title="Partner perks" />
       <ul className="space-y-3">{perks.map((p) => (

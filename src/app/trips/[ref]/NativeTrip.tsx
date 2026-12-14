@@ -82,7 +82,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
         {b && checkout && (
           <aside className="lg:pt-9">
             <div className="rounded-3xl bg-white p-5 ring-1 ring-platinum lg:sticky lg:top-24">
-              {heroPhoto && <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-lg bg-mist sm:hidden lg:block"><img src={heroPhoto} alt="" className="h-full w-full object-cover" /><span className="absolute bottom-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-medium">{heroPlaceholder ? "Photos on request" : "Representative photo"}</span></div>}
+              {heroPhoto && <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-lg bg-mist sm:hidden lg:block"><img src={heroPhoto} alt="" className="h-full w-full object-cover" /><span className="absolute bottom-2 left-2 rounded-sm bg-white/90 px-2 py-0.5 text-[10px] font-medium">{heroPlaceholder ? "Photos on request" : "Representative photo"}</span></div>}
               {selected && <p className="font-semibold">{selected.aircraft.manufacturer} {selected.aircraft.model}</p>}
               {selected && <p className="text-[13px] text-graphite">{selected.aircraft.seats} seats · {selected.carrier.name}</p>}
               <div className="mt-4 flex items-baseline justify-between border-t border-platinum pt-4"><span className="text-[14px] text-graphite">Total</span><span className="text-[20px] font-semibold">{formatMoney(checkout.total_minor, checkout.currency)}</span></div>

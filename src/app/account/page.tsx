@@ -6,7 +6,6 @@ import { Notice } from "@/components/Section";
 import { ApprovalCard } from "@/components/auth/ApprovalCard";
 import { ProfileForm, PasswordForm, DeleteForm } from "@/components/auth/AccountForms";
 import { dateShort } from "@/lib/format";
-import { MemberCardConcept } from "@/components/MemberCard";
 
 export const metadata: Metadata = { title: "Account", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -27,15 +26,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
       <p className="muted mt-1">{user.account_type === "business" ? `${user.company_name ?? "Business"} account` : "Individual account"} · Member since {dateShort(user.created_at)}</p>
       {sp.verified && <div className="mt-5"><Notice tone="ok">Thanks. Your license is in review. You can list an aircraft once it is approved.</Notice></div>}
 
-      <section className="card mt-6 grid gap-5 p-6 sm:grid-cols-[1fr_minmax(0,320px)] sm:items-center">
-        <div>
-          <p className="label-caps">Membership</p>
-          <h2 className="h3 mt-1.5">The EXJET card</h2>
-          <p className="muted mt-1.5 text-[14px] leading-relaxed">A study of how a member card could look. Benefits, issuer and terms are not set, and nothing here is an offer.</p>
-          <Link href="/membership" className="btn-secondary btn-sm mt-4">Membership</Link>
-        </div>
-        <MemberCardConcept name={displayName(user)} />
-      </section>
+      {/* Membership card section is kept in MemberCard.tsx and returns when Membership is shown again. */}
 
       <div className="mt-6"><ApprovalCard approval={v.approval} codesDone={v.email && v.phone} /></div>
 

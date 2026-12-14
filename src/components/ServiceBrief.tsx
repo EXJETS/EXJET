@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ArrowDown, ArrowUpRight } from "@/components/icons";
 import { EditorialHero, ServiceTiles } from "@/components/brand/Editorial";
 import { SERVICE_VISUALS } from "@/lib/service-visuals";
@@ -9,13 +10,18 @@ import { ALL_SERVICES, type SiteServiceKey } from "@/lib/site-services";
 // Used for Dry lease, Fractional and the public Empty legs page.
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://exjet.com";
 
-export function ServiceBrief({ k, headline, facts, topic, inbox, submitLabel, fields, note, defaults, guide, serviceType }: {
+export function ServiceBrief({ k, headline, facts, topic, inbox, submitLabel, fields, note, defaults, guide, serviceType, board, selected, hidden }: {
   k: SiteServiceKey; headline: string; facts: { title: string; body: string }[];
   topic: string; inbox: string; submitLabel: string; fields: InquiryField[]; note?: string; defaults?: Record<string, string>;
   /** The Insights article that explains this service. */
   guide?: { href: string; title: string };
   /** Plain search name for the service, used in structured data. */
   serviceType?: string;
+  /** A listing board shown between the facts and the form. */
+  board?: ReactNode;
+  /** A line above the form naming what the member picked. */
+  selected?: ReactNode;
+  hidden?: Record<string, string>;
 }) {
   const svc = ALL_SERVICES.find((s) => s.key === k)!;
   const jsonLd = [
@@ -52,13 +58,16 @@ export function ServiceBrief({ k, headline, facts, topic, inbox, submitLabel, fi
         </div>
       </section>
 
+      {board}
+
       <section id="request" className="bg-mist scroll-mt-14 lg:scroll-mt-[72px]">
        <div className="wrap grid gap-10 py-12 lg:grid-cols-[1fr_340px] lg:gap-16 lg:py-24">
-        <div className="rounded-lg bg-white p-5 ring-1 ring-platinum lg:p-10">
+        <div className="border border-platinum bg-white p-5 lg:p-10">
           <p className="eyebrow">{svc.label}</p>
           <h2 className="mt-3 text-[21px] leading-[1.2] lg:text-[28px] font-display tracking-[0.01em]">{submitLabel}</h2>
+          {selected && <div className="mt-5 border-l-2 border-depart bg-mist px-4 py-3 text-[13px] text-ink">{selected}</div>}
           <div className="mt-6">
-            <InquiryForm service={topic} submitLabel={submitLabel} inboxLabel={inbox} fields={fields} defaults={defaults ?? {}} />
+            <InquiryForm service={topic} submitLabel={submitLabel} inboxLabel={inbox} fields={fields} defaults={defaults ?? {}} hidden={hidden} />
           </div>
         </div>
         <aside>

@@ -10,14 +10,16 @@ import { StagingNote } from "@/components/mkt/Fictional";
 import { Flash } from "@/app/ops/_ui/bits";
 import { AppPage, PageTitle, SectionHead, PhotoCard, makerPhoto, JET_PLACEHOLDER, dayLabel } from "@/components/mkt/ui";
 import { emptyLegAction } from "@/app/_mkt/traveler-actions";
+import { EmptyLegBoard, legWindow } from "@/components/EmptyLegBoard";
+import { getSampleLeg } from "@/content/empty-legs";
 
 export const metadata: Metadata = { title: "Empty Leg Private Jet Flights", description: "Empty leg private jet flights: one way business jet legs as operators release them, operator named on every leg and confirmed before you pay.", alternates: { canonical: "/empty-legs" } };
 export const dynamic = "force-dynamic";
 
-export default async function EmptyLegs({ searchParams }: { searchParams: Promise<{ from?: string; to?: string; df?: string; dt?: string; seats?: string; ok?: string; err?: string }> }) {
+export default async function EmptyLegs({ searchParams }: { searchParams: Promise<{ from?: string; to?: string; df?: string; dt?: string; seats?: string; ok?: string; err?: string; leg?: string }> }) {
   // Public site: register for empty legs. Staging marketplace: the live board below.
-  if (!marketplaceEnabled()) return <PublicEmptyLegs />;
   const sp = await searchParams;
+  if (!marketplaceEnabled()) return <PublicEmptyLegs leg={sp.leg} />;
   const actor = await optionalActor();
   const seats = Math.max(Number(sp.seats) || 1, 1);
   const legs = await searchEmptyLegs({ fromCode: sp.from?.trim(), toCode: sp.to?.trim(), dateFrom: sp.df, dateTo: sp.dt, seats });
@@ -53,7 +55,7 @@ export default async function EmptyLegs({ searchParams }: { searchParams: Promis
           <li key={e.ref}>
             <PhotoCard
               photo={makerPhoto(e.model, null, e.category) ?? JET_PLACEHOLDER} alt={e.model} representative
-              badge={<span className="rounded-full bg-white/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-sm">{e.seats} seats</span>}
+              badge={<span className="rounded-sm bg-white/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-sm">{e.seats} seats</span>}
               title={`${e.from_city} to ${e.to_city}`}
               sub={`${e.model} · ${dayLabel(e.window_start)} to ${dayLabel(e.window_end)}`}
               price={formatMoney(e.price_minor, e.currency)} priceNote="whole aircraft"
@@ -73,9 +75,11 @@ export default async function EmptyLegs({ searchParams }: { searchParams: Promis
   );
 }
 
-function PublicEmptyLegs() {
+function PublicEmptyLegs({ leg }: { leg?: string }) {
+  const l = getSampleLeg(leg);
   return (
-    <ServiceBrief guide={{ href: "/insights/empty-leg-flights-explained", title: "How empty legs work" }} serviceType="Empty leg private jet flights" k="empty-legs" headline="Empty legs" topic="empty-legs" inbox="charter@exjet.com" submitLabel="Register for empty legs"
+    <ServiceBrief board={<EmptyLegBoard />} hidden={l ? { leg: `${l.ref} ${l.from} to ${l.to}, ${l.maker} ${l.type}` } : undefined}
+      selected={l ? <><span className="font-medium">{l.ref}</span> · {l.from} to {l.to} · {l.maker} {l.type} · {legWindow(l)}</> : undefined} guide={{ href: "/insights/empty-leg-flights-explained", title: "How empty legs work" }} serviceType="Empty leg private jet flights" k="empty-legs" headline="Empty legs" topic="empty-legs" inbox="charter@exjet.com" submitLabel={l ? "Request this leg" : "Register for empty legs"}
       facts={[
         { title: "One way", body: "Set route, set date." },
         { title: "Operator named", body: "On every leg." },

@@ -34,7 +34,7 @@ export default async function AdminListings() {
                 <p className="muted text-[13px]">Submitted {dateShort(l.created_at)}{l.email ? ` by ${l.email}` : ""}{l.seller_role ? ` (${l.seller_role})` : ""}</p>
                 <ul className="mt-3 flex flex-wrap gap-2 text-[13px]">
                   {REQUIRED.map(([k, label]) => (
-                    <li key={k} className={`rounded-full px-3 py-1 ${kinds.has(k) ? "bg-[#e7f3ec] text-ok" : "bg-[#f8e6e5] text-bad"}`}>{label}: {kinds.has(k) ? "on file" : "missing"}</li>
+                    <li key={k} className={`rounded-sm px-3 py-1 ${kinds.has(k) ? "bg-[#e7f3ec] text-ok" : "bg-[#f8e6e5] text-bad"}`}>{label}: {kinds.has(k) ? "on file" : "missing"}</li>
                   ))}
                 </ul>
               </div>

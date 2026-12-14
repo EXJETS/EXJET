@@ -1,3 +1,4 @@
+import { ChevronDown } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/Section";
@@ -61,7 +62,7 @@ export default function HelpPage() {
       <div className="wrap grid gap-10 py-12 lg:grid-cols-[220px_1fr]">
         <nav aria-label="Help topics" className="hidden lg:block">
           <ul className="sticky top-24 space-y-1">
-            {GROUPS.map((g) => <li key={g.title}><a href={`#${g.title.toLowerCase().replace(/[^a-z]+/g, "-")}`} className="block rounded-lg px-3 py-2 text-[14px] font-medium hover:bg-mist">{g.title}</a></li>)}
+            {GROUPS.map((g) => <li key={g.title}><a href={`#${g.title.toLowerCase().replace(/[^a-z]+/g, "-")}`} className="block border-l border-platinum px-3 py-2 text-[13px] text-graphite hover:border-ink hover:text-ink">{g.title}</a></li>)}
           </ul>
         </nav>
         <div className="space-y-10">
@@ -70,9 +71,9 @@ export default function HelpPage() {
               <h2 className="h2">{g.title}</h2>
               <div className="mt-4 divide-y divide-platinum border-y border-platinum">
                 {g.faqs.map(([q, a]) => (
-                  <details key={q} className="py-4">
-                    <summary className="cursor-pointer text-[16px] font-semibold">{q}</summary>
-                    <p className="muted mt-2 text-[15px] leading-relaxed">{a}</p>
+                  <details key={q} className="group py-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium [&::-webkit-details-marker]:hidden">{q}<ChevronDown size={16} className="shrink-0 text-palladium transition group-open:rotate-180" /></summary>
+                    <p className="muted mt-2 max-w-2xl text-[15px] leading-relaxed">{a}</p>
                   </details>
                 ))}
               </div>

@@ -21,7 +21,7 @@ export default function RoutesPage() {
               <span>{r.from.code}</span><ArrowRight size={16} className="text-palladium" /><span>{r.to.code}</span>
             </div>
             <p className="mt-1 text-[15px] font-medium">{r.from.city} to {r.to.city}</p>
-            <p className="muted mt-3 text-[13px]">{r.distanceNm.toLocaleString()} nm · about {r.flightTime}</p>
+            <p className="muted mt-3 text-[13px]">{r.distanceNm.toLocaleString()} nm · {r.flightTime}</p>
           </Link>
         ))}
       </div>

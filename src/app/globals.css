@@ -35,8 +35,9 @@
   --radius-sm: 2px;
   --radius-md: 3px;
   --radius-lg: 4px;
-  --radius-xl: 6px;
-  --radius-2xl: 8px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
 }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -53,7 +54,7 @@ svg.exjet-icon { flex-shrink: 0; }
 @utility btn-ghost { @apply btn bg-transparent text-ink hover:bg-mist; }
 @utility btn-sm { @apply h-8! px-3! text-[13px]!; }
 @utility btn-lg { @apply h-12! px-6! text-[15px]!; }
-@utility card { @apply rounded-lg border border-platinum bg-white; }
+@utility card { @apply border border-platinum bg-white; }
 @utility card-hover { @apply transition hover:border-ink/40; }
 @utility field { @apply block w-full rounded-md border border-platinum bg-white px-3 h-10 text-[14px] outline-none transition placeholder:text-palladium hover:border-silver focus:border-flight focus:ring-[3px] focus:ring-flight/15; }
 textarea.field { @apply h-auto py-2.5; }
@@ -110,3 +111,4 @@ textarea.field { @apply h-auto py-2.5; }
 @media (prefers-reduced-motion: reduce) { .sheet-enter { animation: none; } }
 /* 16px fields on phones stop iOS from zooming into the form. */
 @media (max-width: 1023px) { input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px; } }
+@keyframes load-bar { from { transform: translateX(-100%); } to { transform: translateX(300%); } }

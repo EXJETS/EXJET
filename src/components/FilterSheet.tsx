@@ -17,7 +17,7 @@ export function FilterSheet({ groups, count, clearHref }: { groups: FilterGroup[
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className="btn-secondary btn-sm">
-        <SlidersHorizontal size={16} /> Filters{active ? <span className="code grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-[11px] text-white">{active}</span> : null}
+        <SlidersHorizontal size={16} /> Filters{active ? <span className="code grid h-5 min-w-5 place-items-center rounded-sm bg-ink px-1 text-[11px] text-white">{active}</span> : null}
       </button>
       {open && (
         <div className="fixed inset-0 z-[60] flex flex-col justify-end bg-ink/40" onClick={() => setOpen(false)}>

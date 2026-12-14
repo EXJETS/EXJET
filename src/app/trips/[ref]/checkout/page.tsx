@@ -65,7 +65,7 @@ export default async function Checkout({ params, searchParams }: { params: Promi
           <ol className="hidden flex-1 items-center gap-2 lg:flex" aria-label="Checkout steps">
             {STEPS.map((s, i) => {
               const n = i + 1, reachable = n <= step || (n === 4 && signed);
-              const pill = <span className={`flex items-center gap-2 rounded-full px-3 py-1 text-[13px] font-medium ${n === step ? "bg-navy text-white" : n < step ? "text-ink hover:bg-mist" : "text-palladium"}`}>
+              const pill = <span className={`flex items-center gap-2 rounded-sm px-3 py-1 text-[13px] font-medium ${n === step ? "bg-navy text-white" : n < step ? "text-ink hover:bg-mist" : "text-palladium"}`}>
                 <span className={`grid h-5 w-5 place-items-center rounded-full text-[11px] ${n === step ? "bg-white text-ink" : n < step ? "bg-navy text-white" : "border border-silver"}`}>{n < step ? <Check size={12} aria-hidden /> : n}</span>{s}</span>;
               return <li key={s} className="flex items-center gap-2">{reachable && n !== step ? <Link href={href(n)}>{pill}</Link> : pill}{n < 4 && <span className="h-px w-6 bg-platinum" />}</li>;
             })}
