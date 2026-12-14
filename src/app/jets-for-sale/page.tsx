@@ -100,7 +100,7 @@ export default async function JetsForSalePage() {
             {listings.map((l) => (
               <Link key={l.id} href={`/jets-for-sale/${l.slug}`} className="group block">
                 <div className="relative overflow-hidden rounded-lg ring-1 ring-platinum">
-                  <Photo src={l.photos[0]} alt={`${l.year ?? ""} ${l.type}`} label="Exterior" />
+                  <Photo src={l.photos[0]} alt={`${l.year ?? ""} ${l.type}`} label="Exterior" ratio="aspect-[16/10]" />
                   {l.sample && <div className="absolute left-3 top-3"><SampleBadge /></div>}
                 </div>
                 <div className="mt-3 space-y-1">
