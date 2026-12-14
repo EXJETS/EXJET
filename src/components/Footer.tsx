@@ -23,11 +23,10 @@ export function Footer() {
   return (
     <footer className="mt-16 bg-navy pb-[calc(72px+env(safe-area-inset-bottom))] text-white lg:mt-24 lg:pb-0">
       {/* Desktop */}
-      <div className="wrap hidden gap-10 pb-14 pt-20 lg:grid lg:grid-cols-5">
+      <div className="wrap hidden gap-10 pb-14 pt-20 lg:grid lg:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))]">
         <div className="space-y-4">
           <Logo light className="[&_svg]:h-[18px]" />
-          <span aria-hidden className="block h-px w-10 bg-white/30" />
-          <p className="whitespace-nowrap font-display text-[8.5px] uppercase tracking-[0.24em] text-[#C9CED6]">Global Access On-Demand</p>
+          <p className="whitespace-nowrap font-display text-[8.5px] uppercase tracking-[0.24em] text-[#C9CED6]">Global Access On-Demand<sup className="ml-[0.15em] align-[0.55em] text-[0.7em] tracking-normal">™</sup></p>
           <p className="code text-[13px] text-white/60">charter@exjet.com<br />sales@exjet.com</p>
         </div>
         {cols.map((c) => (
@@ -42,7 +41,7 @@ export function Footer() {
       <div className="wrap py-8 lg:hidden">
         <div className="flex items-center gap-4">
           <Logo light />
-          <span className="border-l border-white/25 pl-4 font-display text-[8.5px] uppercase tracking-[0.24em] text-[#C9CED6]">Global Access On-Demand</span>
+          <span className="font-display text-[8.5px] uppercase tracking-[0.24em] text-[#C9CED6]">Global Access On-Demand<sup className="ml-[0.15em] align-[0.55em] text-[0.7em] tracking-normal">™</sup></span>
         </div>
         <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
           {cols.map((c) => (

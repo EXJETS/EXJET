@@ -25,7 +25,7 @@ export async function Header() {
         <div className="flex items-center gap-5">
           <Logo light />
           {/* Brand line beside the wordmark on wide screens, as a lockup. */}
-          <span className="hidden border-l border-white/25 pl-5 font-display text-[9.5px] uppercase tracking-[0.28em] text-[#C9CED6] xl:inline">Global Access On-Demand</span>
+          <span className="hidden font-display text-[9.5px] uppercase tracking-[0.28em] text-[#C9CED6] xl:inline">Global Access On-Demand<sup className="ml-[0.15em] align-[0.55em] text-[0.7em] tracking-normal">™</sup></span>
         </div>
         <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-7 lg:flex">
           {NAV.map((n) => (
