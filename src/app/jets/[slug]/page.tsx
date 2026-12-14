@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { calendarLabel } from "@/lib/departure";
+import { CalendarClock } from "@/components/icons";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Gauge, Timer, MapPin, Check, ShieldCheck, FileText, Ban, ChevronLeft, Building2 } from "@/components/icons";
@@ -25,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!a) return { title: "Aircraft not found" };
   return {
     title: `${a.year ?? ""} ${a.type} private jet charter`.trim(),
-    description: `Charter a ${a.manufacturer} ${a.type}, ${categoryName(a.category).toLowerCase()} jet seating ${a.seats}${a.base_city ? `, based in ${a.base_city}` : ""}. Request a quote on EXJET.`,
+    description: `Charter a ${a.manufacturer} ${a.type}, ${categoryName(a.category).toLowerCase()} jet${a.seats_confirmed === false ? "" : ` seating ${a.seats}`}${a.base_city ? `, based in ${a.base_city}` : ""}. Request a quote on EXJET.`,
     alternates: { canonical: `/jets/${a.slug}` },
   };
 }
@@ -43,10 +45,12 @@ export default async function JetPage({ params, searchParams }: { params: Promis
   const flightHours = a.cruise_kts && a.range_nm ? (a.range_nm / a.cruise_kts).toFixed(1) : null;
 
   const specs = [
-    { icon: CabinSeat, label: "Passengers", value: `Up to ${a.seats}` },
+    { icon: CabinSeat, label: "Passengers", value: a.seats_confirmed === false ? "To confirm" : `Up to ${a.seats}` },
     { icon: Gauge, label: "Range", value: a.range_nm ? `${a.range_nm.toLocaleString()} nm` : "On request" },
     { icon: Timer, label: "Cruise", value: a.cruise_kts ? `${a.cruise_kts} kts` : "On request" },
     { icon: MapPin, label: "Home base", value: a.base_icao ? `${a.base_icao}${a.base_city ? `, ${a.base_city}` : ""}` : "Floating" },
+    ...(a.safety_audit ? [{ icon: ShieldCheck, label: "Safety audit, as listed", value: a.safety_audit }] : []),
+    ...(a.calendar_age_hours != null || a.calendar_synced ? [{ icon: CalendarClock, label: "Operator calendar", value: calendarLabel(a.calendar_age_hours ?? null, !!a.calendar_synced) }] : []),
   ];
 
   const jsonLd = {

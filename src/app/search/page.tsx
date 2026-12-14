@@ -7,8 +7,9 @@ import { MobileSearch } from "@/components/MobileSearch";
 import { FilterSheet, type FilterGroup } from "@/components/FilterSheet";
 import { ListingCard, Flag } from "@/components/ListingCard";
 import { BookingSteps } from "@/components/BookingSteps";
-import { Gauge, Runway, Timer } from "@/components/icons";
-import { byDeparture, tailLabel, type TailOption } from "@/lib/tails";
+import { Runway, Timer, CalendarClock, ShieldCheck } from "@/components/icons";
+import { byDeparture, span, tailLabel, NEARBY_NM, type TailOption } from "@/lib/tails";
+import { calendarLabel } from "@/lib/departure";
 import { CLASS_SPECS, flightHoursAt, hoursLabel, tripEstimate, usd } from "@/lib/pricing";
 import type { CategorySlug } from "@/lib/catalog";
 import { Notice } from "@/components/Section";
@@ -35,19 +36,28 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const one = (k: string) => (Array.isArray(sp[k]) ? sp[k]![0] : (sp[k] as string | undefined)) ?? "";
   const sort = one("sort");
   const amenity = AMENITIES.includes(one("amenity") as never) ? one("amenity") : "";
-  const results = await listAircraft({ category: t.category || undefined, minSeats: t.pax, amenity: amenity || undefined, sort });
+  const audit = ["wingman", "any"].includes(one("audit")) ? one("audit") : "";
+  const year = ["2015", "2005"].includes(one("year")) ? one("year") : "";
+  const cal = ["synced", "24h"].includes(one("cal")) ? one("cal") : "";
+  const within = ["at", "30", "60"].includes(one("within")) ? one("within") : "";
+  const results = await listAircraft({ category: t.category || undefined, minSeats: t.pax, amenity: amenity || undefined, sort, audit: audit || undefined, minYear: year ? Number(year) : undefined, calendar: cal || undefined });
   const base = tripQuery(t);
   const link = (over: Record<string, string>) => {
     const p = new URLSearchParams(base);
     if (sort) p.set("sort", sort);
     if (amenity) p.set("amenity", amenity);
+    for (const [k, v] of [["audit", audit], ["year", year], ["cal", cal], ["within", within]]) if (v) p.set(k, v);
     for (const [k, v] of Object.entries(over)) (v ? p.set(k, v) : p.delete(k));
     return `/search?${p}`;
   };
   const hasTrip = t.legs.length > 0;
-  const options = byDeparture(results, t.legs[0]?.from);
+  const maxNm = within === "at" ? 0 : within ? Number(within) : Infinity;
+  const options = byDeparture(results, t.legs[0]?.from, { recommend: !sort })
+    .filter((o) => !hasTrip || o.proximity === "floating" || (o.proximity === "at" ? true : o.nm != null && o.nm <= maxNm));
+  const tails = options.reduce((n, o) => n + o.count, 0);
   const groupsByDistance: [string, string, TailOption[]][] = hasTrip ? [
     ["at", `Based at ${t.legs[0].from}`, options.filter((o) => o.proximity === "at")],
+    ["nearby", `Nearby airports, within ${NEARBY_NM} nm`, options.filter((o) => o.proximity === "nearby")],
     ["floating", "Floating fleets, available from any departure", options.filter((o) => o.proximity === "floating")],
     ["near", "Within 300 nm of your departure", options.filter((o) => o.proximity === "near")],
     ["far", "Positioning from further away", options.filter((o) => o.proximity === "far" || o.proximity === "unknown")],
@@ -55,10 +65,18 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const missingDate = hasTrip && t.legs.some((l) => !l.date);
   const bookAny = `/book?${tripQuery(t)}`;
   const AMENITY_CHIPS = ["Wi-Fi", "Stand up cabin", "Full galley", "Enclosed lavatory", "Flat bed seats", "Pet friendly", "Flight attendant"];
-  const SORTS: [string, string][] = [["", "Recommended"], ["range", "Range"], ["seats", "Seats"], ["newest", "Newest"]];
+  const SORTS: [string, string][] = [["", "Recommended"], ["calendar", "Calendar updated"], ["newest", "Newest"], ["seats", "Seats"]];
+  const toggle = (k: string, cur: string, v: string) => link({ [k]: cur === v ? "" : v });
+  const MORE: FilterGroup[] = [
+    { title: "Year", items: [["2015", "2015 or newer"], ["2005", "2005 or newer"]].map(([v, l]) => ({ href: toggle("year", year, v), label: l, on: year === v })) },
+    { title: "Safety audit, as listed", items: [["wingman", "Wingman"], ["any", "Wingman or Registered"]].map(([v, l]) => ({ href: toggle("audit", audit, v), label: l, on: audit === v })) },
+    { title: "Operator calendar", items: [["synced", "Synced"], ["24h", "Updated in 24 h"]].map(([v, l]) => ({ href: toggle("cal", cal, v), label: l, on: cal === v })) },
+    ...(hasTrip ? [{ title: "Distance", items: [["at", `At ${t.legs[0].from}`], ["30", "Within 30 nm"], ["60", "Within 60 nm"]].map(([v, l]) => ({ href: toggle("within", within, v), label: l, on: within === v })) }] : []),
+  ];
   const FITS = CATEGORIES.filter((c) => CLASS_SPECS[c.slug as CategorySlug].maxSeats >= t.pax);
   const groups: FilterGroup[] = [
     { title: "Category", items: [{ href: link({ category: "" }), label: "All", on: !t.category }, ...FITS.map((c) => ({ href: link({ category: c.slug }), label: c.short, on: t.category === c.slug }))] },
+    ...MORE,
     { title: "Cabin", items: AMENITY_CHIPS.map((am) => ({ href: link({ amenity: amenity === am ? "" : am }), label: am, on: amenity === am })) },
     { title: "Sort by", items: SORTS.map(([v, l]) => ({ href: link({ sort: v }), label: l, on: sort === v })) },
   ];
@@ -86,7 +104,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       <div className="wrap py-4 lg:py-6">
         {/* Phones: category chips plus one Filters sheet */}
         <div className="flex items-center gap-2 lg:hidden">
-          <FilterSheet groups={groups} count={results.length} clearHref={link({ category: "", amenity: "", sort: "" })} />
+          <FilterSheet groups={groups} count={options.length} clearHref={link({ category: "", amenity: "", sort: "", audit: "", year: "", cal: "", within: "" })} />
           <div className="no-scrollbar -mr-4 flex min-w-0 flex-1 gap-2 overflow-x-auto pr-4">
             {groups[0].items.map((it) => <Link key={it.label} href={it.href} className={`chip shrink-0 ${it.on ? "chip-on" : ""}`}>{it.label}</Link>)}
           </div>
@@ -99,6 +117,14 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <Link key={c.slug} href={link({ category: c.slug })} className={`chip shrink-0 ${t.category === c.slug ? "chip-on" : ""}`}>{c.name}</Link>
           ))}
         </div>
+        <div className="mt-2 hidden flex-wrap items-center gap-x-2 gap-y-2 pb-1 lg:flex">
+          {MORE.map((g, gi) => (
+            <span key={g.title} className={`inline-flex shrink-0 items-center gap-2 ${gi ? "border-l border-platinum pl-3" : ""}`}>
+              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-graphite">{g.title.replace(", as listed", "")}</span>
+              {g.items.map((it) => <Link key={it.label} href={it.href} className={`chip shrink-0 ${it.on ? "chip-on" : ""}`}>{it.label}</Link>)}
+            </span>
+          ))}
+        </div>
         <div className="no-scrollbar -mx-4 mt-2 hidden items-center gap-2 overflow-x-auto px-4 pb-1 lg:flex">
           {AMENITY_CHIPS.map((am) => (
             <Link key={am} href={link({ amenity: amenity === am ? "" : am })} className={`chip shrink-0 ${amenity === am ? "chip-on" : ""}`}>{am}</Link>
@@ -106,7 +132,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 lg:mt-6">
-          <p className="text-[15px]"><span className="font-semibold">{results.length} tails</span> <span className="muted">seat {t.pax} or more{t.category ? ` in ${categoryName(t.category)}` : ""}</span></p>
+          <p className="text-[15px]"><span className="font-semibold">{options.length} options</span> <span className="muted">· {tails} tails · seat {t.pax} or more{t.category ? ` in ${categoryName(t.category)}` : ""}</span></p>
           <div className="hidden items-center gap-2 text-[13px] lg:flex">
             <span className="muted">Sort</span>
             {SORTS.map(([v, l]) => (
@@ -126,7 +152,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           </section>
         ))}
 
-        {results.length === 0 && (
+        {results.some((a) => a.sample) && options.length > 0 && <p className="muted mt-3 text-[12.5px]">Sample data on staging. Operator names are masked and every listing is confirmed by the operator with your quote.</p>}
+
+        {options.length === 0 && (
           <div className="card mt-6 p-8 text-center">
             <p className="text-[16px] font-semibold">No listed aircraft match yet</p>
             <p className="muted mt-2">Our desk sources from operators beyond the marketplace. Send the trip and we will quote it.</p>
@@ -151,16 +179,24 @@ function TailCard({ o, legs, query, departure }: { o: TailOption; legs: { from: 
   const cat = a.category as CategorySlug;
   const hours = legs.length && a.cruise_kts ? flightHoursAt(legs, a.cruise_kts) : null;
   const est = legs.length ? tripEstimate(legs, cat) : null;
-  const where = o.proximity === "floating" ? `Floating fleet, departs ${departure ?? "anywhere"}` : nm == null ? (a.base_icao ? `Based ${a.base_icao}` : "Floating fleet") : nm <= 40 ? `At ${departure}` : `${nm.toLocaleString()} nm from ${departure}`;
+  const where = o.proximity === "floating" ? `Floating fleet, departs ${departure ?? "anywhere"}`
+    : nm == null ? (a.base_icao ? `Based ${a.base_icao}` : "Floating fleet")
+    : o.proximity === "at" ? `At ${departure}` : `${a.base_icao} · ${nm.toLocaleString()} nm`;
+  const group = o.count > 1;
+  const name = withMaker(a.manufacturer, o.proximity === "floating" ? o.fleetLabel ?? a.type : a.type);
+  const audit = a.safety_audit ?? a.safety_tier;
+  const seats = o.seatsToConfirm ? "Seats to confirm" : `${span(o.seats)} seats`;
+  const year = group ? span(o.years) : a.year ? String(a.year) : "Year to confirm";
+  const calendar = o.calendarHours != null || o.synced ? calendarLabel(o.calendarHours, o.synced) : hours ? hoursLabel(hours) : "Calendar not shared";
   return (
     <ListingCard
       href={`/jets/${a.slug}${query ? `?${query}` : ""}`}
       photo={a.photos[0]} category={cat} alt={`${a.manufacturer} ${a.type}`}
-      flags={<><Flag tone="navy">{o.fleetType ? "Fleet type" : tailLabel(a)}</Flag>{a.sample && <Flag>Sample</Flag>}</>}
-      strip={<><span className="inline-flex items-center gap-1.5"><Runway size={13} /> {where}</span>{a.safety_tier && <span className="text-white/70">{a.safety_tier}</span>}</>}
+      flags={<><Flag tone="navy">{group ? `${o.count} tails` : o.fleetType ? "Fleet type" : tailLabel(a)}</Flag>{a.sample && <Flag>Sample</Flag>}</>}
+      strip={<><span className="inline-flex items-center gap-1.5"><Runway size={13} /> {where}</span>{audit && <span className="inline-flex items-center gap-1 text-white/75"><ShieldCheck size={13} /> {audit}</span>}</>}
       eyebrow={categoryName(a.category)}
-      title={`${o.fleetType || !a.year ? "" : `${a.year} `}${withMaker(a.manufacturer, o.fleetType ? o.fleetLabel ?? a.type : a.type)}`}
-      facts={[[CabinSeat, `${a.seats} seats`], [Gauge, a.range_nm ? `${a.range_nm.toLocaleString()} nm` : "Range on request"], [Timer, hours ? hoursLabel(hours) : a.cruise_kts ? `${a.cruise_kts} kts` : "Cruise on request"]]}
+      title={group || o.proximity === "floating" || !a.year ? name : `${a.year} ${name}`}
+      facts={[[CabinSeat, seats], [CalendarDays, year ?? "Year to confirm"], [o.calendarHours != null || o.synced ? CalendarClock : Timer, calendar]]}
       figureLabel={est?.total ? "Estimate" : "Price"}
       figure={est?.total ? usd(est.total) : "Quote on request"}
       aside={a.operator_name ?? undefined}

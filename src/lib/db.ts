@@ -75,6 +75,12 @@ async function init(): Promise<Db> {
   await runMigrations(db);
   if (process.env.DB_AUTOSEED === "off") return db; // CLI migrate/status
   await seedIfEmpty(db);
+  // Sample charter tails around KDAL, masked operators. Local and staging databases only.
+  const { marketplaceDbAllowed } = await import("./mkt/dbguard");
+  if (marketplaceDbAllowed() && (!process.env.DATABASE_URL || process.env.EXJET_SAMPLE_TAILS === "on")) {
+    const { seedDepartureTails } = await import("./departure");
+    await seedDepartureTails(db);
+  }
   // Staging marketplace seed: clearly fictional records. Never runs in production.
   const { marketplaceSeedAllowed, seedMarketplace } = await import("./mkt/seed");
   if (marketplaceSeedAllowed()) await seedMarketplace(db);

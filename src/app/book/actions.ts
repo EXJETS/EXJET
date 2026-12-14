@@ -81,8 +81,8 @@ export async function submitRfq(input: unknown): Promise<BookResult> {
   let aircraftId: string | null = null;
   let category = d.category || null;
   if (d.aircraft && d.service === "jet") {
-    const a = await one<{ id: string; category: string; seats: number }>("select id, category, seats from aircraft where slug = $1 and active", [d.aircraft]);
-    if (a) { aircraftId = a.id; category = a.category; if (d.pax > a.seats) return { ok: false, error: `This aircraft seats up to ${a.seats}. Lower the passenger count or pick a larger jet.` }; }
+    const a = await one<{ id: string; category: string; seats: number; seats_confirmed: boolean }>("select id, category, seats, coalesce((to_jsonb(aircraft)->>'seats_confirmed')::boolean, true) as seats_confirmed from aircraft where slug = $1 and active", [d.aircraft]);
+    if (a) { aircraftId = a.id; category = a.category; if (a.seats_confirmed !== false && d.pax > a.seats) return { ok: false, error: `This aircraft seats up to ${a.seats}. Lower the passenger count or pick a larger jet.` }; }
   }
 
   // Simple abuse guard: at most 10 requests per user per hour.

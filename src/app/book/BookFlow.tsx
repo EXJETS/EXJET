@@ -105,7 +105,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
   function next() {
     if (step === 0 && routeError) return setError(routeError);
     if (step === 1 && !d.aircraft && !d.category) return setError("Choose an aircraft class, or let our desk recommend one.");
-    if (step === 2 && aircraft && d.aircraft && d.pax > aircraft.seats) return setError(`The ${aircraft.name} seats up to ${aircraft.seats}.`);
+    if (step === 2 && aircraft && d.aircraft && aircraft.seats > 0 && d.pax > aircraft.seats) return setError(`The ${aircraft.name} seats up to ${aircraft.seats}.`);
     if (step === 2 && cls && d.pax > CLASS_SPECS[cls].maxSeats) return setError(`${CATEGORIES.find((c) => c.slug === cls)?.name} jets seat up to ${CLASS_SPECS[cls].maxSeats}. Pick a larger class.`);
     if (step === 2 && svc === "airliner" && svcClass?.seats && d.pax > svcClass.seats) return setError(`A ${svcClass.name.toLowerCase()} seats up to about ${svcClass.seats}. Pick a larger class.`);
     if (step === 2 && svc === "cargo") {
@@ -321,7 +321,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                   <div className="min-w-0 flex-1">
                     <p className="eyebrow">Selected aircraft</p>
                     <p className="mt-1 font-semibold">{aircraft.name}</p>
-                    <p className="muted text-[13px]">Up to {aircraft.seats} passengers{aircraft.sample ? " · sample listing" : ""}. We also quote similar aircraft in case it is unavailable.</p>
+                    <p className="muted text-[13px]">{aircraft.seats > 0 ? `Up to ${aircraft.seats} passengers` : "Seats to confirm with the operator"}{aircraft.sample ? " · sample listing" : ""}. We also quote similar aircraft in case it is unavailable.</p>
                   </div>
                   <button type="button" className="btn-secondary btn-sm" onClick={() => up({ aircraft: "" })}>Choose a class instead</button>
                 </div>
