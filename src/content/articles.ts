@@ -245,7 +245,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "One way pricing improves when an aircraft is based near your destination, or when the operator already has a reason to fly the return leg. That return leg is what the market calls an empty leg, and it is sometimes offered at a discount to another traveler.",
+        text: "One way pricing improves when an aircraft is based near your destination, or when the operator already has a reason to fly the return leg. That return leg is what the market calls an empty leg, and it is sometimes offered to another traveler at a lower price.",
       },
       { type: "h2", text: "Round trip charter" },
       {
