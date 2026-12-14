@@ -2,6 +2,7 @@
 // quote with the all in price, and a detail page per jet. Tail numbers,
 // ratings and supplier contacts never appear.
 import Link from "next/link";
+import { fitPhoto } from "@/lib/service-visuals";
 import { Clock, Wifi, Luggage } from "lucide-react";
 import { CabinSeat, JetChauffeur } from "@/components/icons/jet";
 import { formatMoney } from "@/lib/mkt/money";
@@ -103,7 +104,7 @@ export function QuoteFeed({ cards, cmp, tripRef, sort }: { cards: OfferCard[]; c
             <li key={c.versionId} className={c.expired ? "opacity-60" : ""}>
               <Link href={`${base}/quotes/${c.versionId}`} className="group block rounded-lg focus-visible:outline-offset-4">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-mist">
-                  <img src={photo.url} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                  <img src={photo.url} alt={photo.alt} loading="lazy" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]" style={{ objectPosition: fitPhoto(photo.url, 4 / 3).position }} />
                   <div className="absolute left-3 top-3"><QuoteBadges card={c} cmp={cmp} overlay /></div>
                   {photo.representative && <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal backdrop-blur">{photo.placeholder ? "Photos on request" : "Representative photo"}</span>}
                   {c.images.length > 1 && <span className="absolute bottom-3 right-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white">{c.images.length} photos</span>}

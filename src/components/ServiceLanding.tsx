@@ -12,6 +12,7 @@ import { routes } from "@/content/routes";
 import { SITE_URL, bookHref } from "@/lib/content-helpers";
 import { RoutePair } from "./Iata";
 import { EditorialHero, ServiceTiles, Steps } from "./brand/Editorial";
+import { G700_SRCSET } from "@/lib/service-visuals";
 
 // Builds each landing page's metadata from its service line, so every page
 // has its own title, description, canonical URL and social card.
@@ -58,7 +59,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
     <>
       <EditorialHero size="md" eyebrow={s.name} title={s.headline} intro={s.intro}
         crumbs={[["Home", "/"], ["Services", "/services"], [s.name]]}
-        visual={s.heroImage ? { kind: "photo", src: s.heroImage, alt: s.heroAlt ?? "", position: "70% 40%" } : undefined}>
+        visual={s.heroImage ? { kind: "photo", src: s.heroImage, srcSet: s.heroImage.includes("hero-g700") ? G700_SRCSET : undefined, alt: s.heroAlt ?? "" } : undefined}>
         <MobileSearch service={s.kind} />
         <div className="hidden text-ink lg:block"><BookingWidget variant="bar" service={s.kind} /></div>
       </EditorialHero>

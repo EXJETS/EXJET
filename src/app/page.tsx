@@ -4,7 +4,8 @@ import { CabinSeat } from "@/components/icons/jet";
 import { Hero } from "@/components/Hero";
 import { Section } from "@/components/Section";
 import { JetArt } from "@/components/JetArt";
-import { ClosingCta, Ledger, ServiceTiles } from "@/components/brand/Editorial";
+import { ClosingCta, Ledger, ServiceTiles, Steps } from "@/components/brand/Editorial";
+import { fitPhoto } from "@/lib/service-visuals";
 import { MemberCardConcept } from "@/components/MemberCard";
 import { CATEGORIES } from "@/lib/catalog";
 import { MEMBERSHIP } from "@/lib/membership";
@@ -26,28 +27,41 @@ const PROOF = [
   { figure: "Rated", label: "Operator safety ratings on every listing" },
 ];
 
+const BOOKING_STEPS = [
+  { title: "Request", body: "Route, date and passengers. One form." },
+  { title: "Compare", body: "Quotes from Part 135 operators, all in, side by side." },
+  { title: "Confirm", body: "Accept the quote. Your trip desk handles the rest." },
+  { title: "Fly", body: "Your trip desk is on call from departure to arrival." },
+];
+
 export default async function Home() {
   return (
     <>
       <Hero />
 
-      <section className="wrap"><Ledger items={PROOF} /></section>
+      {/* Browse by aircraft: category row under the search, as on the leading booking sites. */}
+      <nav aria-label="Browse by aircraft" className="border-b border-platinum bg-white">
+        <div className="wrap flex gap-2 overflow-x-auto py-4 [scrollbar-width:none] lg:justify-between lg:gap-4 lg:py-5">
+          {CATEGORIES.map((c) => (
+            <Link key={c.slug} href={`/book?category=${c.slug}`} className="group flex shrink-0 flex-col items-center gap-1.5 rounded-lg px-3 py-2 text-center text-charcoal transition hover:bg-mist hover:text-ink lg:flex-1">
+              <JetArt category={c.slug} className="h-7 w-[72px] !bg-transparent" label="" />
+              <span className="whitespace-nowrap text-[12px] font-medium">{c.name}</span>
+            </Link>
+          ))}
+        </div>
+      </nav>
 
-      <section className="border-t border-platinum bg-mist">
-        <Section eyebrow="Services" title="Six services. One desk." href="/services" hrefLabel="All services">
-          <ServiceTiles />
-        </Section>
-      </section>
+      <section className="wrap"><Ledger items={PROOF} /></section>
 
       <Section eyebrow="The fleet" title="Choose your aircraft" intro="Hourly rates before 7.5% FET." href="/book" hrefLabel="Request a flight">
         <div className="snap-row lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-10">
           {CATEGORIES.map((c) => {
             const s = CLASS_SPECS[c.slug];
             return (
-              <Link key={c.slug} href={`/book?category=${c.slug}`} className="group w-[78%] sm:w-[46%] lg:w-auto">
+              <Link key={c.slug} id={`class-${c.slug}`} href={`/book?category=${c.slug}`} className="group w-[78%] sm:w-[46%] lg:w-auto">
                 <div className="aspect-[4/3] overflow-hidden rounded-lg bg-night">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {s.photo ? <img src={s.photo} alt={`${c.name} jet`} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" /> : <div className="grid h-full place-items-center px-8"><JetArt dark category={c.slug} className="w-full" label={`${c.name} jet illustration`} /></div>}
+                  {s.photo ? <img src={s.photo} alt={`${c.name} jet`} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" style={{ objectPosition: fitPhoto(s.photo, 4 / 3).position }} /> : <div className="grid h-full place-items-center px-8"><JetArt dark category={c.slug} className="w-full" label={`${c.name} jet illustration`} /></div>}
                 </div>
                 <div className="mt-4 flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -67,6 +81,18 @@ export default async function Home() {
           })}
         </div>
       </Section>
+
+      <section className="border-t border-platinum">
+        <Section eyebrow="How booking works" title="Request. Compare. Fly." intro="No charge to request.">
+          <Steps steps={BOOKING_STEPS} />
+        </Section>
+      </section>
+
+      <section className="border-t border-platinum bg-mist">
+        <Section eyebrow="Services" title="Six services. One desk." href="/services" hrefLabel="All services">
+          <ServiceTiles />
+        </Section>
+      </section>
 
       {/* Membership: night band with the card */}
       <section className="bg-night text-white">
@@ -107,9 +133,9 @@ export default async function Home() {
 
       {/* Aircraft for sale */}
       <section className="wrap">
-        <div className="grid overflow-hidden rounded-lg bg-night text-white lg:grid-cols-[1.15fr_1fr]">
+        <div className="grid overflow-hidden rounded-lg bg-night text-white lg:grid-cols-[1.15fr_1fr] lg:items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/bombardier-global-8000-coast.webp" alt="Bombardier Global 8000 over the coast" loading="lazy" className="aspect-[16/10] w-full object-cover lg:aspect-auto lg:h-full" />
+          <img src="/images/bombardier-global-8000-coast.webp" alt="Bombardier Global 8000 over the coast" loading="lazy" className="aspect-[1800/804] w-full object-cover" />
           <div className="p-6 lg:p-14">
             <p className="eyebrow-light">Aircraft for sale</p>
             <span className="metal-rule mt-5 block" aria-hidden />

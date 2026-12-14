@@ -2,6 +2,7 @@
 // chauffeur, stays, empty legs and rewards. White and platinum surfaces, charcoal
 // type, big photos, one action bar at the bottom of the screen on phones.
 import Link from "next/link";
+import { fitPhoto } from "@/lib/service-visuals";
 import { ChevronLeft, Trophy } from "lucide-react";
 import { BoardingPass, JetChauffeur, JetProfile, JetStay } from "@/components/icons/jet";
 
@@ -52,7 +53,7 @@ export function PhotoCard({ photo, alt, badge, title, sub, price, priceNote, chi
 }) {
   const media = (
     <div className={`relative overflow-hidden rounded-lg bg-mist ${photo ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[16/9]"}`}>
-      {photo ? <img src={photo} alt={alt ?? ""} loading="lazy" className="h-full w-full object-cover" /> : <Placeholder kind={kind} />}
+      {photo ? <img src={photo} alt={alt ?? ""} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: fitPhoto(photo, 4 / 3).position }} /> : <Placeholder kind={kind} />}
       {badge && <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">{badge}</div>}
       {photo && representative && <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal backdrop-blur">Representative photo</span>}
     </div>
