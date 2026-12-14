@@ -34,9 +34,9 @@ export default async function QuotePage({ params, searchParams }: { params: Prom
       <section className="card mt-5 p-4">
         <h2 className="h3">Trip</h2>
         <ul className="mt-2 text-[14px]">
-          {v.legs.map((l) => { const d = localDateTime(l.departLocal); return <li key={l.seq}>Leg {l.seq}: {l.from.code} {l.from.city} → {l.to.code} {l.to.city}, {d.date} {d.time} local, {l.passengers} passengers, {l.luggage.checked} bags</li>; })}
+          {v.legs.map((l) => { const d = localDateTime(l.departLocal); return <li key={l.seq}>Leg {l.seq}: {l.from.code} {l.from.city} → {l.to.code} {l.to.city}, {d.date} {d.time} local, {l.passengers} passengers{l.luggage.carryOn ? `, ${l.luggage.carryOn} carry on` : ""}, {l.luggage.checked} checked bags</li>; })}
         </ul>
-        {v.categoryPref && <p className="mt-1 text-[14px]">Preferred category: {v.categoryPref.replace(/_/g, " ")}</p>}
+        {v.prefs.map((x) => <p key={x} className="mt-1 text-[14px]">{x}</p>)}
         <p className="mt-2 text-[12px] text-graphite">Link valid until {new Date(v.expiresAt).toUTCString().slice(5, 22)} UTC.</p>
       </section>
 

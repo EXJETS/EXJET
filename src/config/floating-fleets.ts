@@ -12,7 +12,7 @@
 export type FloatingFleet = { name: string; types: string[] };
 
 export const FLOATING_FLEET_LIST: FloatingFleet[] = [
-  { name: "VistaJet", types: ["Citation XLS", "Challenger 300/350", "Challenger 605/650", "Global Express"] },
+  { name: "VistaJet", types: ["Citation XLS", "Challenger 300/350", "Challenger 605/650", "Global Express/5000/6000"] },
   { name: "flyExclusive", types: [] },
   { name: "Wheels Up", types: ["Phenom 300", "Challenger 300"] },
   { name: "Baker Aviation", types: ["Challenger 300", "Citation X", "Global Express"] },

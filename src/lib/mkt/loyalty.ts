@@ -138,12 +138,16 @@ type Perk = { id: string; code: string; partner_org_id: string; listing_id: stri
 /** Members see the full catalog. Nonmembers see only perks open to everyone. */
 export async function perkCatalog(actor: Actor | null, now = new Date()) {
   const member = actor ? await isActiveMember(actor.userId, now) : false;
-  const rows = await q<Perk & { partner_name: string }>(
-    `select p.*, coalesce(o.trade_name, o.legal_name) partner_name from perks p join organizations o on o.id = p.partner_org_id
+  const rows = await q<Perk & { partner_name: string; partner_bases: string[] | null }>(
+    `select p.*, coalesce(o.trade_name, o.legal_name) partner_name,
+            (select jsonb_agg(coalesce(a.icao, a.iata)) from org_bases b join mkt_airports a on a.id = b.airport_id where b.org_id = o.id) partner_bases
+       from perks p join organizations o on o.id = p.partner_org_id
       where p.active and (p.valid_to is null or p.valid_to >= $1::date) and (p.valid_from is null or p.valid_from <= $1::date) order by p.kind, p.title`, [now.toISOString().slice(0, 10)]);
   return rows.filter((p) => member || !p.members_only || (actor && isStaff(actor))).map((p) => ({
     code: p.code, listingId: p.listing_id ?? null, title: p.title, description: p.description, kind: p.kind, partner: p.partner_name, pointsCost: p.points_cost, membersOnly: p.members_only,
     remaining: p.quantity_total === null ? null : Math.max(p.quantity_total - p.quantity_redeemed, 0), conditions: p.conditions, fictional: p.fictional, fundedBy: p.funded_by,
+    // Airports the partner serves. A perk tied to a place only fits trips that touch it.
+    airports: p.partner_bases ?? [],
   }));
 }
 

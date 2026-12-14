@@ -18,7 +18,7 @@ export async function loadTrip(tripRef: string, next = `/trips/${tripRef}`) {
   const actor = await pageActor(next);
   let t;
   try { t = await tripForActor(actor, tripRef); } catch (e) { if (e instanceof MktError && e.code === "not_found") notFound(); throw e; }
-  const { trip, request, legs } = t;
+  const { trip, request, legs, prefs } = t;
   const bRow = await one<{ ref: string }>("select ref from bookings where trip_id = $1 and booking_status <> 'cancelled' order by created_at desc limit 1", [trip.id]);
   const view = bRow ? await bookingView(actor, bRow.ref) : null;
   const b = view?.booking ?? null;
@@ -40,7 +40,9 @@ export async function loadTrip(tripRef: string, next = `/trips/${tripRef}`) {
       ]).map(async (x) => ({ ...x, options: await vehicleOptions({ airportId: x.airportId, passengers: x.leg.passengers }) })))
     : [];
   const stays = b ? (await listings({})).filter((l) => legs.some((leg) => l.airports.includes(leg.to.code))) : [];
+  const tripAirports = new Set(legs.flatMap((l) => [l.from.code, l.to.code]));
   const perks = b ? (await perkCatalog(actor)).flatMap((p) => {
+    if (p.airports.length && !p.airports.some((c) => tripAirports.has(c))) return [];
     if (!p.listingId) return [{ ...p, requestRef: null as string | null }];
     const h = hosp.find((x) => x.listing_id === p.listingId && !["declined", "cancelled", "expired"].includes(x.status));
     return h ? [{ ...p, requestRef: h.ref }] : [];
@@ -66,7 +68,7 @@ export async function loadTrip(tripRef: string, next = `/trips/${tripRef}`) {
   const liveQuotes = cards.filter((c) => !c.expired).length;
 
   return {
-    actor, trip, request, legs, view, b, cards, cmp, status, hosp, own, checkout, contract, expiredCheckout, canPay, intent, selected,
+    actor, trip, request, legs, prefs, view, b, cards, cmp, status, hosp, own, checkout, contract, expiredCheckout, canPay, intent, selected,
     carChoices, stays, perks, points, redemptions, round, title, subline, heroPhoto, heroPlaceholder, signing, payable, liveQuotes,
   };
 }

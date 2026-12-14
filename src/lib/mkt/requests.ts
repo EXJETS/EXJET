@@ -3,7 +3,9 @@
 // quotes and offers received, and nothing here books or holds an aircraft.
 import { z } from "zod";
 import { q, one, tx } from "../db";
-import { type Actor, MktError, audit, forbidden, invalid, isStaff, notFound, ref, requireOrgAccess, zonedToUtc } from "./core";
+import { type Actor, MktError, audit, forbidden, invalid, isStaff, isStaging, notFound, notify, ref, requireOrgAccess, zonedToUtc } from "./core";
+import { getCategory } from "../catalog";
+import { ADDON_LABEL } from "../services";
 import { airportById } from "./airports";
 
 export const legInput = z.object({
@@ -20,8 +22,75 @@ export const requestInput = z.object({
   legs: z.array(legInput).min(1).max(8),
   categoryPref: z.string().max(40).optional(),
   notes: z.string().max(2000).optional(),
+  // The aircraft the traveler chose on the search. Never an operator name:
+  // sample listings carry a masked registration.
+  aircraftPref: z.object({
+    slug: z.string().max(120),
+    label: z.string().max(120),
+    category: z.string().max(40).optional(),
+    registration: z.string().max(20).optional(),
+    sample: z.boolean().default(false),
+  }).optional(),
+  addons: z.array(z.string().max(40)).max(12).default([]),
+  bags: z.record(z.string().max(40), z.coerce.number().int().min(0).max(200)).optional(),
 });
 export type RequestInput = z.infer<typeof requestInput>;
+
+export type RequestPrefs = {
+  aircraft_pref: { slug: string; label: string; category?: string; registration?: string; sample?: boolean } | null;
+  addons: string[] | null;
+  bags: Record<string, number> | null;
+  category_pref?: string | null;
+};
+
+/** Plain lines describing what the traveler asked for beyond the legs. Shown to ops, operators and the traveler. */
+export function requestPrefLines(r: RequestPrefs, opts: { forOperator?: boolean } = {}): string[] {
+  const out: string[] = [];
+  if (r.aircraft_pref) {
+    const a = r.aircraft_pref;
+    const reg = a.registration && !opts.forOperator ? ` (${a.registration}${a.sample ? ", sample listing" : ""})` : "";
+    out.push(`Aircraft requested: ${a.label}${reg}${opts.forOperator ? ". Quote this type or the closest you operate" : ""}`);
+  }
+  if (r.category_pref) out.push(`Preferred class: ${getCategory(r.category_pref)?.name ?? r.category_pref.replace(/[_-]/g, " ")}`);
+  const bags = Object.entries(r.bags ?? {}).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k.toLowerCase()}`);
+  if (bags.length) out.push(`Luggage: ${bags.join(", ")}`);
+  const addons = (r.addons ?? []).map((id) => ADDON_LABEL[id] ?? id);
+  if (addons.length) out.push(`Requested: ${addons.join(", ")}`);
+  return out;
+}
+
+/**
+ * Tell the EXJET charter desk a request arrived (recorded in the email sink in
+ * staging, never delivered) and acknowledge it to the traveler in the app.
+ */
+async function announceRequest(actor: Actor, a: { tripRef: string; requestRef: string; legs: Array<{ seq: number; fromAirportId: string; toAirportId: string; departLocal: string; passengers: number }>; input: RequestInput }) {
+  const lines: string[] = [];
+  for (const l of a.legs) {
+    const from = await airportById(l.fromAirportId);
+    const to = await airportById(l.toAirportId);
+    lines.push(`Leg ${l.seq}: ${from?.icao ?? from?.iata ?? ""} to ${to?.icao ?? to?.iata ?? ""}, ${l.departLocal.replace("T", " ")} local, ${l.passengers} passengers`);
+  }
+  const prefs = requestPrefLines({ aircraft_pref: a.input.aircraftPref ?? null, addons: a.input.addons, bags: a.input.bags ?? null, category_pref: a.input.categoryPref ?? null });
+  const body = [
+    `Request ${a.requestRef}, trip ${a.tripRef}`,
+    "",
+    ...lines,
+    ...prefs,
+    a.input.notes ? `Notes: ${a.input.notes}` : "",
+    "",
+    `Review the operator shortlist: /ops/requests?r=${a.requestRef}`,
+  ].filter((x, i, arr) => x !== "" || arr[i - 1] !== "").join("\n");
+  const status = isStaging() ? "blocked_staging" : "not_configured";
+  await q("insert into outbox (to_addr, subject, body, related, status) values ($1,$2,$3,$4,$5)",
+    [RFQ_DESK(), `New charter request ${a.requestRef}`, body, a.requestRef, status]);
+  await notify({
+    kind: "new_rfq", userId: actor.userId, related: a.tripRef,
+    subject: `Request ${a.requestRef} received`,
+    body: "Your charter request is with the EXJET desk. We ask suitable operators for quotes and show each one on your trip as it arrives.",
+  });
+}
+
+const RFQ_DESK = () => process.env.EXJET_RFQ_MAILBOX || "charter@exjet.com";
 
 type Verifiable = { email_verified_at: string | null; phone_verified_at: string | null };
 
@@ -62,10 +131,13 @@ export async function createCharterRequest(actor: Actor, raw: unknown, opts: { n
       );
     }
     const req = (await one<{ id: string; ref: string }>(
-      "insert into mkt_requests (ref, trip_id, status, category_pref, sla_due_at) values ($1,$2,'submitted',$3, now() + interval '4 hours') returning id, ref",
-      [ref("RFQ"), trip.id, input.categoryPref ?? null],
+      `insert into mkt_requests (ref, trip_id, status, category_pref, sla_due_at, aircraft_pref, addons, bags)
+       values ($1,$2,'submitted',$3, now() + interval '4 hours', $4, $5, $6) returning id, ref`,
+      [ref("RFQ"), trip.id, input.categoryPref ?? null, input.aircraftPref ? JSON.stringify(input.aircraftPref) : null,
+        JSON.stringify([...new Set(input.addons)]), input.bags ? JSON.stringify(input.bags) : null],
     ))!;
     await audit(actor, "request.submitted", "mkt_request", req.id, { trip: trip.ref, legs: legs.length });
+    await announceRequest(actor, { tripRef: trip.ref, requestRef: req.ref, legs, input });
     // Nothing goes to operators yet. EXJET suggests a shortlist; operations
     // review it before any individual RFQ is sent. No mass blast.
     const { suggestShortlist } = await import("./rfq");
@@ -118,9 +190,9 @@ export async function tripForActor(actor: Actor, tripRef: string) {
   const trip = await one<TripRow>("select * from mkt_trips where ref = $1", [tripRef]);
   if (!trip) throw notFound("Trip");
   if (trip.user_id !== actor.userId && !isStaff(actor)) throw notFound("Trip"); // do not reveal existence
-  const request = await one<{ id: string; ref: string; status: string; submitted_at: string; first_offer_at: string | null }>(
-    "select id, ref, status, submitted_at, first_offer_at from mkt_requests where trip_id = $1", [trip.id]);
-  return { trip, request, legs: await legsForTrip(trip.id) };
+  const request = await one<{ id: string; ref: string; status: string; submitted_at: string; first_offer_at: string | null } & RequestPrefs>(
+    "select id, ref, status, submitted_at, first_offer_at, category_pref, to_jsonb(r)->'aircraft_pref' aircraft_pref, to_jsonb(r)->'addons' addons, to_jsonb(r)->'bags' bags from mkt_requests r where trip_id = $1", [trip.id]);
+  return { trip, request, legs: await legsForTrip(trip.id), prefs: request ? requestPrefLines(request) : [] };
 }
 
 export async function myTrips(actor: Actor) {
@@ -146,27 +218,29 @@ export async function myTrips(actor: Actor) {
 // Traveler identity is not shared at quoting stage.
 export async function supplierRequests(actor: Actor, orgId: string) {
   requireOrgAccess(actor, orgId);
-  const rows = await q<{ request_id: string; ref: string; status: string; dispatch_status: string; trip_id: string; trip_type: string | null; category_pref: string | null; sent_at: string; notes: string | null }>(
-    `select r.id request_id, r.ref, r.status, d.status dispatch_status, t.id trip_id, t.trip_type, r.category_pref, d.sent_at, t.notes
+  const rows = await q<{ request_id: string; ref: string; status: string; dispatch_status: string; trip_id: string; trip_type: string | null; sent_at: string; notes: string | null } & RequestPrefs>(
+    `select r.id request_id, r.ref, r.status, d.status dispatch_status, t.id trip_id, t.trip_type, r.category_pref, d.sent_at, t.notes,
+            to_jsonb(r)->'aircraft_pref' aircraft_pref, to_jsonb(r)->'addons' addons, to_jsonb(r)->'bags' bags
        from request_dispatches d join mkt_requests r on r.id = d.request_id join mkt_trips t on t.id = r.trip_id
       where d.org_id = $1 order by d.sent_at desc`,
     [orgId],
   );
   const out = [];
-  for (const r of rows) out.push({ ...r, legs: await legsForTrip(r.trip_id) });
+  for (const r of rows) out.push({ ...r, prefs: requestPrefLines(r, { forOperator: true }), legs: await legsForTrip(r.trip_id) });
   return out;
 }
 
 export async function supplierRequest(actor: Actor, orgId: string, requestRef: string) {
   requireOrgAccess(actor, orgId);
-  const r = await one<{ id: string; ref: string; status: string; trip_id: string; trip_type: string | null; category_pref: string | null; notes: string | null }>(
-    `select r.id, r.ref, r.status, r.trip_id, t.trip_type, r.category_pref, t.notes from mkt_requests r join mkt_trips t on t.id = r.trip_id
+  const r = await one<{ id: string; ref: string; status: string; trip_id: string; trip_type: string | null; notes: string | null } & RequestPrefs>(
+    `select r.id, r.ref, r.status, r.trip_id, t.trip_type, r.category_pref, t.notes, to_jsonb(r)->'aircraft_pref' aircraft_pref, to_jsonb(r)->'addons' addons, to_jsonb(r)->'bags' bags
+       from mkt_requests r join mkt_trips t on t.id = r.trip_id
       where r.ref = $1 and exists (select 1 from request_dispatches d where d.request_id = r.id and d.org_id = $2)`,
     [requestRef, orgId],
   );
   if (!r) throw notFound("Request");
   await q("update request_dispatches set status = 'viewed' where request_id = $1 and org_id = $2 and status = 'sent'", [r.id, orgId]);
-  return { ...r, legs: await legsForTrip(r.trip_id) };
+  return { ...r, prefs: requestPrefLines(r, { forOperator: true }), legs: await legsForTrip(r.trip_id) };
 }
 
 export { airportById };

@@ -49,6 +49,14 @@ describe("floating fleets", () => {
     expect(r.map((o) => o.a.slug).sort()).toEqual(["v1", "v3", "v4", "v6"]);
     expect(r.find((o) => o.a.slug === "v1")?.fleetLabel).toBe("Challenger 300/350");
   });
+  it("counts Vista's Global 5000 and 6000 as Global Express", () => {
+    const r = byDeparture([
+      ac({ slug: "g5", operator_name: "VistaJet Limited", manufacturer: "Bombardier", type: "Global 5000" }),
+      ac({ slug: "g6", operator_name: "VistaJet Limited", manufacturer: "Bombardier", type: "Global 6000" }),
+    ], "KDAL");
+    expect(r).toHaveLength(1);
+    expect(r[0].fleetLabel).toBe("Global Express/5000/6000");
+  });
   it("masks sample tails", () => {
     expect(tailLabel(ac({ slug: "a", tail: "N123AB" }))).toMatch(/^N•••[A-Z]{2}$/);
     expect(tailLabel(ac({ slug: "a", tail: "N123AB", sample: false }))).toBe("N123AB");

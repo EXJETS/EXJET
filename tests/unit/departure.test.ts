@@ -56,9 +56,9 @@ describe("KDAL sample departure data", () => {
     expect(big?.a.type).toBe("Challenger 300");
     expect(big?.years).toEqual([2006, 2008]);
     expect(big?.proximity).toBe("nearby");
-    // Floating: one Citation X card for the Baker rule though its tails sit at KFTW.
+    // Floating: one Citation X card for the Baker rule though its tails sit at KFTW, and VistaJet's Global 5000 and 6000 as Global Express.
     const floating = opts.filter((o) => o.proximity === "floating");
-    expect(floating.map((o) => o.fleetLabel).sort()).toEqual(["Cessna Citation CJ3", "Cessna Citation Excel", "Challenger 300/350", "Citation X"]);
+    expect(floating.map((o) => o.fleetLabel).sort()).toEqual(["Cessna Citation CJ3", "Cessna Citation Excel", "Challenger 300/350", "Citation X", "Global Express/5000/6000"]);
     expect(floating.find((o) => o.fleetLabel === "Citation X")?.count).toBe(4);
     // Nearby airports come in distance order.
     const near = opts.filter((o) => o.proximity === "nearby").map((o) => o.nm!);

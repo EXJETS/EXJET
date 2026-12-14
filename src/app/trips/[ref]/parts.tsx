@@ -35,7 +35,8 @@ export function TripTimeline({ d }: { d: TripData }) {
   const { request, legs, view, hosp, trip, liveQuotes, b } = d;
   const items: Item[] = [];
   const created = new Date(trip.created_at as unknown as string);
-  items.push({ key: "req", at: "0", icon: Send, title: "Request sent", sub: created.toUTCString().slice(5, 16), state: "done" });
+  items.push({ key: "req", at: "0", icon: Send, title: "Request sent", sub: created.toUTCString().slice(5, 16), state: "done",
+    detail: d.prefs.length ? <ul className="mt-1 space-y-0.5 text-[13px] text-charcoal">{d.prefs.map((x) => <li key={x}>{x}</li>)}</ul> : null });
   if (trip.kind === "charter") {
     items.push({ key: "quotes", at: "1", icon: Check, title: b ? "Jet selected" : liveQuotes ? `${liveQuotes} quote${liveQuotes > 1 ? "s" : ""} ready` : "Collecting quotes", sub: b ? (d.selected ? `${d.selected.aircraft.manufacturer} ${d.selected.aircraft.model} · ${d.selected.carrier.name}` : "Selected") : request?.status === "submitted" ? "EXJET is reviewing your request" : "Operators reply one by one", state: b || liveQuotes ? "done" : "now" });
   }
@@ -52,7 +53,7 @@ export function TripTimeline({ d }: { d: TripData }) {
       detail: fbo.length ? fbo.map((f) => (
         <p key={f.side} className="mt-1.5 flex gap-1.5 text-[13px] text-charcoal"><MapPin size={14} className="mt-0.5 shrink-0 text-graphite" aria-hidden />
           <span>{f.side === "departure" ? "Departs" : "Arrives"} {f.name}{f.status === "confirmed" ? (f.pickup_instructions ? `. ${f.pickup_instructions}` : "") : ", to be confirmed"}</span></p>
-      )) : !ar ? <p className="mt-1 text-[12px] text-graphite">Arrival time comes with the quote</p> : null,
+      )) : !ar ? <p className="mt-1 text-[12px] text-graphite">{b ? "Arrival time follows the operator's confirmation" : liveQuotes ? "Arrival time is on each quote" : "Arrival time comes with the quote"}</p> : null,
     });
   }
   for (const r of view?.rides ?? []) {

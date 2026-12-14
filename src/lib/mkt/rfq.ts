@@ -14,7 +14,8 @@ import { q, one, tx } from "../db";
 import { sha256 } from "../security";
 import { type Actor, audit, conflict, invalid, isStaging, notFound, ref, requireStaff } from "./core";
 import { greatCircleKm } from "./airports";
-import { legsForTrip } from "./requests";
+import { getCategory } from "../catalog";
+import { legsForTrip, requestPrefLines, type RequestPrefs } from "./requests";
 import { submitOffer, offerInput } from "./offers";
 
 export const RFQ_MAILBOX = () => process.env.EXJET_RFQ_MAILBOX || "charter@exjet.com";
@@ -61,10 +62,10 @@ export async function suggestShortlist(actor: Actor | null, requestId: string): 
     const rangeOk = suited.filter((u) => !u.range_nm || u.range_nm * 1.852 >= longestKm * 1.1);
     if (rangeOk.length) { score += 20; reasons.push(`${rangeOk.length} eligible aircraft with seats for ${maxPax} and range for the longest leg on paper`); }
     else reasons.push(`Seats for ${maxPax}, but the longest leg may need a fuel stop`);
-    if (req.category_pref && suited.some((u) => u.category === req.category_pref)) { score += 15; reasons.push(`Has the ${req.category_pref} category requested`); }
+    if (req.category_pref && suited.some((u) => u.category === req.category_pref)) { score += 15; reasons.push(`Has the ${getCategory(req.category_pref)?.name ?? req.category_pref.replace(/[_-]/g, " ")} class requested`); }
     else if (req.category_pref) {
       const want = CATEGORY_RANK[req.category_pref] ?? 0;
-      if (suited.some((u) => (CATEGORY_RANK[u.category] ?? 0) >= want)) { score += 5; reasons.push("Has a larger category than requested"); }
+      if (suited.some((u) => (CATEGORY_RANK[u.category] ?? 0) >= want)) { score += 5; reasons.push("Has a larger class than requested"); }
     }
     reasons.push("Directory match only. Availability is unknown until the operator quotes.");
     out.push({ orgId: o.id, name: o.trade_name ?? o.legal_name, score, reasons, matchedUnits: suited.length });
@@ -119,7 +120,8 @@ async function sinkEmail(from: string, to: string, subject: string, body: string
 export async function sendRfqs(actor: Actor, requestId: string, opts: { now?: Date; baseUrl?: string } = {}) {
   requireStaff(actor);
   const now = opts.now ?? new Date();
-  const req = await one<{ id: string; ref: string; trip_id: string; status: string; category_pref: string | null }>("select id, ref, trip_id, status, category_pref from mkt_requests where id = $1", [requestId]);
+  const req = await one<{ id: string; ref: string; trip_id: string; status: string } & RequestPrefs>(
+    "select id, ref, trip_id, status, category_pref, to_jsonb(r)->'aircraft_pref' aircraft_pref, to_jsonb(r)->'addons' addons, to_jsonb(r)->'bags' bags from mkt_requests r where id = $1", [requestId]);
   if (!req) throw notFound("Request");
   if (["closed", "cancelled", "booked"].includes(req.status)) throw conflict("This request is closed");
   const legs = await legsForTrip(req.trip_id);
@@ -143,14 +145,14 @@ export async function sendRfqs(actor: Actor, requestId: string, opts: { now?: Da
       const token = randomBytes(24).toString("base64url");
       await q("insert into quote_links (dispatch_id, token_hash, expires_at) values ($1,$2,$3)", [d.id, sha256(token), linkExpiry.toISOString()]);
       const url = `${base}/quote/${token}`;
-      const itinerary = legs.map((l) => `  Leg ${l.seq}: ${l.from.code} ${l.from.city} to ${l.to.code} ${l.to.city}, departs ${l.departLocal.replace("T", " ")} local, ${l.passengers} passengers, ${l.luggage.checked ?? 0} checked bags`).join("\n");
+      const itinerary = legs.map((l) => `  Leg ${l.seq}: ${l.from.code} ${l.from.city} to ${l.to.code} ${l.to.city}, departs ${l.departLocal.replace("T", " ")} local, ${l.passengers} passengers, ${l.luggage.carryOn ?? 0} carry on, ${l.luggage.checked ?? 0} checked bags`).join("\n");
       const body = [
         `Reference: ${rr}`,
         "",
         "EXJET would like your quote for this charter request. Please quote only aircraft you operate under your own certificate.",
         "",
         itinerary,
-        req.category_pref ? `Preferred category: ${req.category_pref}` : "",
+        ...requestPrefLines(req, { forOperator: true }),
         "",
         "Please include the aircraft type, year, net price per leg with currency, taxes and fees, cancellation terms, quote expiry, and whether owner approval is still needed.",
         `Reply to this email keeping the reference ${rr} in the subject, or quote securely here without an account (link expires ${linkExpiry.toISOString().slice(0, 16).replace("T", " ")} UTC):`,
@@ -183,7 +185,8 @@ async function linkContext(token: string, now: Date): Promise<LinkCtx> {
 /** What an operator sees behind the link: the itinerary and their eligible fleet. No traveler identity. */
 export async function quoteLinkView(token: string, now = new Date()) {
   const c = await linkContext(token, now);
-  const req = (await one<{ trip_id: string; status: string; category_pref: string | null }>("select trip_id, status, category_pref from mkt_requests where id = $1", [c.requestId]))!;
+  const req = (await one<{ trip_id: string; status: string } & RequestPrefs>(
+    "select trip_id, status, category_pref, to_jsonb(r)->'aircraft_pref' aircraft_pref, to_jsonb(r)->'addons' addons, to_jsonb(r)->'bags' bags from mkt_requests r where id = $1", [c.requestId]))!;
   const legs = await legsForTrip(req.trip_id);
   const fleet = await q<{ unit_id: string; model_id: string; model: string; manufacturer: string; year: number | null; seats: number | null; registration: string | null }>(
     `select u.id unit_id, m.id model_id, m.model, m.manufacturer, u.year, u.seats, u.current_registration registration
@@ -191,7 +194,7 @@ export async function quoteLinkView(token: string, now = new Date()) {
       where h.org_id = $1 and h.valid_to is null and u.marketplace_status = 'approved' and u.eligibility_status = 'eligible' order by m.model`, [c.orgId]);
   await q("update request_dispatches set status = 'viewed' where id = $1 and status = 'sent'", [c.dispatchId]);
   const quotes = await q<{ ref: string; created_at: string }>("select ref, created_at from offers where request_id = $1 and org_id = $2 order by created_at", [c.requestId, c.orgId]);
-  return { ...c, requestStatus: req.status, categoryPref: req.category_pref, legs, fleet, quotes };
+  return { ...c, requestStatus: req.status, categoryPref: req.category_pref, prefs: requestPrefLines(req, { forOperator: true }), legs, fleet, quotes };
 }
 
 /**

@@ -10,6 +10,8 @@ import { ADDONS_BY_SERVICE, classesFor } from "@/lib/services";
 import { actorFor, marketplaceEnabled } from "@/lib/mkt/core";
 import { airportByCode } from "@/lib/mkt/airports";
 import { createCharterRequest } from "@/lib/mkt/requests";
+import { tailLabel } from "@/lib/tails";
+import type { Aircraft } from "@/lib/data";
 
 const Leg = z.object({
   from: z.string().regex(/^[A-Z0-9]{3,4}$/, "Use a 3 or 4 letter airport code"),
@@ -116,16 +118,26 @@ async function nativeRequest(user: NonNullable<Awaited<ReturnType<typeof current
     const from = await airportByCode(l.from);
     const to = await airportByCode(l.to);
     if (!from || !to) return { tripRef: null }; // not in the native airport data yet: use the existing desk flow
+    const carryOn = d.bags["Carry on"] ?? 0;
+    const checked = Object.entries(d.bags).filter(([k]) => k !== "Carry on").reduce((a, [, n]) => a + n, 0);
+    const oversize = Object.entries(d.bags).filter(([k, n]) => n > 0 && ["Golf bags", "Skis", "Oversize"].includes(k)).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ");
     legs.push({
       fromAirportId: from.id, toAirportId: to.id, departLocal: `${l.date}T${l.time || "09:00"}`, passengers: d.pax,
-      luggage: { checked: Object.values(d.bags).reduce((a, b) => a + b, 0), carryOn: 0 },
+      luggage: { checked, carryOn, ...(oversize ? { oversize } : {}) },
       chauffeurPickup: d.addons.includes("car_departure"), chauffeurDropoff: d.addons.includes("car_arrival"),
     });
   }
   try {
     const actor = await actorFor(user);
+    let aircraftPref: { slug: string; label: string; category?: string; registration?: string; sample: boolean } | undefined;
+    if (d.aircraft) {
+      const a = await one<Pick<Aircraft, "slug" | "type" | "manufacturer" | "year" | "category" | "tail" | "sample">>(
+        "select slug, type, manufacturer, year, category, tail, sample from aircraft where slug = $1 and active", [d.aircraft]);
+      if (a) aircraftPref = { slug: a.slug, label: [a.year, a.manufacturer, a.type].filter(Boolean).join(" "), category: a.category, registration: tailLabel(a), sample: !!a.sample };
+    }
     const res = await createCharterRequest(actor, {
-      tripType: d.trip, legs, categoryPref: d.category || undefined,
+      tripType: d.trip, legs, categoryPref: (aircraftPref?.category ?? d.category) || undefined,
+      aircraftPref, addons: d.addons, bags: Object.fromEntries(Object.entries(d.bags).filter(([, n]) => n > 0)),
       notes: [d.notes, d.pets ? "Travelling with pets." : ""].filter(Boolean).join(" ") || undefined,
     });
     return { tripRef: res.tripRef };

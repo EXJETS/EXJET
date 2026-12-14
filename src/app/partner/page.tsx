@@ -51,7 +51,7 @@ export default async function Partner({ searchParams }: { searchParams: Promise<
 
       <H>RFQs for you</H>
       <p className="mb-2 text-[13px] text-graphite">Reply to the RFQ email or use the secure quote link in it. You do not need this portal to quote. Traveler names and contact details are shared only after payment clears.</p>
-      <T head={["Request", "Route", "Status", "Received"]} rows={reqs.map((r) => [r.ref, r.legs.map((l) => `${l.from.code}→${l.to.code} ${localDateTime(l.departLocal).date}`).join(", "), r.dispatch_status, ts(r.sent_at)])} empty="No RFQs yet." />
+      <T head={["Request", "Route", "Requested", "Status", "Received"]} rows={reqs.map((r) => [r.ref, r.legs.map((l) => `${l.from.code}→${l.to.code} ${localDateTime(l.departLocal).date}`).join(", "), r.prefs.map((x) => x.replace(/\. Quote this type.*$/, "")).join(" · ") || "Any suitable aircraft", r.dispatch_status, ts(r.sent_at)])} empty="No RFQs yet." />
       <div className="mt-3"><T head={["Your quote", "Request", "Version", "Status", "Valid until"]} rows={offers.map((o) => [o.ref, o.request_ref, `v${o.version}`, o.status, ts(o.valid_until)])} empty="No quotes yet." /></div>
 
       <H>Bookings</H>

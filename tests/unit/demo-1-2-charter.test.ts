@@ -60,6 +60,9 @@ describe("demo 1: operator roster, airport search and shortlist", () => {
     const req = await createCharterRequest(traveler, {
       tripType: "round_trip",
       categoryPref: "super_midsize",
+      aircraftPref: { slug: "sample-cl350", label: "2019 Bombardier Challenger 350", category: "super-midsize", registration: "N•••KX", sample: true },
+      addons: ["catering", "wifi"],
+      bags: { "Carry on": 2, Checked: 4 },
       legs: [
         { fromAirportId: await airportId("KSNA"), toAirportId: await airportId("KTEB"), departLocal: localAhead(10, "09:00"), passengers: 4, luggage: { checked: 4, carryOn: 2 }, chauffeurPickup: false, chauffeurDropoff: false },
         { fromAirportId: await airportId("KTEB"), toAirportId: await airportId("KSNA"), departLocal: localAhead(13, "15:00"), passengers: 4, luggage: { checked: 4, carryOn: 2 }, chauffeurPickup: false, chauffeurDropoff: false },
@@ -75,7 +78,10 @@ describe("demo 1: operator roster, airport search and shortlist", () => {
     expect(names.some((n) => n.startsWith("Harborline"))).toBe(false); // imported, not verified
     expect(list.every((l) => l.reasons.some((r) => r.includes("Availability is unknown")))).toBe(true);
     expect(await count("select 1 from request_dispatches where request_id = $1", [req.requestId])).toBe(0);
-    expect(await count("select 1 from outbox where related like $1", [`${req.requestRef}%`])).toBe(0);
+    // Only the EXJET desk hears about it, in the sink. No operator email yet.
+    const desk = await q<{ to_addr: string; status: string; subject: string }>("select to_addr, status, subject from outbox where related like $1", [`${req.requestRef}%`]);
+    expect(desk).toEqual([{ to_addr: "charter@exjet.com", status: "blocked_staging", subject: `New charter request ${req.requestRef}` }]);
+    expect(await count("select 1 from notifications where kind = 'new_rfq' and related = $1", [req.tripRef])).toBe(1);
     // Nothing reaches Avinode: there is no Avinode call in the request path.
     expect(await count("select 1 from outbox where to_addr ilike '%avinode%'")).toBe(0);
   });
@@ -94,6 +100,8 @@ describe("demo 2: two quotes, compare, sign and pay a round trip with an include
     expect(sink).toHaveLength(2);
     expect(sink.every((m) => m.status === "blocked_staging")).toBe(true); // never delivered
     expect(sink.every((m) => !m.body.includes("traveler@example.test"))).toBe(true); // no traveler identity
+    // The operator sees what the traveler asked for, but never a registration from a listing.
+    expect(sink.every((m) => m.body.includes("Aircraft requested: 2019 Bombardier Challenger 350") && m.body.includes("Requested: Catering, Wi-Fi required") && !m.body.includes("N•••KX"))).toBe(true);
     shared.northstarLink = sent.find((s) => s.orgId === northstar)!.quoteUrl.split("/quote/")[1];
     shared.pacificRef = sent.find((s) => s.orgId === pacific)!.rfqRef;
     shared.pacificDesk = sent.find((s) => s.orgId === pacific)!.to;

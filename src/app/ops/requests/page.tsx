@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { q, one } from "@/lib/db";
 import { staffActor } from "@/lib/mkt/web";
-import { legsForTrip } from "@/lib/mkt/requests";
+import { legsForTrip, requestPrefLines, type RequestPrefs } from "@/lib/mkt/requests";
 import { shortlistFor } from "@/lib/mkt/rfq";
 import { opsOffersForRequest } from "@/lib/mkt/offers";
 import { formatMoney } from "@/lib/mkt/money";
@@ -19,8 +19,8 @@ export default async function OpsRequests({ searchParams }: { searchParams: Prom
        (select count(*)::int from request_dispatches d where d.request_id = r.id) dispatched,
        (select count(*)::int from offers o where o.request_id = r.id) offers
      from mkt_requests r join mkt_trips t on t.id = r.trip_id join users u on u.id = t.user_id order by r.submitted_at desc limit 100`);
-  const sel = sp.r ? await one<{ id: string; ref: string; status: string; trip_id: string; trip_ref: string; category_pref: string | null; notes: string | null }>(
-    "select r.id, r.ref, r.status, r.trip_id, t.ref trip_ref, r.category_pref, t.notes from mkt_requests r join mkt_trips t on t.id = r.trip_id where r.ref = $1", [sp.r]) : null;
+  const sel = sp.r ? await one<{ id: string; ref: string; status: string; trip_id: string; trip_ref: string; notes: string | null } & RequestPrefs>(
+    "select r.id, r.ref, r.status, r.trip_id, t.ref trip_ref, r.category_pref, t.notes, to_jsonb(r)->'aircraft_pref' aircraft_pref, to_jsonb(r)->'addons' addons, to_jsonb(r)->'bags' bags from mkt_requests r join mkt_trips t on t.id = r.trip_id where r.ref = $1", [sp.r]) : null;
   const here = sel ? `/ops/requests?r=${sel.ref}` : "/ops/requests";
   const legs = sel ? await legsForTrip(sel.trip_id) : [];
   const shortlist = sel ? await shortlistFor(actor, sel.id) : [];
@@ -35,8 +35,8 @@ export default async function OpsRequests({ searchParams }: { searchParams: Prom
         <section className="mb-8">
           <Link href="/ops/requests" className="text-[13px] text-graphite">All requests</Link>
           <h2 className="mt-1 text-[22px] font-semibold">{sel.ref} <span className="text-[14px] font-normal text-graphite">trip {sel.trip_ref} · {sel.status.replace(/_/g, " ")}</span></h2>
-          <ul className="mt-2 text-[14px]">{legs.map((l) => <li key={l.seq}>Leg {l.seq}: {l.from.code} → {l.to.code}, {localDateTime(l.departLocal).date} {localDateTime(l.departLocal).time} local, {l.passengers} pax, {l.luggage.checked} bags{l.chauffeurPickup || l.chauffeurDropoff ? ", car requested" : ""}</li>)}</ul>
-          {sel.category_pref && <p className="text-[14px]">Category: {sel.category_pref}</p>}
+          <ul className="mt-2 text-[14px]">{legs.map((l) => <li key={l.seq}>Leg {l.seq}: {l.from.code} → {l.to.code}, {localDateTime(l.departLocal).date} {localDateTime(l.departLocal).time} local, {l.passengers} pax, {l.luggage.carryOn ? `${l.luggage.carryOn} carry on, ` : ""}{l.luggage.checked} checked{l.chauffeurPickup || l.chauffeurDropoff ? ", car requested" : ""}</li>)}</ul>
+          {requestPrefLines(sel).map((x) => <p key={x} className="text-[14px]">{x}</p>)}
           {sel.notes && <p className="text-[14px]">Notes: {sel.notes}</p>}
 
           <H>Operator shortlist</H>
