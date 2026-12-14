@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "@/components/icons";
 import { EditorialHero, ServiceTiles } from "@/components/brand/Editorial";
 import { SERVICE_VISUALS } from "@/lib/service-visuals";
 import { InquiryForm, type InquiryField } from "@/components/forms/InquiryForm";
-import { SITE_SERVICES, type SiteServiceKey } from "@/lib/site-services";
+import { ALL_SERVICES, type SiteServiceKey } from "@/lib/site-services";
 
 // A short service page: headline, one line, three facts, one form.
 // Used for Dry lease, Fractional and the public Empty legs page.
@@ -17,7 +17,7 @@ export function ServiceBrief({ k, headline, facts, topic, inbox, submitLabel, fi
   /** Plain search name for the service, used in structured data. */
   serviceType?: string;
 }) {
-  const svc = SITE_SERVICES.find((s) => s.key === k)!;
+  const svc = ALL_SERVICES.find((s) => s.key === k)!;
   const jsonLd = [
     {
       "@context": "https://schema.org", "@type": "Service",

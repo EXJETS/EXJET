@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Search, X } from "lucide-react";
-import { type IconType, JetProfile } from "@/components/icons/jet";
+import { Search, X } from "@/components/icons";
+import { type IconType, JetProfile } from "@/components/icons";
 import { BookingWidget } from "./BookingWidget";
 import type { ServiceKind } from "@/lib/services";
 

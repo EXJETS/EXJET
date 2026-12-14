@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check } from "@/components/icons";
 
 export function Steps({ at, withIdentity = false }: { at: 0 | 1 | 2; withIdentity?: boolean }) {
   const steps = withIdentity ? ["Email", "Phone", "Identity"] : ["Email code", "Phone code"];

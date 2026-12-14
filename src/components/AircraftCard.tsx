@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Gauge, Wifi, ArrowUpRight } from "lucide-react";
-import { CabinSeat, Runway } from "@/components/icons/jet";
+import { Gauge, Wifi, ArrowUpRight } from "@/components/icons";
+import { CabinSeat, Runway } from "@/components/icons";
 import type { Aircraft } from "@/lib/data";
 import { categoryName, type CategorySlug } from "@/lib/catalog";
 import { rateLabel } from "@/lib/pricing";

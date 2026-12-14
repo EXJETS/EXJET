@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/icons";
 
 // Airport codes: yellow pill, navy text. Yellow is kept for departure and arrival.
 export function Iata({ code, className = "" }: { code: string | null | undefined; className?: string }) {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/icons";
 import { PageHead } from "@/components/Section";
 
 export const metadata: Metadata = {
@@ -39,7 +39,7 @@ export default function AboutPage() {
             <h2 className="h3">Contact</h2>
             <dl className="mt-4 space-y-3 text-[15px]">
               <div><dt className="muted text-[13px]">Charter</dt><dd><a href="mailto:charter@exjet.com" className="font-medium underline">charter@exjet.com</a></dd></div>
-              <div><dt className="muted text-[13px]">Sales, leasing and fractional</dt><dd><a href="mailto:sales@exjet.com" className="font-medium underline">sales@exjet.com</a></dd></div>
+              <div><dt className="muted text-[13px]">Aircraft sales and acquisitions</dt><dd><a href="mailto:sales@exjet.com" className="font-medium underline">sales@exjet.com</a></dd></div>
               <div><dt className="muted text-[13px]">Based in</dt><dd className="font-medium">Dallas Fort Worth, Texas</dd></div>
             </dl>
           </div>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/icons";
 
 export function Section({ eyebrow, title, intro, href, hrefLabel, children, className = "" }: {
   eyebrow?: string; title: string; intro?: string; href?: string; hrefLabel?: string; children: React.ReactNode; className?: string;

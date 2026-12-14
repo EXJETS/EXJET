@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft, CheckCircle2, CircleDashed } from "lucide-react";
+import { ChevronLeft, CheckCircle2, CircleDashed } from "@/components/icons";
 import { getSale } from "@/lib/data";
 import { categoryName } from "@/lib/catalog";
 import { money } from "@/lib/format";

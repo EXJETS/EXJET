@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Gauge, Timer, MapPin, Check, ShieldCheck, FileText, Ban, ChevronLeft, Building2 } from "lucide-react";
-import { CabinSeat } from "@/components/icons/jet";
+import { Gauge, Timer, MapPin, Check, ShieldCheck, FileText, Ban, ChevronLeft, Building2 } from "@/components/icons";
+import { CabinSeat } from "@/components/icons";
 import { getAircraft, listAircraft } from "@/lib/data";
 import { categoryName, getCategory } from "@/lib/catalog";
 import { Photo } from "@/components/Photo";
@@ -14,6 +14,8 @@ import { dateShort, TRIP_TYPES } from "@/lib/format";
 import { RouteMap } from "@/components/RouteMap";
 import { hoursLabel, rateLabel, tripEstimate, usd } from "@/lib/pricing";
 import type { CategorySlug } from "@/lib/catalog";
+import { BookingSteps } from "@/components/BookingSteps";
+import { tailLabel } from "@/lib/tails";
 
 export const dynamic = "force-dynamic";
 type SP = Record<string, string | string[] | undefined>;
@@ -55,12 +57,14 @@ export default async function JetPage({ params, searchParams }: { params: Promis
 
   return (
     <div className="wrap pb-40 pt-4 lg:py-8">
-      <Link href={`/search${t.legs.length ? `?${tripQuery(t)}` : ""}`} className="btn-ghost btn-sm -ml-2"><ChevronLeft size={16} /> Back to the fleet</Link>
+      <Link href={`/search${t.legs.length ? `?${tripQuery(t)}` : ""}`} className="btn-ghost btn-sm -ml-2"><ChevronLeft size={16} /> {t.legs.length ? "Back to aircraft" : "Back to the fleet"}</Link>
+      <div className="mt-3"><BookingSteps at={3} /></div>
 
       <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-[21px] lg:text-[25px] font-display tracking-[0.01em]">{a.year ? `${a.year} ` : ""}{a.manufacturer} {a.type}</h1>
+          <h1 className="text-[21px] lg:text-[25px] font-display tracking-[0.01em]">{a.year ? `${a.year} ` : ""}{a.type.toLowerCase().startsWith(a.manufacturer.toLowerCase()) ? a.type : `${a.manufacturer} ${a.type}`}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-3 text-[15px]">
+            <span className="inline-flex h-6 items-center bg-navy px-2 font-display text-[10px] tracking-[0.14em] text-white">{tailLabel(a)}</span>
             <span className="muted">{categoryName(a.category)} jet</span>
             <SafetyBadge tier={a.safety_tier} />
             {a.sample && <SampleBadge />}
@@ -134,7 +138,7 @@ export default async function JetPage({ params, searchParams }: { params: Promis
                   <div className="p-3"><p className="text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Passengers</p><p className="font-medium">{t.pax} · {TRIP_TYPES[t.trip]}</p></div>
                 </div>
               </div>
-              <Link href={book} className="btn-primary btn-lg mt-4 hidden w-full lg:inline-flex">Book this jet</Link>
+              <Link href={book} className="btn-primary btn-lg mt-4 hidden w-full lg:inline-flex">Request this aircraft</Link>
               <p className="muted mt-3 text-center text-[12px]">Estimate only. No charge to request. Nothing is booked until you accept a quote and sign the operator&apos;s contract.</p>
             </div>
           </div>
@@ -154,7 +158,7 @@ export default async function JetPage({ params, searchParams }: { params: Promis
       <div className="fixed inset-x-0 bottom-[calc(60px+env(safe-area-inset-bottom))] z-30 border-t border-platinum bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <div><p className="code font-semibold">{est.total ? usd(est.total) : rateLabel(a.category as CategorySlug)}</p><p className="muted text-[12px]">{est.total ? "Estimated total" : `${t.pax} passengers`}</p></div>
-          <Link href={book} className="btn-primary">Book this jet</Link>
+          <Link href={book} className="btn-primary">Request this aircraft</Link>
         </div>
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

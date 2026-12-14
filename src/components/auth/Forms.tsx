@@ -1,7 +1,7 @@
 "use client";
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "@/components/icons";
 import { signupAction, loginAction, sendCodeAction, verifyCodeAction, submitIdentityAction, type FormState } from "@/lib/auth-actions";
 
 function Err({ s }: { s: FormState }) {

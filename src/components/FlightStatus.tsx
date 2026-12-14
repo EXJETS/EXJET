@@ -1,4 +1,4 @@
-import { JetArrival, JetDeparture, JetLive, JetProfile } from "@/components/icons/jet";
+import { JetArrival, JetDeparture, JetLive, JetProfile } from "@/components/icons";
 import { flightProvider, type FlightPhase } from "@/lib/flightdata";
 import { Iata } from "./Iata";
 

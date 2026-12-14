@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft, ShieldCheck, CalendarClock, Check } from "lucide-react";
+import { ChevronLeft, ShieldCheck, CalendarClock, Check } from "@/components/icons";
 import { requireMarketplace } from "@/lib/mkt/web";
 import { formatMoney } from "@/lib/mkt/money";
 import { localDateTime } from "@/components/mkt/status";

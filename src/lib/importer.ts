@@ -1,6 +1,7 @@
 // Data import for the real EXJET database. Accepts CSV or JSON for aircraft
 // and operators, validates every row, and inserts with sample = false.
 import { z } from "zod";
+import { isFloatingOperator } from "../config/floating-fleets";
 import { q, one } from "./db";
 import { CATEGORIES, SAFETY_TIERS } from "./catalog";
 
@@ -129,10 +130,10 @@ export async function insertRows(kind: ImportKind, rows: unknown[]) {
       const existing = await one<{ id: string }>("select id from operators where lower(name) = lower($1) and not sample limit 1", [r.name]);
       if (existing) {
         await q("update operators set certificate = coalesce($2, certificate), base_icao = coalesce($3, base_icao), rfq_email = coalesce($4, rfq_email), safety_tier = coalesce($5, safety_tier), floating_fleet = $6 where id = $1",
-          [existing.id, r.certificate ?? null, r.base_icao ?? null, r.rfq_email ?? null, r.safety_tier ?? null, r.floating_fleet]);
+          [existing.id, r.certificate ?? null, r.base_icao ?? null, r.rfq_email ?? null, r.safety_tier ?? null, r.floating_fleet || isFloatingOperator(r.name)]);
       } else {
         await q("insert into operators (name, certificate, base_icao, rfq_email, safety_tier, floating_fleet, sample) values ($1,$2,$3,$4,$5,$6,false)",
-          [r.name, r.certificate ?? null, r.base_icao ?? null, r.rfq_email ?? null, r.safety_tier ?? null, r.floating_fleet]);
+          [r.name, r.certificate ?? null, r.base_icao ?? null, r.rfq_email ?? null, r.safety_tier ?? null, r.floating_fleet || isFloatingOperator(r.name)]);
       }
       inserted++;
     }

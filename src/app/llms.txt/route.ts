@@ -21,8 +21,7 @@ export function GET() {
     "## Key pages",
     `- [Search jets](${SITE}/search): search one way, round trip and multi leg trips by category and passengers.`,
     `- [Find a flight](${SITE}/find-a-flight): alternate flight search.`,
-    `- [Membership](${SITE}/membership): From $25,000 a year for individual founding members. Wholesale charter rates, no hourly cap.`,
-    `- [Jets for sale](${SITE}/jets-for-sale): marketplace listings and off market aircraft for qualified buyers. Off market now: a 2010 Gulfstream G550. Recently sold: a 2014 Cessna Citation M2.`,
+    `- [Aircraft sales and acquisitions](${SITE}/jets-for-sale): auction style listings, private sales for qualified buyers, closed results and buyer acquisition briefs. Off market now: a 2010 Gulfstream G550. Recently sold: a 2014 Cessna Citation M2.`,
     `- [How it works](${SITE}/how-it-works)`,
     `- [Marketplace disclosure](${SITE}/legal/marketplace)`,
     "",
@@ -37,7 +36,7 @@ export function GET() {
     "",
     "## Contact",
     "- Charter: charter@exjet.com",
-    "- Sales, acquisition, leasing and fractional: sales@exjet.com",
+    "- Aircraft sales and acquisitions: sales@exjet.com",
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });

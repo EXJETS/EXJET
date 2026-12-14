@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronLeft, Clock, Ruler } from "lucide-react";
-import { JetProfile } from "@/components/icons/jet";
+import { ArrowRight, ChevronLeft, Clock, Ruler } from "@/components/icons";
+import { JetProfile } from "@/components/icons";
 import { routes, getRoute } from "@/content/routes";
 import { bookHref } from "@/lib/content-helpers";
 import { RouteMap } from "@/components/RouteMap";

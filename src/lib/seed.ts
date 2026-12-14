@@ -5,7 +5,7 @@ import type { Db } from "./db";
 // operator and listing data through Admin > Data import.
 
 const OPERATORS = [
-  { name: "Sample Operator A", base: "KDAL", tier: "Platinum", floating: true },
+  { name: "Sample Operator A", base: "KDAL", tier: "Platinum", floating: false },
   { name: "Sample Operator B", base: "KTEB", tier: "Gold+", floating: false },
   { name: "Sample Operator C", base: "KVNY", tier: "Platinum", floating: true },
 ];

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { SlidersHorizontal, X, Check } from "lucide-react";
+import { SlidersHorizontal, X, Check } from "@/components/icons";
 
 export type FilterGroup = { title: string; items: { href: string; label: string; on: boolean }[] };
 

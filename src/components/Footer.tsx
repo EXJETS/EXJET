@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/icons";
 import { Logo } from "./Logo";
 import { CATEGORIES } from "@/lib/catalog";
 import { SITE_SERVICES } from "@/lib/site-services";

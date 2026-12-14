@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "@/components/icons";
 import { SignupForm } from "@/components/auth/Forms";
 import { currentUser } from "@/lib/session";
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronLeft, ArrowRight } from "lucide-react";
+import { ChevronLeft, ArrowRight } from "@/components/icons";
 import { articles, getArticle } from "@/content/articles";
 import { dateShort } from "@/lib/format";
 import { SITE_URL } from "@/lib/content-helpers";

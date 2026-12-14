@@ -1,10 +1,12 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowUpDown, Calendar, Clock, Minus, Plus, X, ArrowRight } from "lucide-react";
-import { CabinSeat, type IconType, JetArrival, JetDeparture, JetProfile } from "@/components/icons/jet";
+import { ArrowUpDown, Calendar, Clock, Minus, Plus, X, ArrowRight } from "@/components/icons";
+import { CabinSeat, type IconType, JetArrival, JetDeparture, JetProfile } from "@/components/icons";
 import { AirportField } from "./AirportField";
 import type { ServiceKind } from "@/lib/services";
+import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
+import { CLASS_SPECS } from "@/lib/pricing";
 
 type TripType = "one_way" | "round_trip" | "multi_leg";
 type Leg = { from: string; to: string; date: string; time: string };
@@ -35,6 +37,11 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
   const [pax, setPaxRaw] = useState(initial?.pax ?? (service === "airliner" ? 100 : 2));
   const setPax = (n: number) => setPaxRaw(Math.min(MAX_PAX[svc], Math.max(1, n || 1)));
   const chooseService = (k: ServiceKind) => { setSvc(k); if (k === "airliner" && pax < 20) setPaxRaw(100); if (k === "jet" && pax > 50) setPaxRaw(8); };
+  // Category comes after passengers: only classes that seat that many are offered.
+  const initialCat = new URLSearchParams(extra).get("category") ?? "";
+  const [cat, setCat] = useState<string>(initialCat);
+  const fits = CATEGORIES.filter((c) => CLASS_SPECS[c.slug as CategorySlug].maxSeats >= pax);
+  const catOk = !cat || fits.some((c) => c.slug === cat);
   const [error, setError] = useState("");
   const today = new Date().toISOString().slice(0, 10);
   const shown = trip === "multi_leg" ? legs : legs.slice(0, 1);
@@ -61,7 +68,14 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
     setError("");
     const p = new URLSearchParams({ trip, pax: String(svc === "cargo" ? 1 : pax), legs: JSON.stringify(out) });
     if (svc !== "jet") p.set("service", svc);
-    router.push(`/book?${p}${extra ? `&${extra}` : ""}`);
+    if (svc === "jet") {
+      if (cat && catOk) p.set("category", cat);
+      // Next step: the tails available from the departure airport.
+      return router.push(`/search?${p}`);
+    }
+    const rest = new URLSearchParams(extra);
+    rest.delete("category");
+    router.push(`/book?${p}${rest.toString() ? `&${rest}` : ""}`);
   }
 
   const bar = variant === "bar";
@@ -130,13 +144,26 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
         )}
 
         {!bar && svc !== "cargo" && <div className="rounded-lg border border-platinum px-3.5 py-2"><PaxStepper pax={pax} setPax={setPax} max={MAX_PAX[svc]} /></div>}
+
+        {svc === "jet" && (
+          <fieldset className={`border border-platinum px-3.5 py-2.5 ${bar ? "lg:flex lg:items-center lg:gap-4" : ""}`}>
+            <legend className="sr-only">Aircraft category</legend>
+            <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.06em] text-palladium lg:mb-0 lg:shrink-0">Category for {pax}</p>
+            <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 lg:flex-wrap">
+              <button type="button" aria-pressed={!cat || !catOk} onClick={() => setCat("")} className={`chip shrink-0 ${!cat || !catOk ? "chip-on" : ""}`}>Any</button>
+              {fits.map((c) => (
+                <button key={c.slug} type="button" aria-pressed={cat === c.slug} onClick={() => setCat(c.slug)} className={`chip shrink-0 ${cat === c.slug ? "chip-on" : ""}`}>{c.short}</button>
+              ))}
+            </div>
+          </fieldset>
+        )}
       </div>
 
       {error && <p role="alert" className="mt-3 text-[13px] font-medium text-bad">{error}</p>}
       </div>
       <div className={sheet ? "pb-safe sticky bottom-0 border-t border-platinum bg-white px-4 pb-3" : ""}>
       <button className={`btn-primary mt-3 w-full ${bar ? "" : "btn-lg"}`}>{svc === "cargo" ? "Continue to shipment" : "Search"}</button>
-      {!bar && <p className="mt-2.5 text-center text-[12px] text-graphite">{svc === "jet" ? "See an estimate for every aircraft class next." : svc === "airliner" ? "Choose an airliner class next." : "Add weight and dimensions next."} No charge to request.</p>}
+      {!bar && <p className="mt-2.5 text-center text-[12px] text-graphite">{svc === "jet" ? "Next: the aircraft available from your departure airport." : svc === "airliner" ? "Choose an airliner class next." : "Add weight and dimensions next."} No charge to request.</p>}
       </div>
     </form>
   );

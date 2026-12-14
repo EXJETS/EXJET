@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { JetArt } from "@/components/JetArt";
 import { ExjetLockup } from "@/components/BrandMark";
 import { SITE_SERVICES, type SiteServiceKey } from "@/lib/site-services";
@@ -128,20 +128,23 @@ export function ServiceArt({ k, className = "", frame = 1.25 }: { k: SiteService
   );
 }
 
-/** The six services as image led tiles. "grid": 3 x 2 on desktop, swipe row on phones. */
+/** The services as squared panels: drawing or photo on night, an index numeral,
+ *  the name in Michroma and one line. Swipe row on phones, three across on desktop. */
 export function ServiceTiles({ exclude, compact = false }: { exclude?: SiteServiceKey; compact?: boolean }) {
   const list = SITE_SERVICES.filter((s) => s.key !== exclude);
   return (
-    <div className={compact ? "snap-row lg:grid lg:grid-cols-5 lg:gap-4" : "snap-row lg:grid lg:grid-cols-3 lg:gap-5"}>
-      {list.map(({ key, label, href, line, icon: Icon }) => (
-        <Link key={key} href={href} className={`tile group ${compact ? "aspect-[4/5] w-[62%] sm:w-[36%] lg:w-auto" : "aspect-[4/5] w-[80%] sm:w-[46%] lg:aspect-[5/6] lg:w-auto"}`}>
-          <div className={`absolute inset-x-0 top-0 -z-10 ${SERVICE_VISUALS[key].kind === "photo" ? "h-[64%]" : "bottom-0"}`}><ServiceArt k={key} frame={0.8 / 0.64} />{SERVICE_VISUALS[key].kind === "photo" && <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,#041a31,rgba(4,26,49,0))]" aria-hidden />}</div>
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(4,26,49,.92)_0%,rgba(4,26,49,.35)_45%,rgba(4,26,49,0)_70%)]" aria-hidden />
-          <div className="mt-auto p-5 lg:p-7">
-            <Icon size={compact ? 22 : 26} strokeWidth={1.5} className="text-white/80" aria-hidden />
-            <p className={`mt-3 font-light tracking-[-0.015em] ${compact ? "text-[19px]" : "text-[24px] lg:text-[28px]"}`}>{label}</p>
-            {!compact && <p className="mt-1 text-[14px] text-white/70">{line}</p>}
-            <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-white/90">{key === "membership" ? "From $25,000" : "Explore"} <ArrowUpRight size={14} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
+    <div className={compact ? "snap-row lg:grid lg:grid-cols-3 lg:gap-4" : "snap-row lg:grid lg:grid-cols-3 lg:gap-6"}>
+      {list.map(({ key, label, href, line, icon: Icon }, i) => (
+        <Link key={key} href={href} className={`group flex flex-col border border-platinum bg-white transition hover:border-ink/40 ${compact ? "w-[70%] sm:w-[40%] lg:w-auto" : "w-[82%] sm:w-[46%] lg:w-auto"}`}>
+          <div className="relative aspect-[16/10] overflow-hidden bg-night">
+            <ServiceArt k={key} frame={1.6} />
+            <span className="absolute left-0 top-0 bg-navy px-2.5 py-1.5 font-display text-[10px] tracking-[0.18em] text-silver">{String(i + 1).padStart(2, "0")}</span>
+          </div>
+          <div className="flex flex-1 flex-col p-5 lg:p-6">
+            <div className="flex items-center gap-3"><Icon size={20} className="text-navy" aria-hidden /><span className="h-px flex-1 bg-platinum" aria-hidden /></div>
+            <p className={`mt-4 font-display uppercase tracking-[0.08em] ${compact ? "text-[12px]" : "text-[13px] lg:text-[14px]"}`}>{label}</p>
+            {!compact && <p className="muted mt-2 flex-1 text-[14px]">{line}</p>}
+            <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink">Explore <ArrowUpRight size={14} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
           </div>
         </Link>
       ))}
@@ -180,7 +183,7 @@ export function Steps({ steps }: { steps: { title: string; body?: string }[] }) 
 }
 
 /** Closing call to action used at the foot of each main page. */
-export function ClosingCta({ title = "Where are you flying next?", line = "No charge to request.", primary = ["/book", "Request a flight"], secondary = ["/membership", "Founding membership"] }: {
+export function ClosingCta({ title = "Where are you flying next?", line = "No charge to request.", primary = ["/search", "Search aircraft"], secondary = ["/jets-for-sale", "Aircraft sales"] }: {
   title?: string; line?: string; primary?: [string, string]; secondary?: [string, string];
 }) {
   return (

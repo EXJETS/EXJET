@@ -4,6 +4,8 @@ import { currentUser } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  // Not shown on the site for now (EXJET, Dec 14 2026).
+  robots: { index: false, follow: false },
   title: "Fractional Jet Ownership",
   description: "Fractional ownership of a business jet through EXJET. A share sized to your annual hours, light jet to ultra long range.",
   alternates: { canonical: "/fractional" },

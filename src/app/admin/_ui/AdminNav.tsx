@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Inbox, IdCard, Tag, Send, History, Upload } from "lucide-react";
-import { JetDeparture, JetProfile } from "@/components/icons/jet";
+import { LayoutDashboard, Inbox, IdCard, Tag, Send, History, Upload } from "@/components/icons";
+import { JetDeparture, JetProfile } from "@/components/icons";
 
 const LINKS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },

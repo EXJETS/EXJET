@@ -3,8 +3,8 @@
 // ratings and supplier contacts never appear.
 import Link from "next/link";
 import { fitPhoto } from "@/lib/service-visuals";
-import { Clock, Wifi, Luggage } from "lucide-react";
-import { CabinSeat, JetChauffeur } from "@/components/icons/jet";
+import { Clock, Wifi, Luggage } from "@/components/icons";
+import { CabinSeat, JetChauffeur } from "@/components/icons";
 import { formatMoney } from "@/lib/mkt/money";
 import type { OfferCard, Comparison } from "@/lib/mkt/offers";
 import { StatusPill } from "@/components/Badges";

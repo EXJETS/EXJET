@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, Circle, Clock } from "lucide-react";
+import { Check, Circle, Clock } from "@/components/icons";
 import { requireUser, verificationState, displayName } from "@/lib/session";
 import { Notice } from "@/components/Section";
 import { ApprovalCard } from "@/components/auth/ApprovalCard";

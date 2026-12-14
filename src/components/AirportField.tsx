@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
-import { Runway } from "@/components/icons/jet";
+import { Runway } from "@/components/icons";
 import { findAirport, searchAirports } from "@/lib/airports";
 
 // Airport combobox. Accepts a known airport by code, city or name, or any

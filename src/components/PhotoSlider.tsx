@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "@/components/icons";
 import type { CategorySlug } from "@/lib/catalog";
 import { Photo } from "./Photo";
 import { JetArt } from "./JetArt";

@@ -6,7 +6,7 @@ import { JsonLd, absUrl, breadcrumbs } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "EXJET business aviation services: private jet charter, empty leg flights, aircraft dry lease, fractional ownership, founding membership and aircraft for sale.",
+  description: "EXJET business aviation services: private jet charter, empty leg flights, and aircraft sales and acquisitions.",
   alternates: { canonical: "/services" },
 };
 

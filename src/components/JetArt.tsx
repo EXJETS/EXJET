@@ -1,44 +1,39 @@
 import type { CategorySlug } from "@/lib/catalog";
 
 const SCALE: Record<CategorySlug, number> = {
-  light: 0.6, midsize: 0.7, "super-midsize": 0.78, heavy: 0.86, "ultra-long-range": 0.95, vip: 1,
+  light: 0.62, midsize: 0.7, "super-midsize": 0.78, heavy: 0.86, "ultra-long-range": 0.94, vip: 1,
 };
 
-// Line art stand in for aircraft without photos. The aircraft grows with the
-// class so a row of classes reads as a size scale, like Blacklane's cars.
-// kind "airliner" draws an airliner, "freighter" a windowless freighter.
+// Line drawings for aircraft without photos, drawn on the same chamfered
+// geometry as the EXJET icon set: one hairline stroke, square ends, no fills.
+// The aircraft grows with the class so a row of classes reads as a size scale.
 export function JetArt({ category, kind = "jet", scale, className = "", label, dark = false }: {
   category?: CategorySlug; kind?: "jet" | "airliner" | "freighter"; scale?: number; className?: string; label?: string; dark?: boolean;
 }) {
   const s = scale ?? (category ? SCALE[category] : 0.85) ?? 0.8;
   const ink = dark ? "#ffffff" : "#06213e";
-  const fill = dark ? "#06213e" : "#ffffff";
-  const soft = dark ? "#2b2d31" : "#e7e8ea";
+  const quiet = dark ? "rgba(255,255,255,.35)" : "#c7ccd2";
+  const ns = { vectorEffect: "non-scaling-stroke" as const };
   return (
     <div role="img" aria-label={label ?? "Aircraft illustration"} className={`relative grid place-items-center overflow-hidden ${dark ? "" : "bg-mist"} ${className}`}>
-      <svg viewBox="0 0 260 90" className="w-[88%]" aria-hidden>
-        <g transform={`translate(${130 - 125 * s} ${48 - 44 * s}) scale(${s})`} fill="none" stroke={ink} strokeWidth={1.6 / s} strokeLinejoin="round">
+      <svg viewBox="0 2 24 16" className="w-[88%]" aria-hidden fill="none" strokeLinecap="square" strokeLinejoin="miter" strokeMiterlimit={8}>
+        <g transform={`translate(${12 - 12 * s} ${10 - 8 * s}) scale(${s})`} stroke={ink} strokeWidth={1.25}>
           {kind === "jet" ? (
             <>
-              <path fill={fill} d="M8 52 C 14 40, 36 35, 68 35 L 186 35 C 200 35, 210 32, 218 23 L 232 7 L 243 7 L 238 37 C 234 46, 222 52, 202 54 L 58 56 C 30 56, 12 56, 8 52 Z" />
-              <path d="M226 7 L 252 7" strokeWidth={3 / s} strokeLinecap="round" />
-              <rect x="166" y="26" width="40" height="13" rx="6.5" fill={fill} />
-              <path d="M96 54 L 150 54 L 132 63 L 104 63 Z" fill={soft} />
-              {[60, 74, 88, 102, 116, 130, 144].map((x) => <rect key={x} x={x} y="41" width="7" height="5" rx="2" fill={ink} stroke="none" />)}
-              <path d="M22 44 C 26 41, 32 40, 38 40" />
+              <path {...ns} d="M1.5 13.5h18l3-1.75-3-1.75h-11L5 5H3l.5 5h-2z" />
+              <path {...ns} d="M2 5h4.5M7.5 7.5H12v1.6H7.5zM9.6 9.1v.9M10.5 13.5l3 3h3l-1.5-3M19.4 10.6l1.1.7" />
+              <path {...ns} d="M11 11.6h.5M12.6 11.6h.5M14.2 11.6h.5M15.8 11.6h.5M17.4 11.6h.5" strokeWidth={2} strokeLinecap="butt" />
             </>
           ) : (
             <>
-              <path fill={fill} d="M4 50 C 8 36, 26 31, 52 31 L 200 31 C 212 31, 220 28, 226 20 L 238 4 L 249 4 L 246 34 C 244 44, 234 50, 214 52 L 46 54 C 22 54, 8 54, 4 50 Z" />
-              <path d="M120 52 L 176 52 L 150 66 L 126 66 Z" fill={soft} />
-              <rect x="128" y="60" width="26" height="10" rx="5" fill={fill} />
-              <path d="M214 37 L 250 33 L 250 38 L 216 42 Z" fill={soft} />
+              <path {...ns} d="M.5 13.5H20l3-1.75-3-1.75H5.8L2.4 4.5H.9l.5 5.5H.5z" />
+              <path {...ns} d="M9 13.5l2.5 2.5h3.5l-1.5-2.5M10.5 15.2h3.6v1.8h-3.6zM20 10.6l1.1.7" />
               {kind === "airliner"
-                ? Array.from({ length: 15 }, (_, i) => 40 + i * 11).map((x) => <rect key={x} x={x} y="38" width="5" height="5" rx="2" fill={ink} stroke="none" />)
-                : <rect x="44" y="33" width="34" height="16" rx="2" strokeDasharray="3 2" />}
-              <path d="M14 43 C 18 39, 24 37, 32 37" />
+                ? <path {...ns} d="M6.5 11.6h.4M7.8 11.6h.4M9.1 11.6h.4M10.4 11.6h.4M11.7 11.6h.4M13 11.6h.4M14.3 11.6h.4M15.6 11.6h.4M16.9 11.6h.4M18.2 11.6h.4" strokeWidth={2} strokeLinecap="butt" />
+                : <path {...ns} d="M5.5 10.6h4v2.4h-4z" strokeDasharray="1.5 1.5" />}
             </>
           )}
+          <path {...ns} d="M0 17.4h24" stroke={quiet} strokeWidth={1} />
         </g>
       </svg>
     </div>

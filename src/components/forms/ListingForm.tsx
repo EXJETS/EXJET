@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, FileCheck2, Upload } from "lucide-react";
+import { CheckCircle2, FileCheck2, Upload } from "@/components/icons";
 import { submitListing, type FormState } from "./actions";
 
 type Doc = { kind: "ownership" | "mandate" | "maintenance"; file: string; size: number; sha256: string };

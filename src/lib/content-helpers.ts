@@ -1,4 +1,4 @@
-import { JetCargo, JetGroup, JetProfile, type IconType } from "@/components/icons/jet";
+import { JetCargo, JetGroup, JetProfile, type IconType } from "@/components/icons";
 import type { ServiceSlug } from "./catalog";
 
 export const SERVICE_ICONS: Record<ServiceSlug, IconType> = {

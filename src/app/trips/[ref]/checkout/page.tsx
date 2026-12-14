@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Check, ChevronLeft, X } from "lucide-react";
+import { Check, ChevronLeft, X } from "@/components/icons";
 import { requireMarketplace } from "@/lib/mkt/web";
 import { Notice } from "@/components/Section";
 import { StagingNote } from "@/components/mkt/Fictional";

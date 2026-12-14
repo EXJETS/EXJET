@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, Plus } from "lucide-react";
-import { JetChauffeur, JetProfile } from "@/components/icons/jet";
+import { ChevronRight, Plus } from "@/components/icons";
+import { JetChauffeur, JetProfile } from "@/components/icons";
 import { q } from "@/lib/db";
 import { requireUser, verificationState } from "@/lib/session";
 import { RFQ_STATUS, TRIP_TYPES, dateShort, statusTone as tone, type Leg } from "@/lib/format";

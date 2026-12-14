@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Search, Send, Scale, CheckCircle2, FileSignature, UserCheck, ArrowRight } from "lucide-react";
-import { JetDeparture } from "@/components/icons/jet";
+import { Search, Send, Scale, CheckCircle2, FileSignature, UserCheck, ArrowRight } from "@/components/icons";
+import { JetDeparture } from "@/components/icons";
 import { PageHead } from "@/components/Section";
 
 export const metadata: Metadata = {

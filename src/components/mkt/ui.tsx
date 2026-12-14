@@ -3,8 +3,8 @@
 // type, big photos, one action bar at the bottom of the screen on phones.
 import Link from "next/link";
 import { fitPhoto } from "@/lib/service-visuals";
-import { ChevronLeft, Trophy } from "lucide-react";
-import { BoardingPass, JetChauffeur, JetProfile, JetStay } from "@/components/icons/jet";
+import { ChevronLeft, Trophy } from "@/components/icons";
+import { BoardingPass, JetChauffeur, JetProfile, JetStay } from "@/components/icons";
 
 /** Page column: phone width first, wider on desktop. Leaves room for the tab bar and action bar. */
 export function AppPage({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
@@ -93,7 +93,7 @@ export function Placeholder({ kind = "stay" }: { label?: string; kind?: Placehol
   const Icon = ICONS[kind];
   return (
     <div className="relative grid h-full w-full place-items-center bg-mist">
-      <span className="grid h-16 w-16 place-items-center rounded-full bg-white/80 shadow-sm ring-1 ring-platinum"><Icon size={26} strokeWidth={1.5} className="text-charcoal" aria-hidden /></span>
+      <span className="grid h-16 w-16 place-items-center rounded-full bg-white/80 shadow-sm ring-1 ring-platinum"><Icon size={26} className="text-charcoal" aria-hidden /></span>
       <span className="absolute bottom-3 right-3 text-[11px] font-medium text-palladium">Partner photo to come</span>
     </div>
   );

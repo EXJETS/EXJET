@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Luggage } from "lucide-react";
-import { CabinSeat, JetChauffeur } from "@/components/icons/jet";
+import { Luggage } from "@/components/icons";
+import { CabinSeat, JetChauffeur } from "@/components/icons";
 import { requireMarketplace, optionalActor } from "@/lib/mkt/web";
 import { airportByCode } from "@/lib/mkt/airports";
 import { vehicleOptions } from "@/lib/mkt/ground";
@@ -46,7 +46,7 @@ export default async function Chauffeur({ searchParams }: { searchParams: Promis
                 <li key={v.id}>
                   <label className="flex cursor-pointer items-center gap-4 rounded-lg bg-white p-4 ring-1 ring-platinum transition has-[:checked]:ring-2 has-[:checked]:ring-ink">
                     <input type="radio" name="vehicleClassId" value={v.id} defaultChecked={i === 0} className="sr-only" />
-                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-mist"><JetChauffeur size={24} strokeWidth={1.5} aria-hidden /></span>
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-mist"><JetChauffeur size={24} aria-hidden /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{v.name}</span>
                       <span className="mt-0.5 flex items-center gap-3 text-[13px] text-graphite"><span className="inline-flex items-center gap-1"><CabinSeat size={13} aria-hidden />{v.passengers}</span><span className="inline-flex items-center gap-1"><Luggage size={13} aria-hidden />{v.luggage}</span><span className="truncate">{v.org_name}</span></span>

@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, UserCheck, Inbox, ClipboardList, Landmark, Building2, Mail } from "lucide-react";
-import { BoardingPass, type IconType, JetChauffeur, JetProfile } from "@/components/icons/jet";
+import { LayoutDashboard, UserCheck, Inbox, ClipboardList, Landmark, Building2, Mail } from "@/components/icons";
+import { BoardingPass, type IconType, JetChauffeur, JetProfile } from "@/components/icons";
 
 export type StaffLink = { href: string; label: string; icon: string; badge?: number; exact?: boolean };
 const ICONS: Record<string, IconType> = { dash: LayoutDashboard, accounts: UserCheck, requests: ClipboardList, inbox: Inbox, bookings: BoardingPass, finance: Landmark, directory: Building2, partners: JetChauffeur, sink: Mail, portal: JetProfile };

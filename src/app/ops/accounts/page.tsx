@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, Mail, Phone } from "lucide-react";
+import { Check, Mail, Phone } from "@/components/icons";
 import { staffActor } from "@/lib/mkt/web";
 import { applicants, approvalCounts } from "@/lib/mkt/approval";
 import { dateShort } from "@/lib/format";

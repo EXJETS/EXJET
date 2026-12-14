@@ -2,8 +2,8 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Check, ChevronDown, ChevronLeft, Circle, Gauge, Luggage, MapPin, Minus, PawPrint, Plus, ShieldCheck, X, Utensils, Wifi, UserRound, Sparkles, Info, Pencil, Truck, FileCheck2, Bus, Building2, Paintbrush, Thermometer, TriangleAlert } from "lucide-react";
-import { CabinSeat, JetArrival, JetCargo, JetChauffeur, JetDeparture } from "@/components/icons/jet";
+import { Check, ChevronDown, ChevronLeft, Circle, Gauge, Luggage, MapPin, Minus, PawPrint, Plus, ShieldCheck, X, Utensils, Wifi, UserRound, Sparkles, Info, Pencil, Truck, FileCheck2, Bus, Building2, Paintbrush, Thermometer, TriangleAlert } from "@/components/icons";
+import { CabinSeat, JetArrival, JetCargo, JetChauffeur, JetDeparture } from "@/components/icons";
 import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
 import { CLASS_SPECS, flightHoursAt, hoursLabel, legEstimates, rateLabel, tripEstimate, usd } from "@/lib/pricing";
 import { ADDONS_BY_SERVICE, classesFor, type ServiceKind } from "@/lib/services";
@@ -133,7 +133,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
   const className = d.aircraft && aircraft ? aircraft.name : d.category === "any" ? "Desk recommends" : (svc === "jet" ? CATEGORIES.find((c) => c.slug === d.category)?.short : svcClass?.name) ?? "Not chosen";
   const cargoLine = `${d.cargo.weightLb ? d.cargo.weightLb.toLocaleString() + " lb" : "Weight not set"} · ${d.cargo.pieces} ${d.cargo.pieces === 1 ? "piece" : "pieces"}`;
   const held = account.signedIn && !account.nextStep?.startsWith("/verify") && (account.approval === "pending" || account.approval === "declined");
-  const cta = step < 3 ? "Continue" : pending ? "Sending" : !account.signedIn ? "Log in to send request" : held ? (account.approval === "declined" ? "Not approved for requests" : "Waiting for approval") : account.nextStep ? "Confirm codes to send" : "Send request";
+  const cta = step < 3 ? "Continue" : pending ? "Sending" : !account.signedIn ? "Sign in to send request" : held ? (account.approval === "declined" ? "Not approved for requests" : "Waiting for approval") : account.nextStep ? "Confirm codes to send" : "Send request";
 
   const addonList = ADDONS_BY_SERVICE[svc];
   const AddOns = () => (

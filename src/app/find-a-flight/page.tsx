@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Mail } from "lucide-react";
-import { JetDeparture } from "@/components/icons/jet";
+import { ArrowRight, ShieldCheck, Mail } from "@/components/icons";
+import { JetDeparture } from "@/components/icons";
 import { PageHead } from "@/components/Section";
 import { BookingWidget } from "@/components/BookingWidget";
 import { MobileSearch } from "@/components/MobileSearch";

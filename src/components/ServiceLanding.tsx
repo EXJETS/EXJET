@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, ChevronDown, Gauge, Luggage } from "lucide-react";
-import { CabinSeat, JetCargo } from "@/components/icons/jet";
+import { ArrowRight, ChevronDown, Gauge, Luggage } from "@/components/icons";
+import { CabinSeat, JetCargo } from "@/components/icons";
 import { BookingWidget } from "./BookingWidget";
 import { MobileSearch } from "./MobileSearch";
 import { JetArt } from "./JetArt";

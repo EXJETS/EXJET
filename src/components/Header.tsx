@@ -6,8 +6,8 @@ import { MobileMenu } from "./MobileMenu";
 import { SITE_SERVICES } from "@/lib/site-services";
 import { actorFor, isStaff, marketplaceEnabled } from "@/lib/mkt/core";
 
-// Main navigation: the six services, in EXJET's order. Navy bar carrying the
-// white wordmark, quiet white navigation, one primary action.
+// Top bar as set by EXJET: wordmark, Charter, Empty legs, Aircraft sales &
+// acquisitions, Sign in. Navy bar, white wordmark, quiet white navigation.
 const NAV = SITE_SERVICES.map((s) => ({ href: s.href, label: s.label }));
 
 export async function Header() {
@@ -39,8 +39,7 @@ export async function Header() {
             </>
           ) : (
             <>
-              <Link href="/login" className="btn btn-sm text-white/80 hover:bg-white/10 hover:text-white">Log in</Link>
-              <Link href="/book" className="btn-light hidden lg:inline-flex">Request a flight</Link>
+              <Link href="/login" className="btn btn-sm border border-white/25 text-white hover:bg-white/10">Sign in</Link>
             </>
           )}
           <MobileMenu items={NAV} />

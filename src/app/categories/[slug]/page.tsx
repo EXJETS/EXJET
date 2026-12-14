@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Gauge, Clock } from "lucide-react";
-import { CabinSeat } from "@/components/icons/jet";
+import { ArrowRight, Gauge, Clock } from "@/components/icons";
+import { CabinSeat } from "@/components/icons";
 import { CATEGORIES, getCategory } from "@/lib/catalog";
 import { listAircraft } from "@/lib/data";
 import { AircraftCard } from "@/components/AircraftCard";

@@ -1,7 +1,7 @@
 // Building blocks shared by the trip page and the checkout steps.
 import Link from "next/link";
-import { FileText, CreditCard, Landmark, MapPin, Gift, PenLine, MessageSquare, Send, Check } from "lucide-react";
-import { type IconType, JetChauffeur, JetProfile, JetStay } from "@/components/icons/jet";
+import { FileText, CreditCard, Landmark, MapPin, Gift, PenLine, MessageSquare, Send, Check } from "@/components/icons";
+import { type IconType, JetChauffeur, JetProfile, JetStay } from "@/components/icons";
 import { formatMoney } from "@/lib/mkt/money";
 import { StatusPill } from "@/components/Badges";
 import { Notice } from "@/components/Section";

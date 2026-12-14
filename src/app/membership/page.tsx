@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BadgePercent, CalendarClock, Check, ChevronRight, Gauge, Infinity as InfinityIcon, ShieldCheck, Users } from "lucide-react";
+import { BadgePercent, CalendarClock, Check, ChevronRight, Gauge, Infinity as InfinityIcon, ShieldCheck, Users } from "@/components/icons";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { MEMBERSHIP } from "@/lib/membership";
 import { MemberCardConcept } from "@/components/MemberCard";
@@ -13,6 +13,8 @@ const TITLE = "Founding Membership, From $25,000";
 const DESC = "EXJET founding membership for individuals, from $25,000 a year. Wholesale charter rates. No hourly cap. No prepaid hours.";
 
 export const metadata: Metadata = {
+  // Not shown on the site for now (EXJET, Dec 14 2026).
+  robots: { index: false, follow: false },
   title: { absolute: `${TITLE} | EXJET` },
   description: DESC,
   keywords: ["private jet membership", "jet membership", "private jet club", "wholesale private jet rates", "jet card alternative", "Dallas private jet membership"],
@@ -87,7 +89,7 @@ export default async function MembershipPage() {
         <div className="mt-10 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-platinum">
           {INCLUDED.map(({ icon: Icon, title, body }) => (
             <div key={title} className="border-b border-platinum py-6 sm:pr-6 lg:border-b-0 lg:px-8 lg:py-8 lg:first:pl-0">
-              <Icon size={22} strokeWidth={1.5} className="text-navy" aria-hidden />
+              <Icon size={22} className="text-navy" aria-hidden />
               <h3 className="mt-5 text-[20px] font-light leading-tight tracking-[-0.01em] lg:text-[24px]">{title}</h3>
               <p className="muted mt-2 text-[14px] leading-relaxed">{body}</p>
             </div>

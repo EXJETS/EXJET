@@ -4,6 +4,8 @@ import { currentUser } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  // Not shown on the site for now (EXJET, Dec 14 2026).
+  robots: { index: false, follow: false },
   title: "Business Jet Dry Lease",
   description: "Dry lease a business jet through EXJET. The aircraft alone, under your operational control, quoted by aircraft and term.",
   alternates: { canonical: "/dry-lease" },

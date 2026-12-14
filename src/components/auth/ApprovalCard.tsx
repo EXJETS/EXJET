@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, Clock, X } from "lucide-react";
+import { Check, Clock, X } from "@/components/icons";
 
 type Props = { approval: "pending" | "approved" | "declined"; codesDone: boolean; compact?: boolean };
 

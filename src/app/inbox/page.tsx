@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MessageSquare, ChevronRight } from "lucide-react";
+import { MessageSquare, ChevronRight } from "@/components/icons";
 import { q } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { dateTime, type Leg } from "@/lib/format";
