@@ -55,6 +55,11 @@ textarea.field { @apply h-auto py-2.5; }
 @utility h3 { @apply text-[17px] font-medium tracking-[-0.005em]; }
 @utility figure { @apply font-extralight tracking-[-0.03em] leading-none; font-variant-numeric: tabular-nums; }
 @utility muted { @apply text-graphite; }
+@utility display { @apply text-[40px] leading-[1.02] sm:text-[56px] lg:text-[80px] lg:leading-[0.98] font-extralight tracking-[-0.035em]; }
+@utility btn-light { @apply btn bg-white text-ink hover:bg-platinum; }
+@utility btn-outline-light { @apply btn border border-white/30 text-white hover:border-white hover:bg-white/5; }
+@utility eyebrow-light { @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-white/60; }
+@utility tile { @apply relative isolate flex flex-col overflow-hidden rounded-lg bg-night text-white; }
 @utility code { @apply font-sans; font-variant-numeric: tabular-nums; letter-spacing: 0; }
 @utility num { font-variant-numeric: tabular-nums; }
 @utility iata { @apply inline-flex items-center rounded-[6px] bg-depart px-1.5 h-[22px] font-sans text-[13px] font-bold tracking-[0.04em] text-navy; font-variant-numeric: tabular-nums; }

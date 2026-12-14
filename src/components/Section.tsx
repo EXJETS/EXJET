@@ -5,22 +5,22 @@ export function Section({ eyebrow, title, intro, href, hrefLabel, children, clas
   eyebrow?: string; title: string; intro?: string; href?: string; hrefLabel?: string; children: React.ReactNode; className?: string;
 }) {
   return (
-    <section className={`wrap py-10 lg:py-16 ${className}`}>
-      <div className="mb-5 flex items-end justify-between gap-4 lg:mb-8">
+    <section className={`wrap py-12 lg:py-24 ${className}`}>
+      <div className="mb-6 flex items-end justify-between gap-4 lg:mb-10">
         <div className="max-w-2xl">
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-          <h2 className="h2 mt-2">{title}</h2>
+          <h2 className="h2 mt-3">{title}</h2>
           {intro && <p className="muted mt-2 text-[14px] lg:text-[15px]">{intro}</p>}
         </div>
         {href && (
-          <Link href={href} className="btn-secondary btn-sm hidden shrink-0 lg:inline-flex">
+          <Link href={href} className="hidden shrink-0 items-center gap-1.5 text-[14px] font-medium text-ink underline decoration-metal underline-offset-[6px] hover:decoration-ink lg:inline-flex">
             {hrefLabel ?? "View all"} <ArrowRight size={16} />
           </Link>
         )}
       </div>
       {children}
       {href && (
-        <Link href={href} className="btn-secondary mt-5 w-full lg:hidden">
+        <Link href={href} className="btn-secondary mt-6 w-full lg:hidden">
           {hrefLabel ?? "View all"} <ArrowRight size={16} />
         </Link>
       )}
@@ -28,13 +28,16 @@ export function Section({ eyebrow, title, intro, href, hrefLabel, children, clas
   );
 }
 
+// Page header used on every inner page: night ground, light display type,
+// metal rule. Same pattern as the home and service heroes.
 export function PageHead({ eyebrow, title, intro, children }: { eyebrow?: string; title: string; intro?: string; children?: React.ReactNode }) {
   return (
-    <div className="border-b border-platinum">
-      <div className="wrap py-7 lg:py-14">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="mt-2 text-[26px] font-light leading-tight tracking-[-0.04em] sm:text-[32px] lg:text-[44px]">{title}</h1>
-        {intro && <p className="muted mt-2 max-w-2xl text-[15px] leading-relaxed lg:mt-3 lg:text-[16px]">{intro}</p>}
+    <div className="bg-night text-white">
+      <div className="wrap py-10 lg:pb-20 lg:pt-24">
+        {eyebrow && <p className="eyebrow-light">{eyebrow}</p>}
+        <span className="metal-rule mt-5 block" aria-hidden />
+        <h1 className="mt-5 text-[34px] font-extralight leading-[1.05] tracking-[-0.03em] sm:text-[44px] lg:text-[64px]">{title}</h1>
+        {intro && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/70 lg:mt-5 lg:text-[18px]">{intro}</p>}
         {children}
       </div>
     </div>

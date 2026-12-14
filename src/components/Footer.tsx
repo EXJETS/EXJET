@@ -17,48 +17,48 @@ export function Footer() {
   const links = (c: (typeof cols)[number], size: string) => (
     <ul className="space-y-2">
       {c.links.map(([href, label]) => (
-        <li key={href + label}><Link href={href} className={`${size} muted transition-colors hover:text-ink`}>{label}</Link></li>
+        <li key={href + label}><Link href={href} className={`${size} text-white/60 transition-colors hover:text-white`}>{label}</Link></li>
       ))}
     </ul>
   );
   return (
-    <footer className="mt-16 border-t border-platinum pb-[calc(72px+env(safe-area-inset-bottom))] lg:mt-24 lg:pb-0">
+    <footer className="mt-16 bg-night pb-[calc(72px+env(safe-area-inset-bottom))] text-white lg:mt-24 lg:pb-0">
       {/* Desktop */}
-      <div className="wrap hidden gap-10 py-12 lg:grid lg:grid-cols-5">
+      <div className="wrap hidden gap-10 pb-14 pt-20 lg:grid lg:grid-cols-5">
         <div className="space-y-3">
-          <Logo />
-          <p className="text-[13px] muted"><Slogan /></p>
-          <p className="code text-[13px] muted">charter@exjet.com<br />sales@exjet.com</p>
+          <Logo light />
+          <p className="text-[13px] text-white/60"><Slogan /></p>
+          <p className="code text-[13px] text-white/60">charter@exjet.com<br />sales@exjet.com</p>
         </div>
         {cols.map((c) => (
           <div key={c.title}>
-            <p className="mb-3 text-[13px] font-medium">{c.title}</p>
+            <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.24em] text-white/40">{c.title}</p>
             {links(c, "text-[13px]")}
           </div>
         ))}
       </div>
 
       {/* Phones and tablets */}
-      <div className="wrap py-6 lg:hidden">
+      <div className="wrap py-8 lg:hidden">
         <div className="flex items-center justify-between">
-          <Logo />
-          <p className="text-[12px] muted"><Slogan /></p>
+          <Logo light />
+          <p className="text-[12px] text-white/60"><Slogan /></p>
         </div>
-        <div className="mt-4 divide-y divide-platinum border-y border-platinum">
+        <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
           {cols.map((c) => (
             <details key={c.title} className="group">
               <summary className="flex h-12 cursor-pointer list-none items-center justify-between text-[15px] font-medium">
-                {c.title}<ChevronDown size={16} className="text-palladium transition group-open:rotate-180" />
+                {c.title}<ChevronDown size={16} className="text-white/50 transition group-open:rotate-180" />
               </summary>
               <div className="pb-4">{links(c, "text-[15px]")}</div>
             </details>
           ))}
         </div>
-        <p className="code mt-4 text-[13px] muted">charter@exjet.com · sales@exjet.com</p>
+        <p className="code mt-4 text-[13px] text-white/60">charter@exjet.com · sales@exjet.com</p>
       </div>
 
-      <div className="border-t border-platinum">
-        <div className="wrap flex flex-col gap-3 py-6 text-[12px] leading-relaxed text-graphite lg:flex-row lg:items-start lg:justify-between">
+      <div className="border-t border-white/10">
+        <div className="wrap flex flex-col gap-3 py-6 text-[12px] leading-relaxed text-white/45 lg:flex-row lg:items-start lg:justify-between">
           <p className="max-w-3xl">EXJET is a marketplace booking platform. EXJET does not operate aircraft and does not hold operational control. Every flight is operated by the FAA certificated Part 135 operator, or foreign equivalent, named in your quote and contract, which holds operational control.</p>
           <p className="shrink-0">© {new Date().getFullYear()} EXJET LLC · Fort Worth, Texas</p>
         </div>

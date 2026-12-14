@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { EditorialHero, ServiceTiles } from "@/components/brand/Editorial";
+import { SERVICE_VISUALS } from "@/lib/service-visuals";
 import { InquiryForm, type InquiryField } from "@/components/forms/InquiryForm";
 import { SITE_SERVICES, type SiteServiceKey } from "@/lib/site-services";
 
@@ -32,57 +34,54 @@ export function ServiceBrief({ k, headline, facts, topic, inbox, submitLabel, fi
       ],
     },
   ];
-  const Icon = svc.icon;
-  const others = SITE_SERVICES.filter((s) => s.key !== k);
   return (
     <>
-      <section className="border-b border-platinum bg-ink text-white">
-        <div className="wrap py-8 lg:py-20">
-          <nav aria-label="Breadcrumb" className="text-[13px] text-white/60">
-            <Link href="/" className="hover:text-white">Home</Link> <span className="mx-1">/</span> <Link href="/services" className="hover:text-white">Services</Link> <span className="mx-1">/</span> <span className="text-white">{svc.label}</span>
-          </nav>
-          <Icon size={40} strokeWidth={1.25} className="mt-6 text-white" aria-hidden />
-          <h1 className="h1 mt-4 text-white">{headline}</h1>
-          <p className="mt-3 max-w-xl text-[15px] text-white/75 lg:text-[17px]">{svc.line}</p>
-        </div>
-      </section>
+      <EditorialHero size="md" eyebrow={svc.label} title={headline} intro={svc.line}
+        crumbs={[["Home", "/"], ["Services", "/services"], [svc.label]]} visual={SERVICE_VISUALS[k]}>
+        <a href="#request" className="btn-light btn-lg w-full sm:w-auto">{submitLabel} <ArrowDown size={16} /></a>
+      </EditorialHero>
 
-      <section className="border-b border-platinum">
-        <div className="wrap grid gap-x-6 sm:grid-cols-3 sm:divide-x sm:divide-platinum">
+      <section className="wrap">
+        <div className="grid sm:grid-cols-3 sm:divide-x sm:divide-platinum">
           {facts.map((f) => (
-            <div key={f.title} className="border-b border-platinum py-4 last:border-b-0 sm:border-b-0 sm:px-5 sm:py-6 sm:first:pl-0">
-              <p className="text-[14px] font-semibold">{f.title}</p>
-              <p className="muted mt-1 text-[13px]">{f.body}</p>
+            <div key={f.title} className="border-b border-platinum py-6 last:border-b-0 sm:border-b-0 sm:px-8 sm:py-10 sm:first:pl-0">
+              <p className="text-[19px] font-light leading-tight tracking-[-0.015em] lg:text-[24px]">{f.title}</p>
+              <p className="muted mt-2 text-[13px] leading-snug">{f.body}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="request" className="wrap grid scroll-mt-20 gap-8 py-10 lg:grid-cols-[1fr_320px] lg:py-16">
-        <div>
+      <section id="request" className="bg-mist scroll-mt-14 lg:scroll-mt-[72px]">
+       <div className="wrap grid gap-10 py-12 lg:grid-cols-[1fr_340px] lg:gap-16 lg:py-24">
+        <div className="rounded-lg bg-white p-5 ring-1 ring-platinum lg:p-10">
           <p className="eyebrow">{svc.label}</p>
-          <h2 className="h2 mt-2">{submitLabel}</h2>
+          <h2 className="mt-3 text-[28px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[40px]">{submitLabel}</h2>
           <div className="mt-6">
             <InquiryForm service={topic} submitLabel={submitLabel} inboxLabel={inbox} fields={fields} defaults={defaults ?? {}} />
           </div>
         </div>
-        <aside className="space-y-2">
+        <aside>
           {guide && (
-            <Link href={guide.href} className="card card-hover group mb-6 block p-4">
+            <Link href={guide.href} className="group block border-t border-ink pt-5">
               <span className="eyebrow">Guide</span>
-              <span className="mt-1 flex items-center justify-between gap-3 text-[14px] font-semibold">{guide.title}<ArrowUpRight size={16} className="shrink-0 text-palladium group-hover:text-ink" /></span>
+              <span className="mt-3 flex items-start justify-between gap-3 text-[20px] font-light leading-snug tracking-[-0.01em]">{guide.title}<ArrowUpRight size={18} className="mt-1 shrink-0 text-palladium group-hover:text-ink" /></span>
             </Link>
           )}
-          <p className="eyebrow">Also from EXJET</p>
-          {others.map(({ key, label, href, icon: I }) => (
-            <Link key={key} href={href} className="card card-hover group flex items-center justify-between gap-3 p-4">
-              <span className="flex items-center gap-2.5 text-[14px] font-semibold"><I size={20} strokeWidth={1.5} className="text-navy" aria-hidden />{label}</span>
-              <ArrowUpRight size={16} className="text-palladium group-hover:text-ink" />
-            </Link>
-          ))}
+          <div className="mt-10 border-t border-ink pt-5">
+            <p className="eyebrow">Direct line</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-graphite">A charter advisor replies by email. No charge to request.</p>
+          </div>
         </aside>
+       </div>
       </section>
-      {note && <p className="wrap muted pb-10 text-[12px]">{note}</p>}
+
+      <section className="wrap py-12 lg:py-24">
+        <p className="eyebrow">Also from EXJET</p>
+        <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">One desk for all of it</h2>
+        <div className="mt-8"><ServiceTiles exclude={k} compact /></div>
+      </section>
+      {note && <p className="wrap muted -mt-6 pb-4 text-[12px] lg:-mt-14">{note}</p>}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

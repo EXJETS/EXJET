@@ -21,9 +21,9 @@ export default async function JetsForSalePage() {
   return (
     <>
       <PageHead eyebrow="Aircraft sales" title="Jets for sale" intro="Verified ownership and records on every listing.">
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/jets-for-sale/list" className="btn-primary"><Plus size={16} /> List your aircraft</Link>
-          <Link href="/contact" className="btn-secondary">Start an acquisition search</Link>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/jets-for-sale/list" className="btn-light btn-lg"><Plus size={16} /> List your aircraft</Link>
+          <Link href="/contact" className="btn-outline-light btn-lg">Start an acquisition search</Link>
         </div>
       </PageHead>
 

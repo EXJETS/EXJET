@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BadgePercent, CalendarClock, Check, ChevronRight, Gauge, Infinity as InfinityIcon, ShieldCheck, Users } from "lucide-react";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { MEMBERSHIP } from "@/lib/membership";
+import { MemberCardConcept } from "@/components/MemberCard";
 import { SITE_URL } from "@/lib/content-helpers";
 import { currentUser } from "@/lib/session";
 
@@ -59,63 +60,62 @@ export default async function MembershipPage() {
 
   return (
     <>
-      {/* Hero: price card under the copy on phones, beside it on desktop */}
-      <section className="relative isolate overflow-hidden border-b border-platinum bg-ink text-white">
-        <div className="wrap grid gap-6 py-8 lg:grid-cols-[1fr_400px] lg:items-center lg:gap-12 lg:py-20">
+      {/* Hero: night, price as the headline figure, the card beside it */}
+      <section className="bg-night text-white">
+        <div className="wrap grid gap-10 pb-12 pt-6 lg:grid-cols-[1fr_440px] lg:items-center lg:gap-16 lg:pb-28 lg:pt-10">
           <div>
-            <nav aria-label="Breadcrumb" className="text-[13px] text-white/60"><Link href="/" className="hover:text-white">Home</Link> <span className="mx-1">/</span> <span className="text-white">Membership</span></nav>
-            <span className="metal-rule mt-4 hidden lg:block" aria-hidden />
-            <h1 className="h1 mt-4 text-white">Founding membership.</h1>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/75 lg:mt-4 lg:text-[17px]">Wholesale rates. No hourly cap. No prepaid hours.</p>
+            <nav aria-label="Breadcrumb" className="text-[13px] text-white/60"><Link href="/" className="hover:text-white">Home</Link> <span className="mx-1.5">/</span> <span className="text-white">Membership</span></nav>
+            <p className="eyebrow-light mt-10 lg:mt-20">{MEMBERSHIP.tier}</p>
+            <span className="metal-rule mt-5 block" aria-hidden />
+            <h1 className="mt-5 text-[40px] font-extralight leading-[1.02] tracking-[-0.03em] sm:text-[52px] lg:text-[72px]">Founding membership.</h1>
+            <p className="mt-4 text-[16px] text-white/75 lg:text-[19px]">Wholesale rates. No hourly cap. No prepaid hours.</p>
+            <p className="mt-10 flex items-baseline gap-2 border-t border-white/15 pt-6"><span className="text-[15px] text-white/60">From</span><span className="figure text-[56px] lg:text-[88px]">{MEMBERSHIP.feeLabel}</span><span className="text-[15px] text-white/60">/ {MEMBERSHIP.period}</span></p>
+            <p className="text-[13px] text-white/55">Flights billed per trip at member rates.</p>
+            <div className="mt-8 grid gap-3 sm:flex">
+              <a href="#apply" className="btn-light btn-lg">Apply for membership</a>
+              <a href="#compare" className="btn-outline-light btn-lg">Compare to a jet card</a>
+            </div>
           </div>
-          <div className="rounded-lg border border-white/15 bg-white p-5 text-ink lg:p-6">
-            <p className="eyebrow">{MEMBERSHIP.tier}</p>
-            <p className="mt-2 flex items-baseline gap-1.5"><span className="text-[15px] text-graphite">From</span><span className="figure text-[44px] lg:text-[52px]">{MEMBERSHIP.feeLabel}</span><span className="text-[15px] text-graphite">/ {MEMBERSHIP.period}</span></p>
-            <p className="muted text-[13px]">Flights billed per trip at member rates.</p>
-            <ul className="mt-4 space-y-2 text-[14px]">
-              {INCLUDED.map((x) => <li key={x.title} className="flex items-center gap-2"><Check size={16} className="text-navy" />{x.title}</li>)}
-            </ul>
-            <a href="#apply" className="btn-primary btn-lg mt-5 w-full">Apply for membership</a>
-          </div>
+          <div className="[&_figcaption]:text-white/50"><MemberCardConcept name="Founding member" className="mx-auto max-w-[420px]" /></div>
         </div>
       </section>
 
-      {/* What's included: swipe row on phones, 4 columns on desktop */}
-      <section className="wrap py-10 lg:py-16">
+      {/* What's included: hairline ledger */}
+      <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">What you get</p>
-        <h2 className="h2 mt-2">Membership, without the hour blocks</h2>
-        <div className="snap-row mt-5 lg:mt-8 lg:grid lg:grid-cols-4 lg:gap-4">
+        <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">Membership, without the hour blocks</h2>
+        <div className="mt-10 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-platinum">
           {INCLUDED.map(({ icon: Icon, title, body }) => (
-            <div key={title} className="card w-[78%] p-5 sm:w-[46%] lg:w-auto">
-              <span className="grid h-9 w-9 place-items-center rounded-md border border-platinum"><Icon size={16} /></span>
-              <h3 className="h3 mt-4">{title}</h3>
-              <p className="muted mt-1 text-[14px] leading-relaxed">{body}</p>
+            <div key={title} className="border-b border-platinum py-6 sm:pr-6 lg:border-b-0 lg:px-8 lg:py-8 lg:first:pl-0">
+              <Icon size={22} strokeWidth={1.5} className="text-navy" aria-hidden />
+              <h3 className="mt-5 text-[20px] font-light leading-tight tracking-[-0.01em] lg:text-[24px]">{title}</h3>
+              <p className="muted mt-2 text-[14px] leading-relaxed">{body}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Compare: stacked cards on phones, table on desktop */}
-      <section className="border-y border-platinum bg-mist">
-        <div className="wrap py-10 lg:py-16">
+      <section id="compare" className="scroll-mt-14 bg-mist lg:scroll-mt-[72px]">
+        <div className="wrap py-12 lg:py-24">
           <p className="eyebrow">Compare</p>
-          <h2 className="h2 mt-2">Membership vs a jet card</h2>
-          <div className="mt-5 space-y-3 lg:hidden">
+          <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">Membership vs a jet card</h2>
+          <div className="mt-8 divide-y divide-platinum border-y border-ink lg:hidden">
             {COMPARE.map(([row, m, c]) => (
-              <div key={row} className="card p-4">
+              <div key={row} className="py-5">
                 <p className="text-[12px] font-medium uppercase tracking-[0.06em] text-palladium">{row}</p>
                 <p className="mt-2 flex gap-2 text-[14px]"><Check size={16} className="mt-0.5 text-navy" /><span><b>EXJET:</b> {m}</span></p>
                 <p className="muted mt-1 pl-6 text-[14px]">Jet card: {c}</p>
               </div>
             ))}
           </div>
-          <div className="card mt-8 hidden overflow-hidden lg:block">
-            <div className="grid grid-cols-[200px_1fr_1fr] border-b border-platinum bg-white text-[12px] font-medium uppercase tracking-[0.06em] text-palladium">
-              <span className="px-5 py-3" /><span className="px-5 py-3 text-ink">EXJET Membership</span><span className="px-5 py-3">Typical jet card</span>
+          <div className="mt-10 hidden border-t border-ink lg:block">
+            <div className="grid grid-cols-[200px_1fr_1fr] border-b border-platinum text-[11px] font-semibold uppercase tracking-[0.06em] text-palladium">
+              <span className="py-3" /><span className="px-5 py-3 text-ink">EXJET Membership</span><span className="px-5 py-3">Typical jet card</span>
             </div>
             {COMPARE.map(([row, m, c]) => (
               <div key={row} className="grid grid-cols-[200px_1fr_1fr] border-b border-platinum text-[15px] last:border-b-0">
-                <span className="px-5 py-4 font-medium">{row}</span>
+                <span className="py-5 font-medium">{row}</span>
                 <span className="flex items-center gap-2 px-5 py-4"><Check size={16} className="text-navy" />{m}</span>
                 <span className="muted px-5 py-4">{c}</span>
               </div>
@@ -125,10 +125,10 @@ export default async function MembershipPage() {
       </section>
 
       {/* Apply + FAQ */}
-      <section id="apply" className="wrap grid scroll-mt-20 gap-10 py-10 lg:grid-cols-[1fr_380px] lg:py-16">
-        <div>
+      <section id="apply" className="wrap grid scroll-mt-14 gap-10 py-12 lg:scroll-mt-[72px] lg:grid-cols-[1fr_380px] lg:gap-16 lg:py-24">
+        <div className="rounded-lg p-0 lg:p-10 lg:ring-1 lg:ring-platinum">
           <p className="eyebrow">Apply</p>
-          <h2 className="h2 mt-2">Apply for membership</h2>
+          <h2 className="mt-3 text-[28px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[40px]">Apply for membership</h2>
           <p className="muted mt-2 max-w-xl text-[15px]">The charter desk replies from {MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.</p>
           <div className="mt-6">
             <InquiryForm service="membership" submitLabel="Send application" inboxLabel={MEMBERSHIP.inbox}
@@ -142,15 +142,17 @@ export default async function MembershipPage() {
               defaults={user ? { name: [user.first_name, user.last_name].filter(Boolean).join(" "), email: user.email, phone: user.phone ?? "", company: user.company_name ?? "" } : {}} />
           </div>
         </div>
-        <aside className="space-y-3">
-          <h3 className="h3">Questions</h3>
+        <aside>
+          <p className="eyebrow border-t border-ink pt-5">Questions</p>
+          <div className="mt-2 divide-y divide-platinum border-b border-platinum">
           {FAQ.map((f) => (
-            <details key={f.q} className="card group p-4">
+            <details key={f.q} className="group py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-medium">{f.q}<ChevronRight size={14} className="shrink-0 text-palladium transition group-open:rotate-90" /></summary>
               <p className="muted mt-2 text-[14px] leading-relaxed">{f.a}</p>
             </details>
           ))}
-          <p className="flex gap-2 pt-2 text-[12px] text-graphite"><ShieldCheck size={14} className="mt-0.5" />EXJET does not operate aircraft.</p>
+          </div>
+          <p className="mt-4 flex gap-2 text-[12px] text-graphite"><ShieldCheck size={14} className="mt-0.5" />EXJET does not operate aircraft.</p>
           <p className="flex gap-2 text-[12px] text-graphite"><Gauge size={14} className="mt-0.5" />Rates exclude 7.5% FET.</p>
         </aside>
       </section>

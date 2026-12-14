@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Gauge, Luggage } from "lucide-react";
+import { ArrowRight, ChevronDown, Gauge, Luggage } from "lucide-react";
 import { CabinSeat, JetCargo } from "@/components/icons/jet";
 import { BookingWidget } from "./BookingWidget";
 import { MobileSearch } from "./MobileSearch";
@@ -8,10 +8,10 @@ import { JetArt } from "./JetArt";
 import { CATEGORIES } from "@/lib/catalog";
 import { CLASS_SPECS, hoursLabel, rateLabel, tripEstimate, usd } from "@/lib/pricing";
 import { classesFor, type ServiceLine } from "@/lib/services";
-import { SITE_SERVICES } from "@/lib/site-services";
 import { routes } from "@/content/routes";
 import { SITE_URL, bookHref } from "@/lib/content-helpers";
 import { RoutePair } from "./Iata";
+import { EditorialHero, ServiceTiles, Steps } from "./brand/Editorial";
 
 // Builds each landing page's metadata from its service line, so every page
 // has its own title, description, canonical URL and social card.
@@ -29,7 +29,6 @@ export function serviceMetadata(s: ServiceLine): Metadata {
 
 export function ServiceLanding({ s }: { s: ServiceLine }) {
   const url = `${SITE_URL}/${s.slug}`;
-  const others = SITE_SERVICES.filter((x) => x.key !== "charter");
   const classes = classesFor(s.kind);
   const jsonLd = [
     {
@@ -57,50 +56,31 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden border-b border-platinum bg-ink text-white">
-        {s.heroImage ? (
-          <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.heroImage} alt={s.heroAlt ?? ""} fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_30%] opacity-80" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/60 to-ink lg:bg-gradient-to-r lg:from-ink/90 lg:via-ink/50 lg:to-transparent" />
-          </>
-        ) : null}
-        <div className="wrap grid gap-6 py-8 lg:grid-cols-[1fr_440px] lg:items-center lg:gap-10 lg:py-20">
-          <div>
-            <nav aria-label="Breadcrumb" className="text-[13px] text-white/60">
-              <Link href="/" className="hover:text-white">Home</Link> <span className="mx-1">/</span> <Link href="/services" className="hover:text-white">Services</Link> <span className="mx-1">/</span> <span className="text-white">{s.name}</span>
-            </nav>
-            <span className="metal-rule mt-4 hidden lg:block" aria-hidden />
-            <h1 className="h1 mt-4 text-white">{s.headline}</h1>
-            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/75 lg:mt-4 lg:text-[17px]">{s.intro}</p>
-            <ul className="mt-6 hidden max-w-xl gap-2 sm:grid-cols-2 lg:grid">
-              {s.uses.map((u) => <li key={u} className="flex items-start gap-2 text-[14px] text-white/85"><Check size={16} className="mt-0.5 shrink-0" /> {u}</li>)}
-            </ul>
-            {!s.heroImage && <JetArt kind={s.kind === "cargo" ? "freighter" : "airliner"} scale={1} dark className="mt-8 hidden h-40 max-w-xl lg:grid" label={`${s.name} illustration`} />}
-          </div>
-          <div className="text-ink"><MobileSearch service={s.kind} /><div className="hidden lg:block"><BookingWidget variant="card" service={s.kind} /></div></div>
-        </div>
-      </section>
+      <EditorialHero size="md" eyebrow={s.name} title={s.headline} intro={s.intro}
+        crumbs={[["Home", "/"], ["Services", "/services"], [s.name]]}
+        visual={s.heroImage ? { kind: "photo", src: s.heroImage, alt: s.heroAlt ?? "", position: "70% 40%" } : undefined}>
+        <MobileSearch service={s.kind} />
+        <div className="hidden text-ink lg:block"><BookingWidget variant="bar" service={s.kind} /></div>
+      </EditorialHero>
 
       {/* Points */}
-      <section className="border-b border-platinum">
-        <div className="wrap grid grid-cols-2 gap-x-4 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-platinum">
-          {s.points.map((p) => (
-            <div key={p.title} className="py-4 lg:px-5 lg:py-6 lg:first:pl-0">
-              <p className="text-[14px] font-semibold">{p.title}</p>
-              <p className="muted mt-1 text-[13px] leading-snug">{p.body}</p>
+      <section className="wrap">
+        <div className="grid grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-platinum">
+          {s.points.map((p, i) => (
+            <div key={p.title} className={`py-6 lg:px-8 lg:py-10 lg:first:pl-0 ${i < 2 ? "border-b border-platinum lg:border-b-0" : ""} ${i % 2 === 0 ? "pr-4" : "pl-4 lg:pl-8"}`}>
+              <p className="text-[19px] font-light leading-tight tracking-[-0.015em] lg:text-[24px]">{p.title}</p>
+              <p className="muted mt-2 text-[13px] leading-snug">{p.body}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Classes */}
-      <section className="wrap py-10 lg:py-16">
+      <section className="wrap border-t border-platinum py-12 lg:py-24">
         <p className="eyebrow">{s.kind === "cargo" ? "Freighter classes" : "Aircraft classes"}</p>
-        <h2 className="h2 mt-2">{s.kind === "jet" ? "From light jets to ultra long range" : s.kind === "airliner" ? "From regional jets to large widebodies" : "From express freighters to outsize lift"}</h2>
-        <div className="mt-8 overflow-hidden rounded-lg border border-platinum">
-          <div className="hidden grid-cols-[1.4fr_1.6fr_120px_120px_150px] gap-4 border-b border-platinum bg-mist px-4 py-2.5 text-[12px] font-medium uppercase tracking-[0.06em] text-palladium lg:grid">
+        <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">{s.kind === "jet" ? "From light jets to ultra long range" : s.kind === "airliner" ? "From regional jets to large widebodies" : "From express freighters to outsize lift"}</h2>
+        <div className="mt-10 border-t border-ink">
+          <div className="hidden grid-cols-[1.4fr_1.6fr_120px_120px_150px] gap-4 border-b border-platinum px-0 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-palladium lg:grid">
             <span>Class</span><span>Example aircraft</span><span>{s.kind === "cargo" ? "Payload" : "Seats"}</span><span>Range</span><span className="text-right">{s.kind === "jet" ? "From" : "Price"}</span>
           </div>
           {s.kind === "jet"
@@ -122,15 +102,15 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
 
       {/* Routes, private jets only */}
       {s.kind === "jet" && (
-        <section className="border-y border-platinum bg-mist">
-          <div className="wrap py-10 lg:py-16">
+        <section className="bg-mist">
+          <div className="wrap py-12 lg:py-24">
             <p className="eyebrow">Popular routes</p>
-            <h2 className="h2 mt-2">From Dallas</h2>
-            <div className="mt-8 overflow-hidden rounded-lg border border-platinum bg-white">
+            <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">From Dallas</h2>
+            <div className="mt-10 grid grid-cols-1 border-t border-ink lg:grid-cols-2 lg:gap-x-10">
               {routes.slice(0, 6).map((r) => {
                 const e = tripEstimate([{ from: r.from.code, to: r.to.code }], "super-midsize");
                 return (
-                  <div key={r.slug} className="flex items-center justify-between gap-4 border-b border-platinum px-4 py-3 last:border-b-0">
+                  <div key={r.slug} className="flex min-w-0 items-center justify-between gap-4 border-b border-platinum py-4">
                     <Link href={`/routes/${r.slug}`} className="min-w-0 flex-1 hover:underline">
                       <RoutePair from={r.from.code} to={r.to.code} /> <span className="muted block text-[13px] lg:inline">{r.from.city} to {r.to.city}{e.hours ? ` · ${hoursLabel(e.hours)}` : ""}{e.total ? ` · est. ${usd(e.total)}` : ""}</span>
                     </Link>
@@ -144,33 +124,29 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       )}
 
       {/* How it works */}
-      <section className="wrap py-10 lg:py-16">
+      <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">How it works</p>
-        <h2 className="h2 mt-2">One request</h2>
-        <ol className="mt-8 grid overflow-hidden rounded-lg border border-platinum sm:grid-cols-2 lg:grid-cols-4">
-          {(s.kind === "cargo"
+        <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">One request</h2>
+        <div className="mt-10">
+          <Steps steps={(s.kind === "cargo"
             ? ["Route and ready date", "Freighter class", "Weight and dimensions", "Accept a quote"]
             : s.kind === "airliner"
               ? ["Route and dates", "Airliner class", "Group and services", "Accept a quote"]
               : ["Route and dates", "Class and estimate", "Bags and services", "Accept a quote"]
-          ).map((t, i) => (
-            <li key={t} className="border-b border-platinum p-5 last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0">
-              <span className="code text-[12px] text-palladium">0{i + 1}</span>
-              <p className="mt-2 text-[15px] font-semibold lg:mt-3">{t}</p>
-            </li>
-          ))}
-        </ol>
+          ).map((title) => ({ title }))} />
+        </div>
       </section>
 
       {/* FAQ */}
-      <section className="border-t border-platinum">
-        <div className="wrap grid gap-6 py-10 lg:grid-cols-[320px_1fr] lg:gap-8 lg:py-16">
+      <section className="bg-mist">
+        <div className="wrap grid gap-6 py-12 lg:grid-cols-[360px_1fr] lg:gap-10 lg:py-24">
           <div>
-            <h2 className="h2">Questions</h2>
+            <p className="eyebrow">Questions</p>
+            <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">Before you fly</h2>
           </div>
-          <div className="divide-y divide-platinum rounded-lg border border-platinum">
+          <div className="divide-y divide-platinum border-y border-ink">
             {s.faqs.map((f) => (
-              <details key={f.q} className="group p-4">
+              <details key={f.q} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium">
                   <h3>{f.q}</h3><ChevronDown size={16} className="shrink-0 transition group-open:rotate-180" />
                 </summary>
@@ -182,17 +158,11 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       </section>
 
       {/* Other services */}
-      <section className="wrap pb-10 lg:pb-12">
+      <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">Also from EXJET</p>
-        <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-5">
-          {others.map(({ key, label, href, icon: Icon }) => (
-            <Link key={key} href={href} className="card card-hover group flex items-center justify-between gap-3 p-4">
-              <span className="flex items-center gap-2.5 text-[14px] font-semibold"><Icon size={20} strokeWidth={1.5} className="text-navy" aria-hidden />{label}</span>
-              <ArrowUpRight size={16} className="shrink-0 text-palladium group-hover:text-ink" />
-            </Link>
-          ))}
-        </div>
-        <p className="muted mt-6 text-[12px] leading-relaxed">EXJET is not an air carrier. The operator named on your quote holds operational control.</p>
+        <h2 className="mt-3 text-[30px] font-extralight leading-[1.08] tracking-[-0.025em] lg:text-[48px]">One desk for all of it</h2>
+        <div className="mt-8"><ServiceTiles exclude="charter" compact /></div>
+        <p className="muted mt-8 text-[12px] leading-relaxed">EXJET is not an air carrier. The operator named on your quote holds operational control.</p>
       </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

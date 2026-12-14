@@ -6,7 +6,8 @@ import { MobileMenu } from "./MobileMenu";
 import { SITE_SERVICES } from "@/lib/site-services";
 import { actorFor, isStaff, marketplaceEnabled } from "@/lib/mkt/core";
 
-// Main navigation: the six services, in EXJET's order.
+// Main navigation: the six services, in EXJET's order. White bar, hairline,
+// centered navigation, one primary action.
 const NAV = SITE_SERVICES.map((s) => ({ href: s.href, label: s.label }));
 
 export async function Header() {
@@ -19,17 +20,17 @@ export async function Header() {
       ...(a.orgs.length ? [["/partner", "Partner portal"] as [string, string]] : []), ...(isStaff(a) ? [["/ops", "EXJET operations"] as [string, string]] : [])];
   }
   return (
-    <header className="sticky top-0 z-40 border-b border-platinum bg-white/85 backdrop-blur-md">
-      <div className="wrap flex h-14 items-center gap-6 lg:h-16">
+    <header className="sticky top-0 z-40 border-b border-platinum bg-white/90 backdrop-blur-md">
+      <div className="wrap flex h-14 items-center gap-8 lg:h-[72px]">
         <Logo />
-        <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
+        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-7 lg:flex">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="rounded-md px-3 py-1.5 text-[14px] text-graphite transition-colors hover:bg-mist hover:text-ink">
+            <Link key={n.href} href={n.href} className="relative py-2 text-[14px] text-charcoal transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-200 hover:text-ink hover:after:scale-x-100">
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
           {user ? (
             <>
               <Link href="/trips" className="btn-ghost btn-sm hidden lg:inline-flex">Trips</Link>
@@ -38,9 +39,8 @@ export async function Header() {
             </>
           ) : (
             <>
-              <Link href="/login" className="btn-ghost btn-sm lg:hidden">Log in</Link>
-              <Link href="/login" className="btn-secondary btn-sm hidden lg:inline-flex">Log in</Link>
-              <Link href="/signup" className="btn-primary btn-sm hidden lg:inline-flex">Sign up</Link>
+              <Link href="/login" className="btn-ghost btn-sm">Log in</Link>
+              <Link href="/book" className="btn-primary hidden lg:inline-flex">Request a flight</Link>
             </>
           )}
           <MobileMenu items={NAV} />
