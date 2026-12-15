@@ -13,6 +13,7 @@ import { RouteMap } from "@/components/RouteMap";
 import { JetArt } from "@/components/JetArt";
 import { submitRfq } from "./actions";
 import { Iata, RoutePair } from "@/components/Iata";
+import { BookingSteps } from "@/components/BookingSteps";
 
 type TripType = "one_way" | "round_trip" | "multi_leg";
 type Leg = { from: string; to: string; date: string; time: string };
@@ -31,7 +32,7 @@ const ADDON_ICONS: Record<string, typeof Utensils> = {
   ground_transport: Bus, private_terminal: Building2, custom_branding: Paintbrush,
   pickup: Truck, delivery: Truck, customs: FileCheck2, onboard_courier: UserRound, insurance: ShieldCheck,
 };
-const STEPS_BY: Record<ServiceKind, string[]> = { jet: ["Trip", "Cabin", "Details", "Review"], airliner: ["Trip", "Airliner", "Group", "Review"], cargo: ["Route", "Freighter", "Shipment", "Review"] };
+const STEPS_BY: Record<ServiceKind, string[]> = { jet: ["Flights", "Aircraft", "Passengers & bags", "Review"], airliner: ["Trip", "Airliner", "Group", "Review"], cargo: ["Route", "Freighter", "Shipment", "Review"] };
 const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
 const TRIP_LABEL: Record<TripType, string> = { one_way: "One way", round_trip: "Round trip", multi_leg: "Multi leg" };
 
@@ -213,27 +214,27 @@ export function BookFlow({ initial, aircraft, account, resume }: {
       <div className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur lg:static lg:bg-white">
         <div className="wrap flex h-14 items-center gap-3 lg:gap-4">
           {step > 0 ? (
-            <button type="button" onClick={() => { setError(""); setStep(step - 1); }} className="grid h-8 w-8 place-items-center rounded-md border border-line" aria-label="Back"><ChevronLeft size={16} /></button>
-          ) : <Link href="/" className="grid h-8 w-8 place-items-center rounded-md border border-line" aria-label="Close"><X size={16} /></Link>}
+            <button type="button" onClick={() => { setError(""); setStep(step - 1); }} className="grid h-8 w-8 place-items-center border border-line" aria-label="Back"><ChevronLeft size={16} /></button>
+          ) : <Link href="/" className="grid h-8 w-8 place-items-center border border-line" aria-label="Close"><X size={16} /></Link>}
           <div className="min-w-0 flex-1 lg:hidden">
-            <p className="text-[12px] text-palladium">Step {step + 1} of {STEPS.length}</p>
-            <p className="truncate text-[15px] font-semibold tracking-[-0.01em]">{STEPS[step]}</p>
+            <p className="caption">Step {step + 1} of {STEPS.length}</p>
+            <p className="mt-1 truncate text-[15px] text-navy">{STEPS[step]}</p>
           </div>
           {step > 0 && <Link href="/" className="text-[13px] font-medium text-palladium lg:hidden">Exit</Link>}
           <ol className="hidden flex-1 items-center gap-2 overflow-x-auto no-scrollbar lg:flex" aria-label="Progress">
             {STEPS.map((s, i) => (
               <li key={s} className="flex shrink-0 items-center gap-2">
                 <button type="button" disabled={i > step} onClick={() => setStep(i)}
-                  className={`flex items-center gap-2 rounded-sm px-2.5 py-1 text-[13px] font-medium ${i === step ? "bg-ink text-white" : i < step ? "text-ink hover:bg-mist" : "text-palladium"}`}>
-                  <span className={`grid h-5 w-5 place-items-center rounded-full text-[11px] ${i === step ? "bg-white text-ink" : i < step ? "bg-ink text-white" : "border border-silver"}`}>{i < step ? <Check size={12} /> : i + 1}</span>
+                  className={`flex items-center gap-2 px-2 py-1 text-[10.5px] font-medium uppercase tracking-[0.18em] ${i === step ? "text-navy" : i < step ? "text-navy/70 hover:text-navy" : "text-palladium"}`}>
+                  <span className={`grid h-5 w-5 place-items-center text-[10px] tracking-normal ${i === step ? "bg-navy text-white" : i < step ? "border border-navy text-navy" : "border border-rule"}`}>{i < step ? <Check size={12} /> : i + 1}</span>
                   {s}
                 </button>
-                {i < STEPS.length - 1 && <span className="h-px w-6 bg-platinum" />}
+                {i < STEPS.length - 1 && <span className="h-px w-6 bg-rule" />}
               </li>
             ))}
           </ol>
         </div>
-        <div className="h-0.5 bg-mist lg:hidden" aria-hidden><div className="h-full bg-ink transition-all" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} /></div>
+        <div className="h-0.5 bg-mist lg:hidden" aria-hidden><div className="h-full bg-navy transition-all" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} /></div>
       </div>
 
       {/* Mobile summary */}
@@ -248,7 +249,8 @@ export function BookFlow({ initial, aircraft, account, resume }: {
         {summaryOpen && <div className="wrap pb-4">{summary}</div>}
       </div>
 
-      <div className="wrap grid gap-8 py-5 lg:grid-cols-[1fr_360px] lg:py-10">
+      {svc === "jet" && <div className="wrap pt-5 lg:pt-8"><BookingSteps at={step < 1 ? 1 : step < 2 ? 2 : 3} /></div>}
+      <div className="wrap grid gap-8 py-5 lg:grid-cols-[1fr_360px] lg:py-8">
         <div className="min-w-0">
           {step === 0 && (
             <section>
@@ -467,7 +469,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
               </div>
               <div className="card divide-y divide-line">
                 <div className="flex items-center justify-between gap-4 p-4">
-                  <div><p className="font-medium">{d.pax} {d.pax === 1 ? "passenger" : "passengers"}</p><p className="muted text-[13px]">Names go on the manifest before departure.</p></div>
+                  <div><p className="font-medium">{d.pax} {d.pax === 1 ? "passenger" : "passengers"}</p><p className="muted text-[13px]">{svc === "jet" ? "Names and dates of birth, as on each ID, are taken at checkout, as on an airline booking." : "Names go on the manifest before departure."}</p></div>
                   <button type="button" onClick={() => setStep(0)} className="text-[13px] font-medium underline underline-offset-4">Change</button>
                 </div>
                 <div className="p-4">

@@ -150,7 +150,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
               {rfq.legs.map((l, i) => (
                 <li key={i} className="flex gap-3 text-[14px]">
                   <JetProfile size={16} className="mt-0.5 shrink-0" />
-                  <div><RoutePair from={l.from} to={l.to} /><p className="muted">{dateShort(l.date)}{l.time ? ` at ${l.time} local` : ""}</p></div>
+                  <div><RoutePair tone="status" from={l.from} to={l.to} /><p className="muted">{dateShort(l.date)}{l.time ? ` at ${l.time} local` : ""}</p></div>
                 </li>
               ))}
             </ol>

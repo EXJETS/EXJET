@@ -1,4 +1,3 @@
-import { Gauge, History, MessageSquare } from "@/components/icons";
 import { ListingCard, Flag } from "@/components/ListingCard";
 import { lotTitle, type Lot } from "@/content/auctions";
 import { Countdown } from "./Countdown";
@@ -13,7 +12,7 @@ export function LotCard({ lot, endsAt }: { lot: Lot; endsAt: string }) {
       flags={<>{!lot.reserve && <Flag tone="navy">No reserve</Flag>}<Flag>Sample lot</Flag></>}
       strip={<><span className="inline-flex items-center gap-2"><span className="text-white/55">Ends</span><Countdown endsAt={endsAt} /></span><span className="code">{lot.bids} bids</span></>}
       eyebrow={`${lot.location} · ${lot.seller}`} title={lotTitle(lot)}
-      facts={[[History, `${lot.totalTime.toLocaleString()} hrs`], [Gauge, `${lot.landings.toLocaleString()} landings`], [MessageSquare, `${lot.comments}`]]}
+      facts={[["Total time", `${lot.totalTime.toLocaleString()} hrs`], ["Landings", lot.landings.toLocaleString()], ["Comments", lot.comments]]}
       figureLabel="High bid" figure={usd(lot.highBidUsd)} aside={`${lot.watchers} watching`}
     />
   );

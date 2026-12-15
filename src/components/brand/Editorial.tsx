@@ -44,9 +44,9 @@ export function EditorialHero({ eyebrow, title, intro, visual, crumbs, children,
           )}
           <div className="max-w-4xl">
             {eyebrow && <p className="eyebrow-light">{eyebrow}</p>}
-            <span className="metal-rule mt-5 block" aria-hidden />
-            <h1 className={`mt-5 ${tall ? "display" : "font-semibold text-[26px] leading-[1.2] tracking-[-0.01em] sm:text-[32px] lg:text-[42px]"}`}>{title}</h1>
-            {intro && <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-white/75 lg:mt-5 lg:text-[19px]">{intro}</p>}
+            <h1 className={`mt-4 lg:mt-5 ${tall ? "display" : "text-[28px] leading-[1.18] tracking-[-0.02em] sm:text-[34px] lg:text-[46px]"}`}>{title}</h1>
+            <span className="rule-short mt-5 text-platinum lg:mt-6" aria-hidden />
+            {intro && <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-white/75 lg:mt-5 lg:text-[18px]">{intro}</p>}
           </div>
         </div>
         {split && visual && <FrameVisual visual={visual} />}
@@ -128,23 +128,21 @@ export function ServiceArt({ k, className = "", frame = 1.25 }: { k: SiteService
   );
 }
 
-/** The services as squared panels: drawing or photo on night, an index numeral,
- *  the name in Michroma and one line. Swipe row on phones, three across on desktop. */
+/** The services as the back of the EXJET business card: the aircraft on top, then a navy
+ *  panel with the index, the service name, a tracked caption, the short rule and one line. */
 export function ServiceTiles({ exclude, compact = false }: { exclude?: SiteServiceKey; compact?: boolean }) {
   const list = SITE_SERVICES.filter((s) => s.key !== exclude);
   return (
-    <div className={compact ? "snap-row lg:grid lg:grid-cols-3 lg:gap-4" : "snap-row lg:grid lg:grid-cols-3 lg:gap-6"}>
-      {list.map(({ key, label, href, line, icon: Icon }, i) => (
-        <Link key={key} href={href} className={`group flex flex-col border border-line bg-white transition hover:border-ink/40 ${compact ? "w-[70%] sm:w-[40%] lg:w-auto" : "w-[82%] sm:w-[46%] lg:w-auto"}`}>
-          <div className="relative aspect-[16/10] overflow-hidden bg-night">
-            <ServiceArt k={key} frame={1.6} />
-            <span className="absolute left-0 top-0 bg-navy px-2.5 py-1.5 font-display uppercase text-[10px] tracking-[0.18em] text-silver">{String(i + 1).padStart(2, "0")}</span>
-          </div>
-          <div className="flex flex-1 flex-col p-5 lg:p-6">
-            <div className="flex items-center gap-3"><Icon size={20} className="text-navy" aria-hidden /><span className="h-px flex-1 bg-platinum" aria-hidden /></div>
-            <p className={`mt-4 font-display uppercase tracking-[0.08em] ${compact ? "text-[12px]" : "text-[13px] lg:text-[14px]"}`}>{label}</p>
-            {!compact && <p className="muted mt-2 flex-1 text-[14px]">{line}</p>}
-            <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-ink">Explore <ArrowUpRight size={14} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
+    <div className={compact ? "snap-row lg:grid lg:grid-cols-3 lg:gap-4" : "snap-row lg:grid lg:grid-cols-3 lg:gap-5"}>
+      {list.map(({ key, label, href, line }, i) => (
+        <Link key={key} href={href} className={`group flex flex-col bg-navy text-white ${compact ? "w-[72%] sm:w-[40%] lg:w-auto" : "w-[84%] sm:w-[46%] lg:w-auto"}`}>
+          <div className="relative aspect-[16/10] overflow-hidden bg-night"><ServiceArt k={key} frame={1.6} /></div>
+          <div className={`flex flex-1 flex-col ${compact ? "p-5" : "p-6 lg:p-7"}`}>
+            <span className="caption-light">{String(i + 1).padStart(2, "0")}</span>
+            <p className={`mt-4 font-semibold tracking-[-0.01em] ${compact ? "text-[16px]" : "text-[19px] lg:text-[21px]"}`}>{label}</p>
+            <span className="rule-short mt-4 text-platinum" aria-hidden />
+            {!compact && <p className="mt-4 flex-1 text-[14px] leading-relaxed text-white/70">{line}</p>}
+            <span className="caption-light mt-6 inline-flex items-center gap-2 text-white">Explore <ArrowUpRight size={13} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
           </div>
         </Link>
       ))}
@@ -152,50 +150,53 @@ export function ServiceTiles({ exclude, compact = false }: { exclude?: SiteServi
   );
 }
 
-/** Hairline ledger of short facts with light display figures. */
+/** Key figures, as slide four of the deck: a navy rule, the figure in Inter, one line under it. */
 export function Ledger({ items, tone = "light" }: { items: { figure: string; label: string }[]; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
   return (
-    <div className={`grid grid-cols-2 lg:grid-cols-4 ${dark ? "divide-white/10" : "divide-line"} lg:divide-x`}>
-      {items.map((x, i) => (
-        <div key={x.label} className={`py-6 lg:px-8 lg:py-10 lg:first:pl-0 ${i < 2 ? `border-b ${dark ? "border-white/10" : "border-line"} lg:border-b-0` : ""} ${i % 2 === 0 ? "pr-4" : "pl-4 lg:pl-8"}`}>
-          <p className={`text-[30px] font-extralight leading-none tracking-[-0.03em] lg:text-[44px] ${dark ? "text-white" : "text-ink"}`}>{x.figure}</p>
-          <p className={`mt-3 text-[13px] leading-snug ${dark ? "text-white/60" : "text-graphite"}`}>{x.label}</p>
+    <div className="grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-8">
+      {items.map((x) => (
+        <div key={x.label} className={`border-t-[1.5px] pt-5 lg:pt-6 ${dark ? "border-platinum/60" : "border-navy"}`}>
+          <p className={`text-[28px] leading-none tracking-[-0.02em] lg:text-[40px] ${dark ? "text-white" : "text-navy"}`}>{x.figure}</p>
+          <p className={`mt-3 text-[13px] leading-snug lg:mt-4 ${dark ? "text-white/65" : "text-graphite"}`}>{x.label}</p>
         </div>
       ))}
     </div>
   );
 }
 
-/** Numbered steps, large light numerals over a hairline. */
+/** Numbered steps on the same navy rule, the index as a tracked caption. */
 export function Steps({ steps }: { steps: { title: string; body?: string }[] }) {
   return (
-    <ol className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+    <ol className="grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
       {steps.map((s, i) => (
-        <li key={s.title} className="border-t border-ink py-5 lg:py-7">
-          <span className="text-[13px] font-medium tabular-nums text-palladium">0{i + 1}</span>
-          <p className="mt-3 text-[20px] font-light tracking-[-0.01em] lg:mt-6 lg:text-[24px]">{s.title}</p>
-          {s.body && <p className="muted mt-1.5 text-[14px] leading-relaxed">{s.body}</p>}
+        <li key={s.title} className="rule-key py-5 lg:py-6">
+          <span className="caption">{String(i + 1).padStart(2, "0")}</span>
+          <p className="mt-4 text-[19px] tracking-[-0.01em] text-navy lg:mt-6 lg:text-[22px]">{s.title}</p>
+          {s.body && <p className="muted mt-2 text-[14px] leading-relaxed">{s.body}</p>}
         </li>
       ))}
     </ol>
   );
 }
 
-/** Closing call to action used at the foot of each main page. */
+/** Closing panel at the foot of each main page, as the deck's section slide: navy, the
+ *  title, the short rule and two actions. */
 export function ClosingCta({ title = "Where are you flying next?", line = "No charge to request.", primary = ["/search", "Search aircraft"], secondary = ["/jets-for-sale", "Aircraft sales"] }: {
   title?: string; line?: string; primary?: [string, string]; secondary?: [string, string];
 }) {
   return (
     <section className="wrap pt-12 lg:pt-24">
-      <div className="border-t border-ink pt-10 lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10 lg:pt-14">
+      <div className="bg-navy px-6 py-12 text-white sm:px-10 lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10 lg:px-16 lg:py-20">
         <div>
-          <h2 className="text-[24px] leading-[1.2] lg:text-[36px] font-semibold tracking-[-0.01em]">{title}</h2>
-          <p className="muted mt-3 text-[15px]">{line}</p>
+          <p className="caption-light">EXJET</p>
+          <h2 className="mt-5 text-[26px] leading-[1.18] tracking-[-0.02em] lg:text-[40px]">{title}</h2>
+          <span className="rule-short mt-5 text-platinum" aria-hidden />
+          <p className="mt-4 text-[15px] text-white/70">{line}</p>
         </div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:flex">
-          <Link href={primary[0]} className="btn-primary btn-lg">{primary[1]} <ArrowRight size={16} /></Link>
-          <Link href={secondary[0]} className="btn-secondary btn-lg">{secondary[1]}</Link>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:flex">
+          <Link href={primary[0]} className="btn-light btn-lg">{primary[1]} <ArrowRight size={16} /></Link>
+          <Link href={secondary[0]} className="btn-outline-light btn-lg">{secondary[1]}</Link>
         </div>
       </div>
     </section>

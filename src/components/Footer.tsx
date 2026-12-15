@@ -20,14 +20,19 @@ export function Footer() {
       ))}
     </ul>
   );
-  // Contact row as on the business card back: tracked Inter captions over the values.
-  const desks: [string, string][] = [["Charter", "charter@exjet.com"], ["Sales & acquisitions", "sales@exjet.com"]];
+  // The four columns from the letterhead foot and the deck's closing slide.
+  const desks: [string, React.ReactNode][] = [
+    ["Office", <span key="o">13451 Wing Way Rd, Hangar B<br />Burleson, TX 76028</span>],
+    ["Charter", <a key="c" href="mailto:charter@exjet.com" className="hover:text-white">charter@exjet.com</a>],
+    ["Sales & acquisitions", <a key="s" href="mailto:sales@exjet.com" className="hover:text-white">sales@exjet.com</a>],
+    ["Web", "www.exjet.com"],
+  ];
   const contact = (
-    <dl className="grid grid-cols-2 gap-x-10 gap-y-4 sm:flex sm:gap-x-14">
-      {desks.map(([cap, mail]) => (
+    <dl className="grid grid-cols-2 gap-x-8 gap-y-7 lg:grid-cols-4 lg:gap-x-10">
+      {desks.map(([cap, v]) => (
         <div key={cap}>
-          <dt className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-silver">{cap}</dt>
-          <dd className="mt-2"><a href={`mailto:${mail}`} className="text-[14px] text-white/85 transition-colors hover:text-white">{mail}</a></dd>
+          <dt className="caption-light">{cap}</dt>
+          <dd className="mt-3 text-[13.5px] leading-relaxed text-white/85">{v}</dd>
         </div>
       ))}
     </dl>
@@ -36,14 +41,12 @@ export function Footer() {
     <footer className="mt-16 bg-navy pb-[calc(72px+env(safe-area-inset-bottom))] text-white lg:mt-24 lg:pb-0">
       {/* Desktop: lockup and the contact row, then four link columns. */}
       <div className="wrap hidden pt-20 lg:block">
-        <div className="flex items-end justify-between gap-10 border-b border-white/10 pb-12">
-          <Logo light lockup width={232} />
-          {contact}
-        </div>
+        <div className="flex justify-center pb-16"><Logo light lockup width={280} align="center" /></div>
+        <div className="border-y border-white/10 py-10">{contact}</div>
         <div className="grid grid-cols-4 gap-10 pb-14 pt-12">
           {cols.map((c) => (
             <div key={c.title}>
-              <p className="mb-5 text-[10.5px] font-medium uppercase tracking-[0.18em] text-silver">{c.title}</p>
+              <p className="caption-light mb-6">{c.title}</p>
               {links(c, "text-[13.5px]")}
             </div>
           ))}
@@ -56,7 +59,7 @@ export function Footer() {
         <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
           {cols.map((c) => (
             <details key={c.title} className="group">
-              <summary className="flex h-12 cursor-pointer list-none items-center justify-between text-[15px] font-medium">
+              <summary className="flex h-12 cursor-pointer list-none items-center justify-between text-[11px] font-medium uppercase tracking-[0.2em]">
                 {c.title}<ChevronDown size={16} className="text-white/50 transition group-open:rotate-180" />
               </summary>
               <div className="pb-4">{links(c, "text-[15px]")}</div>
@@ -69,7 +72,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="wrap flex flex-col gap-3 py-6 text-[12px] leading-relaxed text-white/45 lg:flex-row lg:items-start lg:justify-between">
           <p className="max-w-3xl">EXJET is a marketplace booking platform. EXJET does not operate aircraft and does not hold operational control. Every flight is operated by the FAA certificated Part 135 operator, or foreign equivalent, named in your quote and contract, which holds operational control.</p>
-          <p className="shrink-0">© {new Date().getFullYear()} EXJET LLC · Fort Worth, Texas</p>
+          <p className="shrink-0">© {new Date().getFullYear()} EXJET LLC · Burleson, Texas</p>
         </div>
       </div>
     </footer>

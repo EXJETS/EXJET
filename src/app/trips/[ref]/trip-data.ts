@@ -87,7 +87,7 @@ export function nextStep(d: TripData): { title: string; body: string; href?: str
   if (!own) return null;
   if (b.booking_status === "confirmed" || b.booking_status === "completed") return { tone: "done", title: "You are booked", body: "Every supplier confirmed. Your departure FBO and car details are on the timeline below." };
   if (b.payment_status === "cleared") return { tone: "wait", title: "Payment received", body: "The booking is confirmed once the operator confirms the aircraft and crew." };
-  if (b.payment_status === "pending") return { tone: "wait", title: "Payment in progress", body: "Your booking is held. It is confirmed once the funds clear and the operator confirms.", href: `${base}/checkout?step=4`, cta: "Payment details" };
-  if (b.signature_status === "signed") return { tone: "action", title: "Pay to secure your jet", body: "Your agreement is signed. Pay by bank transfer or card to hold the aircraft.", href: `${base}/checkout?step=4`, cta: "Continue to payment" };
-  return { tone: "action", title: "Finish booking your jet", body: "Review the price, add your car, sign the agreement and pay. Four short steps.", href: `${base}/checkout?step=1`, cta: "Continue checkout" };
+  if (b.payment_status === "pending") return { tone: "wait", title: "Payment in progress", body: "Your booking is held. It is confirmed once the funds clear and the operator confirms.", href: `${base}/checkout?step=5`, cta: "Payment details" };
+  if (b.signature_status === "signed") return { tone: "action", title: "Pay to secure your jet", body: "Your agreement is signed. Pay by bank transfer or card to hold the aircraft.", href: `${base}/checkout?step=5`, cta: "Continue to payment" };
+  return { tone: "action", title: "Finish booking your jet", body: "Review the price, name your passengers, add your car, sign the agreement and pay.", href: `${base}/checkout?step=1`, cta: "Continue checkout" };
 }

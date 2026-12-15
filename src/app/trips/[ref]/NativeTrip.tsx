@@ -13,6 +13,9 @@ import { loadTrip } from "./trip-data";
 import { NextStepCard, TripTimeline, ExtrasSection, ChangeSection } from "./parts";
 import { FlightStatusCard } from "@/components/FlightStatus";
 import { parsePhase } from "@/lib/flightdata";
+import { BookingSteps } from "@/components/BookingSteps";
+import { RouteHero } from "@/components/Iata";
+import { localDateTime } from "@/components/mkt/status";
 
 export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: string; err?: string; new?: string; sort?: string; flight?: string } }) {
   const d = await loadTrip(tripRef);
@@ -27,16 +30,17 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-32 pt-2 sm:px-6 lg:pb-16 lg:pt-8">
       <BackLink href="/trips">Trips</BackLink>
+      {trip.kind === "charter" && <div className="mb-5 mt-3"><BookingSteps at={confirmed ? 6 : b ? 5 : cards.length ? 4 : 3} /></div>}
 
       <div className="mt-2 flex items-start gap-4">
         {heroPhoto && b && (
-          <div className="relative hidden aspect-[4/3] w-40 shrink-0 overflow-hidden rounded-lg bg-mist sm:block">
+          <div className="relative hidden aspect-[4/3] w-40 shrink-0 overflow-hidden bg-mist sm:block">
             <img src={heroPhoto} alt={selected ? `${selected.aircraft.manufacturer} ${selected.aircraft.model}` : "Private jet"} className="h-full w-full object-cover" />
           </div>
         )}
         <div className="min-w-0 flex-1">
           <StatusPill tone={status.tone}>{status.label}</StatusPill>
-          <h1 className="mt-2 text-[21px] leading-[1.2] lg:text-[25px] font-semibold tracking-[-0.01em]">{title}</h1>
+          <h1 className="h2 mt-3">{title}</h1>
           {subline && <p className="mt-1.5 text-[15px] text-graphite">{subline}</p>}
         </div>
       </div>
@@ -44,6 +48,9 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
       {sp.new && <div className="mt-4"><Notice tone="ok">Request sent. Quotes appear here as operators accept.</Notice></div>}
       {sp.ok && <div className="mt-4" role="status"><Notice tone="ok">{sp.ok}</Notice></div>}
       {sp.err && <div className="mt-4" role="alert"><Notice tone="bad">{sp.err}</Notice></div>}
+
+      {/* Paid and confirmed: the booking confirmation, laid out like an airline e-ticket. */}
+      {b && confirmed && leg0 && <Confirmation d={d} />}
 
       <NextStepCard d={d} />
 
@@ -81,14 +88,15 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
 
         {b && checkout && (
           <aside className="lg:pt-9">
-            <div className="rounded-3xl bg-white p-5 ring-1 ring-line lg:sticky lg:top-24">
-              {heroPhoto && <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-lg bg-mist sm:hidden lg:block"><img src={heroPhoto} alt="" className="h-full w-full object-cover" /><span className="absolute bottom-2 left-2 rounded-sm bg-white/90 px-2 py-0.5 text-[10px] font-medium">{heroPlaceholder ? "Photos on request" : "Representative photo"}</span></div>}
+            <div className="border border-line bg-white p-5 lg:sticky lg:top-28">
+              <p className="doc-title mb-4 text-[10px] text-navy">Charter quote</p>
+              {heroPhoto && <div className="relative mb-4 aspect-[16/10] overflow-hidden bg-mist sm:hidden lg:block"><img src={heroPhoto} alt="" className="h-full w-full object-cover" /><span className="absolute bottom-2 left-2 rounded-sm bg-white/90 px-2 py-0.5 text-[10px] font-medium">{heroPlaceholder ? "Photos on request" : "Representative photo"}</span></div>}
               {selected && <p className="font-semibold">{selected.aircraft.manufacturer} {selected.aircraft.model}</p>}
               {selected && <p className="text-[13px] text-graphite">{selected.aircraft.seats} seats · {selected.carrier.name}</p>}
-              <div className="mt-4 flex items-baseline justify-between border-t border-line pt-4"><span className="text-[14px] text-graphite">Total</span><span className="text-[20px] font-semibold">{formatMoney(checkout.total_minor, checkout.currency)}</span></div>
+              <div className="rule-key mt-4 flex items-baseline justify-between pt-4"><span className="caption">Total</span><span className="text-[20px] font-medium text-navy num">{formatMoney(checkout.total_minor, checkout.currency)}</span></div>
               <div className="mt-1 flex items-baseline justify-between text-[14px]"><span className="text-graphite">Payment</span><span>{lastPay ? PAYMENT_LABEL[lastPay.status] ?? lastPay.status : b.signature_status === "signed" ? "Due" : "After signing"}</span></div>
               <div className="mt-1 flex items-baseline justify-between text-[14px]"><span className="text-graphite">Agreement</span><span>{b.signature_status === "signed" ? "Signed" : b.signature_status === "needs_reacceptance" ? "Sign again" : "Not signed"}</span></div>
-              {own && <Link href={`${base}/checkout`} className="btn-secondary mt-4 h-11! w-full rounded-lg!">{b.payment_status === "unpaid" ? "Open checkout" : "Price, agreement and payment"}</Link>}
+              {own && <Link href={`${base}/checkout`} className="btn-secondary mt-4 w-full">{b.payment_status === "unpaid" ? "Open checkout" : "Price, agreement and payment"}</Link>}
             </div>
           </aside>
         )}
@@ -97,5 +105,45 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
       <div className="mt-8 max-w-3xl"><StagingNote /></div>
       <p className="mt-6 text-[12px] text-palladium">Trip {trip.ref}{request ? ` · request ${request.ref}` : ""}{b ? ` · booking ${b.ref}` : ""}</p>
     </div>
+  );
+}
+
+type Data = Awaited<ReturnType<typeof loadTrip>>;
+
+/** Booking confirmation as an e-ticket: the reference, the route, the flight facts and
+ *  the passengers named at checkout. Dates of birth stay off the screen. */
+function Confirmation({ d }: { d: Data }) {
+  const { b, legs, selected, view } = d;
+  if (!b) return null;
+  const names = (view?.manifest?.passengers ?? []).map((p) => p.split(" · ")[0]);
+  return (
+    <section aria-label="Booking confirmation" className="mt-6 bg-navy p-6 text-white sm:p-8 lg:p-10">
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div><p className="doc-title text-[10px] text-silver">Booking confirmation</p><p className="caption-light mt-5">Booking reference</p><p className="code-wide mt-2 text-[22px] lg:text-[26px]">{b.ref}</p></div>
+        <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-white"><span className="live-dot" aria-hidden /> Confirmed</span>
+      </div>
+      <div className="mt-8 space-y-6">
+        {legs.map((l) => {
+          const dt = localDateTime(l.departLocal);
+          return (
+            <div key={l.seq} className="border-t border-white/15 pt-6">
+              <RouteHero light size="lg" from={l.from.code} to={l.to.code} fromCity={l.from.city} toCity={l.to.city} />
+              <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+                {([["Date", dt?.date ?? ""], ["Departs", dt?.time ? `${dt.time} local` : "To confirm"], ["Aircraft", selected ? `${selected.aircraft.manufacturer} ${selected.aircraft.model}` : "Confirmed jet"], ["Operator", selected?.carrier.name ?? "Named in agreement"]] as const).map(([c, v]) => (
+                  <div key={c} className="min-w-0"><dt className="caption-light">{c}</dt><dd className="mt-2 truncate text-[14px]">{v}</dd></div>
+                ))}
+              </dl>
+            </div>
+          );
+        })}
+      </div>
+      {names.length > 0 && (
+        <div className="mt-8 border-t border-white/15 pt-6">
+          <p className="caption-light">Passengers</p>
+          <ol className="mt-3 grid gap-x-6 gap-y-2 text-[14px] sm:grid-cols-2">{names.map((n, i) => <li key={i} className="flex gap-3"><span className="w-5 text-silver num">{i + 1}</span>{n}</li>)}</ol>
+        </div>
+      )}
+      <p className="mt-8 text-[12px] text-silver">Bring the government photo ID each name was booked under. A passport on international flights.</p>
+    </section>
   );
 }

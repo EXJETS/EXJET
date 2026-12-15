@@ -83,7 +83,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
   const cell = "border-line";
 
   return (
-    <form onSubmit={submit} className={sheet ? "flex min-h-full flex-col bg-white" : `rounded-lg border border-line bg-white ${bar ? "p-3" : "p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,.45)] sm:p-5"}`}>
+    <form onSubmit={submit} className={sheet ? "flex min-h-full flex-col bg-white" : `border border-line bg-white ${bar ? "p-5" : "p-5 shadow-[0_24px_60px_-24px_rgba(0,0,0,.45)] sm:p-6"}`}>
       <div className={sheet ? "flex-1 px-4 pt-4" : ""}>
       {showServices && SERVICE_TABS.length > 1 && (
         <div role="tablist" aria-label="Service" className={sheet ? "mb-4 grid grid-cols-3 rounded-lg bg-mist p-0.5" : "-mx-4 -mt-4 mb-4 grid grid-cols-3 border-b border-line sm:-mx-5 sm:-mt-5"}>
@@ -96,10 +96,10 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
         </div>
       )}
       <div className="mb-3 flex items-center justify-between gap-3">
-        <div role="tablist" aria-label="Trip type" className="inline-flex rounded-lg bg-mist p-0.5">
+        <div role="tablist" aria-label="Trip type" className="inline-flex gap-5">
           {TABS.map(([t, label]) => (
             <button key={t} type="button" role="tab" aria-selected={trip === t} onClick={() => changeTrip(t)}
-              className={`h-8 rounded-md px-3 text-[13px] font-medium transition ${trip === t ? "bg-white text-ink shadow-[0_1px_2px_rgba(0,0,0,.08)] ring-1 ring-line" : "text-graphite hover:text-ink"}`}>{label}</button>
+              className={`h-8 border-b-[1.5px] text-[11px] font-medium uppercase tracking-[0.18em] transition ${trip === t ? "border-navy text-navy" : "border-transparent text-palladium hover:text-navy"}`}>{label}</button>
           ))}
         </div>
         {bar && svc !== "cargo" && <PaxStepper pax={pax} setPax={setPax} max={MAX_PAX[svc]} compact />}
@@ -148,7 +148,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
         {svc === "jet" && (
           <fieldset className={`border border-line px-3.5 py-2.5 ${bar ? "lg:flex lg:items-center lg:gap-4" : ""}`}>
             <legend className="sr-only">Aircraft category</legend>
-            <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.06em] text-palladium lg:mb-0 lg:shrink-0">Category for {pax}</p>
+            <p className="caption mb-2.5 lg:mb-0 lg:shrink-0">Category for {pax}</p>
             <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 lg:flex-wrap">
               <button type="button" aria-pressed={!cat || !catOk} onClick={() => setCat("")} className={`chip shrink-0 ${!cat || !catOk ? "chip-on" : ""}`}>Any</button>
               {fits.map((c) => (
@@ -162,7 +162,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
       {error && <p role="alert" className="mt-3 text-[13px] font-medium text-bad">{error}</p>}
       </div>
       <div className={sheet ? "pb-safe sticky bottom-0 border-t border-line bg-white px-4 pb-3" : ""}>
-      <button className={`btn-primary mt-3 w-full ${bar ? "" : "btn-lg"}`}>{svc === "cargo" ? "Continue to shipment" : "Search"}</button>
+      <button className={`btn-primary mt-4 w-full uppercase tracking-[0.2em] text-[12px]! ${bar ? "" : "btn-lg"}`}>{svc === "cargo" ? "Continue to shipment" : "Search"}</button>
       {!bar && <p className="mt-2.5 text-center text-[12px] text-graphite">{svc === "jet" ? "Next: the aircraft available from your departure airport." : svc === "airliner" ? "Choose an airliner class next." : "Add weight and dimensions next."} No charge to request.</p>}
       </div>
     </form>
@@ -174,8 +174,8 @@ function DateCell({ label, value, min, onChange, className = "" }: { label: stri
     <label className={`flex cursor-pointer items-center gap-3 px-3.5 py-2.5 ${className}`}>
       <Calendar size={16} className="text-palladium" />
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">{label}</span>
-        <input type="date" min={min} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-transparent text-[15px] font-medium outline-none" />
+        <span className="caption block leading-none mb-1.5">{label}</span>
+        <input type="date" min={min} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-transparent text-[15px] text-navy outline-none" />
       </span>
     </label>
   );
@@ -186,8 +186,8 @@ function TimeCell({ value, onChange }: { value: string; onChange: (v: string) =>
     <label className="flex cursor-pointer items-center gap-3 px-3.5 py-2.5">
       <Clock size={16} className="text-palladium" />
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Time</span>
-        <input type="time" value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-transparent text-[15px] font-medium outline-none" />
+        <span className="caption block leading-none mb-1.5">Time</span>
+        <input type="time" value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-transparent text-[15px] text-navy outline-none" />
       </span>
     </label>
   );
@@ -200,16 +200,16 @@ function PaxStepper({ pax, setPax, max, compact = false }: { pax: number; setPax
         <span className="flex items-center gap-3">
           <CabinSeat size={16} className="text-palladium" />
           <span>
-            <span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Passengers</span>
-            <span className="text-[15px] font-medium">{pax} {pax === 1 ? "passenger" : "passengers"}</span>
+            <span className="caption block leading-none mb-1.5">Passengers</span>
+            <span className="text-[15px] text-navy">{pax} {pax === 1 ? "passenger" : "passengers"}</span>
           </span>
         </span>
       )}
       <span className="flex items-center gap-1">
         {compact && <CabinSeat size={14} className="mr-1 text-palladium" />}
-        <button type="button" aria-label="Fewer passengers" onClick={() => setPax(Math.max(1, pax - 1))} className="grid h-8 w-8 place-items-center rounded-md border border-line hover:bg-mist"><Minus size={14} /></button>
+        <button type="button" aria-label="Fewer passengers" onClick={() => setPax(Math.max(1, pax - 1))} className="grid h-8 w-8 place-items-center border border-line hover:bg-mist"><Minus size={14} /></button>
         <input type="number" inputMode="numeric" min={1} max={max} aria-label="Passengers" value={pax} onChange={(e) => setPax(parseInt(e.target.value))} className="code w-12 bg-transparent text-center text-[14px] font-medium outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
-        <button type="button" aria-label="More passengers" onClick={() => setPax(Math.min(max, pax + 1))} className="grid h-8 w-8 place-items-center rounded-md border border-line hover:bg-mist"><Plus size={14} /></button>
+        <button type="button" aria-label="More passengers" onClick={() => setPax(Math.min(max, pax + 1))} className="grid h-8 w-8 place-items-center border border-line hover:bg-mist"><Plus size={14} /></button>
       </span>
     </div>
   );

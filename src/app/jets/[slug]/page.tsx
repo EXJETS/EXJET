@@ -62,7 +62,7 @@ export default async function JetPage({ params, searchParams }: { params: Promis
   return (
     <div className="wrap pb-40 pt-4 lg:py-8">
       <Link href={`/search${t.legs.length ? `?${tripQuery(t)}` : ""}`} className="btn-ghost btn-sm -ml-2"><ChevronLeft size={16} /> {t.legs.length ? "Back to aircraft" : "Back to the fleet"}</Link>
-      <div className="mt-3"><BookingSteps at={3} /></div>
+      <div className="mt-3"><BookingSteps at={2} /></div>
 
       <div className="mt-4 flex flex-wrap items-start justify-between gap-3">
         <div>

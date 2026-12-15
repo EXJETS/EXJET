@@ -15,9 +15,10 @@ export function Hero() {
       intro="Charter, empty legs and aircraft sales. One desk."
       visual={{ kind: "photo", src: "/images/hero-g700-2000.webp", srcSet: G700_SRCSET, alt: "Gulfstream G700 flying over turquoise water" }}
     >
-      <div role="tablist" aria-label="Book or buy" className="mb-3 flex gap-px">
-        <span role="tab" aria-selected="true" className="bg-white px-4 py-2 font-display text-[10px] uppercase tracking-[0.16em] text-navy">Charter</span>
-        <Link role="tab" aria-selected="false" href="/jets-for-sale" className="bg-white/10 px-4 py-2 font-display text-[10px] uppercase tracking-[0.16em] text-white/80 backdrop-blur hover:bg-white/20 hover:text-white">Aircraft sales</Link>
+      <div role="tablist" aria-label="Charter, empty legs or aircraft sales" className="flex gap-px">
+        <span role="tab" aria-selected="true" className="doc-title whitespace-nowrap bg-white px-4 py-3 text-[9.5px] text-navy lg:px-5">Charter</span>
+        <Link role="tab" aria-selected="false" href="/empty-legs" className="doc-title whitespace-nowrap bg-navy/70 px-4 py-3 text-[9.5px] text-white/75 backdrop-blur hover:text-white lg:px-5">Empty legs</Link>
+        <Link role="tab" aria-selected="false" href="/jets-for-sale" className="doc-title whitespace-nowrap bg-navy/70 px-4 py-3 text-[9.5px] text-white/75 backdrop-blur hover:text-white lg:px-5"><span className="sm:hidden">Sales</span><span className="hidden sm:inline">Aircraft sales</span></Link>
       </div>
       <MobileSearch />
       <div className="hidden text-ink lg:block"><BookingWidget variant="bar" /></div>

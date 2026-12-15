@@ -7,7 +7,7 @@ import { MobileSearch } from "@/components/MobileSearch";
 import { FilterSheet, type FilterGroup } from "@/components/FilterSheet";
 import { ListingCard, Flag } from "@/components/ListingCard";
 import { BookingSteps } from "@/components/BookingSteps";
-import { Runway, Timer, CalendarClock, ShieldCheck } from "@/components/icons";
+import { Runway, ShieldCheck } from "@/components/icons";
 import { byDeparture, span, tailLabel, NEARBY_NM, type TailOption } from "@/lib/tails";
 import { calendarLabel } from "@/lib/departure";
 import { CLASS_SPECS, flightHoursAt, hoursLabel, tripEstimate, usd } from "@/lib/pricing";
@@ -88,7 +88,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       <div className="border-b border-line">
         <div className="wrap py-5 lg:py-10">
           <div className="mb-4 lg:mb-5"><BookingSteps at={hasTrip ? 2 : 1} /></div>
-          <h1 className="text-[18px] lg:mt-2 lg:text-[28px] font-semibold tracking-[-0.01em]">{hasTrip ? `Aircraft from ${t.legs[0].from}` : "Browse the fleet"}</h1>
+          <h1 className="text-[22px] tracking-[-0.015em] text-navy lg:mt-2 lg:text-[32px]">{hasTrip ? `Aircraft from ${t.legs[0].from}` : "Browse the fleet"}</h1>
           {hasTrip ? (
             <div className="mt-3 hidden flex-wrap items-center gap-x-5 gap-y-2 text-[14px] lg:flex">
               <span className="inline-flex flex-wrap items-center gap-2 font-medium"><JetProfile size={16} />{t.legs.map((l, i) => <RoutePair key={i} from={l.from} to={l.to} />)}</span>
@@ -146,7 +146,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         {groupsByDistance.filter(([, , list]) => list.length > 0).map(([k, label, list]) => (
           <section key={k} className="mt-6 lg:mt-8" aria-label={label || "Aircraft"}>
             {label && <h2 className="eyebrow mb-3 flex items-center gap-3">{label}<span className="h-px flex-1 bg-platinum" aria-hidden /><span className="text-graphite">{list.length}</span></h2>}
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((o) => <TailCard key={o.a.id} o={o} legs={t.legs} query={base} departure={t.legs[0]?.from} />)}
             </div>
           </section>
@@ -174,7 +174,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   );
 }
 
-function TailCard({ o, legs, query, departure }: { o: TailOption; legs: { from: string; to: string }[]; query: string; departure?: string }) {
+function TailCard({ o, legs, query, departure }: { o: TailOption; legs: { from: string; to: string; time?: string | null }[]; query: string; departure?: string }) {
   const { a, nm } = o;
   const cat = a.category as CategorySlug;
   const hours = legs.length && a.cruise_kts ? flightHoursAt(legs, a.cruise_kts) : null;
@@ -188,15 +188,26 @@ function TailCard({ o, legs, query, departure }: { o: TailOption; legs: { from: 
   const seats = o.seatsToConfirm ? "Seats to confirm" : `${span(o.seats)} seats`;
   const year = group ? span(o.years) : a.year ? String(a.year) : "Year to confirm";
   const calendar = o.calendarHours != null || o.synced ? calendarLabel(o.calendarHours, o.synced) : hours ? hoursLabel(hours) : "Calendar not shared";
+  // Airline style schedule line for the first flight: departure, block time, arrival.
+  const l0 = legs[0];
+  const h0 = l0 ? flightHoursAt([l0], a.cruise_kts ?? CLASS_SPECS[cat]?.cruiseKts ?? 450) : null;
+  const schedule = l0 ? (
+    <div className="mb-4 flex items-center gap-3 border-b border-line pb-4 text-navy">
+      <div><p className="code-wide text-[14px]">{l0.from}</p><p className="mt-1 text-[11.5px] text-graphite num">{l0.time ? `Departs ${l0.time}` : "Time open"}</p></div>
+      <div className="flex flex-1 flex-col items-center"><span className="text-[11px] text-graphite num">{h0 ? hoursLabel(h0) : ""}</span><span className="mt-1 h-px w-full bg-navy/30" aria-hidden /><span className="mt-1 text-[9.5px] uppercase tracking-[0.18em] text-palladium">Nonstop</span></div>
+      <div className="text-right"><p className="code-wide text-[14px]">{l0.to}</p><p className="mt-1 text-[11.5px] text-graphite">{legs.length > 1 ? `+${legs.length - 1} more ${legs.length > 2 ? "flights" : "flight"}` : "Arrival"}</p></div>
+    </div>
+  ) : null;
   return (
     <ListingCard
+      top={schedule}
       href={`/jets/${a.slug}${query ? `?${query}` : ""}`}
       photo={a.photos[0]} category={cat} alt={`${a.manufacturer} ${a.type}`}
       flags={<><Flag tone="navy">{group ? `${o.count} tails` : o.fleetType ? "Fleet type" : tailLabel(a)}</Flag>{a.sample && <Flag>Sample</Flag>}</>}
       strip={<><span className="inline-flex items-center gap-1.5"><Runway size={13} /> {where}</span>{audit && <span className="inline-flex items-center gap-1 text-white/75"><ShieldCheck size={13} /> {audit}</span>}</>}
       eyebrow={categoryName(a.category)}
       title={group || o.proximity === "floating" || !a.year ? name : `${a.year} ${name}`}
-      facts={[[CabinSeat, seats], [CalendarDays, year ?? "Year to confirm"], [o.calendarHours != null || o.synced ? CalendarClock : Timer, calendar]]}
+      facts={[["Seats", seats.replace(/ seats$/, "")], ["Year", year ?? "To confirm"], [o.calendarHours != null || o.synced ? "Calendar" : "Flight time", calendar]]}
       figureLabel={est?.total ? "Estimate" : "Price"}
       figure={est?.total ? usd(est.total) : "Quote on request"}
       aside={a.operator_name ?? undefined}

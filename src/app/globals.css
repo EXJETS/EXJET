@@ -37,13 +37,14 @@
   --color-depart: #ffc72c;
   --color-warn: #8f6200;
   --color-bad: #b3261e;
-  --radius-xs: 2px;
+  /* Identity v2 (Dec 15): the stationery and the deck are square edged, so the site is too. */
+  --radius-xs: 1px;
   --radius-sm: 2px;
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --radius-xl: 8px;
-  --radius-2xl: 8px;
-  --radius-3xl: 8px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
 }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -54,40 +55,52 @@ a { text-underline-offset: 3px; }
 svg.exjet-icon { flex-shrink: 0; }
 
 @utility wrap { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-5 h-11 text-[14px] font-medium tracking-[0.01em] transition-colors duration-150 active:scale-[.99] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap select-none; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 h-12 text-[13px] font-medium tracking-[0.04em] transition-colors duration-150 active:scale-[.99] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap select-none; }
 @utility btn-primary { @apply btn bg-navy text-white hover:bg-navy-700; }
 @utility btn-secondary { @apply btn bg-white text-navy border border-navy/25 hover:border-navy hover:bg-mist; }
 @utility btn-ghost { @apply btn bg-transparent text-ink hover:bg-mist; }
-@utility btn-sm { @apply h-9! px-3.5! text-[13px]!; }
-@utility btn-lg { @apply h-12! px-6! text-[15px]!; }
-@utility card { @apply rounded-lg border border-line bg-white; }
+@utility btn-sm { @apply h-9! px-4! text-[12.5px]!; }
+@utility btn-lg { @apply h-13! px-8! text-[14px]!; }
+@utility card { @apply rounded-sm border border-line bg-white; }
 @utility card-hover { @apply transition hover:border-navy/40; }
 @utility field { @apply block w-full rounded-md border border-rule bg-white px-3.5 h-11 text-[15px] text-navy outline-none transition placeholder:text-palladium hover:border-silver focus:border-navy focus:ring-[3px] focus:ring-navy/10; }
 textarea.field { @apply h-auto py-2.5; }
-@utility label { @apply mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-graphite; }
-@utility eyebrow { @apply font-display text-[10px] font-normal uppercase tracking-[0.28em] text-graphite; }
-@utility h1 { @apply text-[26px] leading-[1.2] sm:text-[32px] lg:text-[40px] lg:leading-[1.15] font-semibold tracking-[-0.015em] text-navy; }
-@utility h2 { @apply text-[21px] sm:text-[24px] lg:text-[30px] leading-[1.25] font-semibold tracking-[-0.01em] text-navy; }
-@utility h3 { @apply text-[17px] font-semibold tracking-[-0.01em] text-navy; }
+@utility label { @apply mb-2 block text-[10.5px] font-medium uppercase tracking-[0.2em] text-palladium; }
+@utility eyebrow { @apply text-[10.5px] font-medium uppercase tracking-[0.24em] text-palladium; }
+@utility h1 { @apply text-[28px] leading-[1.18] sm:text-[34px] lg:text-[44px] lg:leading-[1.12] font-normal tracking-[-0.02em] text-navy; }
+@utility h2 { @apply text-[23px] sm:text-[26px] lg:text-[32px] leading-[1.22] font-normal tracking-[-0.015em] text-navy; }
+@utility h3 { @apply text-[18px] font-normal tracking-[-0.01em] text-navy; }
 @utility figure { @apply font-light tracking-[-0.03em] leading-none; font-variant-numeric: tabular-nums; }
 @utility muted { @apply text-graphite; }
-@utility display { @apply font-display uppercase text-[21px] leading-[1.35] sm:text-[30px] lg:text-[40px] lg:leading-[1.3] font-normal tracking-[0.08em]; }
+@utility display { @apply font-display uppercase text-[21px] leading-[1.35] sm:text-[28px] lg:text-[34px] lg:leading-[1.3] font-normal tracking-[0.08em]; }
 @utility btn-light { @apply btn bg-white text-navy hover:bg-platinum; }
 @utility btn-outline-light { @apply btn border border-white/30 text-white hover:border-white hover:bg-white/5; }
-@utility eyebrow-light { @apply font-display text-[10px] font-normal uppercase tracking-[0.28em] text-silver; }
+@utility eyebrow-light { @apply text-[10.5px] font-medium uppercase tracking-[0.24em] text-silver; }
 @utility tile { @apply relative isolate flex flex-col overflow-hidden rounded-lg bg-night text-white; }
 @utility code { @apply font-sans; font-variant-numeric: tabular-nums; letter-spacing: 0; }
 @utility num { font-variant-numeric: tabular-nums; }
 @utility iata { @apply inline-flex items-center rounded-[6px] bg-depart px-1.5 h-[22px] font-sans text-[13px] font-bold tracking-[0.04em] text-navy; font-variant-numeric: tabular-nums; }
 @utility live-dot { @apply inline-block h-2 w-2 rounded-full bg-live shadow-[0_0_0_3px_rgba(22,163,74,.2)]; }
-@utility label-caps { @apply text-[11px] font-medium uppercase tracking-[0.16em] text-graphite; }
-@utility chip { @apply inline-flex items-center gap-1.5 rounded-md border border-line bg-white px-3 h-9 text-[13px] font-medium text-charcoal transition hover:border-silver hover:bg-mist; }
+@utility label-caps { @apply text-[10.5px] font-medium uppercase tracking-[0.2em] text-palladium; }
+@utility chip { @apply inline-flex items-center gap-1.5 rounded-sm border border-line bg-white px-3.5 h-9 text-[12.5px] font-medium tracking-[0.02em] text-charcoal transition hover:border-silver hover:bg-mist; }
 @utility chip-on { @apply bg-navy! text-white! border-navy!; }
-@utility metal-rule { @apply h-px w-8 bg-silver; }
+@utility metal-rule { @apply h-px w-6 bg-platinum; }
 @utility link { @apply text-navy underline decoration-metal underline-offset-4 hover:decoration-navy; }
-@utility pill { @apply inline-flex items-center gap-1 rounded-sm px-2 h-5 text-[10px] font-medium uppercase tracking-[0.14em]; }
+@utility pill { @apply inline-flex items-center gap-1 rounded-xs px-2 h-5 text-[9.5px] font-medium uppercase tracking-[0.18em]; }
 @utility kbd { @apply inline-flex h-5 items-center rounded border border-line bg-mist px-1.5 font-mono text-[11px] text-graphite; }
 @utility divider { @apply border-t border-line; }
+/* Identity v2 parts, from the business card, the charter quote and the deck.
+   caption: tracked Inter caps over a value (DIRECT, OFFICE, PASSENGERS).
+   doc-title: Michroma caps for a document's own title (CHARTER QUOTE, EMPTY LEG).
+   rule-short: the 24 px rule under a name or a section title.
+   rule-key: the navy rule over a key figure and over a table head or total. */
+@utility caption { @apply text-[10px] font-medium uppercase leading-none tracking-[0.22em] text-palladium; }
+@utility caption-light { @apply text-[10px] font-medium uppercase leading-none tracking-[0.22em] text-silver; }
+@utility value { @apply text-[15px] leading-[1.35] text-navy; font-variant-numeric: tabular-nums; }
+@utility doc-title { @apply font-display text-[12px] font-normal uppercase leading-none tracking-[0.26em]; }
+@utility rule-short { @apply block h-px w-6 bg-current opacity-60; }
+@utility rule-key { @apply border-t-[1.5px] border-navy; }
+@utility code-wide { @apply font-display font-normal uppercase tracking-[0.12em]; }
 @utility prose-exjet {
   & p { @apply my-4 leading-[1.75] text-[16px] text-charcoal; }
   & h2 { @apply mt-10 mb-3 text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-navy; }

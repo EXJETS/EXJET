@@ -24,7 +24,7 @@ export async function FlightStatusCard({ from, to, fromCity, toCity, departLocal
 
         <div className="mt-5 grid grid-cols-[auto_1fr_auto] items-center gap-3">
           <div>
-            <Iata code={from} />
+            <Iata code={from} tone="status" />
             <p className="num mt-1.5 text-[20px] font-semibold leading-none">{t(departLocal)}</p>
             {fromCity && <p className="mt-1 text-[12px] text-graphite">{fromCity}</p>}
           </div>
@@ -34,7 +34,7 @@ export async function FlightStatusCard({ from, to, fromCity, toCity, departLocal
             <JetProfile size={18} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 text-ink" style={{ left: `${Math.round(s.progress * 100)}%` }} />
           </div>
           <div className="text-right">
-            <Iata code={to} />
+            <Iata code={to} tone="status" />
             <p className="num mt-1.5 text-[20px] font-semibold leading-none">{t(arriveLocal)}</p>
             {toCity && <p className="mt-1 text-[12px] text-graphite">{toCity}</p>}
           </div>
