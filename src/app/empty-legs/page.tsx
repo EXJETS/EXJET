@@ -81,11 +81,15 @@ function PublicEmptyLegs({ leg }: { leg?: string }) {
     <ServiceBrief board={<EmptyLegBoard />} hidden={l ? { leg: `${l.ref} ${l.from} to ${l.to}, ${l.maker} ${l.type}` } : undefined}
       selected={l ? <><span className="font-medium">{l.ref}</span> · {l.from} to {l.to} · {l.maker} {l.type} · {legWindow(l)}</> : undefined} guide={{ href: "/insights/empty-leg-flights-explained", title: "How empty legs work" }} serviceType="Empty leg private jet flights" k="empty-legs" headline="Empty legs" topic="empty-legs" inbox="charter@exjet.com" submitLabel={l ? "Request this leg" : "Register for empty legs"}
       facts={[
-        { title: "One way", body: "Set route, set date." },
-        { title: "Operator named", body: "On every leg." },
-        { title: "Confirmed first", body: "By the operator, before you pay." },
+        { title: "Fixed route and date", body: "One way, on the operator's schedule." },
+        { title: "Operator named", body: "Shown on every leg before you request." },
+        { title: "Confirmed before you pay", body: "The operator confirms the flight first." },
       ]}
-      fields={[
+      // A chosen leg only needs the seat count (contact comes from the form itself);
+      // the alert sign up asks for routes and class.
+      fields={l ? [
+        { name: "passengers", label: "Passengers", type: "number" },
+      ] : [
         { name: "routes", label: "Usual routes" },
         { name: "aircraft_class", label: "Aircraft class", type: "select", options: ["Any", "Light", "Midsize", "Super midsize", "Heavy", "Ultra long range"] },
         { name: "passengers", label: "Passengers", type: "number" },

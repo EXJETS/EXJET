@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ChevronLeft, ShieldCheck, CalendarClock, Check } from "@/components/icons";
 import { requireMarketplace } from "@/lib/mkt/web";
 import { formatMoney } from "@/lib/mkt/money";
+import { dateTime } from "@/lib/format";
 import { localDateTime } from "@/components/mkt/status";
 import { Rows } from "@/components/mkt/ui";
 import { StagingNote } from "@/components/mkt/Fictional";
@@ -15,7 +16,7 @@ import { selectOfferAction } from "../../native-actions";
 export const metadata: Metadata = { title: "Jet details", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
-const utc = (s: string) => `${new Date(s).toUTCString().slice(5, 22)} UTC`;
+const utc = (s: string) => dateTime(s);
 
 export default async function QuoteDetail({ params, searchParams }: { params: Promise<{ ref: string; versionId: string }>; searchParams: Promise<{ err?: string }> }) {
   requireMarketplace();

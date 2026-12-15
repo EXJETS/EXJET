@@ -8,7 +8,7 @@ const day = (offset: number) => {
 };
 const dayShort = (offset: number) => {
   const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + offset);
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 };
 export const legWindow = (l: SampleLeg) => l.windowDays > 1 ? `${day(l.inDays)} to ${day(l.inDays + l.windowDays - 1)}` : day(l.inDays);
 const legDate = (l: SampleLeg) => l.windowDays > 1 ? `${dayShort(l.inDays)} to ${dayShort(l.inDays + l.windowDays - 1)}` : dayShort(l.inDays);
@@ -19,7 +19,7 @@ export function LegCard({ l, href = `/empty-legs?leg=${l.ref}#request` }: { l: S
   return (
     <Link href={href} className="group flex h-full flex-col bg-navy p-6 text-white transition hover:bg-navy-800 lg:p-7">
       <div className="flex items-center justify-between">
-        <span className="doc-title text-[10px] text-silver">Empty leg</span>
+        <span className="caption-light">Empty leg</span>
         <span className="caption-light">Sample</span>
       </div>
       <div className="mt-10 lg:mt-12"><RouteHero light from={l.from} to={l.to} fromCity={l.fromCity} toCity={l.toCity} /></div>

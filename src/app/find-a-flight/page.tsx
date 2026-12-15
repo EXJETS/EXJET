@@ -28,7 +28,7 @@ export default function FindAFlightPage() {
         <ol className="mt-8 grid gap-4 sm:grid-cols-3">
           {STEPS.map(({ icon: Icon, title, body }) => (
             <li key={title} className="card p-5">
-              <Icon size={20} aria-hidden className="text-navy" />
+              <Icon size={20} aria-hidden className="text-ink" />
               <p className="h3 mt-3">{title}</p>
               <p className="muted mt-1 text-[14px] leading-relaxed">{body}</p>
             </li>

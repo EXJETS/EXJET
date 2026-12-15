@@ -5,11 +5,13 @@ export function money(cents: number | string | null | undefined) {
 export function dateShort(d: string | Date | null | undefined) {
   if (!d) return "";
   const date = typeof d === "string" ? new Date(d.length === 10 ? d + "T12:00:00" : d) : d;
-  return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  // One date format across the site: "Thu, Dec 24, 2026".
+  return date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
 }
 export function dateTime(d: string | Date | null | undefined) {
   if (!d) return "";
-  return new Date(d).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" }) + " CT";
+  // "Thu, Dec 24, 1:18 PM CT": the same day format, then a 12 hour time.
+  return new Date(d).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" }) + " CT";
 }
 export const TRIP_TYPES = { one_way: "One way", round_trip: "Round trip", multi_leg: "Multi leg" } as const;
 export const RFQ_STATUS: Record<string, { label: string; step: number }> = {

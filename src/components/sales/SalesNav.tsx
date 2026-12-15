@@ -15,7 +15,7 @@ export function SalesNav({ at }: { at: (typeof TABS)[number][0] }) {
       <div className="wrap flex gap-6 overflow-x-auto [scrollbar-width:none]">
         {TABS.map(([href, label]) => (
           <Link key={href} href={href} aria-current={href === at ? "page" : undefined}
-            className={`shrink-0 border-b-2 py-3.5 font-display text-[10px] uppercase tracking-[0.16em] ${href === at ? "border-navy text-navy" : "border-transparent text-graphite hover:text-ink"}`}>
+            className={`shrink-0 border-b-2 py-3.5 font-display text-[11px] uppercase tracking-[0.16em] ${href === at ? "border-navy text-ink" : "border-transparent text-graphite hover:text-ink"}`}>
             {label}
           </Link>
         ))}

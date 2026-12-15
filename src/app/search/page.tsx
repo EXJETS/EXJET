@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SlidersHorizontal, CalendarDays } from "@/components/icons";
-import { CabinSeat, JetProfile } from "@/components/icons";
+import { CalendarDays, Check, ChevronDown } from "@/components/icons";
+import { CabinSeat } from "@/components/icons";
 import { BookingWidget } from "@/components/BookingWidget";
 import { MobileSearch } from "@/components/MobileSearch";
 import { FilterSheet, type FilterGroup } from "@/components/FilterSheet";
-import { ListingCard, Flag } from "@/components/ListingCard";
+import { JetArt } from "@/components/JetArt";
+import { dayLabel } from "@/components/mkt/ui";
 import { BookingSteps } from "@/components/BookingSteps";
 import { Runway, ShieldCheck } from "@/components/icons";
-import { byDeparture, span, tailLabel, NEARBY_NM, type TailOption } from "@/lib/tails";
+import { byDeparture, span, NEARBY_NM, type TailOption } from "@/lib/tails";
 import { calendarLabel } from "@/lib/departure";
 import { CLASS_SPECS, flightHoursAt, hoursLabel, tripEstimate, usd } from "@/lib/pricing";
 import type { CategorySlug } from "@/lib/catalog";
@@ -16,7 +17,7 @@ import { Notice } from "@/components/Section";
 import { CATEGORIES, AMENITIES, categoryName } from "@/lib/catalog";
 import { listAircraft } from "@/lib/data";
 import { parseTrip, tripQuery } from "@/lib/trip";
-import { dateShort, TRIP_TYPES } from "@/lib/format";
+import { TRIP_TYPES } from "@/lib/format";
 import { RoutePair } from "@/components/Iata";
 
 export const dynamic = "force-dynamic";
@@ -47,7 +48,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     if (sort) p.set("sort", sort);
     if (amenity) p.set("amenity", amenity);
     for (const [k, v] of [["audit", audit], ["year", year], ["cal", cal], ["within", within]]) if (v) p.set(k, v);
-    for (const [k, v] of Object.entries(over)) (v ? p.set(k, v) : p.delete(k));
+    for (const [k, v] of Object.entries(over)) { if (v) p.set(k, v); else p.delete(k); }
     return `/search?${p}`;
   };
   const hasTrip = t.legs.length > 0;
@@ -75,7 +76,6 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   ];
   const FITS = CATEGORIES.filter((c) => CLASS_SPECS[c.slug as CategorySlug].maxSeats >= t.pax);
   const groups: FilterGroup[] = [
-    { title: "Category", items: [{ href: link({ category: "" }), label: "All", on: !t.category }, ...FITS.map((c) => ({ href: link({ category: c.slug }), label: c.short, on: t.category === c.slug }))] },
     ...MORE,
     { title: "Cabin", items: AMENITY_CHIPS.map((am) => ({ href: link({ amenity: amenity === am ? "" : am }), label: am, on: amenity === am })) },
     { title: "Sort by", items: SORTS.map(([v, l]) => ({ href: link({ sort: v }), label: l, on: sort === v })) },
@@ -83,134 +83,191 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const widgetInitial = { trip: t.trip, pax: t.pax, legs: t.legs.map((l) => ({ ...l, time: l.time ?? "" })) };
   const widgetExtra = t.category ? `category=${t.category}` : "";
 
+  // Airline style date strip: the same trip a few days either side, every leg moved together.
+  const first = t.legs[0]?.date;
+  const shiftDays = (iso: string, n: number) => { const x = new Date(`${iso}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  const today = new Date().toISOString().slice(0, 10);
+  const strip = first ? [-3, -2, -1, 0, 1, 2, 3].map((n) => ({ n, date: shiftDays(first, n) })).filter((x) => x.date >= today) : [];
+  const dateHref = (n: number) => {
+    const p = new URLSearchParams(link({}).split("?")[1]);
+    p.set("legs", JSON.stringify(t.legs.map((l) => ({ ...l, date: l.date ? shiftDays(l.date, n) : l.date }))));
+    return `/search?${p}`;
+  };
+  const clearAll = link({ category: "", amenity: "", sort: "", audit: "", year: "", cal: "", within: "" });
+
   return (
     <>
-      <div className="border-b border-line">
-        <div className="wrap py-5 lg:py-10">
-          <div className="mb-4 lg:mb-5"><BookingSteps at={hasTrip ? 2 : 1} /></div>
-          <h1 className="text-[22px] tracking-[-0.015em] text-navy lg:mt-2 lg:text-[32px]">{hasTrip ? `Aircraft from ${t.legs[0].from}` : "Browse the fleet"}</h1>
-          {hasTrip ? (
-            <div className="mt-3 hidden flex-wrap items-center gap-x-5 gap-y-2 text-[14px] lg:flex">
-              <span className="inline-flex flex-wrap items-center gap-2 font-medium"><JetProfile size={16} />{t.legs.map((l, i) => <RoutePair key={i} from={l.from} to={l.to} />)}</span>
-              <span className="muted inline-flex items-center gap-2"><CalendarDays size={16} /> {t.legs.map((l) => l.date ? dateShort(l.date) : "Date needed").join(", ")}</span>
-              <span className="muted inline-flex items-center gap-2"><CabinSeat size={16} /> {t.pax} passengers · {TRIP_TYPES[t.trip]}</span>
-            </div>
-          ) : <p className="muted mt-2 hidden max-w-xl text-[15px] lg:block">Pick a specific jet, or enter your trip to compare every class with an estimate.</p>}
-          <div className="mt-4 lg:hidden"><MobileSearch initial={widgetInitial} extra={widgetExtra} /></div>
-          <div className="mt-6 hidden lg:block"><BookingWidget variant="bar" initial={widgetInitial} extra={widgetExtra} /></div>
-        </div>
+      <div className="border-b border-line bg-white">
+        <div className="wrap py-4 lg:py-6"><BookingSteps at={hasTrip ? 2 : 1} /></div>
       </div>
 
-      <div className="wrap py-4 lg:py-6">
-        {/* Phones: category chips plus one Filters sheet */}
-        <div className="flex items-center gap-2 lg:hidden">
-          <FilterSheet groups={groups} count={options.length} clearHref={link({ category: "", amenity: "", sort: "", audit: "", year: "", cal: "", within: "" })} />
-          <div className="no-scrollbar -mr-4 flex min-w-0 flex-1 gap-2 overflow-x-auto pr-4">
-            {groups[0].items.map((it) => <Link key={it.label} href={it.href} className={`chip shrink-0 ${it.on ? "chip-on" : ""}`}>{it.label}</Link>)}
+      {/* The trip, collapsed to one line as on an airline results page. Modify opens the search. */}
+      <div className="border-b border-line bg-mist">
+        <div className="wrap py-4 lg:py-5">
+          <div className="lg:hidden"><MobileSearch initial={widgetInitial} extra={widgetExtra} /></div>
+          {hasTrip ? (
+            <details className="group hidden lg:block">
+              <summary className="flex cursor-pointer list-none items-center gap-6 [&::-webkit-details-marker]:hidden">
+                <span className="inline-flex flex-wrap items-center gap-3 text-[15px] font-medium text-ink">{t.legs.map((l, i) => <RoutePair key={i} from={l.from} to={l.to} />)}</span>
+                <span className="h-5 w-px bg-rule" aria-hidden />
+                <span className="inline-flex items-center gap-2 text-[15px] text-charcoal"><CalendarDays size={16} /> {t.legs.map((l) => l.date ? dayLabel(l.date) : "Date needed").join(", ")}</span>
+                <span className="inline-flex items-center gap-2 text-[15px] text-charcoal"><CabinSeat size={16} /> {t.pax} {t.pax === 1 ? "passenger" : "passengers"} · {TRIP_TYPES[t.trip]}</span>
+                <span className="btn-secondary btn-sm ml-auto group-open:hidden">Modify search</span>
+                <span className="btn-ghost btn-sm ml-auto hidden group-open:inline-flex">Close</span>
+              </summary>
+              <div className="mt-5"><BookingWidget variant="bar" initial={widgetInitial} extra={widgetExtra} /></div>
+            </details>
+          ) : (
+            <div className="hidden lg:block">
+              <h1 className="text-[28px] leading-tight tracking-[-0.015em] text-ink">Browse the fleet</h1>
+              <p className="mt-2 max-w-xl text-[15px] text-graphite">Pick a specific jet, or enter your trip to compare every class with an estimate.</p>
+              <div className="mt-5"><BookingWidget variant="bar" initial={widgetInitial} extra={widgetExtra} /></div>
+            </div>
+          )}
+        </div>
+        {strip.length > 1 && (
+          <nav aria-label="Change date" className="wrap pb-4">
+            <ol className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+              {strip.map(({ n, date }) => (
+                <li key={date} className="shrink-0">
+                  <Link href={dateHref(n)} aria-current={n === 0 ? "date" : undefined}
+                    className={`flex h-14 min-w-[92px] flex-col items-center justify-center rounded-lg border px-3 text-center transition ${n === 0 ? "border-navy bg-white text-ink ring-1 ring-navy" : "border-line bg-white text-charcoal hover:border-silver"}`}>
+                    <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-graphite">{new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" })}</span>
+                    <span className="mt-1 text-[15px] font-medium num">{new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+      </div>
+
+      <div className="wrap py-6 lg:py-8">
+        {hasTrip && <h1 className="sr-only">Aircraft from {t.legs[0].from}</h1>}
+        {/* One row: class chips, one Filters sheet for everything else, and sort. */}
+        <div className="flex items-center gap-2">
+          <FilterSheet groups={groups} count={options.length} clearHref={clearAll} />
+          <div className="no-scrollbar -mr-4 flex min-w-0 flex-1 gap-2 overflow-x-auto pr-4 lg:mr-0 lg:pr-0">
+            <Link href={link({ category: "" })} className={`chip shrink-0 ${!t.category ? "chip-on" : ""}`}>All</Link>
+            {FITS.map((c) => <Link key={c.slug} href={link({ category: c.slug })} className={`chip shrink-0 ${t.category === c.slug ? "chip-on" : ""}`}>{c.short}</Link>)}
+          </div>
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
+            <span className="text-[13px] text-graphite">Sort by</span>
+            <SortMenu items={SORTS.map(([v, l]) => ({ href: link({ sort: v }), label: l, on: sort === v }))} />
           </div>
         </div>
 
-        <div className="no-scrollbar -mx-4 hidden items-center gap-2 overflow-x-auto px-4 pb-1 lg:flex">
-          <span className="inline-flex shrink-0 items-center gap-1.5 pr-1 text-[13px] font-semibold text-charcoal"><SlidersHorizontal size={16} /> Filters</span>
-          <Link href={link({ category: "" })} className={`chip shrink-0 ${!t.category ? "chip-on" : ""}`}>All categories</Link>
-          {FITS.map((c) => (
-            <Link key={c.slug} href={link({ category: c.slug })} className={`chip shrink-0 ${t.category === c.slug ? "chip-on" : ""}`}>{c.name}</Link>
-          ))}
-        </div>
-        <div className="mt-2 hidden flex-wrap items-center gap-x-2 gap-y-2 pb-1 lg:flex">
-          {MORE.map((g, gi) => (
-            <span key={g.title} className={`inline-flex shrink-0 items-center gap-2 ${gi ? "border-l border-line pl-3" : ""}`}>
-              <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-graphite">{g.title.replace(", as listed", "")}</span>
-              {g.items.map((it) => <Link key={it.label} href={it.href} className={`chip shrink-0 ${it.on ? "chip-on" : ""}`}>{it.label}</Link>)}
-            </span>
-          ))}
-        </div>
-        <div className="no-scrollbar -mx-4 mt-2 hidden items-center gap-2 overflow-x-auto px-4 pb-1 lg:flex">
-          {AMENITY_CHIPS.map((am) => (
-            <Link key={am} href={link({ amenity: amenity === am ? "" : am })} className={`chip shrink-0 ${amenity === am ? "chip-on" : ""}`}>{am}</Link>
-          ))}
-        </div>
+        <p className="mt-5 text-[15px]"><span className="font-medium text-ink">{options.length} {options.length === 1 ? "option" : "options"}</span> <span className="text-graphite">· {tails} tails · {t.pax}+ seats{t.category ? ` · ${categoryName(t.category)}` : ""}</span></p>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 lg:mt-6">
-          <p className="text-[15px]"><span className="font-semibold">{options.length} options</span> <span className="muted">· {tails} tails · seat {t.pax} or more{t.category ? ` in ${categoryName(t.category)}` : ""}</span></p>
-          <div className="hidden items-center gap-2 text-[13px] lg:flex">
-            <span className="muted">Sort</span>
-            {SORTS.map(([v, l]) => (
-              <Link key={v} href={link({ sort: v })} className={`chip ${sort === v ? "chip-on" : ""}`}>{l}</Link>
-            ))}
-          </div>
-        </div>
-
-        {missingDate && <div className="mt-4"><Notice tone="warn">Add a date to every leg above so operators can quote your trip.</Notice></div>}
+        {missingDate && <div className="mt-4"><Notice tone="warn">Add a date to every leg so operators can quote your trip.</Notice></div>}
 
         {groupsByDistance.filter(([, , list]) => list.length > 0).map(([k, label, list]) => (
-          <section key={k} className="mt-6 lg:mt-8" aria-label={label || "Aircraft"}>
-            {label && <h2 className="eyebrow mb-3 flex items-center gap-3">{label}<span className="h-px flex-1 bg-platinum" aria-hidden /><span className="text-graphite">{list.length}</span></h2>}
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((o) => <TailCard key={o.a.id} o={o} legs={t.legs} query={base} departure={t.legs[0]?.from} />)}
-            </div>
+          <section key={k} className="mt-8" aria-label={label || "Aircraft"}>
+            {label && <h2 className="mb-3 flex items-center gap-3 text-[13px] font-medium text-charcoal">{label}<span className="h-px flex-1 bg-line" aria-hidden /><span className="text-graphite num">{list.length}</span></h2>}
+            <ul className="overflow-hidden rounded-xl border border-line bg-white">
+              {list.map((o) => <li key={o.a.id} className="border-b border-line last:border-b-0"><TailRow o={o} legs={t.legs} query={base} departure={t.legs[0]?.from} /></li>)}
+            </ul>
           </section>
         ))}
 
-        {results.some((a) => a.sample) && options.length > 0 && <p className="muted mt-3 text-[12.5px]">Sample data on staging. Operator names are masked and every listing is confirmed by the operator with your quote.</p>}
+        {results.some((a) => a.sample) && options.length > 0 && <p className="mt-4 text-[12px] text-graphite">Sample data on staging. Operator names are masked and every listing is confirmed by the operator with your quote.</p>}
 
         {options.length === 0 && (
-          <div className="card mt-6 p-8 text-center">
-            <p className="text-[16px] font-semibold">No listed aircraft match yet</p>
-            <p className="muted mt-2">Our desk sources from operators beyond the marketplace. Send the trip and we will quote it.</p>
-            <Link href={bookAny} className="btn-primary mt-5">Request this trip</Link>
+          <div className="mt-6 rounded-xl border border-line p-8 text-center">
+            <p className="text-[17px] font-medium">No listed aircraft match yet</p>
+            <p className="mt-2 text-graphite">Our desk sources from operators beyond the marketplace. Send the trip and we will quote it.</p>
+            <Link href={bookAny} className="btn-primary mt-6">Request this trip</Link>
           </div>
         )}
 
-        <div className="card mt-10 flex flex-col items-stretch justify-between gap-4 p-5 lg:mt-12 lg:flex-row lg:items-center lg:p-6">
+        <div className="mt-10 flex flex-col items-stretch justify-between gap-4 rounded-xl bg-mist p-6 lg:mt-12 lg:flex-row lg:items-center">
           <div>
-            <p className="font-semibold">Not sure which jet fits?</p>
-            <p className="muted text-[15px]">Request by category and we quote the best available aircraft from certificated operators.</p>
+            <p className="text-[17px] font-medium">Not sure which jet fits?</p>
+            <p className="mt-1 text-[15px] text-graphite">Request by class and we quote the best available aircraft from certificated operators.</p>
           </div>
-          <Link href={bookAny} className="btn-primary">Request a quote by category</Link>
+          <Link href={bookAny} className="btn-primary">Request by class</Link>
         </div>
       </div>
     </>
   );
 }
 
-function TailCard({ o, legs, query, departure }: { o: TailOption; legs: { from: string; to: string; time?: string | null }[]; query: string; departure?: string }) {
+// Sort as one small menu instead of a row of chips.
+function SortMenu({ items }: { items: { href: string; label: string; on: boolean }[] }) {
+  const cur = items.find((i) => i.on) ?? items[0];
+  return (
+    <details className="relative">
+      <summary className="chip cursor-pointer list-none [&::-webkit-details-marker]:hidden">{cur.label}<ChevronDown size={14} /></summary>
+      <ul className="absolute right-0 z-30 mt-2 w-52 overflow-hidden rounded-xl border border-line bg-white py-1 shadow-[0_8px_24px_rgba(0,0,0,.08)]">
+        {items.map((i) => <li key={i.label}><Link href={i.href} className={`flex h-11 items-center justify-between px-4 text-[14px] hover:bg-mist ${i.on ? "font-medium text-ink" : "text-charcoal"}`}>{i.label}{i.on && <Check size={14} />}</Link></li>)}
+      </ul>
+    </details>
+  );
+}
+
+// One result as a row, as on an airline results page: the aircraft, the schedule for the
+// first flight, the facts that decide, and the price with Select on the right.
+function TailRow({ o, legs, query, departure }: { o: TailOption; legs: { from: string; to: string; time?: string | null }[]; query: string; departure?: string }) {
   const { a, nm } = o;
   const cat = a.category as CategorySlug;
-  const hours = legs.length && a.cruise_kts ? flightHoursAt(legs, a.cruise_kts) : null;
   const est = legs.length ? tripEstimate(legs, cat) : null;
   const where = o.proximity === "floating" ? `Floating fleet, departs ${departure ?? "anywhere"}`
-    : nm == null ? (a.base_icao ? `Based ${a.base_icao}` : "Floating fleet")
-    : o.proximity === "at" ? `At ${departure}` : `${a.base_icao} · ${nm.toLocaleString()} nm`;
+    : nm == null ? (a.base_icao ? `Based at ${a.base_icao}` : "Floating fleet")
+    : o.proximity === "at" ? `Based at ${departure}` : `Based at ${a.base_icao}, ${nm.toLocaleString()} nm away`;
   const group = o.count > 1;
   const name = withMaker(a.manufacturer, o.proximity === "floating" ? o.fleetLabel ?? a.type : a.type);
   const audit = a.safety_audit ?? a.safety_tier;
   const seats = o.seatsToConfirm ? "Seats to confirm" : `${span(o.seats)} seats`;
-  const year = group ? span(o.years) : a.year ? String(a.year) : "Year to confirm";
-  const calendar = o.calendarHours != null || o.synced ? calendarLabel(o.calendarHours, o.synced) : hours ? hoursLabel(hours) : "Calendar not shared";
-  // Airline style schedule line for the first flight: departure, block time, arrival.
+  const year = group ? span(o.years) : a.year ? String(a.year) : null;
+  const calendar = o.calendarHours != null || o.synced ? calendarLabel(o.calendarHours, o.synced) : null;
   const l0 = legs[0];
   const h0 = l0 ? flightHoursAt([l0], a.cruise_kts ?? CLASS_SPECS[cat]?.cruiseKts ?? 450) : null;
-  const schedule = l0 ? (
-    <div className="mb-4 flex items-center gap-3 border-b border-line pb-4 text-navy">
-      <div><p className="code-wide text-[14px]">{l0.from}</p><p className="mt-1 text-[11.5px] text-graphite num">{l0.time ? `Departs ${l0.time}` : "Time open"}</p></div>
-      <div className="flex flex-1 flex-col items-center"><span className="text-[11px] text-graphite num">{h0 ? hoursLabel(h0) : ""}</span><span className="mt-1 h-px w-full bg-navy/30" aria-hidden /><span className="mt-1 text-[9.5px] uppercase tracking-[0.18em] text-palladium">Nonstop</span></div>
-      <div className="text-right"><p className="code-wide text-[14px]">{l0.to}</p><p className="mt-1 text-[11.5px] text-graphite">{legs.length > 1 ? `+${legs.length - 1} more ${legs.length > 2 ? "flights" : "flight"}` : "Arrival"}</p></div>
-    </div>
-  ) : null;
+  const href = `/jets/${a.slug}${query ? `?${query}` : ""}`;
   return (
-    <ListingCard
-      top={schedule}
-      href={`/jets/${a.slug}${query ? `?${query}` : ""}`}
-      photo={a.photos[0]} category={cat} alt={`${a.manufacturer} ${a.type}`}
-      flags={<><Flag tone="navy">{group ? `${o.count} tails` : o.fleetType ? "Fleet type" : tailLabel(a)}</Flag>{a.sample && <Flag>Sample</Flag>}</>}
-      strip={<><span className="inline-flex items-center gap-1.5"><Runway size={13} /> {where}</span>{audit && <span className="inline-flex items-center gap-1 text-white/75"><ShieldCheck size={13} /> {audit}</span>}</>}
-      eyebrow={categoryName(a.category)}
-      title={group || o.proximity === "floating" || !a.year ? name : `${a.year} ${name}`}
-      facts={[["Seats", seats.replace(/ seats$/, "")], ["Year", year ?? "To confirm"], [o.calendarHours != null || o.synced ? "Calendar" : "Flight time", calendar]]}
-      figureLabel={est?.total ? "Estimate" : "Price"}
-      figure={est?.total ? usd(est.total) : "Quote on request"}
-      aside={a.operator_name ?? undefined}
-    />
+    <Link href={href} className="group grid grid-cols-[96px_1fr] gap-x-4 gap-y-3 p-4 transition hover:bg-mist/60 sm:grid-cols-[136px_1fr_auto] sm:items-center lg:grid-cols-[160px_minmax(0,1fr)_minmax(0,220px)_auto] lg:gap-x-6 lg:p-5">
+      {/* Every row uses the type's own drawing, sized by class, so a list never mixes photos
+          with drawings. Photos are on the aircraft page. */}
+      <JetArt category={cat} type={a.type} className="aspect-[16/10] w-full rounded-lg" label={`${name} drawing`} />
+      <div className="min-w-0">
+        <p className="text-[12px] text-graphite">{CATEGORIES.find((c) => c.slug === cat)?.short ?? categoryName(cat)}{a.sample ? " · Sample" : ""}</p>
+        <h3 className="mt-0.5 truncate text-[16px] font-medium text-ink lg:text-[17px]">{group || o.proximity === "floating" || !a.year ? name : `${a.year} ${name}`}</h3>
+        <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-graphite">
+          <span className="inline-flex items-center gap-1"><CabinSeat size={14} /> {seats}</span>
+          {year && <span>{group ? `Years ${year}` : `Built ${year}`}</span>}
+          <span className="inline-flex items-center gap-1"><Runway size={14} /> {where}</span>
+        </p>
+        <p className="mt-1 flex flex-wrap gap-x-3 text-[12px] text-graphite">
+          {group && <span>{o.count} aircraft</span>}
+          {audit && <span className="inline-flex items-center gap-1"><ShieldCheck size={13} /> {audit}</span>}
+          {calendar && <span>{calendar}</span>}
+          {a.operator_name && <span>{a.operator_name}</span>}
+        </p>
+      </div>
+      {l0 ? (
+        <div className="col-span-2 flex items-center gap-3 text-ink sm:col-span-1 sm:col-start-2 lg:col-start-auto">
+          <div><p className="code-wide text-[14px]">{l0.from}</p><p className="mt-1 text-[12px] text-graphite num">{l0.time ? fmtTime(l0.time) : "Any time"}</p></div>
+          <div className="flex flex-1 flex-col items-center"><span className="text-[12px] text-graphite num">{h0 ? hoursLabel(h0) : ""}</span><span className="mt-1 h-px w-full bg-rule" aria-hidden /><span className="mt-1 text-[11px] text-graphite">{legs.length > 1 ? `+${legs.length - 1} ${legs.length > 2 ? "flights" : "flight"}` : "Nonstop"}</span></div>
+          <div className="text-right"><p className="code-wide text-[14px]">{l0.to}</p><p className="mt-1 text-[12px] text-graphite">{h0 && l0.time ? fmtTime(addHours(l0.time, h0)) : "Arrival"}</p></div>
+        </div>
+      ) : <span className="hidden lg:block" />}
+      <div className="col-span-2 flex items-center justify-between gap-4 border-t border-line pt-3 sm:col-span-1 sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:block sm:border-0 sm:pt-0 sm:text-right lg:col-start-4 lg:row-span-1">
+        <div>
+          <p className="text-[18px] font-medium text-ink num">{est?.total ? usd(est.total) : "Quote"}</p>
+          <p className="text-[12px] text-graphite">{est?.total ? "Estimate, all legs" : "On request"}</p>
+        </div>
+        <span className="btn-primary btn-sm mt-0 sm:mt-3">Select</span>
+      </div>
+    </Link>
   );
+}
+
+/** "14:30" to "2:30 PM", local to the departure airport. */
+function fmtTime(hhmm: string) {
+  const [h, m] = hhmm.split(":").map(Number);
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+}
+function addHours(hhmm: string, hours: number) {
+  const [h, m] = hhmm.split(":").map(Number);
+  const t = Math.round(h * 60 + m + hours * 60) % 1440;
+  return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 }

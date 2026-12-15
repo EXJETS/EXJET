@@ -15,5 +15,5 @@ export function Countdown({ endsAt, className = "" }: { endsAt: string; classNam
   const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
   const p = (n: number) => String(n).padStart(2, "0");
   const text = now == null ? "" : left === 0 ? "Ended" : d > 0 ? `${d}d ${p(h)}h` : `${p(h)}:${p(m)}:${p(sec)}`;
-  return <span className={`code ${d === 0 && now != null && left > 0 ? "text-depart" : ""} ${className}`} suppressHydrationWarning>{text || " "}</span>;
+  return <span className={`code ${d === 0 && now != null && left > 0 ? "text-bad" : ""} ${className}`} suppressHydrationWarning>{text || " "}</span>;
 }

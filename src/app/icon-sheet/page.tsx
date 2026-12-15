@@ -13,7 +13,7 @@ export default function IconSheet() {
           return (
             <div key={name} className="flex h-[92px] flex-col items-center justify-center gap-2 bg-white text-navy">
               <Icon className="h-7 w-7" />
-              <span className="max-w-full truncate px-1 text-[9px] text-graphite">{name}</span>
+              <span className="max-w-full truncate px-1 text-[11px] text-graphite">{name}</span>
             </div>
           );
         })}

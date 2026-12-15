@@ -33,6 +33,8 @@ const ADDON_ICONS: Record<string, typeof Utensils> = {
   pickup: Truck, delivery: Truck, customs: FileCheck2, onboard_courier: UserRound, insurance: ShieldCheck,
 };
 const STEPS_BY: Record<ServiceKind, string[]> = { jet: ["Flights", "Aircraft", "Passengers & bags", "Review"], airliner: ["Trip", "Airliner", "Group", "Review"], cargo: ["Route", "Freighter", "Shipment", "Review"] };
+// Where each screen of the request sits on the six step journey.
+const JOURNEY_AT = [1, 2, 3, 3] as const;
 const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
 const TRIP_LABEL: Record<TripType, string> = { one_way: "One way", round_trip: "Round trip", multi_leg: "Multi leg" };
 
@@ -210,31 +212,21 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
   return (
     <div className="pb-28 lg:pb-0">
-      {/* Progress: sticky app bar on phones, step pills on desktop */}
+      {/* Progress: one control, the six step journey. Back on the left, as in an airline app. */}
       <div className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur lg:static lg:bg-white">
-        <div className="wrap flex h-14 items-center gap-3 lg:gap-4">
+        <div className="wrap flex min-h-16 items-center gap-4 py-3">
           {step > 0 ? (
-            <button type="button" onClick={() => { setError(""); setStep(step - 1); }} className="grid h-8 w-8 place-items-center border border-line" aria-label="Back"><ChevronLeft size={16} /></button>
-          ) : <Link href="/" className="grid h-8 w-8 place-items-center border border-line" aria-label="Close"><X size={16} /></Link>}
-          <div className="min-w-0 flex-1 lg:hidden">
-            <p className="caption">Step {step + 1} of {STEPS.length}</p>
-            <p className="mt-1 truncate text-[15px] text-navy">{STEPS[step]}</p>
-          </div>
-          {step > 0 && <Link href="/" className="text-[13px] font-medium text-palladium lg:hidden">Exit</Link>}
-          <ol className="hidden flex-1 items-center gap-2 overflow-x-auto no-scrollbar lg:flex" aria-label="Progress">
-            {STEPS.map((s, i) => (
-              <li key={s} className="flex shrink-0 items-center gap-2">
-                <button type="button" disabled={i > step} onClick={() => setStep(i)}
-                  className={`flex items-center gap-2 px-2 py-1 text-[10.5px] font-medium uppercase tracking-[0.18em] ${i === step ? "text-navy" : i < step ? "text-navy/70 hover:text-navy" : "text-palladium"}`}>
-                  <span className={`grid h-5 w-5 place-items-center text-[10px] tracking-normal ${i === step ? "bg-navy text-white" : i < step ? "border border-navy text-navy" : "border border-rule"}`}>{i < step ? <Check size={12} /> : i + 1}</span>
-                  {s}
-                </button>
-                {i < STEPS.length - 1 && <span className="h-px w-6 bg-rule" />}
-              </li>
-            ))}
-          </ol>
+            <button type="button" onClick={() => { setError(""); setStep(step - 1); }} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line hover:bg-mist" aria-label="Back"><ChevronLeft size={18} /></button>
+          ) : <Link href="/" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line hover:bg-mist" aria-label="Close"><X size={18} /></Link>}
+          {svc === "jet" ? (
+            <BookingSteps at={JOURNEY_AT[step]} sub={step >= 2 ? STEPS[step] : undefined} fraction={step === 3 ? 1 : 0} />
+          ) : (
+            <div className="min-w-0 flex-1">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-graphite">Step {step + 1} of {STEPS.length}</p>
+              <p className="mt-1 truncate text-[15px] font-medium text-ink">{STEPS[step]}</p>
+            </div>
+          )}
         </div>
-        <div className="h-0.5 bg-mist lg:hidden" aria-hidden><div className="h-full bg-navy transition-all" style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} /></div>
       </div>
 
       {/* Mobile summary */}
@@ -249,7 +241,6 @@ export function BookFlow({ initial, aircraft, account, resume }: {
         {summaryOpen && <div className="wrap pb-4">{summary}</div>}
       </div>
 
-      {svc === "jet" && <div className="wrap pt-5 lg:pt-8"><BookingSteps at={step < 1 ? 1 : step < 2 ? 2 : 3} /></div>}
       <div className="wrap grid gap-8 py-5 lg:grid-cols-[1fr_360px] lg:py-8">
         <div className="min-w-0">
           {step === 0 && (
@@ -590,9 +581,9 @@ function ReviewRow({ k, v, onEdit }: { k: string; v: string; onEdit: () => void 
 function Stepper({ value, min, max, label, onChange }: { value: number; min: number; max: number; label: string; onChange: (n: number) => void }) {
   return (
     <span className="flex items-center gap-1">
-      <button type="button" aria-label={`Fewer ${label}`} disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))} className="grid h-8 w-8 place-items-center rounded-md border border-line hover:bg-mist disabled:opacity-40"><Minus size={14} /></button>
+      <button type="button" aria-label={`Fewer ${label}`} disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))} className="grid h-11 w-11 place-items-center rounded-full border border-line hover:bg-mist disabled:opacity-40 lg:h-9 lg:w-9"><Minus size={14} /></button>
       <span className="code w-8 text-center text-[14px] font-medium">{value}</span>
-      <button type="button" aria-label={`More ${label}`} disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))} className="grid h-8 w-8 place-items-center rounded-md border border-line hover:bg-mist disabled:opacity-40"><Plus size={14} /></button>
+      <button type="button" aria-label={`More ${label}`} disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))} className="grid h-11 w-11 place-items-center rounded-full border border-line hover:bg-mist disabled:opacity-40 lg:h-9 lg:w-9"><Plus size={14} /></button>
     </span>
   );
 }

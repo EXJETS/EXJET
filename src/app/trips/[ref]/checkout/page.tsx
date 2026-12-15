@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Check, ChevronLeft, X } from "@/components/icons";
+import { ChevronLeft, X } from "@/components/icons";
+import { BookingSteps } from "@/components/BookingSteps";
 import { requireMarketplace } from "@/lib/mkt/web";
 import { Notice } from "@/components/Section";
 import { StagingNote } from "@/components/mkt/Fictional";
@@ -21,7 +22,8 @@ function isoDate(d: unknown): string {
 export const metadata: Metadata = { title: "Checkout", robots: { index: false } };
 export const dynamic = "force-dynamic";
 
-const STEPS = ["Trip", "Passengers", "Extras", "Agreement", "Pay"] as const;
+// Checkout covers journey steps 4 (Quote) and 5 (Passengers & pay); each screen is a sub step.
+const STEPS = ["Review", "Passengers", "Extras", "Agreement", "Pay"] as const;
 const N = STEPS.length;
 
 export default async function Checkout({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ step?: string; ok?: string; err?: string }> }) {
@@ -59,13 +61,13 @@ export default async function Checkout({ params, searchParams }: { params: Promi
 
   const summary = (
     <div className="border border-line bg-white p-5">
-      <p className="doc-title text-[10px] text-navy">Charter quote</p>
+      <p className="caption">Charter quote</p>
       {photo && <div className="relative mt-4 aspect-[16/10] overflow-hidden bg-mist"><img src={photo.url} alt={photo.alt} className="h-full w-full object-cover" /></div>}
-      {selected && <p className="mt-4 text-[18px] tracking-[-0.01em] text-navy">{selected.aircraft.manufacturer} {selected.aircraft.model}</p>}
-      <span className="rule-short mt-3 text-navy" aria-hidden />
+      {selected && <p className="mt-4 text-[18px] tracking-[-0.01em] text-ink">{selected.aircraft.manufacturer} {selected.aircraft.model}</p>}
+      <span className="rule-short mt-3 text-ink" aria-hidden />
       <p className="mt-3 text-[13.5px] text-graphite">{d.title} · {d.subline}</p>
       {selected && <div className="mt-2"><QuoteFacts c={selected} /></div>}
-      <div className="rule-key mt-4 flex items-baseline justify-between pt-4"><span className="caption">Total, all in</span><span className="text-[21px] font-medium text-navy num">{payable}</span></div>
+      <div className="rule-key mt-4 flex items-baseline justify-between pt-4"><span className="caption">Total, all in</span><span className="text-[21px] font-medium text-ink num">{payable}</span></div>
       {bar && <div className="mt-4 hidden lg:block [&>*]:w-full">{bar.cta}<p className="mt-2 text-center text-[12px] text-graphite">{bar.note}</p></div>}
     </div>
   );
@@ -73,24 +75,12 @@ export default async function Checkout({ params, searchParams }: { params: Promi
   return (
     <div className="pb-36 lg:pb-16">
       <div className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur lg:top-[84px]">
-        <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
-          {step > 1 ? <Link href={href(step - 1)} aria-label="Back" className="grid h-9 w-9 place-items-center border border-line"><ChevronLeft size={18} aria-hidden /></Link>
-            : <Link href={base} aria-label="Close checkout" className="grid h-9 w-9 place-items-center border border-line"><X size={18} aria-hidden /></Link>}
-          <div className="min-w-0 flex-1 lg:hidden">
-            <p className="caption">Step {step} of {N}</p>
-            <p className="mt-1 truncate text-[15px] text-navy">{STEPS[step - 1]}</p>
-          </div>
-          <ol className="hidden flex-1 items-center gap-2 lg:flex" aria-label="Checkout steps">
-            {STEPS.map((s, i) => {
-              const n = i + 1, reachable = n <= step || (n === 5 && signed) || (n === 3 && named);
-              const pill = <span className={`flex items-center gap-2 px-2 py-1 text-[10.5px] font-medium uppercase tracking-[0.18em] ${n === step ? "text-navy" : n < step ? "text-navy/70 hover:text-navy" : "text-palladium"}`}>
-                <span className={`grid h-5 w-5 place-items-center text-[10px] tracking-normal ${n === step ? "bg-navy text-white" : n < step ? "border border-navy text-navy" : "border border-rule"}`}>{n < step ? <Check size={12} aria-hidden /> : n}</span>{s}</span>;
-              return <li key={s} className="flex items-center gap-2">{reachable && n !== step ? <Link href={href(n)}>{pill}</Link> : pill}{n < N && <span className="h-px w-6 bg-rule" />}</li>;
-            })}
-          </ol>
-          <Link href={base} className="text-[11px] font-medium uppercase tracking-[0.18em] text-palladium">Exit</Link>
+        <div className="mx-auto flex min-h-16 w-full max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
+          {step > 1 ? <Link href={href(step - 1)} aria-label="Back" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line hover:bg-mist"><ChevronLeft size={18} aria-hidden /></Link>
+            : <Link href={base} aria-label="Close checkout" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line hover:bg-mist"><X size={18} aria-hidden /></Link>}
+          <BookingSteps at={step === 1 ? 4 : 5} sub={STEPS[step - 1]} fraction={(step - 1) / (N - 1)} />
+          <Link href={base} className="hidden text-[13px] font-medium text-graphite hover:text-ink sm:inline">Exit</Link>
         </div>
-        <div className="h-0.5 bg-mist lg:hidden" aria-hidden><div className="h-full bg-navy" style={{ width: `${(step / N) * 100}%` }} /></div>
       </div>
 
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-6 sm:px-6 lg:grid-cols-[1fr_380px] lg:py-10">
@@ -122,7 +112,7 @@ export default async function Checkout({ params, searchParams }: { params: Promi
                 return (
                   <fieldset key={i} className="border border-line bg-white p-5">
                     <legend className="sr-only">Passenger {i + 1}</legend>
-                    <div className="flex items-center justify-between"><p className="caption text-navy">Passenger {i + 1}</p>{i === 0 && <p className="caption">Lead passenger</p>}</div>
+                    <div className="flex items-center justify-between"><p className="caption text-ink">Passenger {i + 1}</p>{i === 0 && <p className="caption">Lead passenger</p>}</div>
                     <div className="mt-5 grid gap-4 sm:grid-cols-3">
                       <label><span className="label">First name</span><input className="field" name={`p${i}_first`} defaultValue={first} required maxLength={60} autoComplete={i === 0 ? "given-name" : "off"} /></label>
                       <label><span className="label">Middle name</span><input className="field" name={`p${i}_middle`} defaultValue={middle} maxLength={60} placeholder="If on ID" autoComplete={i === 0 ? "additional-name" : "off"} /></label>

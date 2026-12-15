@@ -23,7 +23,7 @@ export function TabBar() {
           return (
             <li key={href}>
               <Link href={href} aria-current={on ? "page" : undefined} className={`flex flex-col items-center gap-1 pb-1.5 pt-2 text-[11px] font-medium ${on ? "text-ink" : "text-palladium"}`}>
-                <Icon size={21} strokeWidth={on ? 1.7 : 1.3} className={on ? "text-navy" : ""} />
+                <Icon size={21} strokeWidth={on ? 1.7 : 1.3} className={on ? "text-ink" : ""} />
                 {label}
               </Link>
             </li>

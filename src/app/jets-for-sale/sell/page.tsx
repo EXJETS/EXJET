@@ -20,12 +20,12 @@ export default function SellPage() {
       <div className="wrap py-8 lg:py-12">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="border border-line p-6">
-            <Timer size={22} className="text-navy" />
+            <Timer size={22} className="text-ink" />
             <h2 className="mt-4 font-semibold text-[15px] tracking-[-0.01em]">Timed auction</h2>
             <p className="muted mt-2 text-[14px]">A set closing time, public bids from verified bidders, with or without a reserve.</p>
           </div>
           <div className="border border-line p-6">
-            <Lock size={22} className="text-navy" />
+            <Lock size={22} className="text-ink" />
             <h2 className="mt-4 font-semibold text-[15px] tracking-[-0.01em]">Private sale</h2>
             <p className="muted mt-2 text-[14px]">Off market. Shown only to qualified buyers under NDA.</p>
           </div>
@@ -33,7 +33,7 @@ export default function SellPage() {
 
         <ol className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-4">
           {([[Upload, "Submit", "Aircraft, records summary and photos."], [ClipboardCheck, "Review", "Ownership, mandate and records checked."], [Timer, "Launch", "Auction dates or private outreach agreed."], [ArrowRight, "Close", "Purchase agreement, pre buy, closing."]] as const).map(([I, t, d], i) => (
-            <li key={t}><I size={18} className="text-navy" /><p className="mt-2 font-display text-[11px] uppercase tracking-[0.14em]">{i + 1}. {t}</p><p className="muted mt-1 text-[13px]">{d}</p></li>
+            <li key={t}><I size={18} className="text-ink" /><p className="mt-2 font-display text-[11px] uppercase tracking-[0.14em]">{i + 1}. {t}</p><p className="muted mt-1 text-[13px]">{d}</p></li>
           ))}
         </ol>
 

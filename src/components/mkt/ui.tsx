@@ -104,7 +104,8 @@ export function dayLabel(d?: string | Date | null) {
   if (!d) return "";
   const iso = d instanceof Date ? d.toISOString() : String(d);
   const x = new Date(`${iso.slice(0, 10)}T12:00:00Z`);
-  return Number.isNaN(+x) ? String(d) : x.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+  // Same format as dateShort: "Thu, Dec 24, 2026".
+  return Number.isNaN(+x) ? String(d) : x.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 }
 
 /** Progress shown as one line and a thin bar instead of a row of chips. */

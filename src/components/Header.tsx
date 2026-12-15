@@ -27,7 +27,7 @@ export async function Header() {
         <span className="hidden lg:flex"><Logo light lockup width={200} /></span>
         <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-9 lg:flex">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="relative py-2 text-[11px] font-medium uppercase tracking-[0.2em] text-white/75 transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-silver after:transition-transform after:duration-200 hover:text-white hover:after:scale-x-100">
+            <Link key={n.href} href={n.href} className="relative inline-flex h-11 items-center text-[14px] font-medium text-white/80 transition-colors after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-silver after:transition-transform after:duration-200 hover:text-white hover:after:scale-x-100">
               {n.label}
             </Link>
           ))}
@@ -41,7 +41,7 @@ export async function Header() {
             </>
           ) : (
             <>
-              <Link href="/login" className="btn btn-sm border border-white/30 uppercase tracking-[0.18em] text-[11px]! text-white hover:border-white hover:bg-white/5">Sign in</Link>
+              <Link href="/login" className="btn btn-sm border border-white/30 text-white hover:border-white hover:bg-white/5">Sign in</Link>
             </>
           )}
           <MobileMenu items={NAV} />

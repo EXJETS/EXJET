@@ -65,7 +65,7 @@ export function ServiceBrief({ k, headline, facts, topic, inbox, submitLabel, fi
         <div className="border border-line bg-white p-5 lg:p-10">
           <p className="eyebrow">{svc.label}</p>
           <h2 className="mt-3 text-[21px] leading-[1.2] lg:text-[28px] font-semibold tracking-[-0.01em]">{submitLabel}</h2>
-          {selected && <div className="mt-5 border-l-2 border-depart bg-mist px-4 py-3 text-[13px] text-ink">{selected}</div>}
+          {selected && <div className="mt-5 rounded-lg bg-mist px-4 py-3 text-[14px] text-ink">{selected}</div>}
           <div className="mt-6">
             <InquiryForm service={topic} submitLabel={submitLabel} inboxLabel={inbox} fields={fields} defaults={defaults ?? {}} hidden={hidden} />
           </div>

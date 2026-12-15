@@ -44,9 +44,8 @@ export function EditorialHero({ eyebrow, title, intro, visual, crumbs, children,
           )}
           <div className="max-w-4xl">
             {eyebrow && <p className="eyebrow-light">{eyebrow}</p>}
-            <h1 className={`mt-4 lg:mt-5 ${tall ? "display" : "text-[28px] leading-[1.18] tracking-[-0.02em] sm:text-[34px] lg:text-[46px]"}`}>{title}</h1>
-            <span className="rule-short mt-5 text-platinum lg:mt-6" aria-hidden />
-            {intro && <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-white/75 lg:mt-5 lg:text-[18px]">{intro}</p>}
+            <h1 className={`mt-3 font-semibold tracking-[-0.025em] ${tall ? "text-[36px] leading-[1.08] sm:text-[48px] lg:text-[64px]" : "text-[32px] leading-[1.1] sm:text-[40px] lg:text-[48px]"}`}>{title}</h1>
+            {intro && <p className="mt-4 max-w-xl text-[17px] leading-[1.5] text-white/80 lg:mt-5 lg:text-[21px]">{intro}</p>}
           </div>
         </div>
         {split && visual && <FrameVisual visual={visual} />}
@@ -157,7 +156,7 @@ export function Ledger({ items, tone = "light" }: { items: { figure: string; lab
     <div className="grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-8">
       {items.map((x) => (
         <div key={x.label} className={`border-t-[1.5px] pt-5 lg:pt-6 ${dark ? "border-platinum/60" : "border-navy"}`}>
-          <p className={`text-[28px] leading-none tracking-[-0.02em] lg:text-[40px] ${dark ? "text-white" : "text-navy"}`}>{x.figure}</p>
+          <p className={`text-[28px] leading-none tracking-[-0.02em] lg:text-[40px] ${dark ? "text-white" : "text-ink"}`}>{x.figure}</p>
           <p className={`mt-3 text-[13px] leading-snug lg:mt-4 ${dark ? "text-white/65" : "text-graphite"}`}>{x.label}</p>
         </div>
       ))}
@@ -172,7 +171,7 @@ export function Steps({ steps }: { steps: { title: string; body?: string }[] }) 
       {steps.map((s, i) => (
         <li key={s.title} className="rule-key py-5 lg:py-6">
           <span className="caption">{String(i + 1).padStart(2, "0")}</span>
-          <p className="mt-4 text-[19px] tracking-[-0.01em] text-navy lg:mt-6 lg:text-[22px]">{s.title}</p>
+          <p className="mt-4 text-[19px] tracking-[-0.01em] text-ink lg:mt-6 lg:text-[22px]">{s.title}</p>
           {s.body && <p className="muted mt-2 text-[14px] leading-relaxed">{s.body}</p>}
         </li>
       ))}

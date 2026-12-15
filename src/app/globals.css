@@ -5,7 +5,10 @@
    no rule. Navy #06213E, white, platinum #D5D9DF, silver #9BA6B3 for the tagline on navy.
    Michroma for the lockup, the tagline and short titles in capitals with wide tracking;
    Inter Regular for text, Medium for tracked captions, SemiBold for headings, names and totals.
-   Spacing: 4 px steps, the screen version of the 1/16 in unit. Feel: investment bank. Restrained navy
+   Layout follows Apple's Human Interface Guidelines (Dec 15 2026): spacing on an 8 pt grid
+   (4 pt only inside controls), 44 pt minimum touch targets below lg, 11 pt minimum text,
+   one type scale, and neutral surfaces. Text is near black on white and light grey; navy and
+   platinum are kept for brand moments (header, footer, primary buttons, the lockup). Feel: investment bank. Restrained navy
    and white, generous whitespace, sharp hierarchy, hairline rules, square 3 to 4 px
    corners, flat surfaces, few colours. Michroma for the wordmark, display headings and
    tracked small caps; Inter for everything you read and every figure. Bright colour only
@@ -16,7 +19,7 @@
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Michroma", "Inter Variable", ui-sans-serif, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --color-ink: #06213e;
+  --color-ink: #1d1d1f;
   --color-navy: #06213e;
   --color-night: #06213e;
   --color-navy-800: #0b2b4e;
@@ -24,27 +27,29 @@
   --color-flight: #2558e6;
   --color-flight-bright: #2f6bff;
   --color-metal: #a9afb7;
-  --color-charcoal: #344054;
-  --color-graphite: #5b6573;
-  --color-palladium: #8a939e;
+  --color-charcoal: #3a3a3c;
+  --color-graphite: #6e6e73;
+  --color-palladium: #86868b;
   --color-silver: #9ba6b3;
-  --color-rule: #c7ccd2;
-  --color-line: #e1e4e8;
+  --color-rule: #d2d2d7;
+  --color-line: #e5e5ea;
   --color-platinum: #d5d9df;
-  --color-mist: #f3f4f6;
+  --color-mist: #f5f5f7;
+  --color-canvas: #fbfbfd;
   --color-ok: #16794a;
   --color-live: #16a34a;
   --color-depart: #ffc72c;
   --color-warn: #8f6200;
   --color-bad: #b3261e;
-  /* Identity v2 (Dec 15): the stationery and the deck are square edged, so the site is too. */
-  --radius-xs: 1px;
-  --radius-sm: 2px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 2px;
-  --radius-2xl: 2px;
-  --radius-3xl: 2px;
+  /* Apple style corners on screen (Dec 15 2026): 8 px on controls, 12 px on cards and rows,
+     16 px on sheets. The stationery and the deck stay square edged. */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
 }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -55,38 +60,38 @@ a { text-underline-offset: 3px; }
 svg.exjet-icon { flex-shrink: 0; }
 
 @utility wrap { @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 h-12 text-[13px] font-medium tracking-[0.04em] transition-colors duration-150 active:scale-[.99] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap select-none; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-sm px-6 h-12 text-[15px] font-medium tracking-[-0.005em] transition-colors duration-150 active:scale-[.99] disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap select-none; }
 @utility btn-primary { @apply btn bg-navy text-white hover:bg-navy-700; }
-@utility btn-secondary { @apply btn bg-white text-navy border border-navy/25 hover:border-navy hover:bg-mist; }
+@utility btn-secondary { @apply btn bg-white text-ink border border-rule hover:border-silver hover:bg-mist; }
 @utility btn-ghost { @apply btn bg-transparent text-ink hover:bg-mist; }
-@utility btn-sm { @apply h-9! px-4! text-[12.5px]!; }
-@utility btn-lg { @apply h-13! px-8! text-[14px]!; }
+@utility btn-sm { @apply h-11! px-4! text-[14px]! lg:h-10!; }
+@utility btn-lg { @apply h-14! px-8! text-[16px]!; }
 @utility card { @apply rounded-sm border border-line bg-white; }
 @utility card-hover { @apply transition hover:border-navy/40; }
-@utility field { @apply block w-full rounded-md border border-rule bg-white px-3.5 h-11 text-[15px] text-navy outline-none transition placeholder:text-palladium hover:border-silver focus:border-navy focus:ring-[3px] focus:ring-navy/10; }
+@utility field { @apply block w-full rounded-md border border-rule bg-white px-3.5 h-11 text-[15px] text-ink outline-none transition placeholder:text-palladium hover:border-silver focus:border-navy focus:ring-[3px] focus:ring-navy/10; }
 textarea.field { @apply h-auto py-2.5; }
-@utility label { @apply mb-2 block text-[10.5px] font-medium uppercase tracking-[0.2em] text-palladium; }
-@utility eyebrow { @apply text-[10.5px] font-medium uppercase tracking-[0.24em] text-palladium; }
-@utility h1 { @apply text-[28px] leading-[1.18] sm:text-[34px] lg:text-[44px] lg:leading-[1.12] font-normal tracking-[-0.02em] text-navy; }
-@utility h2 { @apply text-[23px] sm:text-[26px] lg:text-[32px] leading-[1.22] font-normal tracking-[-0.015em] text-navy; }
-@utility h3 { @apply text-[18px] font-normal tracking-[-0.01em] text-navy; }
+@utility label { @apply mb-2 block text-[13px] font-medium text-charcoal; }
+@utility eyebrow { @apply text-[12px] font-medium uppercase tracking-[0.14em] text-graphite; }
+@utility h1 { @apply text-[28px] leading-[1.18] sm:text-[34px] lg:text-[44px] lg:leading-[1.12] font-semibold tracking-[-0.022em] text-ink; }
+@utility h2 { @apply text-[23px] sm:text-[26px] lg:text-[32px] leading-[1.22] font-semibold tracking-[-0.018em] text-ink; }
+@utility h3 { @apply text-[19px] font-semibold tracking-[-0.012em] text-ink; }
 @utility figure { @apply font-light tracking-[-0.03em] leading-none; font-variant-numeric: tabular-nums; }
 @utility muted { @apply text-graphite; }
 @utility display { @apply font-display uppercase text-[21px] leading-[1.35] sm:text-[28px] lg:text-[34px] lg:leading-[1.3] font-normal tracking-[0.08em]; }
 @utility btn-light { @apply btn bg-white text-navy hover:bg-platinum; }
 @utility btn-outline-light { @apply btn border border-white/30 text-white hover:border-white hover:bg-white/5; }
-@utility eyebrow-light { @apply text-[10.5px] font-medium uppercase tracking-[0.24em] text-silver; }
+@utility eyebrow-light { @apply text-[12px] font-medium uppercase tracking-[0.14em] text-platinum; }
 @utility tile { @apply relative isolate flex flex-col overflow-hidden rounded-lg bg-night text-white; }
 @utility code { @apply font-sans; font-variant-numeric: tabular-nums; letter-spacing: 0; }
 @utility num { font-variant-numeric: tabular-nums; }
 @utility iata { @apply inline-flex items-center rounded-[6px] bg-depart px-1.5 h-[22px] font-sans text-[13px] font-bold tracking-[0.04em] text-navy; font-variant-numeric: tabular-nums; }
 @utility live-dot { @apply inline-block h-2 w-2 rounded-full bg-live shadow-[0_0_0_3px_rgba(22,163,74,.2)]; }
-@utility label-caps { @apply text-[10.5px] font-medium uppercase tracking-[0.2em] text-palladium; }
-@utility chip { @apply inline-flex items-center gap-1.5 rounded-sm border border-line bg-white px-3.5 h-9 text-[12.5px] font-medium tracking-[0.02em] text-charcoal transition hover:border-silver hover:bg-mist; }
-@utility chip-on { @apply bg-navy! text-white! border-navy!; }
+@utility label-caps { @apply text-[12px] font-medium uppercase tracking-[0.12em] text-graphite; }
+@utility chip { @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 h-11 lg:h-9 text-[14px] font-medium text-charcoal transition hover:border-silver hover:bg-mist; }
+@utility chip-on { @apply bg-ink! text-white! border-ink!; }
 @utility metal-rule { @apply h-px w-6 bg-platinum; }
-@utility link { @apply text-navy underline decoration-metal underline-offset-4 hover:decoration-navy; }
-@utility pill { @apply inline-flex items-center gap-1 rounded-xs px-2 h-5 text-[9.5px] font-medium uppercase tracking-[0.18em]; }
+@utility link { @apply text-ink underline decoration-metal underline-offset-4 hover:decoration-navy; }
+@utility pill { @apply inline-flex items-center gap-1 rounded-full px-2.5 h-6 text-[11px] font-medium tracking-[0.01em]; }
 @utility kbd { @apply inline-flex h-5 items-center rounded border border-line bg-mist px-1.5 font-mono text-[11px] text-graphite; }
 @utility divider { @apply border-t border-line; }
 /* Identity v2 parts, from the business card, the charter quote and the deck.
@@ -94,16 +99,16 @@ textarea.field { @apply h-auto py-2.5; }
    doc-title: Michroma caps for a document's own title (CHARTER QUOTE, EMPTY LEG).
    rule-short: the 24 px rule under a name or a section title.
    rule-key: the navy rule over a key figure and over a table head or total. */
-@utility caption { @apply text-[10px] font-medium uppercase leading-none tracking-[0.22em] text-palladium; }
-@utility caption-light { @apply text-[10px] font-medium uppercase leading-none tracking-[0.22em] text-silver; }
-@utility value { @apply text-[15px] leading-[1.35] text-navy; font-variant-numeric: tabular-nums; }
-@utility doc-title { @apply font-display text-[12px] font-normal uppercase leading-none tracking-[0.26em]; }
+@utility caption { @apply text-[11px] font-medium uppercase leading-none tracking-[0.12em] text-graphite; }
+@utility caption-light { @apply text-[11px] font-medium uppercase leading-none tracking-[0.12em] text-platinum; }
+@utility value { @apply text-[15px] leading-[1.35] text-ink; font-variant-numeric: tabular-nums; }
+@utility doc-title { @apply font-display text-[13px] font-normal uppercase leading-none tracking-[0.2em]; }
 @utility rule-short { @apply block h-px w-6 bg-current opacity-60; }
-@utility rule-key { @apply border-t-[1.5px] border-navy; }
+@utility rule-key { @apply border-t border-ink; }
 @utility code-wide { @apply font-display font-normal uppercase tracking-[0.12em]; }
 @utility prose-exjet {
   & p { @apply my-4 leading-[1.75] text-[16px] text-charcoal; }
-  & h2 { @apply mt-10 mb-3 text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-navy; }
+  & h2 { @apply mt-10 mb-3 text-[20px] font-semibold leading-[1.3] tracking-[-0.01em] text-ink; }
   & ul { @apply my-4 list-disc pl-6 space-y-2 text-[16px] text-charcoal; }
   & blockquote { @apply my-6 border-l-2 border-ink pl-5 text-lg text-ink; }
 }
@@ -113,9 +118,9 @@ textarea.field { @apply h-auto py-2.5; }
 .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
 
 /* Leaflet route map */
-.leaflet-container { font-family: var(--font-sans); background: #f3f4f6; }
+.leaflet-container { font-family: var(--font-sans); background: #f5f5f7; }
 .exjet-pin { display: grid; place-items: center; }
-.exjet-pin span { display: block; border-radius: 3px; background: #ffc72c; color: #06213e; font: 700 11px/1 var(--font-sans); letter-spacing: .04em; padding: 5px 6px; box-shadow: 0 2px 8px rgba(0,0,0,.2); white-space: nowrap; }
+.exjet-pin span { display: block; border-radius: 999px; background: #06213e; color: #fff; font: 700 11px/1 var(--font-sans); letter-spacing: .04em; padding: 6px 8px; box-shadow: 0 2px 8px rgba(0,0,0,.2); white-space: nowrap; }
 
 /* Mobile app layout helpers. Below lg the site behaves like an app: bottom tab bar,
    full screen sheets and sticky action bars. lg and up is the desktop web layout. */

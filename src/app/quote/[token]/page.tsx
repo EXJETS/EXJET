@@ -1,3 +1,5 @@
+import { dateTime } from "@/lib/format";
+import { ExjetWordmark } from "@/components/BrandMark";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { marketplaceEnabled } from "@/lib/mkt/core";
@@ -19,12 +21,14 @@ export default async function QuotePage({ params, searchParams }: { params: Prom
   let v;
   try { v = await quoteLinkView(token); } catch (e) {
     const expired = e instanceof Error && /expired/i.test(e.message);
-    return <div className="wrap max-w-xl py-12"><Notice tone={expired ? "warn" : "bad"}>{expired ? e.message : "This quote link is not valid. Reply to the RFQ email instead."}</Notice></div>;
+    return <><OperatorBar /><div className="wrap max-w-xl py-12"><Notice tone={expired ? "warn" : "bad"}>{expired ? e.message : "This quote link is not valid. Reply to the RFQ email instead."}</Notice></div></>;
   }
   const validDefault = new Date(Date.now() + 24 * 3600_000).toISOString().slice(0, 16);
   return (
+    <>
+    <OperatorBar />
     <div className="wrap max-w-3xl py-8">
-      <p className="eyebrow">EXJET RFQ {v.rfqRef}</p>
+      <p className="eyebrow">Request {v.rfqRef}</p>
       <h1 className="mt-1 text-[20px] font-semibold tracking-[-0.01em]">Quote for {v.orgName}</h1>
       <div className="mt-3"><StagingNote>This link is for testing with fictional partners. Nothing here is sent to a real operator or traveler.</StagingNote></div>
       {sp.ok && <div className="mt-4" role="status"><Notice tone="ok">{sp.ok}</Notice></div>}
@@ -37,7 +41,7 @@ export default async function QuotePage({ params, searchParams }: { params: Prom
           {v.legs.map((l) => { const d = localDateTime(l.departLocal); return <li key={l.seq}>Leg {l.seq}: {l.from.code} {l.from.city} → {l.to.code} {l.to.city}, {d.date} {d.time} local, {l.passengers} passengers{l.luggage.carryOn ? `, ${l.luggage.carryOn} carry on` : ""}, {l.luggage.checked} checked bags</li>; })}
         </ul>
         {v.prefs.map((x) => <p key={x} className="mt-1 text-[14px]">{x}</p>)}
-        <p className="mt-2 text-[12px] text-graphite">Link valid until {new Date(v.expiresAt).toUTCString().slice(5, 22)} UTC.</p>
+        <p className="mt-2 text-[12px] text-graphite">Link valid until {dateTime(v.expiresAt)}.</p>
       </section>
 
       <form action={submitQuoteAction} className="card mt-5 space-y-4 p-4">
@@ -69,7 +73,8 @@ export default async function QuotePage({ params, searchParams }: { params: Prom
         <label className="block text-[14px]"><span className="label">Other conditions (catering, de-icing, waiting time)</span><textarea name="other" className="field h-16 py-2" /></label>
         <label className="flex items-center gap-2 text-[14px]"><input type="checkbox" name="includesChauffeur" /> Price includes a chauffeur at one or both ends</label>
         <fieldset className="grid gap-3 sm:grid-cols-2">
-          <legend className="text-[13px] font-medium">Owner or dispatch approval (needed before EXJET can publish)</legend>
+          <legend className="text-[15px] font-medium">Who approved this price?</legend>
+          <p className="-mt-1 text-[13px] text-graphite sm:col-span-2">EXJET shows the quote to the traveler only after the aircraft owner or your dispatch has approved it.</p>
           <label className="text-[14px]"><span className="label">Approved by</span><input name="approvalName" className="field" placeholder="Full name" /></label>
           <label className="text-[14px]"><span className="label">Role</span><select name="approvalRole" className="field"><option value="">Not yet approved</option><option value="owner">Owner</option><option value="dispatch">Dispatch</option></select></label>
         </fieldset>
@@ -77,5 +82,18 @@ export default async function QuotePage({ params, searchParams }: { params: Prom
         <p className="text-[12px] text-graphite">EXJET reviews every quote before a traveler sees it. Submitting does not book or hold the aircraft.</p>
       </form>
     </div>
+    </>
+  );
+}
+
+/** Plain partner header: the wordmark and what this screen is, no traveler navigation. */
+function OperatorBar() {
+  return (
+    <header className="border-b border-white/10 bg-navy text-white">
+      <div className="wrap flex h-16 max-w-3xl items-center justify-between">
+        <ExjetWordmark height={14} />
+        <span className="text-[13px] text-white/75">Operator quote</span>
+      </div>
+    </header>
   );
 }

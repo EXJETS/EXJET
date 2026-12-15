@@ -1,4 +1,5 @@
 // Building blocks shared by the trip page and the checkout steps.
+import { dateShort, dateTime } from "@/lib/format";
 import Link from "next/link";
 import { FileText, CreditCard, Landmark, MapPin, Gift, PenLine, MessageSquare, Send, Check } from "@/components/icons";
 import { type IconType, JetChauffeur, JetProfile, JetStay } from "@/components/icons";
@@ -17,7 +18,7 @@ export function NextStepCard({ d }: { d: TripData }) {
   if (!n) return null;
   const dark = n.tone === "action";
   return (
-    <div className={`mt-5 flex flex-col gap-4 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between ${dark ? "bg-navy text-white" : n.tone === "done" ? "bg-[#e8f4ee]" : "bg-mist"}`}>
+    <div className={`mt-5 flex flex-col gap-4 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between ${dark ? "bg-navy text-white" : "bg-mist"}`}>
       <div className="min-w-0">
         <p className={`text-[12px] font-medium uppercase tracking-[0.08em] ${dark ? "text-[#9BA6B3]" : "text-graphite"}`}>Next step</p>
         <p className="mt-1 text-[19px] font-semibold tracking-[-0.01em]">{n.title}</p>
@@ -35,8 +36,8 @@ export function TripTimeline({ d }: { d: TripData }) {
   const { request, legs, view, hosp, trip, liveQuotes, b } = d;
   const items: Item[] = [];
   const created = new Date(trip.created_at as unknown as string);
-  items.push({ key: "req", at: "0", icon: Send, title: "Request sent", sub: created.toUTCString().slice(5, 16), state: "done",
-    detail: d.prefs.length ? <ul className="mt-1 space-y-0.5 text-[13px] text-charcoal">{d.prefs.map((x) => <li key={x}>{x}</li>)}</ul> : null });
+  items.push({ key: "req", at: "0", icon: Send, title: "Request sent", sub: dateShort(created), state: "done",
+    detail: d.prefs.length && !b ? <ul className="mt-1 space-y-0.5 text-[13px] text-charcoal">{d.prefs.map((x) => <li key={x}>{x}</li>)}</ul> : null });
   if (trip.kind === "charter") {
     items.push({ key: "quotes", at: "1", icon: Check, title: b ? "Jet selected" : liveQuotes ? `${liveQuotes} quote${liveQuotes > 1 ? "s" : ""} ready` : "Collecting quotes", sub: b ? (d.selected ? `${d.selected.aircraft.manufacturer} ${d.selected.aircraft.model} · ${d.selected.carrier.name}` : "Selected") : request?.status === "submitted" ? "EXJET is reviewing your request" : "Operators reply one by one", state: b || liveQuotes ? "done" : "now" });
   }
@@ -101,7 +102,7 @@ export function PricePanel({ d }: { d: TripData }) {
         total={{ label: "Total", value: formatMoney(checkout.total_minor, checkout.currency) }}
       />
       {checkout.fx && <p className="mt-2 text-[13px] text-graphite">You pay {formatMoney(checkout.pay_total_minor, checkout.pay_currency)} at {(checkout.fx.ratePpm / 1e6).toFixed(6)} {checkout.fx.to} per {checkout.fx.from}, sandbox rate as of {checkout.fx.asOf.slice(0, 16).replace("T", " ")} UTC.</p>}
-      <p className="mt-3 text-[13px] text-graphite">One fee only, with no card surcharge.{b.payment_status === "unpaid" ? ` Price held until ${new Date(checkout.valid_until).toUTCString().slice(5, 22)} UTC.` : ""}</p>
+      <p className="mt-3 text-[13px] text-graphite">One fee only, with no card surcharge.{b.payment_status === "unpaid" ? ` Price held until ${dateTime(checkout.valid_until)}.` : ""}</p>
       {(d.expiredCheckout || checkout.status !== "open") && b.payment_status === "unpaid" && (
         <form action={reviewPriceAction} className="mt-3"><input type="hidden" name="bookingRef" value={b.ref} /><button className="btn-secondary h-12! w-full rounded-lg!">Get the latest price</button></form>
       )}
@@ -150,7 +151,7 @@ export function SignSection({ d }: { d: TripData }) {
           </Panel>
         </form>
       ) : signed ? (
-        <Panel><p className="flex items-center gap-2 font-medium"><Check size={17} aria-hidden className="text-ok" /> Agreement signed</p><p className="mt-1 text-[14px] text-graphite">Signed {new Date(signed.signed_at as unknown as string).toUTCString().slice(5, 16)}. A copy stays on this trip.</p></Panel>
+        <Panel><p className="flex items-center gap-2 font-medium"><Check size={17} aria-hidden className="text-ok" /> Agreement signed</p><p className="mt-1 text-[14px] text-graphite">Signed {dateShort(new Date(signed.signed_at as unknown as string))}. A copy stays on this trip.</p></Panel>
       ) : d.expiredCheckout ? (
         <Notice tone="warn">The held price expired. Go back to step 1 and get the latest price before signing.</Notice>
       ) : null}
@@ -278,8 +279,8 @@ export function ChangeSection({ d }: { d: TripData }) {
   if (!b) return null;
   return (
     <div id="changes">
-      <Disclosure icon={<MessageSquare size={17} aria-hidden />} title="Need to change something?" sub={view?.changes.length ? `${view.changes.length} change${view.changes.length > 1 ? "s" : ""} on this booking` : "Operations reviews every change with you"}>
-        {view?.changes.length ? <ul className="mb-3 space-y-1 text-[13px] text-graphite">{view.changes.map((c) => <li key={ts(c.created_at)}>{new Date(c.created_at as unknown as string).toUTCString().slice(5, 16)} · {({ checkout_superseded: "Price updated before you signed", schedule: "Schedule change from the operator", offer_revised: "Operator revised the quote", passengers: "Passenger change", other: "Change" } as Record<string, string>)[c.kind] ?? c.kind.replace(/_/g, " ")}{c.material ? ", needs your acceptance" : ""}</li>)}</ul> : null}
+      <Disclosure icon={<MessageSquare size={17} aria-hidden />} title="Need to change something?" sub={view?.changes.length ? `${view.changes.length} change${view.changes.length > 1 ? "s" : ""} recorded so far` : "Operations reviews every change with you"}>
+        {view?.changes.length ? <ul className="mb-3 space-y-1 text-[13px] text-graphite">{view.changes.map((c) => <li key={ts(c.created_at)}>{dateShort(new Date(c.created_at as unknown as string))} · {({ checkout_superseded: "Price updated before you signed", schedule: "Schedule change from the operator", offer_revised: "Operator revised the quote", passengers: "Passenger change", other: "Change" } as Record<string, string>)[c.kind] ?? c.kind.replace(/_/g, " ")}{c.material ? ", needs your acceptance" : ""}</li>)}</ul> : null}
         <form action={changeAction} className="grid gap-2">
           <input type="hidden" name="bookingRef" value={b.ref} />
           <label className="sr-only" htmlFor="note">Describe the change</label>

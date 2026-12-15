@@ -23,7 +23,7 @@ export function StaffShell({ title, who, links, children, note }: { title: strin
       </aside>
       <div className="min-w-0">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-white px-4 lg:hidden">
-          <ExjetWordmark height={11} className="text-navy" />
+          <ExjetWordmark height={11} className="text-ink" />
           <span className="truncate text-[14px] font-semibold">{title}</span>
           <Link href="/" className="ml-auto text-[13px] font-medium text-graphite">Exit</Link>
         </header>

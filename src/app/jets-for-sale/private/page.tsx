@@ -41,7 +41,7 @@ export default function PrivateSalesPage() {
           )}
           <ol className="mt-8 grid gap-4 sm:grid-cols-3">
             {([[Mail, "Inquire", "Send the form or write to the sales desk."], [FileSignature, "Sign the NDA", "Sent by the desk to qualified buyers."], [ClipboardCheck, "Review", "Specifications, records and price."]] as const).map(([I, t, d], i) => (
-              <li key={t} className="border-t-2 border-navy pt-3"><I size={18} className="text-navy" /><p className="mt-2 font-display text-[11px] uppercase tracking-[0.14em]">{i + 1}. {t}</p><p className="muted mt-1 text-[13px]">{d}</p></li>
+              <li key={t} className="border-t-2 border-navy pt-3"><I size={18} className="text-ink" /><p className="mt-2 font-display text-[11px] uppercase tracking-[0.14em]">{i + 1}. {t}</p><p className="muted mt-1 text-[13px]">{d}</p></li>
             ))}
           </ol>
         </div>

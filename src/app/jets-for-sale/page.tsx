@@ -73,21 +73,21 @@ export default async function SalesHub({ searchParams }: { searchParams: Promise
       <div className="wrap py-12 lg:py-20">
         <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
           <Link href="/jets-for-sale/results" className="group flex flex-col border border-line bg-white p-6 transition hover:border-ink/40">
-            <CircleCheck size={22} className="text-navy" />
+            <CircleCheck size={22} className="text-ink" />
             <p className="eyebrow mt-5">Results</p>
             <h3 className="mt-2 font-semibold text-[15px] tracking-[-0.01em]">{m2 ? `${m2.year} ${m2.type.replace(/^Cessna /, "")} sold` : "Closed sales"}</h3>
             <p className="muted mt-2 flex-1 text-[14px]">Closed sales with the record at the time of sale.</p>
             <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium">See results <ArrowRight size={16} /></span>
           </Link>
           <Link href="/jets-for-sale/acquisitions" className="group flex flex-col border border-line bg-white p-6 transition hover:border-ink/40">
-            <ClipboardList size={22} className="text-navy" />
+            <ClipboardList size={22} className="text-ink" />
             <p className="eyebrow mt-5">Acquisitions</p>
             <h3 className="mt-2 font-semibold text-[15px] tracking-[-0.01em]">Tell us what to find</h3>
             <p className="muted mt-2 flex-1 text-[14px]">Type, budget and timeline. Searched on and off market, in confidence.</p>
             <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium">Start a buyer brief <ArrowRight size={16} /></span>
           </Link>
           <Link href="/jets-for-sale/sell" className="group flex flex-col border border-line bg-white p-6 transition hover:border-ink/40">
-            <Upload size={22} className="text-navy" />
+            <Upload size={22} className="text-ink" />
             <p className="eyebrow mt-5">Sell your aircraft</p>
             <h3 className="mt-2 font-semibold text-[15px] tracking-[-0.01em]">Auction or private sale</h3>
             <p className="muted mt-2 flex-1 text-[14px]">Submit the aircraft. The desk reviews records before anything is shown.</p>

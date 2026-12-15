@@ -89,7 +89,7 @@ export default async function MembershipPage() {
         <div className="mt-10 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-line">
           {INCLUDED.map(({ icon: Icon, title, body }) => (
             <div key={title} className="border-b border-line py-6 sm:pr-6 lg:border-b-0 lg:px-8 lg:py-8 lg:first:pl-0">
-              <Icon size={22} className="text-navy" aria-hidden />
+              <Icon size={22} className="text-ink" aria-hidden />
               <h3 className="mt-5 text-[20px] font-light leading-tight tracking-[-0.01em] lg:text-[24px]">{title}</h3>
               <p className="muted mt-2 text-[14px] leading-relaxed">{body}</p>
             </div>
@@ -106,7 +106,7 @@ export default async function MembershipPage() {
             {COMPARE.map(([row, m, c]) => (
               <div key={row} className="py-5">
                 <p className="text-[12px] font-medium uppercase tracking-[0.06em] text-palladium">{row}</p>
-                <p className="mt-2 flex gap-2 text-[14px]"><Check size={16} className="mt-0.5 text-navy" /><span><b>EXJET:</b> {m}</span></p>
+                <p className="mt-2 flex gap-2 text-[14px]"><Check size={16} className="mt-0.5 text-ink" /><span><b>EXJET:</b> {m}</span></p>
                 <p className="muted mt-1 pl-6 text-[14px]">Jet card: {c}</p>
               </div>
             ))}
@@ -118,7 +118,7 @@ export default async function MembershipPage() {
             {COMPARE.map(([row, m, c]) => (
               <div key={row} className="grid grid-cols-[200px_1fr_1fr] border-b border-line text-[15px] last:border-b-0">
                 <span className="py-5 font-medium">{row}</span>
-                <span className="flex items-center gap-2 px-5 py-4"><Check size={16} className="text-navy" />{m}</span>
+                <span className="flex items-center gap-2 px-5 py-4"><Check size={16} className="text-ink" />{m}</span>
                 <span className="muted px-5 py-4">{c}</span>
               </div>
             ))}

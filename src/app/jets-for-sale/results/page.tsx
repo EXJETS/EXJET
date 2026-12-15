@@ -29,7 +29,7 @@ export default function ResultsPage() {
                 <h2 className="mt-3 font-semibold text-[18px] tracking-[-0.01em] lg:text-[24px]">{a.year} {a.type}</h2>
                 <p className="mt-1.5 text-[13px] text-white/60">{categoryName(a.category)}{a.tail ? ` · ${a.tail}` : ""}{a.serial ? ` · S/N ${a.serial}` : ""}</p>
               </div>
-              {a.soldUsd != null && <div className="text-right"><p className="text-[10px] uppercase tracking-[0.14em] text-white/55">Sold for</p><p className="code mt-1 text-[22px] font-semibold lg:text-[28px]">{usd(a.soldUsd)}</p></div>}
+              {a.soldUsd != null && <div className="text-right"><p className="text-[11px] uppercase tracking-[0.14em] text-white/55">Sold for</p><p className="code mt-1 text-[22px] font-semibold lg:text-[28px]">{usd(a.soldUsd)}</p></div>}
             </div>
             {a.specs && (
               <dl className="grid px-5 pb-2 pt-3 sm:grid-cols-2 sm:gap-x-8 lg:px-7">
@@ -47,7 +47,7 @@ export default function ResultsPage() {
               <li key={r.model} className="flex flex-wrap items-center justify-between gap-3 py-4">
                 <div><p className="font-semibold text-[13px] tracking-[-0.01em]">{r.year} {r.make} {r.model}</p><p className="mt-1 text-[12.5px] text-graphite">{categoryName(r.category)} · {r.bids} bids · closed {r.closed}</p></div>
                 <div className="text-right">
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-palladium">{r.result === "sold" ? "Sold for" : "Bid to"}</p>
+                  <p className="text-[11px] uppercase tracking-[0.14em] text-palladium">{r.result === "sold" ? "Sold for" : "Bid to"}</p>
                   <p className="code mt-0.5 font-semibold">{r.usd != null ? usd(r.usd) : "Private"}</p>
                   {r.result === "reserve-not-met" && <p className="text-[12px] text-graphite">Reserve not met</p>}
                 </div>

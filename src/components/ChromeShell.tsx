@@ -12,6 +12,8 @@ const APP = ["/trips", "/chauffeur", "/stays", "/empty-legs", "/rewards", "/quot
 export function ChromeShell({ children, part = "header" }: { children: React.ReactNode; part?: "header" | "footer" }) {
   const path = usePathname();
   if (isStaffRoute(path) && !path.startsWith("/admin")) return null;
+  // Operator quote links are a partner screen: their own plain header, no traveler chrome.
+  if (path.startsWith("/quote/")) return null;
   const focus = isFocusRoute(path);
   if (focus && part === "footer") return null;
   const app = part === "footer" && APP.some((p) => path.startsWith(p));

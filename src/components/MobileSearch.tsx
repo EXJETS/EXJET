@@ -31,7 +31,7 @@ export function MobileSearch({ service = "jet", showServices = false, initial, e
   const legs = initial?.legs?.filter((l) => l.from && l.to) ?? [];
   const title = legs.length ? legs.map((l) => `${l.from} → ${l.to}`).join(", ") : "Where to?";
   const sub = legs.length
-    ? `${legs[0].date ? new Date(legs[0].date + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "Add a date"}${svc === "cargo" ? "" : ` · ${initial?.pax ?? 2} passengers`}`
+    ? `${legs[0].date ? new Date(legs[0].date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "Add a date"}${svc === "cargo" ? "" : ` · ${initial?.pax ?? 2} passengers`}`
     : svc === "cargo" ? "Route · ready date · weight" : "Route · date · passengers";
 
   return (
@@ -50,7 +50,7 @@ export function MobileSearch({ service = "jet", showServices = false, initial, e
         className="flex h-16 w-full items-center gap-3 border border-line bg-white pl-4 pr-2 text-left text-ink">
         <Search size={18} className="shrink-0 text-palladium" />
         <span className="min-w-0 flex-1">
-          <span className={`block truncate text-[15px] text-navy ${legs.length ? "code-wide text-[13px]" : ""}`}>{title}</span>
+          <span className={`block truncate text-[15px] text-ink ${legs.length ? "code-wide text-[13px]" : ""}`}>{title}</span>
           <span className="block truncate text-[12px] text-graphite">{sub}</span>
         </span>
         <span className="grid h-12 w-12 shrink-0 place-items-center bg-navy text-white"><Search size={16} /></span>
@@ -59,7 +59,7 @@ export function MobileSearch({ service = "jet", showServices = false, initial, e
       {open && (
         <div role="dialog" aria-modal="true" aria-label={TITLE[svc]} className="sheet-enter fixed inset-0 z-[60] flex flex-col bg-white">
           <div className="flex h-14 shrink-0 items-center gap-3 border-b border-line px-4">
-            <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="grid h-9 w-9 place-items-center border border-line"><X size={16} /></button>
+            <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center rounded-full border border-line"><X size={16} /></button>
             <p className="text-[16px] font-semibold">{TITLE[svc]}</p>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto">

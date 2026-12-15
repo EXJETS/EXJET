@@ -15,7 +15,7 @@ export function MobileMenu({ items }: { items: { href: string; label: string }[]
   return (
     <>
       <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}
-        className="grid h-8 w-8 place-items-center rounded-md border border-white/25 text-white lg:hidden">
+        className="grid h-11 w-11 place-items-center rounded-full border border-white/25 text-white lg:hidden">
         {open ? <X size={16} /> : <Menu size={16} />}
       </button>
       {open && (

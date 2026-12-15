@@ -99,7 +99,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
         <div role="tablist" aria-label="Trip type" className="inline-flex gap-5">
           {TABS.map(([t, label]) => (
             <button key={t} type="button" role="tab" aria-selected={trip === t} onClick={() => changeTrip(t)}
-              className={`h-8 border-b-[1.5px] text-[11px] font-medium uppercase tracking-[0.18em] transition ${trip === t ? "border-navy text-navy" : "border-transparent text-palladium hover:text-navy"}`}>{label}</button>
+              className={`h-8 border-b-[1.5px] text-[11px] font-medium uppercase tracking-[0.18em] transition ${trip === t ? "border-navy text-ink" : "border-transparent text-palladium hover:text-navy"}`}>{label}</button>
           ))}
         </div>
         {bar && svc !== "cargo" && <PaxStepper pax={pax} setPax={setPax} max={MAX_PAX[svc]} compact />}
@@ -117,7 +117,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
             <AirportField label="From" placeholder="City or airport" value={l.from} onChange={(v) => set(i, { from: v })} icon={<JetDeparture size={17} />} className={`border-b ${cell} ${bar ? "lg:border-b-0 lg:border-r" : ""}`} />
             <AirportField label="To" placeholder="City or airport" value={l.to} onChange={(v) => set(i, { to: v })} icon={<JetArrival size={17} />} className={`border-b ${cell} ${bar ? "lg:border-b-0 lg:border-r" : ""}`} />
             <button type="button" aria-label="Swap airports" onClick={() => set(i, { from: l.to, to: l.from })}
-              className={`absolute right-3 top-[38px] z-10 grid h-8 w-8 place-items-center rounded-full border border-line bg-white text-graphite hover:text-ink ${trip === "multi_leg" ? "top-[72px]" : ""} ${bar ? "lg:hidden" : ""}`}>
+              className={`absolute right-3 top-[38px] z-10 grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-graphite hover:text-ink ${trip === "multi_leg" ? "top-[72px]" : ""} ${bar ? "lg:hidden" : ""}`}>
               <ArrowUpDown size={14} />
             </button>
             <div className={`grid grid-cols-2 ${bar ? "lg:contents" : ""}`}>
@@ -175,7 +175,7 @@ function DateCell({ label, value, min, onChange, className = "" }: { label: stri
       <Calendar size={16} className="text-palladium" />
       <span className="min-w-0 flex-1">
         <span className="caption block leading-none mb-1.5">{label}</span>
-        <input type="date" min={min} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-transparent text-[15px] text-navy outline-none" />
+        <input type="date" min={min} value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-transparent text-[15px] text-ink outline-none" />
       </span>
     </label>
   );
@@ -187,7 +187,7 @@ function TimeCell({ value, onChange }: { value: string; onChange: (v: string) =>
       <Clock size={16} className="text-palladium" />
       <span className="min-w-0 flex-1">
         <span className="caption block leading-none mb-1.5">Time</span>
-        <input type="time" value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-transparent text-[15px] text-navy outline-none" />
+        <input type="time" value={value} onChange={(e) => onChange(e.target.value)} className="w-full bg-transparent text-[15px] text-ink outline-none" />
       </span>
     </label>
   );
@@ -201,15 +201,15 @@ function PaxStepper({ pax, setPax, max, compact = false }: { pax: number; setPax
           <CabinSeat size={16} className="text-palladium" />
           <span>
             <span className="caption block leading-none mb-1.5">Passengers</span>
-            <span className="text-[15px] text-navy">{pax} {pax === 1 ? "passenger" : "passengers"}</span>
+            <span className="text-[15px] text-ink">{pax} {pax === 1 ? "passenger" : "passengers"}</span>
           </span>
         </span>
       )}
       <span className="flex items-center gap-1">
         {compact && <CabinSeat size={14} className="mr-1 text-palladium" />}
-        <button type="button" aria-label="Fewer passengers" onClick={() => setPax(Math.max(1, pax - 1))} className="grid h-8 w-8 place-items-center border border-line hover:bg-mist"><Minus size={14} /></button>
+        <button type="button" aria-label="Fewer passengers" onClick={() => setPax(Math.max(1, pax - 1))} className="grid h-11 w-11 lg:h-9 lg:w-9 place-items-center border border-line hover:bg-mist"><Minus size={14} /></button>
         <input type="number" inputMode="numeric" min={1} max={max} aria-label="Passengers" value={pax} onChange={(e) => setPax(parseInt(e.target.value))} className="code w-12 bg-transparent text-center text-[14px] font-medium outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
-        <button type="button" aria-label="More passengers" onClick={() => setPax(Math.min(max, pax + 1))} className="grid h-8 w-8 place-items-center border border-line hover:bg-mist"><Plus size={14} /></button>
+        <button type="button" aria-label="More passengers" onClick={() => setPax(Math.min(max, pax + 1))} className="grid h-11 w-11 lg:h-9 lg:w-9 place-items-center border border-line hover:bg-mist"><Plus size={14} /></button>
       </span>
     </div>
   );

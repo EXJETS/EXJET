@@ -14,7 +14,7 @@ export function UserMenu({ name, admin, extra = [] }: { name: string; admin: boo
   return (
     <div className="relative" ref={ref}>
       <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Account menu"
-        className="grid h-8 w-8 place-items-center rounded-full bg-white text-[11px] font-semibold text-navy ring-1 ring-white/40">
+        className="grid h-11 w-11 place-items-center rounded-full bg-white text-[13px] font-semibold text-navy lg:h-9 lg:w-9 ring-1 ring-white/40">
         {initials}
       </button>
       {open && (

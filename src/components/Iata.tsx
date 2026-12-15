@@ -21,7 +21,7 @@ export function RouteHero({ from, to, fromCity, toCity, size = "md", light = fal
 }) {
   const t = size === "lg" ? "text-[24px] lg:text-[34px]" : "text-[19px] lg:text-[21px]";
   return (
-    <div className={light ? "text-white" : "text-navy"}>
+    <div className={light ? "text-white" : "text-ink"}>
       <div className="flex items-center gap-3">
         <span className={`code-wide shrink-0 ${t}`}>{from.toUpperCase()}</span>
         <span className={`h-px flex-1 ${light ? "bg-white/40" : "bg-navy/30"}`} aria-hidden />

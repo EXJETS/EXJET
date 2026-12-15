@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight } from "@/components/icons";
 import { EditorialHero, ServiceTiles, ClosingCta } from "@/components/brand/Editorial";
 import { SERVICE_VISUALS } from "@/lib/service-visuals";
-import { Slogan } from "@/components/Slogan";
 
 export const metadata: Metadata = {
   title: "About EXJET",
@@ -21,7 +20,7 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <>
-      <EditorialHero size="md" eyebrow="About EXJET" title={<Slogan />} intro="Business aviation for executives. Dallas Fort Worth." visual={SERVICE_VISUALS.charter} />
+      <EditorialHero size="md" eyebrow="About EXJET" title="Business aviation for executives." intro="Charter, empty legs and aircraft sales, from Dallas Fort Worth." visual={SERVICE_VISUALS.charter} />
 
       <section className="wrap py-12 lg:py-20">
         <ol className="grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4">

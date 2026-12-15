@@ -26,7 +26,7 @@ export function ApprovalCard({ approval, codesDone, compact }: Props) {
           {[["Sign up", true], ["Codes", codesDone], ["Approved", codesDone && approval === "approved"]].map(([l, done], i) => {
             const waiting = !done && i === 2 && approval === "pending" && codesDone;
             return (
-              <li key={String(l)} className={`border-t-2 pt-2 ${done ? "border-navy text-navy" : waiting ? "border-warn text-warn" : "border-line text-graphite"}`}>
+              <li key={String(l)} className={`border-t-2 pt-2 ${done ? "border-navy text-ink" : waiting ? "border-warn text-warn" : "border-line text-graphite"}`}>
                 <span className="tabular-nums">0{i + 1}</span> <span className="ml-1">{String(l)}</span>
               </li>
             );

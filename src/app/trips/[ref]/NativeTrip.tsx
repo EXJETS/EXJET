@@ -54,7 +54,8 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
 
       <NextStepCard d={d} />
 
-      {trip.kind === "charter" && !b && (
+      {/* No accepted jets yet: the next step card above already says so, so no empty panel. */}
+      {trip.kind === "charter" && !b && cards.length > 0 && (
         <section aria-labelledby="quotes" id="quotes" className="scroll-mt-20">
           <SectionHead id="quotes-h" title={cards.length ? `${cards.length} jet${cards.length > 1 ? "s" : ""} accepted your trip` : "Accepted jets"} sub={cards.length ? "Tap a jet for photos, schedule, cabin and terms. Every price includes the 4% EXJET fee and the operator's taxes." : undefined} />
           {cards.length === 0 ? (
@@ -77,7 +78,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
           <SectionHead id="itin" title="Your trip" />
           <div className={b ? "" : "max-w-3xl"}><TripTimeline d={d} /></div>
 
-          {b && own && (
+          {b && own && (d.stays.length > 0 || d.perks.length > 0) && (
             <section id="extras" aria-labelledby="ex" className="scroll-mt-20">
               <SectionHead id="ex" title="Make it a trip" sub="Stays, events and perks near where you land" />
               <ExtrasSection d={d} />
@@ -88,12 +89,12 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
 
         {b && checkout && (
           <aside className="lg:pt-9">
-            <div className="border border-line bg-white p-5 lg:sticky lg:top-28">
-              <p className="doc-title mb-4 text-[10px] text-navy">Charter quote</p>
-              {heroPhoto && <div className="relative mb-4 aspect-[16/10] overflow-hidden bg-mist sm:hidden lg:block"><img src={heroPhoto} alt="" className="h-full w-full object-cover" /><span className="absolute bottom-2 left-2 rounded-sm bg-white/90 px-2 py-0.5 text-[10px] font-medium">{heroPlaceholder ? "Photos on request" : "Representative photo"}</span></div>}
+            <div className="rounded-xl border border-line bg-white p-5 lg:sticky lg:top-28">
+              <p className="caption mb-4">Charter quote</p>
+              {heroPhoto && <div className="relative mb-4 aspect-[16/10] overflow-hidden bg-mist sm:hidden lg:block"><img src={heroPhoto} alt="" className="h-full w-full object-cover" /><span className="absolute bottom-2 left-2 rounded-sm bg-white/90 px-2 py-0.5 text-[11px] font-medium">{heroPlaceholder ? "Photos on request" : "Representative photo"}</span></div>}
               {selected && <p className="font-semibold">{selected.aircraft.manufacturer} {selected.aircraft.model}</p>}
               {selected && <p className="text-[13px] text-graphite">{selected.aircraft.seats} seats · {selected.carrier.name}</p>}
-              <div className="rule-key mt-4 flex items-baseline justify-between pt-4"><span className="caption">Total</span><span className="text-[20px] font-medium text-navy num">{formatMoney(checkout.total_minor, checkout.currency)}</span></div>
+              <div className="rule-key mt-4 flex items-baseline justify-between pt-4"><span className="caption">Total</span><span className="text-[20px] font-medium text-ink num">{formatMoney(checkout.total_minor, checkout.currency)}</span></div>
               <div className="mt-1 flex items-baseline justify-between text-[14px]"><span className="text-graphite">Payment</span><span>{lastPay ? PAYMENT_LABEL[lastPay.status] ?? lastPay.status : b.signature_status === "signed" ? "Due" : "After signing"}</span></div>
               <div className="mt-1 flex items-baseline justify-between text-[14px]"><span className="text-graphite">Agreement</span><span>{b.signature_status === "signed" ? "Signed" : b.signature_status === "needs_reacceptance" ? "Sign again" : "Not signed"}</span></div>
               {own && <Link href={`${base}/checkout`} className="btn-secondary mt-4 w-full">{b.payment_status === "unpaid" ? "Open checkout" : "Price, agreement and payment"}</Link>}
@@ -117,20 +118,29 @@ function Confirmation({ d }: { d: Data }) {
   if (!b) return null;
   const names = (view?.manifest?.passengers ?? []).map((p) => p.split(" · ")[0]);
   return (
-    <section aria-label="Booking confirmation" className="mt-6 bg-navy p-6 text-white sm:p-8 lg:p-10">
+    <section aria-label="Booking confirmation" className="mt-6 rounded-2xl bg-navy p-6 text-white sm:p-8 lg:p-10">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div><p className="doc-title text-[10px] text-silver">Booking confirmation</p><p className="caption-light mt-5">Booking reference</p><p className="code-wide mt-2 text-[22px] lg:text-[26px]">{b.ref}</p></div>
-        <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-white"><span className="live-dot" aria-hidden /> Confirmed</span>
+        <div><p className="caption-light">Booking confirmation</p><p className="caption-light mt-5">Booking reference</p><p className="code-wide mt-2 text-[22px] lg:text-[26px]">{b.ref}</p></div>
+        <span className="inline-flex h-8 items-center gap-2 rounded-full bg-white/10 px-3 text-[13px] font-medium text-white"><span className="live-dot" aria-hidden /> Confirmed</span>
       </div>
       <div className="mt-8 space-y-6">
         {legs.map((l) => {
-          const dt = localDateTime(l.departLocal);
+          // The booked schedule (with any agreed change) wins over the requested time.
+          const s = view?.schedule.find((x) => x.seq === l.seq);
+          const dt = localDateTime(s?.depart_local ?? l.departLocal);
+          const at = s?.arrive_local ? localDateTime(s.arrive_local) : null;
+          const fbo = (side: string) => {
+            const f = view?.fbos.find((x) => x.leg_seq === l.seq && x.side === side);
+            return f ? `${f.name}${f.status === "confirmed" ? "" : " (to confirm)"}` : "To confirm";
+          };
+          const aircraft = selected ? `${selected.aircraft.year ? `${selected.aircraft.year} ` : ""}${selected.aircraft.manufacturer} ${selected.aircraft.model}` : "Confirmed jet";
           return (
             <div key={l.seq} className="border-t border-white/15 pt-6">
               <RouteHero light size="lg" from={l.from.code} to={l.to.code} fromCity={l.from.city} toCity={l.to.city} />
               <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
-                {([["Date", dt?.date ?? ""], ["Departs", dt?.time ? `${dt.time} local` : "To confirm"], ["Aircraft", selected ? `${selected.aircraft.manufacturer} ${selected.aircraft.model}` : "Confirmed jet"], ["Operator", selected?.carrier.name ?? "Named in agreement"]] as const).map(([c, v]) => (
-                  <div key={c} className="min-w-0"><dt className="caption-light">{c}</dt><dd className="mt-2 truncate text-[14px]">{v}</dd></div>
+                {([["Date", dt.date], ["Departs", dt.time ? `${dt.time} local` : "To confirm"], ["Arrives", at ? `${at.time} local${at.date !== dt.date ? `, ${at.date}` : ""}` : "To confirm"], ["Passengers", String(l.passengers)],
+                   ["Departure FBO", fbo("departure")], ["Arrival FBO", fbo("arrival")], ["Aircraft", aircraft], ["Operator", selected?.carrier.name ?? "Named in agreement"]] as const).map(([c, v]) => (
+                  <div key={c} className="min-w-0"><dt className="caption-light">{c}</dt><dd className="mt-2 text-[15px] leading-snug">{v}</dd></div>
                 ))}
               </dl>
             </div>

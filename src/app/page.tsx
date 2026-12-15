@@ -26,8 +26,8 @@ export const metadata = { alternates: { canonical: "/" } };
 const PROOF = [
   { figure: "Part 135", label: "Certificated operators only, named on every quote" },
   { figure: "2 hours", label: "To a quote from a complete request" },
-  { figure: "All in", label: "Taxes and fees itemized before you accept" },
-  { figure: "Rated", label: "Operator safety ratings on every listing" },
+  { figure: "Itemized", label: "Every tax and fee shown before you accept" },
+  { figure: "Audited", label: "The operator's safety audit shown on every listing" },
 ];
 
 const BOOKING_STEPS = [
@@ -38,23 +38,27 @@ const BOOKING_STEPS = [
 ];
 
 export default async function Home() {
+  // The table is titled From Dallas, so it lists Dallas area departures only.
+  const dallas = routes.filter((r) => /dallas/i.test(r.from.city));
+  const fromDallas = dallas.length >= 3;
+  const popular = (fromDallas ? dallas : routes).slice(0, 6);
   return (
     <>
       <Hero />
 
       {/* Browse by aircraft class, directly under the search. */}
       <nav aria-label="Browse by aircraft" className="border-b border-line bg-white">
-        <div className="wrap flex gap-1 overflow-x-auto py-3 [scrollbar-width:none] lg:justify-between lg:gap-4 lg:py-5">
+        <div className="wrap flex gap-2 overflow-x-auto py-4 [scrollbar-width:none] lg:justify-between lg:gap-4 lg:py-6">
           {CATEGORIES.map((c) => (
-            <Link key={c.slug} href={`/search?category=${c.slug}`} className="group flex shrink-0 flex-col items-center gap-2 px-3 py-2 text-center text-graphite transition hover:text-navy lg:flex-1">
+            <Link key={c.slug} href={`/search?category=${c.slug}`} className="group flex min-h-16 shrink-0 flex-col items-center justify-center gap-2 rounded-lg px-4 py-2 text-center text-charcoal transition hover:bg-mist hover:text-ink lg:flex-1">
               <JetArt category={c.slug} className="h-7 w-[72px] !bg-transparent" label="" />
-              <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.18em]">{c.name}</span>
+              <span className="whitespace-nowrap text-[13px] font-medium">{c.name}</span>
             </Link>
           ))}
         </div>
       </nav>
 
-      <section className="wrap pt-12 lg:pt-20"><Ledger items={PROOF} /></section>
+      <section className="wrap pt-16 lg:pt-24"><Ledger items={PROOF} /></section>
 
       <Section index={1} eyebrow="Charter" title="Choose your aircraft" intro="Hourly rates before 7.5% FET." href="/search" hrefLabel="Search aircraft">
         <div className="snap-row lg:grid lg:grid-cols-3 lg:gap-5">
@@ -80,31 +84,31 @@ export default async function Home() {
         </div>
         <div className="mt-8 grid border-t border-line lg:grid-cols-3 lg:border-t-0 lg:gap-5">
           {OFF_MARKET.map((a) => (
-            <Link key={a.type} href="/jets-for-sale/private" className="flex items-center justify-between gap-3 border-b border-line py-4 text-[14px] text-navy hover:bg-mist lg:border lg:px-5">
+            <Link key={a.type} href="/jets-for-sale/private" className="flex items-center justify-between gap-3 border-b border-line py-4 text-[14px] text-ink hover:bg-mist lg:border lg:px-5">
               <span className="flex items-center gap-3"><Lock size={15} />{a.year} {a.type}</span><span className="caption">Private sale</span>
             </Link>
           ))}
-          <Link href="/jets-for-sale/acquisitions" className="flex items-center justify-between gap-3 border-b border-line py-4 text-[14px] text-navy hover:bg-mist lg:border lg:px-5">Start a buyer brief <ArrowRight size={15} /></Link>
-          <Link href="/jets-for-sale/sell" className="flex items-center justify-between gap-3 border-b border-line py-4 text-[14px] text-navy hover:bg-mist lg:border lg:px-5">Sell your aircraft <ArrowRight size={15} /></Link>
+          <Link href="/jets-for-sale/acquisitions" className="flex items-center justify-between gap-3 border-b border-line py-4 text-[14px] text-ink hover:bg-mist lg:border lg:px-5">Start a buyer brief <ArrowRight size={15} /></Link>
+          <Link href="/jets-for-sale/sell" className="flex items-center justify-between gap-3 border-b border-line py-4 text-[14px] text-ink hover:bg-mist lg:border lg:px-5">Sell your aircraft <ArrowRight size={15} /></Link>
         </div>
       </Section>
 
       {/* Popular routes as the itinerary table on the charter quote. */}
       <section className="border-t border-line">
-        <Section eyebrow="Popular routes" title="From Dallas" intro="Super midsize estimates, before taxes and fees." href="/routes" hrefLabel="All routes">
+        <Section eyebrow="Popular routes" title={fromDallas ? "From Dallas" : "Popular routes"} intro="Super midsize estimates, before taxes and fees." href="/routes" hrefLabel="All routes">
           <div className="hidden grid-cols-[1.1fr_1.6fr_1fr_1fr_auto] gap-6 pb-3 lg:grid">
             {["Route", "Cities", "Flight time", "Estimate", ""].map((h) => <span key={h} className="caption">{h}</span>)}
           </div>
           <div className="rule-key">
-            {routes.slice(0, 6).map((r) => {
+            {popular.map((r) => {
               const e = tripEstimate([{ from: r.from.code, to: r.to.code }], "super-midsize");
               return (
                 <div key={r.slug} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 border-b border-line py-4 lg:grid-cols-[1.1fr_1.6fr_1fr_1fr_auto] lg:gap-6">
-                  <Link href={`/routes/${r.slug}`} className="code-wide text-[14px] text-navy hover:underline">{r.from.code} <span className="mx-1 inline-block h-px w-6 bg-navy/40 align-middle" aria-hidden /> {r.to.code}</Link>
-                  <Link href={bookHref(r.from.code, r.to.code)} className="row-span-2 text-[11px] font-medium uppercase tracking-[0.18em] text-navy underline decoration-rule underline-offset-[6px] hover:decoration-navy lg:order-last lg:row-span-1">Book</Link>
-                  <span className="truncate text-[13px] text-graphite lg:text-[14px] lg:text-navy">{r.from.city} to {r.to.city}<span className="lg:hidden">{e.hours ? ` · ${hoursLabel(e.hours)}` : ""}{e.total ? ` · ${usd(e.total)}` : ""}</span></span>
-                  <span className="hidden text-[14px] text-navy num lg:block">{e.hours ? hoursLabel(e.hours) : ""}</span>
-                  <span className="hidden text-[14px] text-navy num lg:block">{e.total ? usd(e.total) : ""}</span>
+                  <Link href={`/routes/${r.slug}`} className="code-wide inline-flex min-h-11 items-center text-[14px] text-ink hover:underline">{r.from.code} <span className="mx-1 inline-block h-px w-6 bg-navy/40 align-middle" aria-hidden /> {r.to.code}</Link>
+                  <Link href={bookHref(r.from.code, r.to.code)} className="btn-secondary btn-sm row-span-2 lg:order-last lg:row-span-1">Book</Link>
+                  <span className="truncate text-[13px] text-graphite lg:text-[14px] lg:text-ink">{r.from.city} to {r.to.city}<span className="lg:hidden">{e.hours ? ` · ${hoursLabel(e.hours)}` : ""}{e.total ? ` · ${usd(e.total)}` : ""}</span></span>
+                  <span className="hidden text-[14px] text-ink num lg:block">{e.hours ? hoursLabel(e.hours) : ""}</span>
+                  <span className="hidden text-[14px] text-ink num lg:block">{e.total ? usd(e.total) : ""}</span>
                 </div>
               );
             })}
@@ -124,7 +128,7 @@ export default async function Home() {
             {[...articles].sort((x, y) => y.publishedAt.localeCompare(x.publishedAt)).slice(0, 3).map((a) => (
               <Link key={a.slug} href={`/insights/${a.slug}`} className="group border-t border-line py-5 lg:rule-key lg:pt-6">
                 <p className="caption">{a.category} · {a.readMinutes} min</p>
-                <h3 className="mt-4 text-[18px] leading-snug tracking-[-0.01em] text-navy group-hover:underline group-hover:decoration-rule group-hover:underline-offset-4 lg:text-[20px]">{a.title}</h3>
+                <h3 className="mt-4 text-[18px] leading-snug tracking-[-0.01em] text-ink group-hover:underline group-hover:decoration-rule group-hover:underline-offset-4 lg:text-[20px]">{a.title}</h3>
               </Link>
             ))}
           </div>

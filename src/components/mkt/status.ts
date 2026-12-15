@@ -28,7 +28,7 @@ export const PAYMENT_LABEL: Record<string, string> = {
 export function localDateTime(local: string, abbr?: string) {
   // local is "YYYY-MM-DDTHH:MM" in the airport's own time zone.
   const [d, t] = local.split("T");
-  const date = new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+  const date = new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   const [h, m] = (t ?? "00:00").split(":").map(Number);
   const time = `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
   return { date, time: abbr ? `${time} ${abbr}` : time };

@@ -34,7 +34,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "super-midsize",
-    name: "Super Midsize",
+    name: "Super midsize",
     short: "Super midsize jet",
     seats: "8 to 10 seats",
     range: "About 3,000 to 3,500 nm",
@@ -59,7 +59,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "ultra-long-range",
-    name: "Ultra Long Range",
+    name: "Ultra long range",
     short: "Ultra long range jet",
     seats: "12 to 16 seats",
     range: "5,500 nm and beyond",
