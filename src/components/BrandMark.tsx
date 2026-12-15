@@ -34,8 +34,11 @@ export function ExjetLockup({ width = 160, align = "left", on = "navy", classNam
   const vbW = LOCKUP_W + LOCKUP_TM_OVERHANG + padL;
   const k = width / LOCKUP_W;
   const tag = on === "navy" ? "#9BA6B3" : "currentColor";
+  // Round letters overshoot the cap line by about 2%, so keep a little room above and below.
+  const bleed = 4;
+  const vbH = LOCKUP_H + bleed * 2;
   return (
-    <svg width={+(vbW * k).toFixed(2)} height={+(LOCKUP_H * k).toFixed(2)} viewBox={`${-padL} 0 ${vbW} ${LOCKUP_H}`} role="img" aria-label={title} className={className}>
+    <svg width={+(vbW * k).toFixed(2)} height={+(vbH * k).toFixed(2)} viewBox={`${-padL} ${-bleed} ${vbW} ${vbH}`} overflow="visible" role="img" aria-label={title} className={className}>
       <path fill="currentColor" d={LOCKUP_WORDMARK_D} />
       <path fill={tag} d={LOCKUP_TAGLINE_D} />
       <path fill={tag} d={LOCKUP_TM_D} />
