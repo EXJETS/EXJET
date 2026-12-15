@@ -42,22 +42,22 @@ export default async function Checkout({ params, searchParams }: { params: Promi
     : { note: "See your trip", cta: <Link href={base} className="btn-secondary h-12! rounded-lg! px-6! text-[16px]!">Back to trip</Link> };
 
   const summary = (
-    <div className="rounded-3xl bg-white p-5 ring-1 ring-platinum">
+    <div className="rounded-3xl bg-white p-5 ring-1 ring-line">
       {photo && <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-lg bg-mist"><img src={photo.url} alt={photo.alt} className="h-full w-full object-cover" /></div>}
       {selected && <p className="text-[17px] font-semibold">{selected.aircraft.manufacturer} {selected.aircraft.model}</p>}
       <p className="text-[14px] text-graphite">{d.title} · {d.subline}</p>
       {selected && <div className="mt-2"><QuoteFacts c={selected} /></div>}
-      <div className="mt-4 flex items-baseline justify-between border-t border-platinum pt-4"><span className="text-[14px] text-graphite">Total, all in</span><span className="text-[20px] font-semibold">{payable}</span></div>
+      <div className="mt-4 flex items-baseline justify-between border-t border-line pt-4"><span className="text-[14px] text-graphite">Total, all in</span><span className="text-[20px] font-semibold">{payable}</span></div>
       {bar && <div className="mt-4 hidden lg:block [&>*]:w-full">{bar.cta}<p className="mt-2 text-center text-[12px] text-graphite">{bar.note}</p></div>}
     </div>
   );
 
   return (
     <div className="pb-36 lg:pb-16">
-      <div className="sticky top-0 z-40 border-b border-platinum bg-white/95 backdrop-blur lg:top-16">
+      <div className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur lg:top-[84px]">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-3 px-4 sm:px-6">
-          {step > 1 ? <Link href={href(step - 1)} aria-label="Back" className="grid h-9 w-9 place-items-center rounded-full border border-platinum"><ChevronLeft size={18} aria-hidden /></Link>
-            : <Link href={base} aria-label="Close checkout" className="grid h-9 w-9 place-items-center rounded-full border border-platinum"><X size={18} aria-hidden /></Link>}
+          {step > 1 ? <Link href={href(step - 1)} aria-label="Back" className="grid h-9 w-9 place-items-center rounded-full border border-line"><ChevronLeft size={18} aria-hidden /></Link>
+            : <Link href={base} aria-label="Close checkout" className="grid h-9 w-9 place-items-center rounded-full border border-line"><X size={18} aria-hidden /></Link>}
           <div className="min-w-0 flex-1 lg:hidden">
             <p className="text-[12px] text-palladium">Step {step} of 4</p>
             <p className="truncate text-[15px] font-semibold">{STEPS[step - 1]}</p>
@@ -81,15 +81,15 @@ export default async function Checkout({ params, searchParams }: { params: Promi
           {sp.err && <div role="alert"><Notice tone="bad">{sp.err}</Notice></div>}
 
           {step === 1 && (<>
-            <h1 className="text-[20px] lg:text-[23px] font-display tracking-[0.01em]">Review your trip</h1>
+            <h1 className="text-[20px] lg:text-[23px] font-semibold tracking-[-0.01em]">Review your trip</h1>
             <div className="lg:hidden">{summary}</div>
-            <div className="rounded-3xl bg-white p-5 ring-1 ring-platinum"><TripTimeline d={d} /></div>
+            <div className="rounded-3xl bg-white p-5 ring-1 ring-line"><TripTimeline d={d} /></div>
             <h2 className="pt-2 text-[18px] font-semibold">Price</h2>
             <PricePanel d={d} />
           </>)}
 
           {step === 2 && (<>
-            <h1 className="text-[20px] lg:text-[23px] font-display tracking-[0.01em]">Extras</h1>
+            <h1 className="text-[20px] lg:text-[23px] font-semibold tracking-[-0.01em]">Extras</h1>
             <p className="text-[15px] text-graphite">Add your car now. Stays and perks are requests to partners and never block your flight.</p>
             <CarSection d={d} />
             <h2 className="pt-4 text-[18px] font-semibold">Stays and perks</h2>
@@ -97,13 +97,13 @@ export default async function Checkout({ params, searchParams }: { params: Promi
           </>)}
 
           {step === 3 && (<>
-            <h1 className="text-[20px] lg:text-[23px] font-display tracking-[0.01em]">Agreement</h1>
+            <h1 className="text-[20px] lg:text-[23px] font-semibold tracking-[-0.01em]">Agreement</h1>
             <p className="text-[15px] text-graphite">The operator named in the agreement flies your trip and holds operational control. EXJET is the booking platform.</p>
             <SignSection d={d} />
           </>)}
 
           {step === 4 && (<>
-            <h1 className="text-[20px] lg:text-[23px] font-display tracking-[0.01em]">Pay</h1>
+            <h1 className="text-[20px] lg:text-[23px] font-semibold tracking-[-0.01em]">Pay</h1>
             <p className="text-[15px] text-graphite">Through EXPAY. Your jet is held once funds clear and the operator confirms.</p>
             <PaySection d={d} />
           </>)}

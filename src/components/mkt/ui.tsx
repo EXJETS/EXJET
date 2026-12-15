@@ -23,7 +23,7 @@ export function PageTitle({ title, sub, aside }: { title: React.ReactNode; sub?:
   return (
     <div className="mt-2 flex items-start justify-between gap-3">
       <div className="min-w-0">
-        <h1 className="text-[21px] leading-[1.2] lg:text-[25px] font-display tracking-[0.01em]">{title}</h1>
+        <h1 className="text-[21px] leading-[1.2] lg:text-[25px] font-semibold tracking-[-0.01em]">{title}</h1>
         {sub && <p className="mt-1.5 text-[15px] text-graphite">{sub}</p>}
       </div>
       {aside}
@@ -43,7 +43,7 @@ export function SectionHead({ title, sub, id }: { title: string; sub?: string; i
 
 /** Soft surface used for grouped content. No heavy borders. */
 export function Panel({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-lg bg-white p-4 ring-1 ring-platinum sm:p-5 ${className}`}>{children}</div>;
+  return <div className={`rounded-lg bg-white p-4 ring-1 ring-line sm:p-5 ${className}`}>{children}</div>;
 }
 
 /** Big photo card in the Airbnb and Turo style: photo on top, price visible, short facts. */
@@ -93,7 +93,7 @@ export function Placeholder({ kind = "stay" }: { label?: string; kind?: Placehol
   const Icon = ICONS[kind];
   return (
     <div className="relative grid h-full w-full place-items-center bg-mist">
-      <span className="grid h-16 w-16 place-items-center rounded-full bg-white/80 shadow-sm ring-1 ring-platinum"><Icon size={26} className="text-charcoal" aria-hidden /></span>
+      <span className="grid h-16 w-16 place-items-center rounded-full bg-white/80 shadow-sm ring-1 ring-line"><Icon size={26} className="text-charcoal" aria-hidden /></span>
       <span className="absolute bottom-3 right-3 text-[11px] font-medium text-palladium">Partner photo to come</span>
     </div>
   );
@@ -128,7 +128,7 @@ export function Progress({ steps, step }: { steps: string[]; step: number }) {
  */
 export function ActionBar({ children, label, note, flush }: { children: React.ReactNode; label?: React.ReactNode; note?: React.ReactNode; flush?: boolean }) {
   return (
-    <div className={`${flush ? "pb-safe bottom-0" : "bottom-[calc(57px+env(safe-area-inset-bottom))]"} fixed inset-x-0 z-30 border-t border-platinum bg-white/95 px-4 py-3 backdrop-blur-md lg:static lg:mt-8 lg:rounded-lg lg:border lg:px-5`}>
+    <div className={`${flush ? "pb-safe bottom-0" : "bottom-[calc(57px+env(safe-area-inset-bottom))]"} fixed inset-x-0 z-30 border-t border-line bg-white/95 px-4 py-3 backdrop-blur-md lg:static lg:mt-8 lg:rounded-lg lg:border lg:px-5`}>
       <div className="mx-auto flex max-w-3xl items-center justify-between gap-3">
         {(label || note) && (
           <div className="min-w-0">
@@ -145,7 +145,7 @@ export function ActionBar({ children, label, note, flush }: { children: React.Re
 /** A collapsible row that opens in place, used for terms, extras and forms. */
 export function Disclosure({ title, sub, children, open = false, icon }: { title: React.ReactNode; sub?: React.ReactNode; children: React.ReactNode; open?: boolean; icon?: React.ReactNode }) {
   return (
-    <details open={open} className="group rounded-lg bg-white ring-1 ring-platinum [&_summary::-webkit-details-marker]:hidden">
+    <details open={open} className="group rounded-lg bg-white ring-1 ring-line [&_summary::-webkit-details-marker]:hidden">
       <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-4 py-3">
         {icon && <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mist text-charcoal">{icon}</span>}
         <span className="min-w-0 flex-1">
@@ -154,7 +154,7 @@ export function Disclosure({ title, sub, children, open = false, icon }: { title
         </span>
         <span aria-hidden className="text-[20px] leading-none text-palladium transition group-open:rotate-45">+</span>
       </summary>
-      <div className="border-t border-platinum px-4 pb-4 pt-3">{children}</div>
+      <div className="border-t border-line px-4 pb-4 pt-3">{children}</div>
     </details>
   );
 }
@@ -170,7 +170,7 @@ export function Rows({ rows, total }: { rows: { label: React.ReactNode; value: R
         </div>
       ))}
       {total && (
-        <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-platinum pt-3">
+        <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-line pt-3">
           <dt className="text-[17px] font-semibold">{total.label}</dt>
           <dd className="text-[20px] font-semibold tracking-tight">{total.value}</dd>
         </div>

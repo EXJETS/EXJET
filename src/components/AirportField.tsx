@@ -54,12 +54,12 @@ export function AirportField({ label, value, onChange, placeholder, icon, classN
         </span>
       </label>
       {open && list.length > 0 && (
-        <ul id={`${id}-list`} role="listbox" className="absolute left-0 right-0 top-full z-30 mt-1 min-w-[300px] overflow-hidden rounded-lg border border-platinum bg-white p-1 shadow-[0_12px_40px_-12px_rgba(0,0,0,.25)]">
+        <ul id={`${id}-list`} role="listbox" className="absolute left-0 right-0 top-full z-30 mt-1 min-w-[300px] overflow-hidden rounded-lg border border-line bg-white p-1 shadow-[0_12px_40px_-12px_rgba(0,0,0,.25)]">
           {list.map((a, i) => (
             <li key={a.code} role="option" aria-selected={i === active}>
               <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(a.code)} onMouseEnter={() => setActive(i)}
                 className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left ${i === active ? "bg-mist" : ""}`}>
-                <span className="code w-12 shrink-0 rounded border border-platinum bg-white py-0.5 text-center text-[12px] font-medium">{a.code}</span>
+                <span className="code w-12 shrink-0 rounded border border-line bg-white py-0.5 text-center text-[12px] font-medium">{a.code}</span>
                 <span className="min-w-0">
                   <span className="block truncate text-[14px] font-medium">{a.name}</span>
                   <span className="block truncate text-[12px] text-graphite">{a.city}</span>

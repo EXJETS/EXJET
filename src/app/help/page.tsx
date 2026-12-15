@@ -62,14 +62,14 @@ export default function HelpPage() {
       <div className="wrap grid gap-10 py-12 lg:grid-cols-[220px_1fr]">
         <nav aria-label="Help topics" className="hidden lg:block">
           <ul className="sticky top-24 space-y-1">
-            {GROUPS.map((g) => <li key={g.title}><a href={`#${g.title.toLowerCase().replace(/[^a-z]+/g, "-")}`} className="block border-l border-platinum px-3 py-2 text-[13px] text-graphite hover:border-ink hover:text-ink">{g.title}</a></li>)}
+            {GROUPS.map((g) => <li key={g.title}><a href={`#${g.title.toLowerCase().replace(/[^a-z]+/g, "-")}`} className="block border-l border-line px-3 py-2 text-[13px] text-graphite hover:border-ink hover:text-ink">{g.title}</a></li>)}
           </ul>
         </nav>
         <div className="space-y-10">
           {GROUPS.map((g) => (
             <section key={g.title} id={g.title.toLowerCase().replace(/[^a-z]+/g, "-")} className="scroll-mt-24">
               <h2 className="h2">{g.title}</h2>
-              <div className="mt-4 divide-y divide-platinum border-y border-platinum">
+              <div className="mt-4 divide-y divide-line border-y border-line">
                 {g.faqs.map(([q, a]) => (
                   <details key={q} className="group py-4">
                     <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium [&::-webkit-details-marker]:hidden">{q}<ChevronDown size={16} className="shrink-0 text-palladium transition group-open:rotate-180" /></summary>

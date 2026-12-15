@@ -14,8 +14,8 @@ export function BidPanel({ endsAt, highBidUsd, bids, watchers, increment, reserv
   const [watching, setWatching] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   return (
-    <div className="border border-platinum bg-white">
-      <div className="grid grid-cols-3 divide-x divide-platinum border-b border-platinum bg-night text-white">
+    <div className="border border-line bg-white">
+      <div className="grid grid-cols-3 divide-x divide-line border-b border-line bg-night text-white">
         <div className="p-3 lg:p-4"><p className="text-[10px] uppercase tracking-[0.14em] text-white/55">Time left</p><Countdown endsAt={endsAt} className="mt-1 block text-[16px] font-semibold lg:text-[18px]" /></div>
         <div className="p-3 lg:p-4"><p className="text-[10px] uppercase tracking-[0.14em] text-white/55">High bid</p><p className="code mt-1 text-[16px] font-semibold lg:text-[18px]">{usd(highBidUsd)}</p></div>
         <div className="p-3 lg:p-4"><p className="text-[10px] uppercase tracking-[0.14em] text-white/55">Bids</p><p className="code mt-1 text-[16px] font-semibold lg:text-[18px]">{bids}</p></div>

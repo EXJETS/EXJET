@@ -40,7 +40,7 @@ export default async function Home() {
       <Hero />
 
       {/* Browse by aircraft: category row under the search, as on the leading booking sites. */}
-      <nav aria-label="Browse by aircraft" className="border-b border-platinum bg-white">
+      <nav aria-label="Browse by aircraft" className="border-b border-line bg-white">
         <div className="wrap flex gap-2 overflow-x-auto py-4 [scrollbar-width:none] lg:justify-between lg:gap-4 lg:py-5">
           {CATEGORIES.map((c) => (
             <Link key={c.slug} href={`/search?category=${c.slug}`} className="group flex shrink-0 flex-col items-center gap-1.5 rounded-lg px-3 py-2 text-center text-charcoal transition hover:bg-mist hover:text-ink lg:flex-1">
@@ -82,14 +82,14 @@ export default async function Home() {
         </div>
       </Section>
 
-      <section className="border-t border-platinum">
+      <section className="border-t border-line">
         <Section eyebrow="How booking works" title="Search. Choose. Fly." intro="No charge to request.">
           <Steps steps={BOOKING_STEPS} />
         </Section>
       </section>
 
       {/* Aircraft sales: auction cards, then the private sale line */}
-      <section className="border-t border-platinum bg-mist">
+      <section className="border-t border-line bg-mist">
         <Section eyebrow="Aircraft sales & acquisitions" title="Live auctions" intro="Sample lots on staging. Bidders verified before they bid." href="/jets-for-sale" hrefLabel="All auctions">
           <div className="snap-row lg:grid lg:grid-cols-3 lg:gap-6">
             {[...LOTS].sort((x, y) => x.endsInHours - y.endsInHours).slice(0, 3).map((l) => (
@@ -98,12 +98,12 @@ export default async function Home() {
           </div>
           <div className="mt-6 grid gap-3 lg:grid-cols-3">
             {OFF_MARKET.map((a) => (
-              <Link key={a.type} href="/jets-for-sale/private" className="flex items-center justify-between gap-3 border border-platinum bg-white p-4 text-[14px] hover:border-ink/40">
+              <Link key={a.type} href="/jets-for-sale/private" className="flex items-center justify-between gap-3 border border-line bg-white p-4 text-[14px] hover:border-ink/40">
                 <span className="flex items-center gap-2.5"><Lock size={16} className="text-navy" />{a.year} {a.type}</span><span className="text-graphite">Private sale</span>
               </Link>
             ))}
-            <Link href="/jets-for-sale/acquisitions" className="flex items-center justify-between gap-3 border border-platinum bg-white p-4 text-[14px] hover:border-ink/40">Start a buyer brief <ArrowRight size={16} /></Link>
-            <Link href="/jets-for-sale/sell" className="flex items-center justify-between gap-3 border border-platinum bg-white p-4 text-[14px] hover:border-ink/40">Sell your aircraft <ArrowRight size={16} /></Link>
+            <Link href="/jets-for-sale/acquisitions" className="flex items-center justify-between gap-3 border border-line bg-white p-4 text-[14px] hover:border-ink/40">Start a buyer brief <ArrowRight size={16} /></Link>
+            <Link href="/jets-for-sale/sell" className="flex items-center justify-between gap-3 border border-line bg-white p-4 text-[14px] hover:border-ink/40">Sell your aircraft <ArrowRight size={16} /></Link>
           </div>
         </Section>
       </section>
@@ -117,7 +117,7 @@ export default async function Home() {
           {routes.slice(0, 6).map((r) => {
             const e = tripEstimate([{ from: r.from.code, to: r.to.code }], "super-midsize");
             return (
-              <div key={r.slug} className="flex min-w-0 items-center justify-between gap-4 border-b border-platinum py-4">
+              <div key={r.slug} className="flex min-w-0 items-center justify-between gap-4 border-b border-line py-4">
                 <Link href={`/routes/${r.slug}`} className="min-w-0 flex-1">
                   <p className="flex items-center"><RoutePair from={r.from.code} to={r.to.code} /></p>
                   <p className="muted mt-1 truncate text-[13px]">{r.from.city} to {r.to.city}{e.hours ? ` · ${hoursLabel(e.hours)}` : ""}{e.total ? ` · est. ${usd(e.total)}` : ""}</p>

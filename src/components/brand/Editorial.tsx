@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
 import { JetArt } from "@/components/JetArt";
-import { ExjetLockup } from "@/components/BrandMark";
+import { ExjetWordmark } from "@/components/BrandMark";
 import { SITE_SERVICES, type SiteServiceKey } from "@/lib/site-services";
 import { PHOTO_META, SERVICE_VISUALS, fitPhoto, type ServiceVisual } from "@/lib/service-visuals";
 
@@ -45,7 +45,7 @@ export function EditorialHero({ eyebrow, title, intro, visual, crumbs, children,
           <div className="max-w-4xl">
             {eyebrow && <p className="eyebrow-light">{eyebrow}</p>}
             <span className="metal-rule mt-5 block" aria-hidden />
-            <h1 className={`mt-5 ${tall ? "display" : "font-display text-[26px] leading-[1.2] tracking-[0.01em] sm:text-[32px] lg:text-[42px]"}`}>{title}</h1>
+            <h1 className={`mt-5 ${tall ? "display" : "font-semibold text-[26px] leading-[1.2] tracking-[-0.01em] sm:text-[32px] lg:text-[42px]"}`}>{title}</h1>
             {intro && <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-white/75 lg:mt-5 lg:text-[19px]">{intro}</p>}
           </div>
         </div>
@@ -67,7 +67,7 @@ function PhoneVisual({ visual }: { visual?: ServiceVisual }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={visual.alt} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
         {/* Legibility fade for the copy, below the aircraft only. */}
-        <div className="absolute inset-x-0 bottom-0 h-[42%] bg-[linear-gradient(to_top,#041a31_8%,rgba(4,26,49,.7)_45%,rgba(4,26,49,0))]" aria-hidden />
+        <div className="absolute inset-x-0 bottom-0 h-[42%] bg-[linear-gradient(to_top,#06213e_8%,rgba(6,33,62,.7)_45%,rgba(6,33,62,0))]" aria-hidden />
       </div>
     );
   }
@@ -82,7 +82,7 @@ function BleedVisual({ photo }: { photo: Extract<ServiceVisual, { kind: "photo" 
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={photo.src} srcSet={photo.srcSet} sizes="100vw" alt="" aria-hidden fetchPriority="high" className="h-full w-full object-cover" style={{ objectPosition: photo.position ?? "100% 0%" }} />
       {/* Scrim over open water only: bottom half and the left third. */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_top,#041a31_0%,rgba(4,26,49,.72)_24%,rgba(4,26,49,0)_50%),linear-gradient(to_right,rgba(4,26,49,.55),rgba(4,26,49,0)_36%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,#06213e_0%,rgba(6,33,62,.72)_24%,rgba(6,33,62,0)_50%),linear-gradient(to_right,rgba(6,33,62,.55),rgba(6,33,62,0)_36%)]" />
     </div>
   );
 }
@@ -119,7 +119,7 @@ export function ServiceArt({ k, className = "", frame = 1.25 }: { k: SiteService
     <div className={`grid h-full w-full place-items-center px-10 pb-20 ${className}`} aria-hidden>
       <div className="aspect-[1.586] w-full max-w-[260px] rounded-[12px] bg-navy p-[7%] shadow-[0_24px_50px_-20px_rgba(0,0,0,.8)] ring-1 ring-silver/25 transition duration-500 group-hover:-translate-y-1">
         <div className="flex h-full flex-col justify-between">
-          <ExjetLockup height={9} className="text-silver" />
+          <ExjetWordmark height={9} className="text-silver" />
           <div className="h-[20%] w-[14%] rounded-[4px] bg-metal" />
           <p className="font-display text-[7px] uppercase tracking-[0.22em] text-silver">Founding member</p>
         </div>
@@ -135,10 +135,10 @@ export function ServiceTiles({ exclude, compact = false }: { exclude?: SiteServi
   return (
     <div className={compact ? "snap-row lg:grid lg:grid-cols-3 lg:gap-4" : "snap-row lg:grid lg:grid-cols-3 lg:gap-6"}>
       {list.map(({ key, label, href, line, icon: Icon }, i) => (
-        <Link key={key} href={href} className={`group flex flex-col border border-platinum bg-white transition hover:border-ink/40 ${compact ? "w-[70%] sm:w-[40%] lg:w-auto" : "w-[82%] sm:w-[46%] lg:w-auto"}`}>
+        <Link key={key} href={href} className={`group flex flex-col border border-line bg-white transition hover:border-ink/40 ${compact ? "w-[70%] sm:w-[40%] lg:w-auto" : "w-[82%] sm:w-[46%] lg:w-auto"}`}>
           <div className="relative aspect-[16/10] overflow-hidden bg-night">
             <ServiceArt k={key} frame={1.6} />
-            <span className="absolute left-0 top-0 bg-navy px-2.5 py-1.5 font-display text-[10px] tracking-[0.18em] text-silver">{String(i + 1).padStart(2, "0")}</span>
+            <span className="absolute left-0 top-0 bg-navy px-2.5 py-1.5 font-display uppercase text-[10px] tracking-[0.18em] text-silver">{String(i + 1).padStart(2, "0")}</span>
           </div>
           <div className="flex flex-1 flex-col p-5 lg:p-6">
             <div className="flex items-center gap-3"><Icon size={20} className="text-navy" aria-hidden /><span className="h-px flex-1 bg-platinum" aria-hidden /></div>
@@ -156,9 +156,9 @@ export function ServiceTiles({ exclude, compact = false }: { exclude?: SiteServi
 export function Ledger({ items, tone = "light" }: { items: { figure: string; label: string }[]; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
   return (
-    <div className={`grid grid-cols-2 lg:grid-cols-4 ${dark ? "divide-white/10" : "divide-platinum"} lg:divide-x`}>
+    <div className={`grid grid-cols-2 lg:grid-cols-4 ${dark ? "divide-white/10" : "divide-line"} lg:divide-x`}>
       {items.map((x, i) => (
-        <div key={x.label} className={`py-6 lg:px-8 lg:py-10 lg:first:pl-0 ${i < 2 ? `border-b ${dark ? "border-white/10" : "border-platinum"} lg:border-b-0` : ""} ${i % 2 === 0 ? "pr-4" : "pl-4 lg:pl-8"}`}>
+        <div key={x.label} className={`py-6 lg:px-8 lg:py-10 lg:first:pl-0 ${i < 2 ? `border-b ${dark ? "border-white/10" : "border-line"} lg:border-b-0` : ""} ${i % 2 === 0 ? "pr-4" : "pl-4 lg:pl-8"}`}>
           <p className={`text-[30px] font-extralight leading-none tracking-[-0.03em] lg:text-[44px] ${dark ? "text-white" : "text-ink"}`}>{x.figure}</p>
           <p className={`mt-3 text-[13px] leading-snug ${dark ? "text-white/60" : "text-graphite"}`}>{x.label}</p>
         </div>
@@ -190,7 +190,7 @@ export function ClosingCta({ title = "Where are you flying next?", line = "No ch
     <section className="wrap pt-12 lg:pt-24">
       <div className="border-t border-ink pt-10 lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10 lg:pt-14">
         <div>
-          <h2 className="text-[24px] leading-[1.2] lg:text-[36px] font-display tracking-[0.01em]">{title}</h2>
+          <h2 className="text-[24px] leading-[1.2] lg:text-[36px] font-semibold tracking-[-0.01em]">{title}</h2>
           <p className="muted mt-3 text-[15px]">{line}</p>
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:mt-0 lg:flex">

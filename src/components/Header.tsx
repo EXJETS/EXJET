@@ -6,7 +6,7 @@ import { MobileMenu } from "./MobileMenu";
 import { SITE_SERVICES } from "@/lib/site-services";
 import { actorFor, isStaff, marketplaceEnabled } from "@/lib/mkt/core";
 
-// Top bar as set by EXJET: wordmark, Charter, Empty legs, Aircraft sales &
+// Top bar as set by EXJET: lockup, Charter, Empty legs, Aircraft sales &
 // acquisitions, Sign in. Navy bar, white wordmark, quiet white navigation.
 const NAV = SITE_SERVICES.map((s) => ({ href: s.href, label: s.label }));
 
@@ -21,12 +21,10 @@ export async function Header() {
   }
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-navy text-white">
-      <div className="wrap flex h-14 items-center gap-8 lg:h-[76px]">
-        <div className="flex items-center gap-5">
-          <Logo light />
-          {/* Brand line beside the wordmark on wide screens, as a lockup. */}
-          <span className="hidden font-display text-[9.5px] uppercase tracking-[0.28em] text-[#C9CED6] xl:inline">Global Access On-Demand<sup className="ml-[0.15em] align-[0.55em] text-[0.7em] tracking-normal">™</sup></span>
-        </div>
+      <div className="wrap flex h-[60px] items-center gap-8 lg:h-[84px]">
+        {/* The primary lockup: EXJET over GLOBAL ACCESS ON-DEMAND, tagline centred to one width. */}
+        <span className="flex lg:hidden"><Logo light lockup width={140} /></span>
+        <span className="hidden lg:flex"><Logo light lockup width={200} /></span>
         <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-7 lg:flex">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="relative py-2 text-[13.5px] tracking-[0.01em] text-white/75 transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-silver after:transition-transform after:duration-200 hover:text-white hover:after:scale-x-100">

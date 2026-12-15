@@ -33,7 +33,7 @@ export default async function Trips() {
   const past = rows.filter((r) => !upcoming.includes(r));
   const Card = ({ r }: { r: Row }) => (
     <li>
-      <Link href={`/trips/${r.ref}`} className="flex min-h-16 items-center gap-3 rounded-lg bg-white p-4 ring-1 ring-platinum transition hover:ring-silver">
+      <Link href={`/trips/${r.ref}`} className="flex min-h-16 items-center gap-3 rounded-lg bg-white p-4 ring-1 ring-line transition hover:ring-silver">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mist"><JetProfile size={16} aria-hidden /></span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">{r.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</p>

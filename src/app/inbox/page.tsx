@@ -19,7 +19,7 @@ export default async function Inbox() {
   rows.sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at));
   return (
     <div className="wrap max-w-3xl py-8 lg:py-12">
-      <h1 className="text-[23px] font-display tracking-[0.01em]">Inbox</h1>
+      <h1 className="text-[23px] font-semibold tracking-[-0.01em]">Inbox</h1>
       <p className="muted mt-1">Every trip has its own conversation with the charter desk.</p>
       {rows.length === 0 ? (
         <div className="card mt-8 p-10 text-center">
@@ -29,7 +29,7 @@ export default async function Inbox() {
           <Link href="/book" className="btn-primary mt-5">Book a jet</Link>
         </div>
       ) : (
-        <ul className="mt-6 divide-y divide-platinum">
+        <ul className="mt-6 divide-y divide-line">
           {rows.map((r) => (
             <li key={r.ref}>
               <Link href={`/trips/${r.ref}#messages`} className="flex items-center gap-4 py-4">

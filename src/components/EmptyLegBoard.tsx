@@ -16,7 +16,7 @@ export function EmptyLegBoard() {
       <div className="flex flex-wrap items-end justify-between gap-3 border-b border-ink pb-4">
         <div>
           <p className="eyebrow">Open legs</p>
-          <h2 id="open-legs" className="mt-3 font-display text-[21px] leading-[1.2] tracking-[0.01em] lg:text-[28px]">One way, this week</h2>
+          <h2 id="open-legs" className="mt-3 font-semibold text-[21px] leading-[1.2] tracking-[-0.01em] lg:text-[28px]">One way, this week</h2>
         </div>
         <p className="text-[13px] text-graphite">{SAMPLE_LEGS.length} sample legs · Whole aircraft · Priced by the operator</p>
       </div>

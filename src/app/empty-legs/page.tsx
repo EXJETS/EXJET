@@ -42,7 +42,7 @@ export default async function EmptyLegs({ searchParams }: { searchParams: Promis
         <section>
           <SectionHead title="Your requests" />
           <ul className="space-y-2">{mine.map((r) => (
-            <li key={r.ref} className="flex items-center justify-between gap-3 rounded-lg bg-white px-4 py-3 ring-1 ring-platinum text-[14px]">
+            <li key={r.ref} className="flex items-center justify-between gap-3 rounded-lg bg-white px-4 py-3 ring-1 ring-line text-[14px]">
               <span className="min-w-0"><span className="block font-medium">Flight {r.leg_ref}</span><span className="text-graphite">{r.passengers} passengers</span></span>
               <StatusPill tone={r.status === "operator_confirmed" ? "ok" : r.status === "requested" ? "neutral" : "warn"}>{r.status === "operator_confirmed" ? "Confirmed" : r.status === "requested" ? "Waiting" : r.status}</StatusPill>
             </li>))}</ul>

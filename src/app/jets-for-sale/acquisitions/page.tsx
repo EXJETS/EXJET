@@ -21,7 +21,7 @@ export default function AcquisitionsPage() {
           <p className="eyebrow">How the search runs</p>
           <ul className="mt-4 space-y-5">
             {([[ClipboardCheck, "Brief", "Type, budget, timeline and mission."], [Search, "Search", "Listed, private and pre market aircraft."], [Lock, "Shortlist", "Records reviewed before you see a name."]] as const).map(([I, t, d]) => (
-              <li key={t} className="flex gap-4"><span className="grid h-10 w-10 shrink-0 place-items-center border border-platinum"><I size={18} className="text-navy" /></span><div><p className="font-display text-[12px] uppercase tracking-[0.14em]">{t}</p><p className="muted mt-1 text-[14px]">{d}</p></div></li>
+              <li key={t} className="flex gap-4"><span className="grid h-10 w-10 shrink-0 place-items-center border border-line"><I size={18} className="text-navy" /></span><div><p className="font-display text-[12px] uppercase tracking-[0.14em]">{t}</p><p className="muted mt-1 text-[14px]">{d}</p></div></li>
             ))}
           </ul>
           <p className="muted mt-8 text-[13px]">Briefs go to the sales desk at {inboxAddress("sales")} and are kept private.</p>

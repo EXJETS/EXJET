@@ -64,7 +64,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
 
         <div className="mt-5 lg:mt-3 lg:flex lg:items-end lg:justify-between lg:gap-6">
           <div className="min-w-0">
-            <h1 className="text-[21px] leading-[1.2] lg:text-[25px] font-display tracking-[0.01em]">{jetName(c)}</h1>
+            <h1 className="text-[21px] leading-[1.2] lg:text-[25px] font-semibold tracking-[-0.01em]">{jetName(c)}</h1>
             <p className="mt-1.5 text-[15px] text-graphite">{c.aircraft.year ? `${c.aircraft.year} · ` : ""}{c.aircraft.category.replace(/-/g, " ")} · operated by {c.carrier.name}</p>
           </div>
           <div className="mt-2 hidden lg:block"><QuoteBadges card={c} cmp={d.cmp} /></div>
@@ -90,9 +90,9 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
             {c.expired && <div className="mt-4"><Notice tone="bad">This quote expired at {utc(c.validUntil)}. Message the desk for a new price.</Notice></div>}
             {d.b && !chosen && <div className="mt-4"><Notice tone="warn">You already picked another jet for this trip.</Notice></div>}
 
-            <div className="border-b border-platinum py-5"><QuoteFacts c={c} large /></div>
+            <div className="border-b border-line py-5"><QuoteFacts c={c} large /></div>
 
-            <section className="border-b border-platinum py-6">
+            <section className="border-b border-line py-6">
               <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Your schedule</h2>
               <ul className="mt-4 space-y-4">
                 {c.legs.map((l) => {
@@ -112,7 +112,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
               {mins > 0 && <p className="mt-3 text-[13px] text-graphite">Total flight time {hm(mins)}. Times are local to each airport.</p>}
             </section>
 
-            <section className="border-b border-platinum py-6">
+            <section className="border-b border-line py-6">
               <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Cabin</h2>
               <div className="mt-4"><FloorPlan seats={c.floorPlan.seats} /></div>
               {c.aircraft.amenities.length > 0 && (
@@ -123,7 +123,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
               {c.luggageNote && <p className="mt-3 text-[14px] text-graphite">{c.luggageNote}</p>}
             </section>
 
-            <section className="border-b border-platinum py-6">
+            <section className="border-b border-line py-6">
               <h2 className="text-[20px] font-semibold tracking-[-0.02em]">Operator</h2>
               <div className="mt-3 flex items-start gap-3">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mist"><ShieldCheck size={18} aria-hidden /></span>
@@ -148,7 +148,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
 
           {/* Booking card: sticky on desktop */}
           <aside className="hidden lg:block">
-            <div className="sticky top-24 rounded-3xl bg-white p-6 shadow-[0_8px_28px_-12px_rgba(11,26,51,.25)] ring-1 ring-platinum">
+            <div className="sticky top-24 rounded-3xl bg-white p-6 shadow-[0_8px_28px_-12px_rgba(11,26,51,.25)] ring-1 ring-line">
               <p className="text-[26px] font-semibold tracking-tight">{price}</p>
               <p className="text-[13px] text-graphite">Total, all in</p>
               <div className="mt-4">
@@ -181,7 +181,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
       </div>
 
       {action && (
-        <div className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-platinum bg-white/95 px-4 py-3 backdrop-blur-md lg:hidden">
+        <div className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 py-3 backdrop-blur-md lg:hidden">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0"><p className="text-[17px] font-semibold">{price}</p><p className="text-[12px] text-graphite">Total, all in</p></div>
             <div className="w-44 shrink-0">{action}</div>

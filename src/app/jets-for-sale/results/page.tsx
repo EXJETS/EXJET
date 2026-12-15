@@ -22,18 +22,18 @@ export default function ResultsPage() {
       <SalesNav at="/jets-for-sale/results" />
       <div className="wrap space-y-10 py-8 lg:py-12">
         {SOLD.map((a) => (
-          <article key={a.type + a.year} className="border border-platinum">
+          <article key={a.type + a.year} className="border border-line">
             <div className="flex flex-wrap items-start justify-between gap-4 bg-night p-5 text-white lg:p-7">
               <div>
                 <div className="flex gap-px"><Flag tone="silver">Sold by EXJET</Flag></div>
-                <h2 className="mt-3 font-display text-[18px] tracking-[0.02em] lg:text-[24px]">{a.year} {a.type}</h2>
+                <h2 className="mt-3 font-semibold text-[18px] tracking-[-0.01em] lg:text-[24px]">{a.year} {a.type}</h2>
                 <p className="mt-1.5 text-[13px] text-white/60">{categoryName(a.category)}{a.tail ? ` · ${a.tail}` : ""}{a.serial ? ` · S/N ${a.serial}` : ""}</p>
               </div>
               {a.soldUsd != null && <div className="text-right"><p className="text-[10px] uppercase tracking-[0.14em] text-white/55">Sold for</p><p className="code mt-1 text-[22px] font-semibold lg:text-[28px]">{usd(a.soldUsd)}</p></div>}
             </div>
             {a.specs && (
               <dl className="grid px-5 pb-2 pt-3 sm:grid-cols-2 sm:gap-x-8 lg:px-7">
-                {a.specs.map(([k, v]) => <div key={k} className="flex justify-between gap-4 border-b border-platinum py-2.5 text-[14px]"><dt className="text-graphite">{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}
+                {a.specs.map(([k, v]) => <div key={k} className="flex justify-between gap-4 border-b border-line py-2.5 text-[14px]"><dt className="text-graphite">{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}
               </dl>
             )}
             {a.equipment && <p className="px-5 pb-5 pt-3 text-[13px] text-graphite lg:px-7">{a.equipment.join(" · ")}</p>}
@@ -42,10 +42,10 @@ export default function ResultsPage() {
 
         <section>
           <div className="flex items-center gap-3"><h2 className="eyebrow">Auction results</h2><Flag tone="silver">Sample</Flag></div>
-          <ul className="mt-3 divide-y divide-platinum border-y border-platinum">
+          <ul className="mt-3 divide-y divide-line border-y border-line">
             {CLOSED_SAMPLE.map((r) => (
               <li key={r.model} className="flex flex-wrap items-center justify-between gap-3 py-4">
-                <div><p className="font-display text-[13px] tracking-[0.02em]">{r.year} {r.make} {r.model}</p><p className="mt-1 text-[12.5px] text-graphite">{categoryName(r.category)} · {r.bids} bids · closed {r.closed}</p></div>
+                <div><p className="font-semibold text-[13px] tracking-[-0.01em]">{r.year} {r.make} {r.model}</p><p className="mt-1 text-[12.5px] text-graphite">{categoryName(r.category)} · {r.bids} bids · closed {r.closed}</p></div>
                 <div className="text-right">
                   <p className="text-[10px] uppercase tracking-[0.14em] text-palladium">{r.result === "sold" ? "Sold for" : "Bid to"}</p>
                   <p className="code mt-0.5 font-semibold">{r.usd != null ? usd(r.usd) : "Private"}</p>

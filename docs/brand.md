@@ -66,3 +66,13 @@ Body 15/400, Small 13/400.
 - Cards: white, 1 px platinum hairline, 4 px corners, flat. Buttons 3 px corners.
 - Data: tabular figures, hairline ledger rows, light large totals, yellow airport pills.
 - Motion: 150 to 220 ms ease out, fades and short slides, respect reduced motion.
+
+## Corporate identity applied to the site (Dec 15 2026)
+
+Source: the EXJET corporate identity set (Dec 14 2026). The site now follows it:
+
+- Lockup: EXJET over GLOBAL ACCESS ON-DEMAND™, no rule, both lines one width W so the tagline is centred under EXJET. X = 0.127 W, gap 0.5 X, tagline cap 0.24 X, TM hangs outside W. Drawn as outlines by `scripts/brand/build-lockup.py` into `src/components/brand/lockup-data.ts`; use `<ExjetLockup>` (header 140 px phone, 200 px desktop; footer 196 px centred phone, 232 px desktop; sign in panel 300 px).
+- Colors: navy #06213E, white, platinum #D5D9DF, silver #9BA6B3 (tagline on navy), ink #344054, hairline #E1E4E8, rule #C7CCD2, panel #F3F4F6.
+- Type: Michroma for the lockup, the hero slogan and short labels, in capitals with wide tracking. Inter SemiBold for headings, names and totals; Inter Medium for tracked captions (form labels, card captions, footer column titles); Inter Regular for text.
+- Spacing: 4 px steps, the screen version of the 1/16 in unit.
+- Chevron: favicon and app icon only (public/favicon.*, public/apple-touch-icon.png, public/brand/exjet-app-icon-*.png), never beside the wordmark.

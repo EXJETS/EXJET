@@ -137,7 +137,7 @@ export default async function AdminRfq({ params, searchParams }: { params: Promi
 
       <section className="space-y-3">
         <h2 className="h3">Messages</h2>
-        <div className="card divide-y divide-platinum">
+        <div className="card divide-y divide-line">
           {msgs.map((m) => (
             <div key={m.id} className="p-4">
               <p className="text-[12px] font-semibold uppercase tracking-wider text-palladium">{m.sender === "exjet" ? "EXJET desk" : m.sender === "client" ? name : "Automated"} · {dateTime(m.created_at)}</p>

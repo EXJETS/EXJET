@@ -69,7 +69,7 @@ export default async function MembershipPage() {
             <nav aria-label="Breadcrumb" className="text-[13px] text-white/60"><Link href="/" className="hover:text-white">Home</Link> <span className="mx-1.5">/</span> <span className="text-white">Membership</span></nav>
             <p className="eyebrow-light mt-10 lg:mt-20">{MEMBERSHIP.tier}</p>
             <span className="metal-rule mt-5 block" aria-hidden />
-            <h1 className="mt-5 text-[28px] leading-[1.2] sm:text-[33px] lg:text-[46px] font-display tracking-[0.01em]">Founding membership.</h1>
+            <h1 className="mt-5 text-[28px] leading-[1.2] sm:text-[33px] lg:text-[46px] font-semibold tracking-[-0.01em]">Founding membership.</h1>
             <p className="mt-4 text-[16px] text-white/75 lg:text-[19px]">Wholesale rates. No hourly cap. No prepaid hours.</p>
             <p className="mt-10 flex items-baseline gap-2 border-t border-white/15 pt-6"><span className="text-[15px] text-white/60">From</span><span className="figure text-[56px] lg:text-[88px]">{MEMBERSHIP.feeLabel}</span><span className="text-[15px] text-white/60">/ {MEMBERSHIP.period}</span></p>
             <p className="text-[13px] text-white/55">Flights billed per trip at member rates.</p>
@@ -85,10 +85,10 @@ export default async function MembershipPage() {
       {/* What's included: hairline ledger */}
       <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">What you get</p>
-        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">Membership, without the hour blocks</h2>
-        <div className="mt-10 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-platinum">
+        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-semibold tracking-[-0.01em]">Membership, without the hour blocks</h2>
+        <div className="mt-10 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-line">
           {INCLUDED.map(({ icon: Icon, title, body }) => (
-            <div key={title} className="border-b border-platinum py-6 sm:pr-6 lg:border-b-0 lg:px-8 lg:py-8 lg:first:pl-0">
+            <div key={title} className="border-b border-line py-6 sm:pr-6 lg:border-b-0 lg:px-8 lg:py-8 lg:first:pl-0">
               <Icon size={22} className="text-navy" aria-hidden />
               <h3 className="mt-5 text-[20px] font-light leading-tight tracking-[-0.01em] lg:text-[24px]">{title}</h3>
               <p className="muted mt-2 text-[14px] leading-relaxed">{body}</p>
@@ -101,8 +101,8 @@ export default async function MembershipPage() {
       <section id="compare" className="scroll-mt-14 bg-mist lg:scroll-mt-[72px]">
         <div className="wrap py-12 lg:py-24">
           <p className="eyebrow">Compare</p>
-          <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">Membership vs a jet card</h2>
-          <div className="mt-8 divide-y divide-platinum border-y border-ink lg:hidden">
+          <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-semibold tracking-[-0.01em]">Membership vs a jet card</h2>
+          <div className="mt-8 divide-y divide-line border-y border-ink lg:hidden">
             {COMPARE.map(([row, m, c]) => (
               <div key={row} className="py-5">
                 <p className="text-[12px] font-medium uppercase tracking-[0.06em] text-palladium">{row}</p>
@@ -112,11 +112,11 @@ export default async function MembershipPage() {
             ))}
           </div>
           <div className="mt-10 hidden border-t border-ink lg:block">
-            <div className="grid grid-cols-[200px_1fr_1fr] border-b border-platinum text-[11px] font-semibold uppercase tracking-[0.06em] text-palladium">
+            <div className="grid grid-cols-[200px_1fr_1fr] border-b border-line text-[11px] font-semibold uppercase tracking-[0.06em] text-palladium">
               <span className="py-3" /><span className="px-5 py-3 text-ink">EXJET Membership</span><span className="px-5 py-3">Typical jet card</span>
             </div>
             {COMPARE.map(([row, m, c]) => (
-              <div key={row} className="grid grid-cols-[200px_1fr_1fr] border-b border-platinum text-[15px] last:border-b-0">
+              <div key={row} className="grid grid-cols-[200px_1fr_1fr] border-b border-line text-[15px] last:border-b-0">
                 <span className="py-5 font-medium">{row}</span>
                 <span className="flex items-center gap-2 px-5 py-4"><Check size={16} className="text-navy" />{m}</span>
                 <span className="muted px-5 py-4">{c}</span>
@@ -128,9 +128,9 @@ export default async function MembershipPage() {
 
       {/* Apply + FAQ */}
       <section id="apply" className="wrap grid scroll-mt-14 gap-10 py-12 lg:scroll-mt-[72px] lg:grid-cols-[1fr_380px] lg:gap-16 lg:py-24">
-        <div className="rounded-lg p-0 lg:p-10 lg:ring-1 lg:ring-platinum">
+        <div className="rounded-lg p-0 lg:p-10 lg:ring-1 lg:ring-line">
           <p className="eyebrow">Apply</p>
-          <h2 className="mt-3 text-[21px] leading-[1.2] lg:text-[28px] font-display tracking-[0.01em]">Apply for membership</h2>
+          <h2 className="mt-3 text-[21px] leading-[1.2] lg:text-[28px] font-semibold tracking-[-0.01em]">Apply for membership</h2>
           <p className="muted mt-2 max-w-xl text-[15px]">The charter desk replies from {MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.</p>
           <div className="mt-6">
             <InquiryForm service="membership" submitLabel="Send application" inboxLabel={MEMBERSHIP.inbox}
@@ -146,7 +146,7 @@ export default async function MembershipPage() {
         </div>
         <aside>
           <p className="eyebrow border-t border-ink pt-5">Questions</p>
-          <div className="mt-2 divide-y divide-platinum border-b border-platinum">
+          <div className="mt-2 divide-y divide-line border-b border-line">
           {FAQ.map((f) => (
             <details key={f.q} className="group py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-medium">{f.q}<ChevronRight size={14} className="shrink-0 text-palladium transition group-open:rotate-90" /></summary>
@@ -160,7 +160,7 @@ export default async function MembershipPage() {
       </section>
 
       {/* Sticky apply bar on phones */}
-      <div className="fixed inset-x-0 bottom-[calc(60px+env(safe-area-inset-bottom))] z-30 border-t border-platinum bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-[calc(60px+env(safe-area-inset-bottom))] z-30 border-t border-line bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <div><p className="code font-semibold">From {MEMBERSHIP.feeLabel} / {MEMBERSHIP.period}</p><p className="muted text-[12px]">Wholesale rates, no hourly cap</p></div>
           <a href="#apply" className="btn-primary">Apply</a>

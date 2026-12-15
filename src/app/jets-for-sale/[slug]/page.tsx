@@ -38,7 +38,7 @@ export default async function SaleDetail({ params }: { params: Promise<{ slug: s
     <div className="wrap py-8">
       <Link href="/jets-for-sale" className="inline-flex items-center gap-1 text-[14px] font-medium text-graphite hover:text-ink"><ChevronLeft size={16} /> Jets for sale</Link>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <h1 className="text-[23px] lg:text-[28px] font-display tracking-[0.01em]">{title}</h1>
+        <h1 className="text-[23px] lg:text-[28px] font-semibold tracking-[-0.01em]">{title}</h1>
         {l.sample && <SampleBadge />}
       </div>
       <p className="muted mt-1">{categoryName(l.category)}{l.location ? ` · ${l.location}` : ""}</p>
@@ -58,7 +58,7 @@ export default async function SaleDetail({ params }: { params: Promise<{ slug: s
             <h2 className="h2">Specifications</h2>
             <dl className="mt-4 grid gap-x-8 sm:grid-cols-2">
               {specs.map(([k, v]) => (
-                <div key={k} className="flex justify-between border-b border-platinum py-3 text-[15px]"><dt className="muted">{k}</dt><dd className="font-medium">{v}</dd></div>
+                <div key={k} className="flex justify-between border-b border-line py-3 text-[15px]"><dt className="muted">{k}</dt><dd className="font-medium">{v}</dd></div>
               ))}
             </dl>
           </section>

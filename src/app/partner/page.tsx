@@ -44,7 +44,7 @@ export default async function Partner({ searchParams }: { searchParams: Promise<
   return (
     <div className="max-w-5xl">
       <p className="eyebrow">Partner portal</p>
-      <h1 className="mt-1 text-[20px] font-display tracking-[0.01em]">{org.name}</h1>
+      <h1 className="mt-1 text-[20px] font-semibold tracking-[-0.01em]">{org.name}</h1>
       {orgs.length > 1 && <nav aria-label="Organizations" className="mt-2 flex flex-wrap gap-2 text-[13px]">{orgs.map((o) => <Link key={o.id} href={`/partner?org=${o.id}`} className={`chip ${o.id === org.id ? "bg-ink text-white" : ""}`}>{o.name}</Link>)}</nav>}
       <div className="mt-3"><StagingNote /></div>
       <div className="mt-4"><Flash sp={sp} /></div>

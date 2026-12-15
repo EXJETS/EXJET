@@ -6,7 +6,7 @@ export type ServiceKey = SiteServiceKey;
 // The six EXJET services: icon over label, the selected one underlined in ink.
 export function ServicesRow({ active = "charter", dark = false, className = "" }: { active?: ServiceKey | null; dark?: boolean; className?: string }) {
   return (
-    <nav aria-label="Services" className={`no-scrollbar -mx-1 flex gap-1 overflow-x-auto ${dark ? "" : "border-b border-platinum"} ${className}`}>
+    <nav aria-label="Services" className={`no-scrollbar -mx-1 flex gap-1 overflow-x-auto ${dark ? "" : "border-b border-line"} ${className}`}>
       {SITE_SERVICES.map(({ key, label, href, icon: Icon }) => {
         const sel = key === active;
         return (

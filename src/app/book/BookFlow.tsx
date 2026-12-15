@@ -146,7 +146,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
           const Icon = ADDON_ICONS[id] ?? Check;
           return (
             <button key={id} type="button" onClick={() => up({ addons: sel ? d.addons.filter((x) => x !== id) : [...d.addons, id] })}
-              className={`flex items-start gap-3 rounded-lg border p-3 text-left transition ${sel ? "border-ink bg-mist" : "border-platinum hover:border-silver"}`}>
+              className={`flex items-start gap-3 rounded-lg border p-3 text-left transition ${sel ? "border-ink bg-mist" : "border-line hover:border-silver"}`}>
               <Icon size={16} className="mt-0.5" />
               <span className="flex-1"><span className="block text-[14px] font-medium">{label}</span><span className="muted block text-[12px]">{note}</span></span>
               <span className={`grid h-4 w-4 place-items-center rounded border ${sel ? "border-ink bg-ink text-white" : "border-silver"}`}>{sel && <Check size={11} />}</span>
@@ -159,7 +159,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
   const summary = (
     <div className="card overflow-hidden">
-      <RouteMap legs={d.legs.filter((l) => l.from && l.to)} className="h-44 w-full border-b border-platinum" />
+      <RouteMap legs={d.legs.filter((l) => l.from && l.to)} className="h-44 w-full border-b border-line" />
       <div className="p-4">
         <ol className="space-y-3">
           {d.legs.map((l, i) => {
@@ -176,7 +176,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
             );
           })}
         </ol>
-        <dl className="mt-4 space-y-2 border-t border-platinum pt-4 text-[13px]">
+        <dl className="mt-4 space-y-2 border-t border-line pt-4 text-[13px]">
           <Row k="Trip" v={TRIP_LABEL[d.trip]} />
           {totalNm !== null && <Row k="Distance" v={<span className="code">{Math.round(totalNm).toLocaleString()} nm</span>} />}
           {svc === "cargo" ? <Row k="Shipment" v={cargoLine} /> : <Row k="Passengers" v={String(d.pax)} />}
@@ -210,11 +210,11 @@ export function BookFlow({ initial, aircraft, account, resume }: {
   return (
     <div className="pb-28 lg:pb-0">
       {/* Progress: sticky app bar on phones, step pills on desktop */}
-      <div className="sticky top-0 z-40 border-b border-platinum bg-white/95 backdrop-blur lg:static lg:bg-white">
+      <div className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur lg:static lg:bg-white">
         <div className="wrap flex h-14 items-center gap-3 lg:gap-4">
           {step > 0 ? (
-            <button type="button" onClick={() => { setError(""); setStep(step - 1); }} className="grid h-8 w-8 place-items-center rounded-md border border-platinum" aria-label="Back"><ChevronLeft size={16} /></button>
-          ) : <Link href="/" className="grid h-8 w-8 place-items-center rounded-md border border-platinum" aria-label="Close"><X size={16} /></Link>}
+            <button type="button" onClick={() => { setError(""); setStep(step - 1); }} className="grid h-8 w-8 place-items-center rounded-md border border-line" aria-label="Back"><ChevronLeft size={16} /></button>
+          ) : <Link href="/" className="grid h-8 w-8 place-items-center rounded-md border border-line" aria-label="Close"><X size={16} /></Link>}
           <div className="min-w-0 flex-1 lg:hidden">
             <p className="text-[12px] text-palladium">Step {step + 1} of {STEPS.length}</p>
             <p className="truncate text-[15px] font-semibold tracking-[-0.01em]">{STEPS[step]}</p>
@@ -237,7 +237,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
       </div>
 
       {/* Mobile summary */}
-      <div className="border-b border-platinum lg:hidden">
+      <div className="border-b border-line lg:hidden">
         <button type="button" onClick={() => setSummaryOpen(!summaryOpen)} className="wrap flex w-full items-center justify-between py-3 text-left">
           <span className="min-w-0">
             <span className="block truncate text-[14px] font-medium">{d.legs.some((l) => l.from || l.to) ? d.legs.map((l) => `${l.from || "Where from"} → ${l.to || "Where to"}`).join(" · ") : "Your trip"}</span>
@@ -257,7 +257,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
               <div role="tablist" className="mt-5 inline-flex rounded-lg bg-mist p-0.5">
                 {(Object.keys(TRIP_LABEL) as TripType[]).map((t) => (
                   <button key={t} type="button" role="tab" aria-selected={d.trip === t} onClick={() => setTrip(t)}
-                    className={`h-8 rounded-md px-3 text-[13px] font-medium ${d.trip === t ? "bg-white shadow-[0_1px_2px_rgba(0,0,0,.08)] ring-1 ring-platinum" : "text-graphite"}`}>{TRIP_LABEL[t]}</button>
+                    className={`h-8 rounded-md px-3 text-[13px] font-medium ${d.trip === t ? "bg-white shadow-[0_1px_2px_rgba(0,0,0,.08)] ring-1 ring-line" : "text-graphite"}`}>{TRIP_LABEL[t]}</button>
                 ))}
               </div>
               <div className="mt-5 space-y-3">
@@ -266,22 +266,22 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                   return (
                     <fieldset key={i} className="card overflow-hidden">
                       <legend className="sr-only">Flight {i + 1}</legend>
-                      <div className="flex items-center justify-between border-b border-platinum bg-mist px-4 py-2">
+                      <div className="flex items-center justify-between border-b border-line bg-mist px-4 py-2">
                         <span className="eyebrow">{d.trip === "round_trip" ? (isReturn ? "Return" : "Outbound") : `Flight ${i + 1}`}</span>
                         {d.trip === "multi_leg" && d.legs.length > 2 && (
                           <button type="button" aria-label={`Remove flight ${i + 1}`} onClick={() => up({ legs: d.legs.filter((_, j) => j !== i) })} className="text-palladium hover:text-ink"><X size={14} /></button>
                         )}
                       </div>
                       {isReturn ? (
-                        <p className="border-b border-platinum px-4 py-3"><RoutePair from={l.from} to={l.to} /></p>
+                        <p className="border-b border-line px-4 py-3"><RoutePair from={l.from} to={l.to} /></p>
                       ) : (
                         <div className="grid sm:grid-cols-2">
-                          <AirportField label="From" placeholder="City or airport" value={l.from} onChange={(v) => setLeg(i, { from: v })} icon={<JetDeparture size={17} />} className="border-b border-platinum sm:border-r" />
-                          <AirportField label="To" placeholder="City or airport" value={l.to} onChange={(v) => setLeg(i, { to: v })} icon={<JetArrival size={17} />} className="border-b border-platinum" />
+                          <AirportField label="From" placeholder="City or airport" value={l.from} onChange={(v) => setLeg(i, { from: v })} icon={<JetDeparture size={17} />} className="border-b border-line sm:border-r" />
+                          <AirportField label="To" placeholder="City or airport" value={l.to} onChange={(v) => setLeg(i, { to: v })} icon={<JetArrival size={17} />} className="border-b border-line" />
                         </div>
                       )}
                       <div className="grid grid-cols-2">
-                        <label className="border-r border-platinum px-4 py-2.5"><span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Date</span>
+                        <label className="border-r border-line px-4 py-2.5"><span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Date</span>
                           <input type="date" min={i ? d.legs[i - 1].date || today : today} className="w-full bg-transparent text-[15px] font-medium outline-none" value={l.date} onChange={(e) => setLeg(i, { date: e.target.value })} /></label>
                         <label className="px-4 py-2.5"><span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Time (optional)</span>
                           <input type="time" className="w-full bg-transparent text-[15px] font-medium outline-none" value={l.time} onChange={(e) => setLeg(i, { time: e.target.value })} /></label>
@@ -348,7 +348,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                             {tooSmall && <p className="mt-1 text-[12px] font-medium text-bad">Seats up to about {c.seats}</p>}
                             {!tooSmall && stop && <p className="mt-1 text-[12px] font-medium text-warn">Likely needs a fuel stop on this route</p>}
                           </div>
-                          <div className="col-span-2 flex items-center justify-between border-t border-platinum pt-2 sm:col-span-1 sm:block sm:border-0 sm:pt-0 sm:text-right">
+                          <div className="col-span-2 flex items-center justify-between border-t border-line pt-2 sm:col-span-1 sm:block sm:border-0 sm:pt-0 sm:text-right">
                             <p className="text-[15px] font-semibold">Quote</p>
                             <p className="muted text-[12px]">{hrs ? `${hoursLabel(hrs)} flight` : "On request"}</p>
                           </div>
@@ -393,7 +393,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                               {tooSmall && <p className="mt-1 text-[12px] font-medium text-bad">Seats up to {spec.maxSeats}</p>}
                               {!tooSmall && stop && <p className="mt-1 text-[12px] font-medium text-warn">Likely needs a fuel stop on this route</p>}
                             </div>
-                            <div className="col-span-2 flex items-center justify-between border-t border-platinum pt-2 sm:col-span-1 sm:block sm:border-0 sm:pt-0 sm:text-right">
+                            <div className="col-span-2 flex items-center justify-between border-t border-line pt-2 sm:col-span-1 sm:block sm:border-0 sm:pt-0 sm:text-right">
                               <p className="code text-[16px] font-semibold">{e.total ? usd(e.total) : "Quote"}</p>
                               <p className="muted text-[12px]">{e.total ? `est. · ${hoursLabel(e.hours)}` : rateLabel(c.slug)}</p>
                             </div>
@@ -465,14 +465,14 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                 <h1 className="h2">{svc === "airliner" ? "Group details" : "Trip details"}</h1>
                 <p className="muted mt-1 text-[15px]">Operators use these to confirm weight, cabin and baggage space.</p>
               </div>
-              <div className="card divide-y divide-platinum">
+              <div className="card divide-y divide-line">
                 <div className="flex items-center justify-between gap-4 p-4">
                   <div><p className="font-medium">{d.pax} {d.pax === 1 ? "passenger" : "passengers"}</p><p className="muted text-[13px]">Names go on the manifest before departure.</p></div>
                   <button type="button" onClick={() => setStep(0)} className="text-[13px] font-medium underline underline-offset-4">Change</button>
                 </div>
                 <div className="p-4">
                   <p className="font-medium">Luggage</p>
-                  <ul className="mt-2 divide-y divide-platinum">
+                  <ul className="mt-2 divide-y divide-line">
                     {BAGS.map((b) => (
                       <li key={b} className="flex items-center justify-between py-2">
                         <span className="text-[14px] text-charcoal">{b}</span>
@@ -501,7 +501,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
             <section>
               <h1 className="h2">Review your request</h1>
               <p className="muted mt-1 text-[15px]">One request goes to every matching certificated operator.</p>
-              <div className="card mt-5 divide-y divide-platinum text-[14px]">
+              <div className="card mt-5 divide-y divide-line text-[14px]">
                 {d.legs.map((l, i) => (
                   <div key={i} className="flex items-center justify-between gap-4 p-4">
                     <span className="muted">Flight {i + 1}</span>
@@ -531,7 +531,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                   [ShieldCheck, "Verified accounts", "Email, phone and ID checks protect every trip."],
                 ].map(([Icon, t, s]) => {
                   const I = Icon as typeof ShieldCheck;
-                  return <div key={t as string} className="rounded-lg border border-platinum p-3"><I size={16} /><p className="mt-2 text-[13px] font-medium">{t as string}</p><p className="muted text-[12px]">{s as string}</p></div>;
+                  return <div key={t as string} className="rounded-lg border border-line p-3"><I size={16} /><p className="mt-2 text-[13px] font-medium">{t as string}</p><p className="muted text-[12px]">{s as string}</p></div>;
                 })}
               </div>
               <p className="muted mt-4 text-[12px] leading-relaxed">EXJET is a marketplace booking platform, not an air carrier. Each flight is operated by the certificated operator named in your quote, which holds operational control. Cancellation follows the charter contract shown before you accept.</p>
@@ -559,7 +559,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
       </div>
 
       {/* Mobile action bar */}
-      <div className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-platinum bg-white lg:hidden">
+      <div className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white lg:hidden">
         <div className="wrap flex items-center justify-between gap-3 py-3">
           <div className="min-w-0">
             <p className="text-[15px] font-semibold">{est.total ? usd(est.total) : "Free to request"}</p>
@@ -588,9 +588,9 @@ function ReviewRow({ k, v, onEdit }: { k: string; v: string; onEdit: () => void 
 function Stepper({ value, min, max, label, onChange }: { value: number; min: number; max: number; label: string; onChange: (n: number) => void }) {
   return (
     <span className="flex items-center gap-1">
-      <button type="button" aria-label={`Fewer ${label}`} disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist disabled:opacity-40"><Minus size={14} /></button>
+      <button type="button" aria-label={`Fewer ${label}`} disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))} className="grid h-8 w-8 place-items-center rounded-md border border-line hover:bg-mist disabled:opacity-40"><Minus size={14} /></button>
       <span className="code w-8 text-center text-[14px] font-medium">{value}</span>
-      <button type="button" aria-label={`More ${label}`} disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist disabled:opacity-40"><Plus size={14} /></button>
+      <button type="button" aria-label={`More ${label}`} disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))} className="grid h-8 w-8 place-items-center rounded-md border border-line hover:bg-mist disabled:opacity-40"><Plus size={14} /></button>
     </span>
   );
 }

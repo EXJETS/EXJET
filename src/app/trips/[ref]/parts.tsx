@@ -19,7 +19,7 @@ export function NextStepCard({ d }: { d: TripData }) {
   return (
     <div className={`mt-5 flex flex-col gap-4 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between ${dark ? "bg-navy text-white" : n.tone === "done" ? "bg-[#e8f4ee]" : "bg-mist"}`}>
       <div className="min-w-0">
-        <p className={`text-[12px] font-medium uppercase tracking-[0.08em] ${dark ? "text-[#aab3c2]" : "text-graphite"}`}>Next step</p>
+        <p className={`text-[12px] font-medium uppercase tracking-[0.08em] ${dark ? "text-[#9BA6B3]" : "text-graphite"}`}>Next step</p>
         <p className="mt-1 text-[19px] font-semibold tracking-[-0.01em]">{n.title}</p>
         <p className={`mt-1 text-[14px] leading-snug ${dark ? "text-[#d5dbe5]" : "text-graphite"}`}>{n.body}</p>
       </div>
@@ -74,7 +74,7 @@ export function TripTimeline({ d }: { d: TripData }) {
         return (
           <li key={it.key} className="relative grid grid-cols-[40px_1fr] gap-x-3 pb-6 last:pb-0">
             {i < items.length - 1 && <span aria-hidden className="absolute left-[19px] top-10 bottom-0 w-px bg-platinum" />}
-            <span className={`relative z-10 grid h-10 w-10 place-items-center rounded-full ${it.state === "done" ? "bg-navy text-white" : it.state === "now" ? "bg-white text-ink ring-2 ring-ink" : "bg-white text-graphite ring-1 ring-platinum"}`}><I size={17} aria-hidden /></span>
+            <span className={`relative z-10 grid h-10 w-10 place-items-center rounded-full ${it.state === "done" ? "bg-navy text-white" : it.state === "now" ? "bg-white text-ink ring-2 ring-ink" : "bg-white text-graphite ring-1 ring-line"}`}><I size={17} aria-hidden /></span>
             <div className="min-w-0 pt-1">
               <p className="font-medium leading-snug">{it.title}</p>
               <p className="text-[14px] text-graphite">{it.sub}</p>
@@ -169,7 +169,7 @@ export function PaySection({ d }: { d: TripData }) {
           {(b.kind === "charter" ? ["bank_transfer", "card"] : ["card", "bank_transfer"]).map((m, i) => (
             <form key={m} id={i === 0 ? "pay-form" : undefined} action={payAction}>
               <input type="hidden" name="bookingRef" value={b.ref} /><input type="hidden" name="method" value={m} />
-              <button className={`flex w-full items-center gap-3 rounded-lg p-4 text-left transition ${i === 0 ? "bg-white ring-2 ring-ink" : "bg-white ring-1 ring-platinum hover:ring-silver"}`}>
+              <button className={`flex w-full items-center gap-3 rounded-lg p-4 text-left transition ${i === 0 ? "bg-white ring-2 ring-ink" : "bg-white ring-1 ring-line hover:ring-silver"}`}>
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mist">{m === "card" ? <CreditCard size={18} aria-hidden /> : <Landmark size={18} aria-hidden />}</span>
                 <span className="min-w-0">
                   <span className="block font-medium">{m === "card" ? "Card" : "Bank transfer"}{i === 0 ? " · recommended" : ""}</span>
@@ -256,7 +256,7 @@ export function ExtrasSection({ d, back }: { d: TripData; back?: string }) {
           <p className="flex items-center gap-2 font-medium"><Gift size={17} aria-hidden />Member perks{points ? <span className="font-normal text-graphite"> · {points.available.toLocaleString()} points, {points.pending.toLocaleString()} pending</span> : null}</p>
           <ul className="mt-3 space-y-2">
             {perks.map((p) => (
-              <li key={p.code} className="flex items-center justify-between gap-3 rounded-lg bg-white px-4 py-3 ring-1 ring-platinum">
+              <li key={p.code} className="flex items-center justify-between gap-3 rounded-lg bg-white px-4 py-3 ring-1 ring-line">
                 <span className="min-w-0 text-[14px]"><span className="block font-medium">{p.title}</span><span className="text-graphite">{p.partner} · {p.pointsCost ? `${p.pointsCost.toLocaleString()} points` : "Partner funded"}</span></span>
                 <form action={perkAction} className="shrink-0">
                   <input type="hidden" name="tripRef" value={trip.ref} /><input type="hidden" name="perkCode" value={p.code} /><input type="hidden" name="key" value={`${trip.ref}:${p.code}`} />{back && <input type="hidden" name="back" value={back} />}

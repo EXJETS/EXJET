@@ -66,9 +66,9 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
 
       {/* Points */}
       <section className="wrap">
-        <div className="grid grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-platinum">
+        <div className="grid grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-line">
           {s.points.map((p, i) => (
-            <div key={p.title} className={`py-6 lg:px-8 lg:py-10 lg:first:pl-0 ${i < 2 ? "border-b border-platinum lg:border-b-0" : ""} ${i % 2 === 0 ? "pr-4" : "pl-4 lg:pl-8"}`}>
+            <div key={p.title} className={`py-6 lg:px-8 lg:py-10 lg:first:pl-0 ${i < 2 ? "border-b border-line lg:border-b-0" : ""} ${i % 2 === 0 ? "pr-4" : "pl-4 lg:pl-8"}`}>
               <p className="text-[19px] font-light leading-tight tracking-[-0.015em] lg:text-[24px]">{p.title}</p>
               <p className="muted mt-2 text-[13px] leading-snug">{p.body}</p>
             </div>
@@ -77,11 +77,11 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       </section>
 
       {/* Classes */}
-      <section className="wrap border-t border-platinum py-12 lg:py-24">
+      <section className="wrap border-t border-line py-12 lg:py-24">
         <p className="eyebrow">{s.kind === "cargo" ? "Freighter classes" : "Aircraft classes"}</p>
-        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">{s.kind === "jet" ? "From light jets to ultra long range" : s.kind === "airliner" ? "From regional jets to large widebodies" : "From express freighters to outsize lift"}</h2>
+        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-semibold tracking-[-0.01em]">{s.kind === "jet" ? "From light jets to ultra long range" : s.kind === "airliner" ? "From regional jets to large widebodies" : "From express freighters to outsize lift"}</h2>
         <div className="mt-10 border-t border-ink">
-          <div className="hidden grid-cols-[1.4fr_1.6fr_120px_120px_150px] gap-4 border-b border-platinum px-0 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-palladium lg:grid">
+          <div className="hidden grid-cols-[1.4fr_1.6fr_120px_120px_150px] gap-4 border-b border-line px-0 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-palladium lg:grid">
             <span>Class</span><span>Example aircraft</span><span>{s.kind === "cargo" ? "Payload" : "Seats"}</span><span>Range</span><span className="text-right">{s.kind === "jet" ? "From" : "Price"}</span>
           </div>
           {s.kind === "jet"
@@ -106,12 +106,12 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
         <section className="bg-mist">
           <div className="wrap py-12 lg:py-24">
             <p className="eyebrow">Popular routes</p>
-            <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">From Dallas</h2>
+            <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-semibold tracking-[-0.01em]">From Dallas</h2>
             <div className="mt-10 grid grid-cols-1 border-t border-ink lg:grid-cols-2 lg:gap-x-10">
               {routes.slice(0, 6).map((r) => {
                 const e = tripEstimate([{ from: r.from.code, to: r.to.code }], "super-midsize");
                 return (
-                  <div key={r.slug} className="flex min-w-0 items-center justify-between gap-4 border-b border-platinum py-4">
+                  <div key={r.slug} className="flex min-w-0 items-center justify-between gap-4 border-b border-line py-4">
                     <Link href={`/routes/${r.slug}`} className="min-w-0 flex-1 hover:underline">
                       <RoutePair from={r.from.code} to={r.to.code} /> <span className="muted block text-[13px] lg:inline">{r.from.city} to {r.to.city}{e.hours ? ` · ${hoursLabel(e.hours)}` : ""}{e.total ? ` · est. ${usd(e.total)}` : ""}</span>
                     </Link>
@@ -127,7 +127,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       {/* How it works */}
       <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">How it works</p>
-        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">One request</h2>
+        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-semibold tracking-[-0.01em]">One request</h2>
         <div className="mt-10">
           <Steps steps={(s.kind === "cargo"
             ? ["Route and ready date", "Freighter class", "Weight and dimensions", "Accept a quote"]
@@ -143,9 +143,9 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
         <div className="wrap grid gap-6 py-12 lg:grid-cols-[360px_1fr] lg:gap-10 lg:py-24">
           <div>
             <p className="eyebrow">Questions</p>
-            <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">Before you fly</h2>
+            <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-semibold tracking-[-0.01em]">Before you fly</h2>
           </div>
-          <div className="divide-y divide-platinum border-y border-ink">
+          <div className="divide-y divide-line border-y border-ink">
             {s.faqs.map((f) => (
               <details key={f.q} className="group py-5">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium">
@@ -161,7 +161,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       {/* Other services */}
       <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">Also from EXJET</p>
-        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">One desk for all of it</h2>
+        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-semibold tracking-[-0.01em]">One desk for all of it</h2>
         <div className="mt-8"><ServiceTiles exclude="charter" compact /></div>
         <p className="muted mt-8 text-[12px] leading-relaxed">EXJET is not an air carrier. The operator named on your quote holds operational control.</p>
       </section>
@@ -173,7 +173,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
 
 function Row({ name, art, examples, cap, range, price, href }: { name: string; art: React.ReactNode; examples: string; cap: React.ReactNode; range: number; price: string; href: string }) {
   return (
-    <Link href={href} className="group grid grid-cols-[80px_1fr] items-center gap-x-4 gap-y-1 border-b border-platinum px-4 py-3 last:border-b-0 hover:bg-mist lg:grid-cols-[1.4fr_1.6fr_120px_120px_150px] lg:gap-4">
+    <Link href={href} className="group grid grid-cols-[80px_1fr] items-center gap-x-4 gap-y-1 border-b border-line px-4 py-3 last:border-b-0 hover:bg-mist lg:grid-cols-[1.4fr_1.6fr_120px_120px_150px] lg:gap-4">
       <span className="row-span-3 flex items-center gap-3 lg:row-span-1">{art}<span className="hidden text-[14px] font-semibold lg:inline">{name}</span></span>
       <span className="text-[14px] font-semibold lg:hidden">{name}</span>
       <span className="muted truncate text-[13px]">{examples}</span>

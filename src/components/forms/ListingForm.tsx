@@ -91,7 +91,7 @@ export function ListingForm({ groups }: { groups: { category: string; types: str
         {DOC_SLOTS.map((s) => {
           const mine = docs.filter((d) => d.kind === s.kind);
           return (
-            <div key={s.kind} className="rounded-lg p-4 ring-1 ring-platinum">
+            <div key={s.kind} className="rounded-lg p-4 ring-1 ring-line">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="font-semibold">{s.label}</p>

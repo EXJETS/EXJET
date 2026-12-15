@@ -23,17 +23,17 @@ export default function PrivateSalesPage() {
       <div className="wrap grid gap-10 py-8 lg:grid-cols-[1.1fr_1fr] lg:py-12">
         <div>
           {a && (
-            <article className="border border-platinum">
+            <article className="border border-line">
               <div className="relative grid aspect-[16/9] place-items-center bg-night px-10">
                 <JetArt dark category={a.category} type={a.type} className="w-full !bg-transparent" label={`${a.year} ${a.type}`} />
                 <div className="absolute left-0 top-0 flex gap-px"><Flag tone="navy">Off market</Flag></div>
               </div>
               <div className="p-5 lg:p-7">
-                <h2 className="font-display text-[18px] tracking-[0.02em] lg:text-[22px]">{a.year} {a.type}</h2>
+                <h2 className="font-semibold text-[18px] tracking-[-0.01em] lg:text-[22px]">{a.year} {a.type}</h2>
                 <p className="mt-1.5 text-[14px] text-graphite">{categoryName(a.category)} · Offered by EXJET</p>
-                <dl className="mt-5 border-t border-platinum text-[14px]">
+                <dl className="mt-5 border-t border-line text-[14px]">
                   {[["Specifications", "After NDA"], ["Records", "After NDA"], ["Price", "After NDA"], ["Viewing", "By appointment"]].map(([k, v]) => (
-                    <div key={k} className="flex justify-between border-b border-platinum py-2.5"><dt className="text-graphite">{k}</dt><dd className="flex items-center gap-1.5 font-medium"><Lock size={13} className="text-palladium" />{v}</dd></div>
+                    <div key={k} className="flex justify-between border-b border-line py-2.5"><dt className="text-graphite">{k}</dt><dd className="flex items-center gap-1.5 font-medium"><Lock size={13} className="text-palladium" />{v}</dd></div>
                   ))}
                 </dl>
               </div>

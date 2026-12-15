@@ -52,7 +52,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
       <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="eyebrow">Trip {rfq.ref}</p>
-          <h1 className="mt-1 text-[20px] lg:text-[24px] font-display tracking-[0.01em]">{rfq.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</h1>
+          <h1 className="mt-1 text-[20px] lg:text-[24px] font-semibold tracking-[-0.01em]">{rfq.legs.map((l) => `${l.from} to ${l.to}`).join(", ")}</h1>
           <p className="muted mt-1">{SERVICE_LABEL[svc]} · {TRIP_TYPES[rfq.trip_type]} · {svc === "cargo" ? `${rfq.cargo?.weightLb.toLocaleString() ?? 0} lb` : `${rfq.passengers} passengers`} · {rfq.aircraft_type ?? clsName}</p>
         </div>
         <StatusPill tone={statusTone(rfq.status)}>{RFQ_STATUS[rfq.status]?.label}</StatusPill>
@@ -103,7 +103,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
                         </div>
                       </div>
                       {x.status === "offered" && open && (
-                        <form action={acceptQuote} className="mt-4 flex flex-col gap-3 border-t border-platinum pt-4 sm:flex-row sm:items-center sm:justify-between">
+                        <form action={acceptQuote} className="mt-4 flex flex-col gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between">
                           <input type="hidden" name="ref" value={rfq.ref} />
                           <input type="hidden" name="quote" value={x.id} />
                           <label className="flex gap-2 text-[13px] text-charcoal"><input type="checkbox" name="agree" required className="mt-0.5 h-4 w-4 shrink-0 accent-black" /><span>I understand this operator flies the trip and holds operational control, and that cancellation follows the operator's contract.</span></label>
@@ -124,7 +124,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
               <ul className="space-y-3">
                 {msgs.map((m) => (
                   <li key={m.id} className={`flex ${m.sender === "client" ? "justify-end" : "justify-start"}`}>
-                    <div className={`max-w-[85%] rounded-lg px-4 py-2.5 text-[14px] leading-relaxed ${m.sender === "client" ? "bg-ink text-white" : m.sender === "exjet" ? "bg-mist" : "bg-white ring-1 ring-platinum text-charcoal"}`}>
+                    <div className={`max-w-[85%] rounded-lg px-4 py-2.5 text-[14px] leading-relaxed ${m.sender === "client" ? "bg-ink text-white" : m.sender === "exjet" ? "bg-mist" : "bg-white ring-1 ring-line text-charcoal"}`}>
                       <p className={`text-[11px] font-semibold uppercase tracking-wider ${m.sender === "client" ? "text-white/60" : "text-palladium"}`}>{m.sender === "client" ? "You" : m.sender === "exjet" ? "EXJET desk" : "Update"} · {dateTime(m.created_at)}</p>
                       <p className="mt-0.5 whitespace-pre-wrap">{m.body}</p>
                     </div>
@@ -132,7 +132,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
                 ))}
               </ul>
               {rfq.status !== "cancelled" && (
-                <form action={sendMessage} className="mt-4 flex gap-2 border-t border-platinum pt-4">
+                <form action={sendMessage} className="mt-4 flex gap-2 border-t border-line pt-4">
                   <input type="hidden" name="ref" value={rfq.ref} />
                   <label className="sr-only" htmlFor="msg">Message</label>
                   <input id="msg" name="body" maxLength={4000} required placeholder="Message the charter desk" className="field" />
@@ -154,7 +154,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
                 </li>
               ))}
             </ol>
-            <div className="mt-4 space-y-1 border-t border-platinum pt-4 text-[14px]">
+            <div className="mt-4 space-y-1 border-t border-line pt-4 text-[14px]">
               {svc === "cargo" ? <p>{cargoSummary(rfq.cargo)}</p> : <p className="flex items-center gap-2"><CabinSeat size={16} /> {rfq.passengers} passengers</p>}
               {Object.keys(rfq.bags).length > 0 && <p className="muted">Bags: {Object.entries(rfq.bags).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ")}</p>}
               {rfq.pets && <p className="muted">Traveling with a pet</p>}

@@ -11,7 +11,7 @@ const TABS = [
 // Section tabs for Aircraft sales & acquisitions. Scrolls sideways on a phone.
 export function SalesNav({ at }: { at: (typeof TABS)[number][0] }) {
   return (
-    <nav aria-label="Aircraft sales" className="sticky top-14 z-20 border-b border-platinum bg-white/95 backdrop-blur lg:top-[76px]">
+    <nav aria-label="Aircraft sales" className="sticky top-[60px] z-20 border-b border-line bg-white/95 backdrop-blur lg:top-[84px]">
       <div className="wrap flex gap-6 overflow-x-auto [scrollbar-width:none]">
         {TABS.map(([href, label]) => (
           <Link key={href} href={href} aria-current={href === at ? "page" : undefined}

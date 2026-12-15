@@ -36,7 +36,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
         )}
         <div className="min-w-0 flex-1">
           <StatusPill tone={status.tone}>{status.label}</StatusPill>
-          <h1 className="mt-2 text-[21px] leading-[1.2] lg:text-[25px] font-display tracking-[0.01em]">{title}</h1>
+          <h1 className="mt-2 text-[21px] leading-[1.2] lg:text-[25px] font-semibold tracking-[-0.01em]">{title}</h1>
           {subline && <p className="mt-1.5 text-[15px] text-graphite">{subline}</p>}
         </div>
       </div>
@@ -81,11 +81,11 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
 
         {b && checkout && (
           <aside className="lg:pt-9">
-            <div className="rounded-3xl bg-white p-5 ring-1 ring-platinum lg:sticky lg:top-24">
+            <div className="rounded-3xl bg-white p-5 ring-1 ring-line lg:sticky lg:top-24">
               {heroPhoto && <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-lg bg-mist sm:hidden lg:block"><img src={heroPhoto} alt="" className="h-full w-full object-cover" /><span className="absolute bottom-2 left-2 rounded-sm bg-white/90 px-2 py-0.5 text-[10px] font-medium">{heroPlaceholder ? "Photos on request" : "Representative photo"}</span></div>}
               {selected && <p className="font-semibold">{selected.aircraft.manufacturer} {selected.aircraft.model}</p>}
               {selected && <p className="text-[13px] text-graphite">{selected.aircraft.seats} seats · {selected.carrier.name}</p>}
-              <div className="mt-4 flex items-baseline justify-between border-t border-platinum pt-4"><span className="text-[14px] text-graphite">Total</span><span className="text-[20px] font-semibold">{formatMoney(checkout.total_minor, checkout.currency)}</span></div>
+              <div className="mt-4 flex items-baseline justify-between border-t border-line pt-4"><span className="text-[14px] text-graphite">Total</span><span className="text-[20px] font-semibold">{formatMoney(checkout.total_minor, checkout.currency)}</span></div>
               <div className="mt-1 flex items-baseline justify-between text-[14px]"><span className="text-graphite">Payment</span><span>{lastPay ? PAYMENT_LABEL[lastPay.status] ?? lastPay.status : b.signature_status === "signed" ? "Due" : "After signing"}</span></div>
               <div className="mt-1 flex items-baseline justify-between text-[14px]"><span className="text-graphite">Agreement</span><span>{b.signature_status === "signed" ? "Signed" : b.signature_status === "needs_reacceptance" ? "Sign again" : "Not signed"}</span></div>
               {own && <Link href={`${base}/checkout`} className="btn-secondary mt-4 h-11! w-full rounded-lg!">{b.payment_status === "unpaid" ? "Open checkout" : "Price, agreement and payment"}</Link>}

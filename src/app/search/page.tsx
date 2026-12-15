@@ -85,10 +85,10 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <div className="border-b border-platinum">
+      <div className="border-b border-line">
         <div className="wrap py-5 lg:py-10">
           <div className="mb-4 lg:mb-5"><BookingSteps at={hasTrip ? 2 : 1} /></div>
-          <h1 className="text-[18px] lg:mt-2 lg:text-[28px] font-display tracking-[0.01em]">{hasTrip ? `Aircraft from ${t.legs[0].from}` : "Browse the fleet"}</h1>
+          <h1 className="text-[18px] lg:mt-2 lg:text-[28px] font-semibold tracking-[-0.01em]">{hasTrip ? `Aircraft from ${t.legs[0].from}` : "Browse the fleet"}</h1>
           {hasTrip ? (
             <div className="mt-3 hidden flex-wrap items-center gap-x-5 gap-y-2 text-[14px] lg:flex">
               <span className="inline-flex flex-wrap items-center gap-2 font-medium"><JetProfile size={16} />{t.legs.map((l, i) => <RoutePair key={i} from={l.from} to={l.to} />)}</span>
@@ -119,7 +119,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         </div>
         <div className="mt-2 hidden flex-wrap items-center gap-x-2 gap-y-2 pb-1 lg:flex">
           {MORE.map((g, gi) => (
-            <span key={g.title} className={`inline-flex shrink-0 items-center gap-2 ${gi ? "border-l border-platinum pl-3" : ""}`}>
+            <span key={g.title} className={`inline-flex shrink-0 items-center gap-2 ${gi ? "border-l border-line pl-3" : ""}`}>
               <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-graphite">{g.title.replace(", as listed", "")}</span>
               {g.items.map((it) => <Link key={it.label} href={it.href} className={`chip shrink-0 ${it.on ? "chip-on" : ""}`}>{it.label}</Link>)}
             </span>

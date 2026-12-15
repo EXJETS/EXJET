@@ -1,4 +1,4 @@
-import { ExjetLockup } from "./BrandMark";
+import { ExjetWordmark } from "./BrandMark";
 
 /**
  * EXJET member card concept. Design study only: no card program, issuer or
@@ -10,7 +10,7 @@ export function MemberCardConcept({ name = "Member name", className = "" }: { na
       <div className="relative aspect-[1.586] w-full max-w-[380px] overflow-hidden rounded-[14px] bg-navy p-[6%] text-white shadow-[0_18px_40px_-18px_rgba(6,33,62,.55)] ring-1 ring-silver/25">
         <div className="relative flex h-full flex-col justify-between">
           <div className="flex items-start justify-between">
-            <ExjetLockup height={12} className="text-silver" />
+            <ExjetWordmark height={12} className="text-silver" />
             <span className="rounded-[4px] border border-dashed border-white/30 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-white/55">Partner</span>
           </div>
           <div className="h-[22%] w-[15%] rounded-[5px] bg-metal ring-1 ring-black/10" aria-hidden />

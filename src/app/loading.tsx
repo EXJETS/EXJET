@@ -14,7 +14,7 @@ export default function Loading() {
       </div>
       <div className="wrap grid gap-5 py-10 sm:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="border border-platinum">
+          <div key={i} className="border border-line">
             <div className="aspect-[16/10] animate-pulse bg-mist" />
             <div className="space-y-3 p-4"><div className="h-2.5 w-20 bg-platinum" /><div className="h-4 w-3/4 bg-platinum" /><div className="h-3 w-1/2 bg-mist" /></div>
           </div>

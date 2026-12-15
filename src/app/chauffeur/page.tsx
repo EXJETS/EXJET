@@ -44,7 +44,7 @@ export default async function Chauffeur({ searchParams }: { searchParams: Promis
               <p className="mt-1 text-[14px] text-graphite">{airport.name}. Prices before the 4% EXJET fee and taxes.</p>
               <ul className="mt-4 space-y-3">{options.map((v, i) => (
                 <li key={v.id}>
-                  <label className="flex cursor-pointer items-center gap-4 rounded-lg bg-white p-4 ring-1 ring-platinum transition has-[:checked]:ring-2 has-[:checked]:ring-ink">
+                  <label className="flex cursor-pointer items-center gap-4 rounded-lg bg-white p-4 ring-1 ring-line transition has-[:checked]:ring-2 has-[:checked]:ring-ink">
                     <input type="radio" name="vehicleClassId" value={v.id} defaultChecked={i === 0} className="sr-only" />
                     <span className="grid h-14 w-14 shrink-0 place-items-center rounded-lg bg-mist"><JetChauffeur size={24} aria-hidden /></span>
                     <span className="min-w-0 flex-1">
@@ -56,7 +56,7 @@ export default async function Chauffeur({ searchParams }: { searchParams: Promis
                 </li>))}</ul>
             </fieldset>
             <h2 className="mt-9 text-[20px] font-semibold tracking-tight">Ride details</h2>
-            <div className="mt-3 grid gap-3 rounded-lg bg-white p-4 ring-1 ring-platinum sm:grid-cols-2">
+            <div className="mt-3 grid gap-3 rounded-lg bg-white p-4 ring-1 ring-line sm:grid-cols-2">
               <label><span className="label">Ride type</span><select name="mode" className="field"><option value="airport_transfer">Airport transfer</option><option value="round_trip">Round trip</option><option value="hourly">By the hour</option><option value="city_to_city">Point to point</option></select></label>
               <label><span className="label">Direction</span><select name="direction" className="field"><option value="from_airport">From the airport</option><option value="to_airport">To the airport</option></select></label>
               <label className="sm:col-span-2"><span className="label">Address</span><input name="address" className="field" placeholder="Hotel, home or office" /></label>

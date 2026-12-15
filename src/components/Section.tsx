@@ -36,7 +36,7 @@ export function PageHead({ eyebrow, title, intro, children }: { eyebrow?: string
       <div className="wrap py-10 lg:pb-20 lg:pt-24">
         {eyebrow && <p className="eyebrow-light">{eyebrow}</p>}
         <span className="metal-rule mt-5 block" aria-hidden />
-        <h1 className="mt-5 text-[24px] leading-[1.2] sm:text-[28px] lg:text-[41px] font-display tracking-[0.01em]">{title}</h1>
+        <h1 className="mt-5 text-[24px] leading-[1.2] sm:text-[28px] lg:text-[41px] font-semibold tracking-[-0.01em]">{title}</h1>
         {intro && <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/70 lg:mt-5 lg:text-[18px]">{intro}</p>}
         {children}
       </div>
@@ -45,6 +45,6 @@ export function PageHead({ eyebrow, title, intro, children }: { eyebrow?: string
 }
 
 export function Notice({ children, tone = "neutral" }: { children: React.ReactNode; tone?: "neutral" | "ok" | "warn" | "bad" }) {
-  const t = { neutral: "border-platinum bg-mist text-charcoal", ok: "border-ok/20 bg-[#eef7f1] text-ok", warn: "border-warn/20 bg-[#fcf5e6] text-warn", bad: "border-bad/20 bg-[#fbefee] text-bad" }[tone];
+  const t = { neutral: "border-line bg-mist text-charcoal", ok: "border-ok/20 bg-[#eef7f1] text-ok", warn: "border-warn/20 bg-[#fcf5e6] text-warn", bad: "border-bad/20 bg-[#fbefee] text-bad" }[tone];
   return <div className={`rounded-lg border px-4 py-3 text-[14px] ${t}`}>{children}</div>;
 }

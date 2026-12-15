@@ -40,13 +40,13 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
         <div>
           <p className="eyebrow">Private jet charter</p>
-          <h1 className="mt-2 text-[24px] leading-[1.2] lg:text-[28px] font-display tracking-[0.01em]">{r.from.city} to {r.to.city}</h1>
+          <h1 className="mt-2 text-[24px] leading-[1.2] lg:text-[28px] font-semibold tracking-[-0.01em]">{r.from.city} to {r.to.city}</h1>
           <p className="muted mt-2 text-[15px]">{r.from.airport} ({r.from.code}) to {r.to.airport} ({r.to.code})</p>
           <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-charcoal">{r.blurb}</p>
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-lg border border-platinum p-4"><Ruler size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.distanceNm.toLocaleString()} nm</p><p className="muted text-[13px]">Approximate distance</p></div>
-            <div className="rounded-lg border border-platinum p-4"><Clock size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.flightTime}</p><p className="muted text-[13px]">Typical in a super midsize</p></div>
-            <div className="rounded-lg border border-platinum p-4"><JetProfile size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.typicalCategories.length}</p><p className="muted text-[13px]">Categories that fit</p></div>
+            <div className="rounded-lg border border-line p-4"><Ruler size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.distanceNm.toLocaleString()} nm</p><p className="muted text-[13px]">Approximate distance</p></div>
+            <div className="rounded-lg border border-line p-4"><Clock size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.flightTime}</p><p className="muted text-[13px]">Typical in a super midsize</p></div>
+            <div className="rounded-lg border border-line p-4"><JetProfile size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.typicalCategories.length}</p><p className="muted text-[13px]">Categories that fit</p></div>
           </div>
           <h2 className="h2 mt-12">Aircraft that fit this trip</h2>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -58,11 +58,11 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           <p className="muted mt-6 text-[13px]">Typical times. The operator confirms the schedule.</p>
         </div>
         <aside className="card self-start overflow-hidden lg:sticky lg:top-24">
-          <RouteMap legs={[{ from: r.from.code, to: r.to.code }]} className="h-40 w-full border-b border-platinum" />
+          <RouteMap legs={[{ from: r.from.code, to: r.to.code }]} className="h-40 w-full border-b border-line" />
           <div className="p-5">
           <RoutePair from={r.from.code} to={r.to.code} />
           <p className="muted mt-1 text-[13px]">One way estimates by class, with 7.5% FET.</p>
-          <ul className="mt-4 divide-y divide-platinum rounded-lg border border-platinum text-[13px]">
+          <ul className="mt-4 divide-y divide-line rounded-lg border border-line text-[13px]">
             {CATEGORIES.map((c) => {
               const e = tripEstimate([{ from: r.from.code, to: r.to.code }], c.slug);
               return <li key={c.slug} className="flex items-center justify-between gap-3 px-3 py-2"><span>{c.short}</span><span className="code text-right">{e.total ? `${usd(e.total)} · ${hoursLabel(e.hours)}` : "Quote"}</span></li>;
@@ -76,7 +76,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       <h2 className="h3 mt-16">More routes</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {others.map((o) => (
-          <Link key={o.slug} href={`/routes/${o.slug}`} className="flex items-center justify-between rounded-lg border border-platinum px-4 py-3 hover:border-ink">
+          <Link key={o.slug} href={`/routes/${o.slug}`} className="flex items-center justify-between rounded-lg border border-line px-4 py-3 hover:border-ink">
             <span className="font-medium">{o.from.city} to {o.to.city}</span><RoutePair from={o.from.code} to={o.to.code} />
           </Link>
         ))}

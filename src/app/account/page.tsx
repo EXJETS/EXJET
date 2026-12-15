@@ -32,7 +32,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
 
       <section className="card mt-6 p-6">
         <h2 className="h3">Verification</h2>
-        <ul className="mt-4 divide-y divide-platinum">
+        <ul className="mt-4 divide-y divide-line">
           {items.map((i) => (
             <li key={i.label} className="flex items-center justify-between gap-4 py-3">
               <div className="flex items-center gap-3">
@@ -63,7 +63,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           <li><Link href="/legal/privacy" className="underline">Privacy Policy</Link> · <Link href="/legal/privacy#your-choices" className="underline">Your privacy choices</Link></li>
           <li>Text messages: reply STOP to any EXJET text to opt out.</li>
         </ul>
-        <div className="mt-6 border-t border-platinum pt-6"><DeleteForm /></div>
+        <div className="mt-6 border-t border-line pt-6"><DeleteForm /></div>
       </section>
 
       <form action="/logout" method="post" className="mt-8">

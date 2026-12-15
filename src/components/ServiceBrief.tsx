@@ -48,9 +48,9 @@ export function ServiceBrief({ k, headline, facts, topic, inbox, submitLabel, fi
       </EditorialHero>
 
       <section className="wrap">
-        <div className="grid sm:grid-cols-3 sm:divide-x sm:divide-platinum">
+        <div className="grid sm:grid-cols-3 sm:divide-x sm:divide-line">
           {facts.map((f) => (
-            <div key={f.title} className="border-b border-platinum py-6 last:border-b-0 sm:border-b-0 sm:px-8 sm:py-10 sm:first:pl-0">
+            <div key={f.title} className="border-b border-line py-6 last:border-b-0 sm:border-b-0 sm:px-8 sm:py-10 sm:first:pl-0">
               <p className="text-[19px] font-light leading-tight tracking-[-0.015em] lg:text-[24px]">{f.title}</p>
               <p className="muted mt-2 text-[13px] leading-snug">{f.body}</p>
             </div>
@@ -62,9 +62,9 @@ export function ServiceBrief({ k, headline, facts, topic, inbox, submitLabel, fi
 
       <section id="request" className="bg-mist scroll-mt-14 lg:scroll-mt-[72px]">
        <div className="wrap grid gap-10 py-12 lg:grid-cols-[1fr_340px] lg:gap-16 lg:py-24">
-        <div className="border border-platinum bg-white p-5 lg:p-10">
+        <div className="border border-line bg-white p-5 lg:p-10">
           <p className="eyebrow">{svc.label}</p>
-          <h2 className="mt-3 text-[21px] leading-[1.2] lg:text-[28px] font-display tracking-[0.01em]">{submitLabel}</h2>
+          <h2 className="mt-3 text-[21px] leading-[1.2] lg:text-[28px] font-semibold tracking-[-0.01em]">{submitLabel}</h2>
           {selected && <div className="mt-5 border-l-2 border-depart bg-mist px-4 py-3 text-[13px] text-ink">{selected}</div>}
           <div className="mt-6">
             <InquiryForm service={topic} submitLabel={submitLabel} inboxLabel={inbox} fields={fields} defaults={defaults ?? {}} hidden={hidden} />
@@ -87,7 +87,7 @@ export function ServiceBrief({ k, headline, facts, topic, inbox, submitLabel, fi
 
       <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">Also from EXJET</p>
-        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-display tracking-[0.01em]">One desk for all of it</h2>
+        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-semibold tracking-[-0.01em]">One desk for all of it</h2>
         <div className="mt-8"><ServiceTiles exclude={k} compact /></div>
       </section>
       {note && <p className="wrap muted -mt-6 pb-4 text-[12px] lg:-mt-14">{note}</p>}

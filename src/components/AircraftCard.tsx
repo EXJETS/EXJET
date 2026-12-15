@@ -13,7 +13,7 @@ export function AircraftCard({ a, query = "" }: { a: Aircraft; query?: string })
   return (
     <article className="card card-hover group overflow-hidden">
       <Link href={href} className="block">
-        <div className="relative border-b border-platinum">
+        <div className="relative border-b border-line">
           <PhotoSlider photos={a.photos} alt={`${a.manufacturer} ${a.type}`} category={a.category as CategorySlug} />
           <div className="absolute left-3 top-3 flex gap-1.5">
             {a.featured && <span className="pill bg-navy text-white ring-1 ring-metal/70">Featured</span>}
@@ -35,7 +35,7 @@ export function AircraftCard({ a, query = "" }: { a: Aircraft; query?: string })
             {a.base_icao ? <span className="inline-flex items-center gap-1"><Runway size={13} /> <span className="code">{a.base_icao}</span></span> : null}
             {wifi && <span className="inline-flex items-center gap-1"><Wifi size={13} /> Wi-Fi</span>}
           </div>
-          <p className="code mt-3 border-t border-platinum pt-3 text-[13px] font-medium">{rateLabel(a.category as CategorySlug)}</p>
+          <p className="code mt-3 border-t border-line pt-3 text-[13px] font-medium">{rateLabel(a.category as CategorySlug)}</p>
         </div>
       </Link>
     </article>

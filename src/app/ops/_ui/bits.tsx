@@ -19,7 +19,7 @@ export function T({ head, rows, empty = "Nothing here yet." }: { head: string[];
     <div className="card overflow-x-auto">
       <table className="w-full text-left text-[13px]">
         <thead className="bg-mist text-[12px] text-graphite"><tr>{head.map((h) => <th key={h} scope="col" className="px-3 py-2 font-medium">{h}</th>)}</tr></thead>
-        <tbody>{rows.map((r, i) => <tr key={i} className="border-t border-platinum align-top">{r.map((c, j) => <td key={j} className="px-3 py-2">{c}</td>)}</tr>)}</tbody>
+        <tbody>{rows.map((r, i) => <tr key={i} className="border-t border-line align-top">{r.map((c, j) => <td key={j} className="px-3 py-2">{c}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );

@@ -53,7 +53,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <div className="mx-auto max-w-[720px]">
         <Link href="/insights" className="inline-flex items-center gap-1 text-[14px] font-medium text-graphite hover:text-ink"><ChevronLeft size={16} /> Insights</Link>
         <p className="eyebrow mt-6">{a.category}</p>
-        <h1 className="mt-3 text-[24px] leading-[1.12] lg:text-[28px] font-display tracking-[0.01em]">{a.title}</h1>
+        <h1 className="mt-3 text-[24px] leading-[1.12] lg:text-[28px] font-semibold tracking-[-0.01em]">{a.title}</h1>
         <p className="mt-4 text-[19px] leading-relaxed text-charcoal">{a.description}</p>
         <p className="mt-4 text-[13px] text-palladium">EXJET Insights · <time dateTime={a.publishedAt}>{dateShort(a.publishedAt)}</time>{a.updatedAt && a.updatedAt !== a.publishedAt ? <> · Updated <time dateTime={a.updatedAt}>{dateShort(a.updatedAt)}</time></> : null} · {a.readMinutes} min read</p>
         {a.summary && (
@@ -63,7 +63,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
         )}
 
-        <div className="prose-exjet mt-8 border-t border-platinum pt-4">
+        <div className="prose-exjet mt-8 border-t border-line pt-4">
           {a.body.map((b, i) =>
             b.type === "p" ? <p key={i}>{b.text}</p> :
             b.type === "h2" ? <h2 key={i}>{b.text}</h2> :
@@ -75,7 +75,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         {a.faq.length > 0 && (
           <section className="mt-12">
             <h2 className="h2">Questions</h2>
-            <div className="mt-4 divide-y divide-platinum border-y border-platinum">
+            <div className="mt-4 divide-y divide-line border-y border-line">
               {a.faq.map((f) => (
                 <details key={f.q} className="group py-4">
                   <summary className="cursor-pointer list-none text-[16px] font-semibold">{f.q}</summary>

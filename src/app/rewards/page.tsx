@@ -85,7 +85,7 @@ export default async function Rewards({ searchParams }: { searchParams: Promise<
 
       <SectionHead id="perks" title="Partner perks" />
       <ul className="space-y-3">{perks.map((p) => (
-        <li key={p.code} className="rounded-lg bg-white p-4 ring-1 ring-platinum text-[14px]">
+        <li key={p.code} className="rounded-lg bg-white p-4 ring-1 ring-line text-[14px]">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0"><p className="font-medium">{p.title}</p><p className="text-[13px] text-graphite">{p.partner}{p.fictional ? ", fictional" : ""}{p.remaining !== null ? ` · ${p.remaining} left` : ""}{p.membersOnly ? " · members" : ""}</p></div>
             <p className="shrink-0 text-right font-semibold">{p.pointsCost ? `${p.pointsCost.toLocaleString("en-US")} pts` : "Free"}</p>

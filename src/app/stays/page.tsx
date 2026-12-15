@@ -38,7 +38,7 @@ export default async function Stays({ searchParams }: { searchParams: Promise<{ 
         <section>
           <SectionHead title="Your requests" />
           <ul className="space-y-3">{mine.map((h) => (
-            <li key={h.ref} id={h.ref} className={`rounded-lg bg-white p-4 ring-1 ${sp.request === h.ref ? "ring-2 ring-ink" : "ring-platinum"}`}>
+            <li key={h.ref} id={h.ref} className={`rounded-lg bg-white p-4 ring-1 ${sp.request === h.ref ? "ring-2 ring-ink" : "ring-line"}`}>
               <div className="flex items-start justify-between gap-3"><span className="min-w-0 font-medium">{h.name}</span><StatusPill tone={h.status === "confirmed" ? "ok" : h.status === "quoted" ? "warn" : "neutral"}>{h.status === "quoted" ? "Quote ready" : h.status === "requested" ? "Requested" : h.status.replace(/_/g, " ")}</StatusPill></div>
               <p className="mt-0.5 text-[13px] text-graphite">{dayLabel(h.start_date)} to {dayLabel(h.end_date)} · {h.guests} guests{h.supplier_confirmation ? ` · confirmation ${h.supplier_confirmation}` : ""}</p>
               {h.status === "quoted" && h.quote_minor && h.currency && (

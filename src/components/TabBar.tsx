@@ -16,7 +16,7 @@ export function TabBar() {
   const path = usePathname();
   if (hideTabBar(path)) return null;
   return (
-    <nav aria-label="App" className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-platinum bg-white/95 backdrop-blur-md lg:hidden">
+    <nav aria-label="App" className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 backdrop-blur-md lg:hidden">
       <ul className="grid grid-cols-4">
         {TABS.map(({ href, label, icon: Icon, match }) => {
           const on = match(path);

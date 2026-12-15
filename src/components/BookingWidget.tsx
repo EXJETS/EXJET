@@ -80,13 +80,13 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
 
   const bar = variant === "bar";
   const sheet = variant === "sheet";
-  const cell = "border-platinum";
+  const cell = "border-line";
 
   return (
-    <form onSubmit={submit} className={sheet ? "flex min-h-full flex-col bg-white" : `rounded-lg border border-platinum bg-white ${bar ? "p-3" : "p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,.45)] sm:p-5"}`}>
+    <form onSubmit={submit} className={sheet ? "flex min-h-full flex-col bg-white" : `rounded-lg border border-line bg-white ${bar ? "p-3" : "p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,.45)] sm:p-5"}`}>
       <div className={sheet ? "flex-1 px-4 pt-4" : ""}>
       {showServices && SERVICE_TABS.length > 1 && (
-        <div role="tablist" aria-label="Service" className={sheet ? "mb-4 grid grid-cols-3 rounded-lg bg-mist p-0.5" : "-mx-4 -mt-4 mb-4 grid grid-cols-3 border-b border-platinum sm:-mx-5 sm:-mt-5"}>
+        <div role="tablist" aria-label="Service" className={sheet ? "mb-4 grid grid-cols-3 rounded-lg bg-mist p-0.5" : "-mx-4 -mt-4 mb-4 grid grid-cols-3 border-b border-line sm:-mx-5 sm:-mt-5"}>
           {SERVICE_TABS.map(([k, label, Icon]) => (
             <button key={k} type="button" role="tab" aria-selected={svc === k} onClick={() => chooseService(k)}
               className={`flex h-12 items-center justify-center gap-2 border-b-2 text-[13px] font-medium transition ${svc === k ? "border-ink text-ink" : "border-transparent text-graphite hover:text-ink"}`}>
@@ -99,7 +99,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
         <div role="tablist" aria-label="Trip type" className="inline-flex rounded-lg bg-mist p-0.5">
           {TABS.map(([t, label]) => (
             <button key={t} type="button" role="tab" aria-selected={trip === t} onClick={() => changeTrip(t)}
-              className={`h-8 rounded-md px-3 text-[13px] font-medium transition ${trip === t ? "bg-white text-ink shadow-[0_1px_2px_rgba(0,0,0,.08)] ring-1 ring-platinum" : "text-graphite hover:text-ink"}`}>{label}</button>
+              className={`h-8 rounded-md px-3 text-[13px] font-medium transition ${trip === t ? "bg-white text-ink shadow-[0_1px_2px_rgba(0,0,0,.08)] ring-1 ring-line" : "text-graphite hover:text-ink"}`}>{label}</button>
           ))}
         </div>
         {bar && svc !== "cargo" && <PaxStepper pax={pax} setPax={setPax} max={MAX_PAX[svc]} compact />}
@@ -107,7 +107,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
 
       <div className="space-y-2">
         {shown.map((l, i) => (
-          <div key={i} className={`relative rounded-lg border border-platinum ${bar ? "lg:grid lg:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
+          <div key={i} className={`relative rounded-lg border border-line ${bar ? "lg:grid lg:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
             {trip === "multi_leg" && (
               <div className={`flex items-center justify-between border-b ${cell} px-3.5 py-1.5 ${bar ? "lg:col-span-4" : ""}`}>
                 <span className="eyebrow">Leg {i + 1}</span>
@@ -117,7 +117,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
             <AirportField label="From" placeholder="City or airport" value={l.from} onChange={(v) => set(i, { from: v })} icon={<JetDeparture size={17} />} className={`border-b ${cell} ${bar ? "lg:border-b-0 lg:border-r" : ""}`} />
             <AirportField label="To" placeholder="City or airport" value={l.to} onChange={(v) => set(i, { to: v })} icon={<JetArrival size={17} />} className={`border-b ${cell} ${bar ? "lg:border-b-0 lg:border-r" : ""}`} />
             <button type="button" aria-label="Swap airports" onClick={() => set(i, { from: l.to, to: l.from })}
-              className={`absolute right-3 top-[38px] z-10 grid h-8 w-8 place-items-center rounded-full border border-platinum bg-white text-graphite hover:text-ink ${trip === "multi_leg" ? "top-[72px]" : ""} ${bar ? "lg:hidden" : ""}`}>
+              className={`absolute right-3 top-[38px] z-10 grid h-8 w-8 place-items-center rounded-full border border-line bg-white text-graphite hover:text-ink ${trip === "multi_leg" ? "top-[72px]" : ""} ${bar ? "lg:hidden" : ""}`}>
               <ArrowUpDown size={14} />
             </button>
             <div className={`grid grid-cols-2 ${bar ? "lg:contents" : ""}`}>
@@ -128,7 +128,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
         ))}
 
         {trip === "round_trip" && (
-          <div className={`grid grid-cols-2 rounded-lg border border-platinum ${bar ? "lg:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
+          <div className={`grid grid-cols-2 rounded-lg border border-line ${bar ? "lg:grid-cols-[1fr_1fr_170px_130px]" : ""}`}>
             <div className={`col-span-2 flex items-center border-b ${cell} px-3.5 py-2.5 text-[13px] text-graphite ${bar ? "lg:col-span-2 lg:border-b-0 lg:border-r" : ""}`}>
               <ArrowRight size={14} className="mr-2 rotate-180" /> Return {legs[0].to || "destination"} to {legs[0].from || "origin"}
             </div>
@@ -143,10 +143,10 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
           </button>
         )}
 
-        {!bar && svc !== "cargo" && <div className="rounded-lg border border-platinum px-3.5 py-2"><PaxStepper pax={pax} setPax={setPax} max={MAX_PAX[svc]} /></div>}
+        {!bar && svc !== "cargo" && <div className="rounded-lg border border-line px-3.5 py-2"><PaxStepper pax={pax} setPax={setPax} max={MAX_PAX[svc]} /></div>}
 
         {svc === "jet" && (
-          <fieldset className={`border border-platinum px-3.5 py-2.5 ${bar ? "lg:flex lg:items-center lg:gap-4" : ""}`}>
+          <fieldset className={`border border-line px-3.5 py-2.5 ${bar ? "lg:flex lg:items-center lg:gap-4" : ""}`}>
             <legend className="sr-only">Aircraft category</legend>
             <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.06em] text-palladium lg:mb-0 lg:shrink-0">Category for {pax}</p>
             <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 lg:flex-wrap">
@@ -161,7 +161,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
 
       {error && <p role="alert" className="mt-3 text-[13px] font-medium text-bad">{error}</p>}
       </div>
-      <div className={sheet ? "pb-safe sticky bottom-0 border-t border-platinum bg-white px-4 pb-3" : ""}>
+      <div className={sheet ? "pb-safe sticky bottom-0 border-t border-line bg-white px-4 pb-3" : ""}>
       <button className={`btn-primary mt-3 w-full ${bar ? "" : "btn-lg"}`}>{svc === "cargo" ? "Continue to shipment" : "Search"}</button>
       {!bar && <p className="mt-2.5 text-center text-[12px] text-graphite">{svc === "jet" ? "Next: the aircraft available from your departure airport." : svc === "airliner" ? "Choose an airliner class next." : "Add weight and dimensions next."} No charge to request.</p>}
       </div>
@@ -207,9 +207,9 @@ function PaxStepper({ pax, setPax, max, compact = false }: { pax: number; setPax
       )}
       <span className="flex items-center gap-1">
         {compact && <CabinSeat size={14} className="mr-1 text-palladium" />}
-        <button type="button" aria-label="Fewer passengers" onClick={() => setPax(Math.max(1, pax - 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist"><Minus size={14} /></button>
+        <button type="button" aria-label="Fewer passengers" onClick={() => setPax(Math.max(1, pax - 1))} className="grid h-8 w-8 place-items-center rounded-md border border-line hover:bg-mist"><Minus size={14} /></button>
         <input type="number" inputMode="numeric" min={1} max={max} aria-label="Passengers" value={pax} onChange={(e) => setPax(parseInt(e.target.value))} className="code w-12 bg-transparent text-center text-[14px] font-medium outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none" />
-        <button type="button" aria-label="More passengers" onClick={() => setPax(Math.min(max, pax + 1))} className="grid h-8 w-8 place-items-center rounded-md border border-platinum hover:bg-mist"><Plus size={14} /></button>
+        <button type="button" aria-label="More passengers" onClick={() => setPax(Math.min(max, pax + 1))} className="grid h-8 w-8 place-items-center rounded-md border border-line hover:bg-mist"><Plus size={14} /></button>
       </span>
     </div>
   );

@@ -13,16 +13,16 @@ export function StaffShell({ title, who, links, children, note }: { title: strin
       <aside className="hidden flex-col gap-6 bg-navy px-4 py-5 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh">
         <div className="flex items-center gap-2 px-2">
           <ExjetWordmark height={12} className="text-white" />
-          <span className="text-[13px] font-medium text-[#aab3c2]">{title}</span>
+          <span className="text-[13px] font-medium text-[#9BA6B3]">{title}</span>
         </div>
         <div className="flex-1 overflow-y-auto"><StaffNav links={links} /></div>
-        <div className="space-y-2 border-t border-white/10 px-2 pt-4 text-[12px] text-[#aab3c2]">
+        <div className="space-y-2 border-t border-white/10 px-2 pt-4 text-[12px] text-[#9BA6B3]">
           <p className="truncate">{who}</p>
           <Link href="/" className="inline-flex items-center gap-1.5 text-white hover:underline"><ArrowLeft size={13} aria-hidden /> Traveler app</Link>
         </div>
       </aside>
       <div className="min-w-0">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-platinum bg-white px-4 lg:hidden">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-white px-4 lg:hidden">
           <ExjetWordmark height={11} className="text-navy" />
           <span className="truncate text-[14px] font-semibold">{title}</span>
           <Link href="/" className="ml-auto text-[13px] font-medium text-graphite">Exit</Link>

@@ -20,7 +20,7 @@ export function LegalDoc({ title, path, intro, sections }: { title: string; path
       </nav>
       <article className="max-w-[760px]">
         <p className="inline-flex rounded-sm bg-[#fbf1dc] px-3 py-1 text-[12px] font-semibold text-warn">Draft for attorney review · Version {TERMS_VERSION}</p>
-        <h1 className="mt-4 text-[24px] lg:text-[28px] font-display tracking-[0.01em]">{title}</h1>
+        <h1 className="mt-4 text-[24px] lg:text-[28px] font-semibold tracking-[-0.01em]">{title}</h1>
         <p className="mt-2 text-[13px] text-palladium">Effective {TERMS_VERSION}. EXJET LLC, Fort Worth, Texas.</p>
         <p className="mt-6 text-[17px] leading-relaxed text-charcoal">{intro}</p>
         <ol className="mt-4 space-y-8">
@@ -35,7 +35,7 @@ export function LegalDoc({ title, path, intro, sections }: { title: string; path
             </li>
           ))}
         </ol>
-        <p className="mt-12 border-t border-platinum pt-6 text-[14px] text-graphite">Questions about this document: <a href="mailto:charter@exjet.com" className="underline">charter@exjet.com</a>.</p>
+        <p className="mt-12 border-t border-line pt-6 text-[14px] text-graphite">Questions about this document: <a href="mailto:charter@exjet.com" className="underline">charter@exjet.com</a>.</p>
       </article>
     </div>
   );

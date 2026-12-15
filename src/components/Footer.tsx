@@ -4,8 +4,8 @@ import { Logo } from "./Logo";
 import { CATEGORIES } from "@/lib/catalog";
 import { SITE_SERVICES } from "@/lib/site-services";
 
-// Desktop: five columns. Phones: each column folds into a row you tap open,
-// so the footer stays short above the tab bar.
+// Desktop: the primary lockup with the contact row, then four link columns. Phones: the
+// lockup centred, each column folds into a row you tap open, so the footer stays short.
 export function Footer() {
   const cols: { title: string; links: [string, string][] }[] = [
     { title: "Services", links: [...SITE_SERVICES.map((s) => [s.href, s.label] as [string, string]), ["/services", "All services"] as [string, string]] },
@@ -20,30 +20,40 @@ export function Footer() {
       ))}
     </ul>
   );
+  // Contact row as on the business card back: tracked Inter captions over the values.
+  const desks: [string, string][] = [["Charter", "charter@exjet.com"], ["Sales & acquisitions", "sales@exjet.com"]];
+  const contact = (
+    <dl className="grid grid-cols-2 gap-x-10 gap-y-4 sm:flex sm:gap-x-14">
+      {desks.map(([cap, mail]) => (
+        <div key={cap}>
+          <dt className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-silver">{cap}</dt>
+          <dd className="mt-2"><a href={`mailto:${mail}`} className="text-[14px] text-white/85 transition-colors hover:text-white">{mail}</a></dd>
+        </div>
+      ))}
+    </dl>
+  );
   return (
     <footer className="mt-16 bg-navy pb-[calc(72px+env(safe-area-inset-bottom))] text-white lg:mt-24 lg:pb-0">
-      {/* Desktop */}
-      <div className="wrap hidden gap-10 pb-14 pt-20 lg:grid lg:grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))]">
-        <div className="space-y-4">
-          <Logo light className="[&_svg]:h-[18px]" />
-          <p className="whitespace-nowrap font-display text-[8.5px] uppercase tracking-[0.24em] text-[#C9CED6]">Global Access On-Demand<sup className="ml-[0.15em] align-[0.55em] text-[0.7em] tracking-normal">™</sup></p>
-          <p className="code text-[13px] text-white/60">charter@exjet.com<br />sales@exjet.com</p>
+      {/* Desktop: lockup and the contact row, then four link columns. */}
+      <div className="wrap hidden pt-20 lg:block">
+        <div className="flex items-end justify-between gap-10 border-b border-white/10 pb-12">
+          <Logo light lockup width={232} />
+          {contact}
         </div>
-        {cols.map((c) => (
-          <div key={c.title}>
-            <p className="eyebrow-light mb-5">{c.title}</p>
-            {links(c, "text-[13px]")}
-          </div>
-        ))}
+        <div className="grid grid-cols-4 gap-10 pb-14 pt-12">
+          {cols.map((c) => (
+            <div key={c.title}>
+              <p className="mb-5 text-[10.5px] font-medium uppercase tracking-[0.18em] text-silver">{c.title}</p>
+              {links(c, "text-[13.5px]")}
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Phones and tablets */}
-      <div className="wrap py-8 lg:hidden">
-        <div className="flex items-center gap-4">
-          <Logo light />
-          <span className="font-display text-[8.5px] uppercase tracking-[0.24em] text-[#C9CED6]">Global Access On-Demand<sup className="ml-[0.15em] align-[0.55em] text-[0.7em] tracking-normal">™</sup></span>
-        </div>
-        <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
+      {/* Phones and tablets: the lockup centred, columns fold into rows you tap open. */}
+      <div className="wrap pb-8 pt-12 lg:hidden">
+        <div className="flex justify-center"><Logo light lockup width={196} align="center" /></div>
+        <div className="mt-10 divide-y divide-white/10 border-y border-white/10">
           {cols.map((c) => (
             <details key={c.title} className="group">
               <summary className="flex h-12 cursor-pointer list-none items-center justify-between text-[15px] font-medium">
@@ -53,7 +63,7 @@ export function Footer() {
             </details>
           ))}
         </div>
-        <p className="code mt-4 text-[13px] text-white/60">charter@exjet.com · sales@exjet.com</p>
+        <div className="mt-8">{contact}</div>
       </div>
 
       <div className="border-t border-white/10">

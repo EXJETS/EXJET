@@ -39,7 +39,7 @@ export default async function LotPage({ params }: { params: Promise<{ slug: stri
 
       <div className="wrap mt-4">
         <div className="flex flex-wrap gap-px">{!lot.reserve && <Flag tone="navy">No reserve</Flag>}<Flag tone="silver">Sample lot</Flag></div>
-        <h1 className="mt-3 font-display text-[22px] leading-snug tracking-[0.01em] lg:text-[34px]">{lotTitle(lot)}</h1>
+        <h1 className="mt-3 font-semibold text-[22px] leading-snug tracking-[-0.01em] lg:text-[34px]">{lotTitle(lot)}</h1>
         <p className="mt-2 flex items-center gap-1.5 text-[14px] text-graphite"><MapPin size={15} className="text-navy" />{lot.location} · {lot.totalTime.toLocaleString()} hrs · {lot.seller}</p>
       </div>
 
@@ -74,8 +74,8 @@ export default async function LotPage({ params }: { params: Promise<{ slug: stri
 
           <section aria-labelledby="specs">
             <h2 id="specs" className="eyebrow">Key specifications</h2>
-            <dl className="mt-3 grid border-t border-platinum sm:grid-cols-2 sm:gap-x-8">
-              {specs.map(([k, v]) => <div key={k} className="flex justify-between gap-4 border-b border-platinum py-2.5 text-[14px]"><dt className="text-graphite">{k}</dt><dd className="text-right font-medium text-ink">{v}</dd></div>)}
+            <dl className="mt-3 grid border-t border-line sm:grid-cols-2 sm:gap-x-8">
+              {specs.map(([k, v]) => <div key={k} className="flex justify-between gap-4 border-b border-line py-2.5 text-[14px]"><dt className="text-graphite">{k}</dt><dd className="text-right font-medium text-ink">{v}</dd></div>)}
             </dl>
           </section>
 
@@ -96,17 +96,17 @@ export default async function LotPage({ params }: { params: Promise<{ slug: stri
 
           <section aria-labelledby="docs">
             <h2 id="docs" className="eyebrow">Logbooks and maintenance records</h2>
-            <ul className="mt-3 divide-y divide-platinum border-y border-platinum">
+            <ul className="mt-3 divide-y divide-line border-y border-line">
               {lot.docs.map((d) => <li key={d} className="flex items-center justify-between gap-3 py-3 text-[14px]"><span className="flex items-center gap-2.5"><FileText size={16} className="text-navy" />{d}</span><span className="flex items-center gap-1.5 text-[12px] text-palladium"><Lock size={13} /> Verified bidders</span></li>)}
             </ul>
           </section>
 
           <section aria-labelledby="qa">
             <h2 id="qa" className="eyebrow flex items-center gap-2"><MessageSquare size={14} /> Comments and questions · {lot.thread.length}</h2>
-            <div className="mt-3 border border-platinum">
-              <div className="border-b border-platinum p-4"><textarea className="field min-h-20" placeholder="Ask the seller a question" disabled /><p className="mt-2 text-[12px] text-palladium">Registered bidders can comment. Staging preview.</p></div>
+            <div className="mt-3 border border-line">
+              <div className="border-b border-line p-4"><textarea className="field min-h-20" placeholder="Ask the seller a question" disabled /><p className="mt-2 text-[12px] text-palladium">Registered bidders can comment. Staging preview.</p></div>
               {lot.thread.length === 0 ? <p className="muted p-4 text-[14px]">No questions yet.</p> : (
-                <ul className="divide-y divide-platinum">
+                <ul className="divide-y divide-line">
                   {lot.thread.map((c, i) => (
                     <li key={i} className={`p-4 text-[14px] ${c.seller ? "bg-mist" : ""}`}>
                       <p className="flex items-center gap-2 text-[12px] text-graphite"><span className="font-semibold text-ink">{c.who}</span>{c.seller && <Flag tone="navy">Seller</Flag>}<span>{c.ago}</span></p>
@@ -120,7 +120,7 @@ export default async function LotPage({ params }: { params: Promise<{ slug: stri
 
           <section aria-labelledby="bh">
             <h2 id="bh" className="eyebrow flex items-center gap-2"><History size={14} /> Bid history</h2>
-            <ul className="mt-3 divide-y divide-platinum border-y border-platinum">
+            <ul className="mt-3 divide-y divide-line border-y border-line">
               {lot.history.map((b, i) => <li key={i} className="flex items-center justify-between py-3 text-[14px]"><span>{b.who} <span className="text-palladium">· {b.ago}</span></span><span className={`code font-semibold ${i === 0 ? "text-navy" : "text-graphite"}`}>{usd(b.usd)}</span></li>)}
             </ul>
           </section>

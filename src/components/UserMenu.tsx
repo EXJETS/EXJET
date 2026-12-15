@@ -18,7 +18,7 @@ export function UserMenu({ name, admin, extra = [] }: { name: string; admin: boo
         {initials}
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-lg border border-platinum bg-white py-1.5 text-[14px] text-ink shadow-[0_8px_30px_-8px_rgba(0,0,0,.2)]">
+        <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-lg border border-line bg-white py-1.5 text-[14px] text-ink shadow-[0_8px_30px_-8px_rgba(0,0,0,.2)]">
           <p className="truncate px-3 py-2 font-medium">{name}</p>
           <div className="divider my-1" />
           {[
