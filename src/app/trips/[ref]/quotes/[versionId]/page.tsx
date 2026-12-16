@@ -65,7 +65,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
           ))}
         </ul>
         )}
-        <Link href={`${base}#quotes`} aria-label="Back to quotes" className="absolute left-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/95 shadow-md"><ChevronLeft size={20} aria-hidden /></Link>
+        <Link href={`${base}#quotes`} aria-label="Back to quotes" className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/95 shadow-md"><ChevronLeft size={20} aria-hidden /></Link>
         <div className="absolute right-4 top-4"><QuoteBadges card={c} cmp={d.cmp} overlay /></div>
         {photos[0]?.representative && <span className="absolute bottom-3 left-4 rounded-sm bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal">{photos[0].placeholder ? "Photos on request" : "Representative photos"}</span>}
       </div>

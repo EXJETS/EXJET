@@ -26,7 +26,10 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
   const lastPay = view?.payments.at(-1);
   const confirmed = b?.booking_status === "confirmed" || b?.booking_status === "completed";
   const leg0 = d.legs[0];
-  const sched0 = leg0 ? view?.schedule.find((x) => x.seq === leg0.seq) : undefined;
+  // Live status follows the next flight of a round trip or multi leg trip, not always the first.
+  const today = new Date().toISOString().slice(0, 10);
+  const liveLeg = d.legs.find((l) => String(l.departLocal).slice(0, 10) >= today) ?? d.legs.at(-1);
+  const sched0 = liveLeg ? view?.schedule.find((x) => x.seq === liveLeg.seq) : undefined;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-32 pt-2 sm:px-6 lg:pb-16 lg:pt-8">
@@ -70,10 +73,11 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
 
       <div className={b ? "grid gap-10 lg:grid-cols-[1fr_360px]" : ""}>
         <div className="min-w-0">
-          {confirmed && leg0 && (
+          {confirmed && liveLeg && (
             <div className="mt-8">
-              <FlightStatusCard from={leg0.from.code} to={leg0.to.code} fromCity={leg0.from.city} toCity={leg0.to.city}
-                departLocal={sched0?.depart_local ?? leg0.departLocal} arriveLocal={sched0?.arrive_local ?? null} phase={parsePhase(sp.flight)} />
+              {d.legs.length > 1 && <p className="caption mb-2">Flight {d.legs.indexOf(liveLeg) + 1} of {d.legs.length}</p>}
+              <FlightStatusCard from={liveLeg.from.code} to={liveLeg.to.code} fromCity={liveLeg.from.city} toCity={liveLeg.to.city}
+                departLocal={sched0?.depart_local ?? liveLeg.departLocal} arriveLocal={sched0?.arrive_local ?? null} phase={parsePhase(sp.flight)} />
             </div>
           )}
           <SectionHead id="itin" title="Your trip" />
