@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Check, ChevronDown, ChevronLeft, Circle, Gauge, Luggage, MapPin, Minus, PawPrint, Plus, ShieldCheck, X, Utensils, Wifi, UserRound, Sparkles, Info, Pencil, Truck, FileCheck2, Bus, Building2, Paintbrush, Thermometer, TriangleAlert } from "@/components/icons";
+import { CarryOn, SkiGear, GolfBag, OversizeItem } from "@/components/icons";
 import { CabinSeat, JetArrival, JetCargo, JetChauffeur, JetDeparture } from "@/components/icons";
 import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
 import { CLASS_SPECS, flightHoursAt, hoursLabel, legEstimates, rateLabel, tripEstimate, usd } from "@/lib/pricing";
@@ -26,7 +27,15 @@ const blankCargo = (): Cargo => ({ weightLb: 0, pieces: 1, length: 0, width: 0, 
 type AircraftInfo = { slug: string; name: string; seats: number; category: string; photo: string | null; sample: boolean } | null;
 
 const KEY = "exjet_book_draft_v3";
-const BAGS = ["Carry on", "Checked", "Golf bags", "Skis", "Oversize"];
+// Bag keys are stored as is on the request, so keep them stable. Labels and hints are display only.
+const BAGS: { key: string; label: string; hint: string; Icon: typeof Luggage }[] = [
+  { key: "Carry on", label: "Carry on bags", hint: "Cabin bag or briefcase, stays with you", Icon: CarryOn },
+  { key: "Checked", label: "Checked bags", hint: "Suitcase in the baggage hold", Icon: Luggage },
+  { key: "Ski gear", label: "Ski gear", hint: "Ski or snowboard bag, boots bag counts as one", Icon: SkiGear },
+  { key: "Golf bags", label: "Golf bags", hint: "Travel case with clubs", Icon: GolfBag },
+  { key: "Oversize", label: "Other oversize", hint: "Bikes, cases, anything over 62 in", Icon: OversizeItem },
+];
+const bagLabel = (k: string) => BAGS.find((b) => b.key === k)?.label.toLowerCase() ?? k.toLowerCase();
 const ADDON_ICONS: Record<string, typeof Utensils> = {
   catering: Utensils, car_departure: JetChauffeur, car_arrival: JetChauffeur, flight_attendant: UserRound, wifi: Wifi,
   ground_transport: Bus, private_terminal: Building2, custom_branding: Paintbrush,
@@ -55,7 +64,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
     if (initial.trip === "multi_leg" && legs.length < 2) legs.push({ ...blank(), from: legs[0].to });
     return {
       service: initial.service, cargo: blankCargo(), trip: initial.trip, legs, pax: initial.service === "cargo" ? 1 : initial.pax, category: aircraft?.category ?? initial.category, types: [], aircraft: aircraft?.slug ?? "",
-      bags: { "Carry on": initial.pax, Checked: 0 }, pets: false, addons: [], notes: "",
+      bags: {}, pets: false, addons: [], notes: "",
     };
   });
 
@@ -71,11 +80,12 @@ export function BookFlow({ initial, aircraft, account, resume }: {
     return "";
   }, [d.legs, today]);
 
+  const [bagsChosen, setBagsChosen] = useState(false);
   const [step, setStep] = useState(() => (initial.legs.length && !routeError ? (aircraft ? 2 : 1) : 0));
 
   useEffect(() => {
     if (!resume) return;
-    try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved?.legs) { setD(saved); setStep(3); } } catch { /* ignore */ }
+    try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved?.legs) { setD(saved); setBagsChosen(true); setStep(3); } } catch { /* ignore */ }
   }, [resume]);
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* ignore */ } }, [d]);
   useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, [step]);
@@ -95,6 +105,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
   });
 
   const svc = d.service;
+  const bagTotal = Object.values(d.bags).reduce((a, n) => a + (n || 0), 0);
   const STEPS = STEPS_BY[svc];
   const svcClasses = classesFor(svc);
   const svcClass = svcClasses.find((c) => c.slug === d.category);
@@ -111,6 +122,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
     if (step === 2 && aircraft && d.aircraft && aircraft.seats > 0 && d.pax > aircraft.seats) return setError(`The ${aircraft.name} seats up to ${aircraft.seats}.`);
     if (step === 2 && cls && d.pax > CLASS_SPECS[cls].maxSeats) return setError(`${CATEGORIES.find((c) => c.slug === cls)?.name} jets seat up to ${CLASS_SPECS[cls].maxSeats}. Pick a larger class.`);
     if (step === 2 && svc === "airliner" && svcClass?.seats && d.pax > svcClass.seats) return setError(`A ${svcClass.name.toLowerCase()} seats up to about ${svcClass.seats}. Pick a larger class.`);
+    if (step === 2 && svc !== "cargo" && !bagsChosen) return setError("Choose your bags, or pick No bags.");
     if (step === 2 && svc === "cargo") {
       if (!d.cargo.weightLb) return setError("Add the total weight of the shipment.");
       if (!d.cargo.commodity.trim()) return setError("Say what the cargo is so operators can quote it.");
@@ -455,7 +467,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
           {step === 2 && svc !== "cargo" && (
             <section className="space-y-4">
               <div>
-                <h1 className="h2">{svc === "airliner" ? "Group details" : "Trip details"}</h1>
+                <h1 className="h2">{svc === "airliner" ? "Group details" : "Passengers and bags"}</h1>
                 <p className="muted mt-1 text-[15px]">Operators use these to confirm weight, cabin and baggage space.</p>
               </div>
               <div className="card divide-y divide-line">
@@ -464,15 +476,29 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                   <button type="button" onClick={() => setStep(0)} className="text-[13px] font-medium underline underline-offset-4">Change</button>
                 </div>
                 <div className="p-4">
-                  <p className="font-medium">Luggage</p>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="font-medium">Bags</p>
+                    {bagTotal === 0 && (
+                      <button type="button" aria-pressed={bagsChosen} onClick={() => { up({ bags: {} }); setBagsChosen(true); setError(""); }}
+                        className={`chip ${bagsChosen ? "chip-on" : ""}`}>No bags</button>
+                    )}
+                  </div>
+                  <p className="muted mt-1 text-[13px]">Count every piece for the whole group. The operator plans weight and hold space from this.</p>
                   <ul className="mt-2 divide-y divide-line">
-                    {BAGS.map((b) => (
-                      <li key={b} className="flex items-center justify-between py-2">
-                        <span className="text-[14px] text-charcoal">{b}</span>
-                        <Stepper value={d.bags[b] ?? 0} min={0} max={svc === "airliner" ? 900 : 40} label={b} onChange={(n) => up({ bags: { ...d.bags, [b]: n } })} />
+                    {BAGS.map(({ key, label, hint, Icon }) => (
+                      <li key={key} className="flex items-center justify-between gap-3 py-3">
+                        <span className="flex min-w-0 items-center gap-3">
+                          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-mist text-ink"><Icon size={20} /></span>
+                          <span className="min-w-0"><span className="block text-[15px] text-ink">{label}</span><span className="block text-[12px] text-graphite">{hint}</span></span>
+                        </span>
+                        <Stepper value={d.bags[key] ?? 0} min={0} max={svc === "airliner" ? 900 : 40} label={label} onChange={(n) => { up({ bags: { ...d.bags, [key]: n } }); setBagsChosen(true); setError(""); }} />
                       </li>
                     ))}
                   </ul>
+                  {cls && bagTotal > CLASS_SPECS[cls].bags && (
+                    <p className="mt-3 flex gap-2 rounded-xl bg-mist p-3 text-[13px] text-charcoal"><Info size={16} className="mt-0.5 shrink-0" />
+                      {`${CATEGORIES.find((c) => c.slug === cls)?.name ?? "This"} jets hold about ${CLASS_SPECS[cls].bags} bags. Our desk will confirm the space or suggest a larger cabin.`}</p>
+                  )}
                 </div>
                 {svc === "jet" && (
                   <label className="flex cursor-pointer items-center gap-3 p-4">
@@ -512,7 +538,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                 ) : (
                   <>
                     <ReviewRow k="Passengers" v={String(d.pax)} onEdit={() => setStep(2)} />
-                    <ReviewRow k="Luggage" v={`${Object.entries(d.bags).filter(([, n]) => n).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ") || "None"}${d.pets ? ", pet" : ""}`} onEdit={() => setStep(2)} />
+                    <ReviewRow k="Bags" v={`${Object.entries(d.bags).filter(([, n]) => n).map(([k, n]) => `${n} ${bagLabel(k)}`).join(", ") || "No bags"}${d.pets ? ", pet" : ""}`} onEdit={() => setStep(2)} />
                   </>
                 )}
                 {d.addons.length > 0 && <ReviewRow k="Add ons" v={d.addons.map((a) => addonList.find((x) => x.id === a)?.label ?? a).join(", ")} onEdit={() => setStep(2)} />}

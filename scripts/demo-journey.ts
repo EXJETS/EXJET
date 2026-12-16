@@ -32,7 +32,7 @@ async function request(n: number) {
     categoryPref: "super_midsize",
     addons: ["catering", "wifi"],
     bags: { "Carry on": 4, Checked: 4 },
-    legs: [{ fromAirportId: await ap("KDAL"), toAirportId: await ap("KTEB"), departLocal: day(n, "09:00"), passengers: 4, luggage: { checked: 4, carryOn: 4 }, chauffeurPickup: false }],
+    legs: [{ fromAirportId: await ap("KDAL"), toAirportId: await ap("KTEB"), departLocal: day(n, "09:00"), passengers: 4, luggage: { checked: 5, carryOn: 4, oversize: "1 golf bag, 1 ski gear" }, chauffeurPickup: false }],
   });
 }
 

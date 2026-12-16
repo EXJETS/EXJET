@@ -2,6 +2,7 @@
 // in, then a single timeline of flights, cars and stays once booked.
 // Price review, signing and payment live in the checkout steps.
 import Link from "next/link";
+import { bagsLine } from "@/lib/bags";
 import { StatusPill } from "@/components/Badges";
 import { Notice } from "@/components/Section";
 import { StagingNote } from "@/components/mkt/Fictional";
@@ -138,7 +139,7 @@ function Confirmation({ d }: { d: Data }) {
             <div key={l.seq} className="border-t border-white/15 pt-6">
               <RouteHero light size="lg" from={l.from.code} to={l.to.code} fromCity={l.from.city} toCity={l.to.city} />
               <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
-                {([["Date", dt.date], ["Departs", dt.time ? `${dt.time} local` : "To confirm"], ["Arrives", at ? `${at.time} local${at.date !== dt.date ? `, ${at.date}` : ""}` : "To confirm"], ["Passengers", String(l.passengers)],
+                {([["Date", dt.date], ["Departs", dt.time ? `${dt.time} local` : "To confirm"], ["Arrives", at ? `${at.time} local${at.date !== dt.date ? `, ${at.date}` : ""}` : "To confirm"], ["Passengers", String(l.passengers)], ["Bags", bagsLine(l.luggage)],
                    ["Departure FBO", fbo("departure")], ["Arrival FBO", fbo("arrival")], ["Aircraft", aircraft], ["Operator", selected?.carrier.name ?? "Named in agreement"]] as const).map(([c, v]) => (
                   <div key={c} className="min-w-0"><dt className="caption-light">{c}</dt><dd className="mt-2 text-[15px] leading-snug">{v}</dd></div>
                 ))}

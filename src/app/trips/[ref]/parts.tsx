@@ -1,5 +1,6 @@
 // Building blocks shared by the trip page and the checkout steps.
 import { dateShort, dateTime } from "@/lib/format";
+import { bagsLine } from "@/lib/bags";
 import Link from "next/link";
 import { FileText, CreditCard, Landmark, MapPin, Gift, PenLine, MessageSquare, Send, Check } from "@/components/icons";
 import { type IconType, JetChauffeur, JetProfile, JetStay } from "@/components/icons";
@@ -50,7 +51,7 @@ export function TripTimeline({ d }: { d: TripData }) {
     items.push({
       key: `leg${l.seq}`, at: `2${s?.depart_local ?? l.departLocal}`, icon: JetProfile, state: confirmed ? "now" : "later",
       title: <span>{l.from.city} <span className="font-normal text-graphite">{l.from.code}</span> to {l.to.city} <span className="font-normal text-graphite">{l.to.code}</span></span>,
-      sub: `${dp.date} · ${dp.time}${ar ? ` to ${ar.time}` : ""} · ${l.passengers} passengers`,
+      sub: `${dp.date} · ${dp.time}${ar ? ` to ${ar.time}` : ""} · ${l.passengers} passengers · ${bagsLine(l.luggage)}`,
       detail: fbo.length ? fbo.map((f) => (
         <p key={f.side} className="mt-1.5 flex gap-1.5 text-[13px] text-charcoal"><MapPin size={14} className="mt-0.5 shrink-0 text-graphite" aria-hidden />
           <span>{f.side === "departure" ? "Departs" : "Arrives"} {f.name}{f.status === "confirmed" ? (f.pickup_instructions ? `. ${f.pickup_instructions}` : "") : ", to be confirmed"}</span></p>

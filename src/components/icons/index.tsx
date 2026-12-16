@@ -131,6 +131,10 @@ export const Gauge = make("gauge", <path d="M4.2 17.5a8.5 8.5 0 1 1 15.6 0M12 14
 /* Travel and service details */
 
 export const Luggage = make("luggage", <path d="M6 6.5h12v13H6zM9.5 6.5v-3h5v3M9.5 10v6M14.5 10v6M8 21.5h1M15 21.5h1" />);
+export const CarryOn = make("carry-on", <path d="M7 9h10v10.5H7zM10 9V6.5h4V9M9.5 21.5h.5M14 21.5h.5M7 13h10" />);
+export const SkiGear = make("ski-gear", <path d="M5 21.5 15.5 2.5M9 21.5 19.5 2.5M3.5 20h4M7.5 20h4M7.5 15.5l4.5 2" />);
+export const GolfBag = make("golf-bag", <path d="M8 9h8l-1 12.5H9zM10 9 8.5 3M14 9l1.5-5.5M12 9V2.5M7.5 2.5h2M14.5 3.5h2M11 2.5h2M8.5 14h7" />);
+export const OversizeItem = make("oversize-item", <path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4zM3.5 7.5 12 11.5l8.5-4M12 11.5v9" />);
 export const Utensils = make("utensils", <path d="M4 2.5V8h5V2.5M6.5 2.5v19M17 21.5v-19c2.3 1.3 3.5 3.7 3.5 7.5v3.5H17" />);
 export const Wifi = make("wifi", <path d="M2.5 9 7 5.5h10L21.5 9M6 12.5l3-2h6l3 2M9.5 16l1-1h3l1 1M12 19.5v.5" />);
 export const Thermometer = make("thermometer", <path d="M10 14V3.5h4V14l1.5 1.5v3.5L14 20.5h-4L8.5 19v-3.5zM12 8v9" />);

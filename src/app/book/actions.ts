@@ -120,7 +120,7 @@ async function nativeRequest(user: NonNullable<Awaited<ReturnType<typeof current
     if (!from || !to) return { tripRef: null }; // not in the native airport data yet: use the existing desk flow
     const carryOn = d.bags["Carry on"] ?? 0;
     const checked = Object.entries(d.bags).filter(([k]) => k !== "Carry on").reduce((a, [, n]) => a + n, 0);
-    const oversize = Object.entries(d.bags).filter(([k, n]) => n > 0 && ["Golf bags", "Skis", "Oversize"].includes(k)).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ");
+    const oversize = Object.entries(d.bags).filter(([k, n]) => n > 0 && ["Golf bags", "Ski gear", "Skis", "Oversize"].includes(k)).map(([k, n]) => `${n} ${k === "Oversize" ? (n === 1 ? "oversize item" : "oversize items") : k === "Golf bags" && n === 1 ? "golf bag" : k === "Skis" ? "ski gear" : k.toLowerCase()}`).join(", ");
     legs.push({
       fromAirportId: from.id, toAirportId: to.id, departLocal: `${l.date}T${l.time || "09:00"}`, passengers: d.pax,
       luggage: { checked, carryOn, ...(oversize ? { oversize } : {}) },
