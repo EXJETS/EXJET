@@ -80,3 +80,52 @@ export function searchAirports(query: string, limit = 6) {
   };
   return AIRPORTS.map((a) => [score(a), a] as const).filter(([n]) => n < 9).sort((x, y) => x[0] - y[0]).slice(0, limit).map(([, a]) => a);
 }
+
+// Time zone of each listed airport, from the state or country in its city
+// line, with a few codes set by hand. Unlisted codes have no zone, so the
+// search page shows "Arrival" without a clock rather than a wrong time.
+const ZONE_BY_REGION: Record<string, string> = {
+  TX: "America/Chicago", IL: "America/Chicago", TN: "America/Chicago", LA: "America/Chicago",
+  FL: "America/New_York", NY: "America/New_York", MA: "America/New_York", GA: "America/New_York", DC: "America/New_York",
+  CO: "America/Denver", WY: "America/Denver", ID: "America/Boise", AZ: "America/Phoenix",
+  CA: "America/Los_Angeles", NV: "America/Los_Angeles", WA: "America/Los_Angeles",
+  BS: "America/Nassau", "St. Maarten": "America/Lower_Princes", UK: "Europe/London", FR: "Europe/Paris",
+};
+const ZONE_BY_CODE: Record<string, string> = { MMUN: "America/Cancun", MMSD: "America/Mazatlan" };
+
+export function airportTz(code: string | null | undefined): string | undefined {
+  const a = findAirport(code);
+  if (!a) return undefined;
+  if (ZONE_BY_CODE[a.code]) return ZONE_BY_CODE[a.code];
+  const region = a.city.includes(", ") ? a.city.split(", ").pop()! : a.city;
+  return ZONE_BY_REGION[region];
+}
+
+/** Offset of a zone from UTC, in minutes, at a given instant. */
+function zoneOffset(tz: string, at: Date) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+      .formatToParts(at).map((p) => [p.type, p.value]),
+  );
+  const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute);
+  return Math.round((asUtc - at.getTime()) / 60000);
+}
+
+/**
+ * Local arrival time ("13:05") at `to`, for a departure at local `time` on
+ * `date` from `from`, after `hours` in the air. Returns undefined when either
+ * zone is unknown. `dayShift` is +1 when it lands the next local day.
+ */
+export function localArrival(from: string, to: string, date: string | undefined, time: string, hours: number) {
+  const fz = airportTz(from), tz = airportTz(to);
+  if (!fz || !tz) return undefined;
+  const [y, mo, d] = (date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : new Date().toISOString().slice(0, 10)).split("-").map(Number);
+  const [h, m] = time.split(":").map(Number);
+  const guess = new Date(Date.UTC(y, mo - 1, d, h, m));
+  const depart = new Date(guess.getTime() - zoneOffset(fz, guess) * 60000);
+  const land = new Date(depart.getTime() + Math.round(hours * 60) * 60000);
+  const local = new Date(land.getTime() + zoneOffset(tz, land) * 60000);
+  const hhmm = `${String(local.getUTCHours()).padStart(2, "0")}:${String(local.getUTCMinutes()).padStart(2, "0")}`;
+  const dayShift = Math.round((Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate()) - Date.UTC(y, mo - 1, d)) / 86400000);
+  return { hhmm, dayShift };
+}

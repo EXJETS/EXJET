@@ -162,7 +162,7 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
       {error && <p role="alert" className="mt-3 text-[13px] font-medium text-bad">{error}</p>}
       </div>
       <div className={sheet ? "pb-safe sticky bottom-0 border-t border-line bg-white px-4 pb-3" : ""}>
-      <button className={`btn-primary mt-4 w-full uppercase tracking-[0.2em] text-[12px]! ${bar ? "" : "btn-lg"}`}>{svc === "cargo" ? "Continue to shipment" : "Search"}</button>
+      <button className={`btn-primary mt-4 w-full ${bar ? "" : "btn-lg"}`}>{svc === "cargo" ? "Continue to shipment" : "Search"}</button>
       {!bar && <p className="mt-2.5 text-center text-[12px] text-graphite">{svc === "jet" ? "Next: the aircraft available from your departure airport." : svc === "airliner" ? "Choose an airliner class next." : "Add weight and dimensions next."} No charge to request.</p>}
       </div>
     </form>

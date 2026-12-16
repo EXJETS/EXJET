@@ -41,6 +41,12 @@ export default async function Checkout({ params, searchParams }: { params: Promi
   const fallback = signed ? 5 : named ? 3 : 1;
   const step = Math.min(N, Math.max(1, Number(sp.step) || fallback));
   if (step >= 4 && !named) redirect(`${base}/checkout?step=2`);
+  // Extras only appear when there is something to add, as an airline skips seats and bags it cannot sell.
+  const hasExtras = d.carChoices.length > 0 || d.stays.length > 0 || d.perks.length > 0 || (d.view?.rides?.length ?? 0) > 0;
+  if (step === 3 && !hasExtras) redirect(`${base}/checkout?step=4${sp.ok ? `&ok=${encodeURIComponent(sp.ok)}` : ""}`);
+  const shown = STEPS.map((s, i) => ({ s, n: i + 1 })).filter((x) => hasExtras || x.n !== 3);
+  const at = shown.findIndex((x) => x.n === step);
+  const prev = at > 0 ? shown[at - 1].n : 0;
   // Paying needs a signature; signing needs a current price.
   if (step === 5 && !signed) redirect(`${base}/checkout?step=4`);
   const user = await currentUser();
@@ -49,7 +55,7 @@ export default async function Checkout({ params, searchParams }: { params: Promi
   const photo = selected ? quotePhotos(selected)[0] : null;
   const showPay = d.canPay && !d.intent?.status.match(/pending|requires_action/);
 
-  const btn = "btn-primary h-12! px-6! uppercase tracking-[0.18em] text-[12px]!";
+  const btn = "btn-primary h-12! px-6!";
   const bar: { note: string; cta: React.ReactNode } | null =
     step === 1 ? { note: "Total, 4% fee and taxes included", cta: <Link href={href(2)} className={btn}>Continue</Link> }
     : step === 2 ? { note: "Names as on each passenger's ID", cta: <button form="pax-form" className={btn}>Save passengers</button> }
@@ -57,17 +63,16 @@ export default async function Checkout({ params, searchParams }: { params: Promi
     : step === 4 ? (d.signing ? { note: "Sign to continue", cta: <button form="sign-form" className={btn} disabled={checkout.tax_status !== "provided"}>Sign agreement</button> }
       : signed ? { note: "Agreement signed", cta: <Link href={href(5)} className={btn}>Continue to pay</Link> } : null)
     : showPay ? { note: b.kind === "charter" ? "Bank transfer recommended for jets" : "Card recommended", cta: <button form="pay-form" className={btn}>Pay</button> }
-    : { note: "See your trip", cta: <Link href={base} className="btn-secondary h-12! px-6! uppercase tracking-[0.18em] text-[12px]!">Back to trip</Link> };
+    : { note: "See your trip", cta: <Link href={base} className="btn-secondary h-12! px-6!">Back to trip</Link> };
 
   const summary = (
-    <div className="border border-line bg-white p-5">
+    <div className="rounded-2xl border border-line bg-white p-5">
       <p className="caption">Charter quote</p>
-      {photo && <div className="relative mt-4 aspect-[16/10] overflow-hidden bg-mist"><img src={photo.url} alt={photo.alt} className="h-full w-full object-cover" /></div>}
-      {selected && <p className="mt-4 text-[18px] tracking-[-0.01em] text-ink">{selected.aircraft.manufacturer} {selected.aircraft.model}</p>}
-      <span className="rule-short mt-3 text-ink" aria-hidden />
-      <p className="mt-3 text-[13.5px] text-graphite">{d.title} · {d.subline}</p>
+      {photo && <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-xl bg-mist"><img src={photo.url} alt={photo.alt} className="h-full w-full object-cover" /></div>}
+      {selected && <p className="mt-4 text-[19px] font-semibold tracking-[-0.01em] text-ink">{selected.aircraft.manufacturer} {selected.aircraft.model}</p>}
+      <p className="mt-1 text-[14px] text-graphite">{d.title} · {d.subline}</p>
       {selected && <div className="mt-2"><QuoteFacts c={selected} /></div>}
-      <div className="rule-key mt-4 flex items-baseline justify-between pt-4"><span className="caption">Total, all in</span><span className="text-[21px] font-medium text-ink num">{payable}</span></div>
+      <div className="rule-key mt-4 flex items-baseline justify-between pt-4"><span className="caption">Total, all in</span><span className="text-[22px] font-semibold text-ink num">{payable}</span></div>
       {bar && <div className="mt-4 hidden lg:block [&>*]:w-full">{bar.cta}<p className="mt-2 text-center text-[12px] text-graphite">{bar.note}</p></div>}
     </div>
   );
@@ -76,9 +81,9 @@ export default async function Checkout({ params, searchParams }: { params: Promi
     <div className="pb-36 lg:pb-16">
       <div className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur lg:top-[84px]">
         <div className="mx-auto flex min-h-16 w-full max-w-6xl items-center gap-4 px-4 py-3 sm:px-6">
-          {step > 1 ? <Link href={href(step - 1)} aria-label="Back" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line hover:bg-mist"><ChevronLeft size={18} aria-hidden /></Link>
+          {prev ? <Link href={href(prev)} aria-label="Back" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line hover:bg-mist"><ChevronLeft size={18} aria-hidden /></Link>
             : <Link href={base} aria-label="Close checkout" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line hover:bg-mist"><X size={18} aria-hidden /></Link>}
-          <BookingSteps at={step === 1 ? 4 : 5} sub={STEPS[step - 1]} fraction={(step - 1) / (N - 1)} />
+          <BookingSteps at={step === 1 ? 4 : 5} sub={STEPS[step - 1]} fraction={Math.max(0, at) / (shown.length - 1)} />
           <Link href={base} className="hidden text-[13px] font-medium text-graphite hover:text-ink sm:inline">Exit</Link>
         </div>
       </div>
@@ -91,7 +96,7 @@ export default async function Checkout({ params, searchParams }: { params: Promi
           {step === 1 && (<>
             <h1 className="h2">Review your trip</h1>
             <div className="lg:hidden">{summary}</div>
-            <div className="border border-line bg-white p-5"><TripTimeline d={d} /></div>
+            <div className="rounded-2xl border border-line bg-white p-5"><TripTimeline d={d} /></div>
             <h2 className="h3 pt-2">Price</h2>
             <PricePanel d={d} />
           </>)}
@@ -110,7 +115,7 @@ export default async function Checkout({ params, searchParams }: { params: Promi
                 const middle = parts.length > 2 ? parts.slice(1, -1).join(" ") : "";
                 const dob = saved?.[1] ?? (i === 0 ? (user?.date_of_birth ? isoDate(user.date_of_birth) : "") : "");
                 return (
-                  <fieldset key={i} className="border border-line bg-white p-5">
+                  <fieldset key={i} className="rounded-2xl border border-line bg-white p-5">
                     <legend className="sr-only">Passenger {i + 1}</legend>
                     <div className="flex items-center justify-between"><p className="caption text-ink">Passenger {i + 1}</p>{i === 0 && <p className="caption">Lead passenger</p>}</div>
                     <div className="mt-5 grid gap-4 sm:grid-cols-3">

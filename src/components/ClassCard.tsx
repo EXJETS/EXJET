@@ -22,7 +22,6 @@ export function ClassCard({ slug, name, types, href }: { slug: CategorySlug; nam
       <div className="flex flex-1 flex-col p-5 lg:p-6">
         <p className="caption truncate leading-normal">{types.slice(0, 2).join(", ")} or similar</p>
         <h3 className="mt-2 text-[21px] tracking-[-0.015em] text-ink">{name}</h3>
-        <span className="rule-short mt-3 text-ink" aria-hidden />
         <dl className="mt-4 divide-y divide-line border-y border-line">
           {rows.map(([c, v]) => (
             <div key={c} className="flex items-center justify-between py-2.5"><dt className="caption">{c}</dt><dd className="text-[13.5px] text-ink num">{v}</dd></div>

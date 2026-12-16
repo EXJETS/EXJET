@@ -19,6 +19,7 @@ import { listAircraft } from "@/lib/data";
 import { parseTrip, tripQuery } from "@/lib/trip";
 import { TRIP_TYPES } from "@/lib/format";
 import { RoutePair } from "@/components/Iata";
+import { localArrival } from "@/lib/airports";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -207,7 +208,7 @@ function SortMenu({ items }: { items: { href: string; label: string; on: boolean
 
 // One result as a row, as on an airline results page: the aircraft, the schedule for the
 // first flight, the facts that decide, and the price with Select on the right.
-function TailRow({ o, legs, query, departure }: { o: TailOption; legs: { from: string; to: string; time?: string | null }[]; query: string; departure?: string }) {
+function TailRow({ o, legs, query, departure }: { o: TailOption; legs: { from: string; to: string; time?: string | null; date?: string | null }[]; query: string; departure?: string }) {
   const { a, nm } = o;
   const cat = a.category as CategorySlug;
   const est = legs.length ? tripEstimate(legs, cat) : null;
@@ -222,6 +223,7 @@ function TailRow({ o, legs, query, departure }: { o: TailOption; legs: { from: s
   const calendar = o.calendarHours != null || o.synced ? calendarLabel(o.calendarHours, o.synced) : null;
   const l0 = legs[0];
   const h0 = l0 ? flightHoursAt([l0], a.cruise_kts ?? CLASS_SPECS[cat]?.cruiseKts ?? 450) : null;
+  const arrival = l0 && h0 && l0.time && l0.from && l0.to ? localArrival(l0.from, l0.to, l0.date ?? undefined, l0.time, h0) : undefined;
   const href = `/jets/${a.slug}${query ? `?${query}` : ""}`;
   return (
     <Link href={href} className="group grid grid-cols-[96px_1fr] gap-x-4 gap-y-3 p-4 transition hover:bg-mist/60 sm:grid-cols-[136px_1fr_auto] sm:items-center lg:grid-cols-[160px_minmax(0,1fr)_minmax(0,220px)_auto] lg:gap-x-6 lg:p-5">
@@ -247,7 +249,7 @@ function TailRow({ o, legs, query, departure }: { o: TailOption; legs: { from: s
         <div className="col-span-2 flex items-center gap-3 text-ink sm:col-span-1 sm:col-start-2 lg:col-start-auto">
           <div><p className="code-wide text-[14px]">{l0.from}</p><p className="mt-1 text-[12px] text-graphite num">{l0.time ? fmtTime(l0.time) : "Any time"}</p></div>
           <div className="flex flex-1 flex-col items-center"><span className="text-[12px] text-graphite num">{h0 ? hoursLabel(h0) : ""}</span><span className="mt-1 h-px w-full bg-rule" aria-hidden /><span className="mt-1 text-[11px] text-graphite">{legs.length > 1 ? `+${legs.length - 1} ${legs.length > 2 ? "flights" : "flight"}` : "Nonstop"}</span></div>
-          <div className="text-right"><p className="code-wide text-[14px]">{l0.to}</p><p className="mt-1 text-[12px] text-graphite">{h0 && l0.time ? fmtTime(addHours(l0.time, h0)) : "Arrival"}</p></div>
+          <div className="text-right"><p className="code-wide text-[14px]">{l0.to}</p><p className="mt-1 text-[12px] text-graphite">{arrival ? `${fmtTime(arrival.hhmm)}${arrival.dayShift > 0 ? " +1" : ""}` : "Arrival"}</p></div>
         </div>
       ) : <span className="hidden lg:block" />}
       <div className="col-span-2 flex items-center justify-between gap-4 border-t border-line pt-3 sm:col-span-1 sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:block sm:border-0 sm:pt-0 sm:text-right lg:col-start-4 lg:row-span-1">
@@ -265,9 +267,4 @@ function TailRow({ o, legs, query, departure }: { o: TailOption; legs: { from: s
 function fmtTime(hhmm: string) {
   const [h, m] = hhmm.split(":").map(Number);
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
-}
-function addHours(hhmm: string, hours: number) {
-  const [h, m] = hhmm.split(":").map(Number);
-  const t = Math.round(h * 60 + m + hours * 60) % 1440;
-  return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 }

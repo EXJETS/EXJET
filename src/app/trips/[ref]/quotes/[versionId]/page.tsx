@@ -10,6 +10,9 @@ import { Rows } from "@/components/mkt/ui";
 import { StagingNote } from "@/components/mkt/Fictional";
 import { Notice } from "@/components/Section";
 import { FloorPlan, QuoteBadges, QuoteFacts, TERM_LABEL, jetName, quotePhotos, flightMinutes, hm } from "@/components/mkt/quotes";
+import { BookingSteps } from "@/components/BookingSteps";
+import { JetArt } from "@/components/JetArt";
+import type { CategorySlug } from "@/lib/catalog";
 import { loadTrip } from "../../trip-data";
 import { selectOfferAction } from "../../native-actions";
 
@@ -31,6 +34,13 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
   const canSelect = d.own && !d.b && !c.expired;
   const mins = flightMinutes(c);
   const price = formatMoney(c.totalMinor, c.currency);
+  // No operator photos yet: one class drawing, not a grid of empty tiles.
+  const noPhotos = photos.every((p) => p.placeholder);
+  const art = (
+    <div className="grid h-full w-full place-items-center bg-mist px-8">
+      <JetArt category={c.aircraft.category as CategorySlug} type={c.aircraft.model} className="h-full max-h-56 w-full max-w-[520px]" label={jetName(c)} />
+    </div>
+  );
 
   const action = chosen ? (
     <Link href={`${base}/checkout`} className="btn-primary h-12! w-full rounded-lg! text-[16px]!">Continue checkout</Link>
@@ -45,6 +55,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
     <div className="pb-32 lg:pb-16">
       {/* Phone: edge to edge photo strip with an overlaid back button */}
       <div className="relative lg:hidden">
+        {noPhotos ? <div className="aspect-[16/9]">{art}</div> : (
         <ul className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto" aria-label="Photos">
           {photos.map((p, i) => (
             <li key={i} className="relative aspect-[4/3] w-full shrink-0 snap-start bg-mist">
@@ -53,13 +64,15 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
             </li>
           ))}
         </ul>
+        )}
         <Link href={`${base}#quotes`} aria-label="Back to quotes" className="absolute left-4 top-4 grid h-10 w-10 place-items-center rounded-full bg-white/95 shadow-md"><ChevronLeft size={20} aria-hidden /></Link>
         <div className="absolute right-4 top-4"><QuoteBadges card={c} cmp={d.cmp} overlay /></div>
         {photos[0]?.representative && <span className="absolute bottom-3 left-4 rounded-sm bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal">{photos[0].placeholder ? "Photos on request" : "Representative photos"}</span>}
       </div>
 
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
-        <div className="hidden pt-6 lg:block">
+        <div className="pt-4 lg:pt-6"><BookingSteps at={4} sub="Jet details" /></div>
+        <div className="hidden pt-4 lg:block">
           <Link href={`${base}#quotes`} className="-ml-2 inline-flex h-10 items-center gap-1 rounded-sm px-2 text-[15px] font-medium text-charcoal hover:bg-mist"><ChevronLeft size={20} aria-hidden /> All quotes for {d.title}</Link>
         </div>
 
@@ -72,7 +85,13 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
         </div>
 
         {/* Desktop photo grid */}
-        <div className="mt-5 hidden h-[440px] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-3xl lg:grid">
+        {noPhotos ? (
+          <div className="relative mt-5 hidden h-[360px] overflow-hidden rounded-2xl lg:block">
+            {art}
+            <span className="absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-charcoal">Photos on request</span>
+          </div>
+        ) : (
+        <div className="mt-5 hidden h-[440px] grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-2xl lg:grid">
           {[0, 1, 2, 3, 4].map((i) => {
             const p = photos[i];
             return (
@@ -83,6 +102,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
             );
           })}
         </div>
+        )}
 
         <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_380px]">
           <div className="min-w-0">
