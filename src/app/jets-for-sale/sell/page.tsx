@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function SellPage() {
   return (
     <>
-      <PageHead eyebrow="Aircraft sales & acquisitions" title="Sell your aircraft" intro="Timed auction or private sale. Records reviewed first." />
+      <PageHead eyebrow="Sales" title="Sell your aircraft" intro="Timed auction or private sale. Records reviewed first." />
       <SalesNav at="/jets-for-sale/sell" />
       <div className="wrap py-8 lg:py-12">
         <div className="grid gap-4 sm:grid-cols-2">

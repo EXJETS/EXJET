@@ -74,8 +74,8 @@ html { scroll-behavior: smooth; }
 textarea.field { @apply h-auto py-2.5; }
 @utility label { @apply mb-2 block text-[13px] font-medium text-charcoal; }
 @utility eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.24em] text-graphite; }
-@utility h1 { @apply text-[30px] leading-[1.14] sm:text-[38px] lg:text-[52px] lg:leading-[1.08] font-light tracking-[-0.025em] text-ink; }
-@utility h2 { @apply text-[26px] sm:text-[30px] lg:text-[38px] leading-[1.16] font-light tracking-[-0.022em] text-ink; }
+@utility h1 { @apply text-[36px] leading-[1.06] sm:text-[46px] lg:text-[60px] font-light tracking-[-0.03em] text-ink; }
+@utility h2 { @apply text-[32px] sm:text-[40px] lg:text-[48px] leading-[1.08] font-light tracking-[-0.028em] text-ink; }
 @utility h3 { @apply text-[19px] font-medium tracking-[-0.012em] text-ink; }
 @utility figure { @apply font-light tracking-[-0.03em] leading-none; font-variant-numeric: tabular-nums; }
 @utility muted { @apply text-graphite; }
@@ -157,3 +157,43 @@ textarea.field { @apply h-auto py-2.5; }
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
 }
+
+/* Wireframe v3 (Dec 16 2026): phone navigation. A minimal bar with a Menu label, then a
+   full screen night menu with large numbered services. Plain CSS so the website copy's
+   script can build the same panel. */
+.xmenu-btn { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 2px; color: #fff; background: none; border: 0; font: 500 11px/1 var(--font-sans); letter-spacing: .22em; text-transform: uppercase; cursor: pointer; }
+.xmenu-bars { display: inline-grid; gap: 5px; width: 22px; }
+.xmenu-bars i { display: block; height: 1px; background: currentColor; }
+.xmenu-bars i:last-child { width: 14px; justify-self: end; }
+.xmenu-x { position: relative; display: inline-block; width: 18px; height: 18px; }
+.xmenu-x::before, .xmenu-x::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; transform: rotate(45deg); }
+.xmenu-x::after { transform: rotate(-45deg); }
+.xmenu { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; overflow-y: auto; background: #06213e; color: #fff; display: flex; flex-direction: column; padding: 12px 24px calc(28px + env(safe-area-inset-bottom)); animation: sheet-up .22s cubic-bezier(.2,.8,.2,1); }
+.xmenu-main { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(213,217,223,.18); }
+.xmenu-main a { display: flex; align-items: baseline; gap: 18px; padding: 22px 0; border-bottom: 1px solid rgba(213,217,223,.18); color: #fff; text-decoration: none; font-size: 30px; font-weight: 300; letter-spacing: -.02em; line-height: 1.1; }
+.xmenu-main a small { min-width: 26px; font: 400 10px/1 var(--font-display); letter-spacing: .2em; color: #d5d9df; }
+.xmenu-cap { margin: 32px 0 6px; font: 500 11px/1 var(--font-sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.xmenu-sub { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.xmenu-sub a { display: flex; align-items: center; min-height: 44px; color: rgba(255,255,255,.82); font-size: 15px; text-decoration: none; }
+.xmenu-cta { margin-top: 32px; display: flex; flex-shrink: 0; align-items: center; justify-content: center; height: 52px; background: #fff; color: #06213e; border-radius: 3px; font: 500 13px/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.xmenu-foot { margin-top: 20px; font-size: 12px; letter-spacing: .04em; color: rgba(255,255,255,.45); }
+@media (min-width: 1024px) { .xmenu, .xmenu-btn { display: none; } }
+@media (prefers-reduced-motion: reduce) { .xmenu { animation: none; } }
+
+/* Wireframe v3: segmented journey bar for the booking steps (six parts, filled to the step). */
+.xseg { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.xseg i { display: block; height: 3px; background: #e5e5ea; }
+.xseg i.on { background: #06213e; }
+.xseg-dark i { background: rgba(255,255,255,.18); }
+.xseg-dark i.on { background: #fff; }
+
+/* Wireframe v3: search results as separate plates, a large count, caps group heads. */
+.xres-count { font-size: 34px; font-weight: 300; letter-spacing: -.03em; line-height: 1.05; color: #1d1d1f; }
+.xres-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.xres-card { background: #fff; box-shadow: inset 0 0 0 1px #e5e5ea; transition: box-shadow .3s; }
+.xres-card:hover { box-shadow: inset 0 0 0 1px rgba(6,33,62,.45); }
+.xres-title { font-size: 20px !important; font-weight: 300 !important; letter-spacing: -.02em; line-height: 1.2; }
+.xres-price { font-size: 26px !important; font-weight: 300 !important; letter-spacing: -.02em; line-height: 1.1; }
+.xres-group { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font: 500 11px/1 var(--font-sans); letter-spacing: .2em; text-transform: uppercase; color: #6e6e73; }
+.xres-group > i { height: 1px; flex: 1; background: #e5e5ea; }
+@media (min-width: 1024px) { .xres-count { font-size: 44px; } }

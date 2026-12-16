@@ -31,7 +31,8 @@ export async function Header() {
     </div>
     <header className="sticky top-0 z-40 border-b border-white/10 bg-navy text-white">
       <div className="wrap flex h-[60px] items-center gap-8 lg:h-[84px]">
-        {/* The primary lockup: EXJET over GLOBAL ACCESS ON-DEMAND, tagline centred to one width. */}
+        {/* The primary lockup: EXJET over GLOBAL ACCESS ON-DEMAND, tagline centred to one width.
+            Phones (wireframe v3): the lockup and a Menu label only; account and sign in live in the menu. */}
         <span className="flex lg:hidden"><Logo light lockup width={140} /></span>
         <span className="hidden lg:flex"><Logo light lockup width={200} /></span>
         <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-8 lg:flex">
@@ -46,14 +47,14 @@ export async function Header() {
             <>
               <Link href="/trips" className="btn-sm btn hidden text-white/80 hover:bg-white/10 hover:text-white lg:inline-flex">Trips</Link>
               <Link href="/inbox" className="btn-sm btn hidden text-white/80 hover:bg-white/10 hover:text-white lg:inline-flex">Inbox</Link>
-              <UserMenu name={displayName(user)} admin={user.role === "admin"} extra={extra} />
+              <span className="hidden lg:contents"><UserMenu name={displayName(user)} admin={user.role === "admin"} extra={extra} /></span>
             </>
           ) : (
             <>
-              <Link href="/login" className="btn btn-sm border border-white/30 text-white hover:border-white hover:bg-white/5">Sign in</Link>
+              <span className="hidden lg:contents"><Link href="/login" className="btn btn-sm border border-white/30 text-white hover:border-white hover:bg-white/5">Sign in</Link></span>
             </>
           )}
-          <MobileMenu items={NAV} />
+          <MobileMenu items={NAV} signedIn={!!user} />
         </div>
       </div>
     </header>

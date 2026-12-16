@@ -69,14 +69,14 @@ export default async function Home() {
       </Section>
 
       <section className="bg-mist">
-        <Section index={2} eyebrow="Empty legs" title="One way, this week" intro="Whole aircraft, priced by the operator. Samples on staging." href="/empty-legs" hrefLabel="All empty legs">
+        <Section index={2} eyebrow="Confirmed one ways" title="Point to point, this week" intro="Whole aircraft, confirmed by the operator. Samples on staging." href="/empty-legs" hrefLabel="All one ways">
           <div className="snap-row lg:grid lg:grid-cols-3 lg:gap-5">
             {SAMPLE_LEGS.slice(0, 3).map((l) => <div key={l.ref} className="w-[86%] sm:w-[48%] lg:w-auto"><LegCard l={l} /></div>)}
           </div>
         </Section>
       </section>
 
-      <Section index={3} eyebrow="Aircraft sales & acquisitions" title="Live auctions" intro="Sample lots on staging. Bidders verified before they bid." href="/jets-for-sale" hrefLabel="All auctions">
+      <Section index={3} eyebrow="Sales" title="Live auctions" intro="Sample lots on staging. Bidders verified before they bid." href="/jets-for-sale" hrefLabel="All auctions">
         <div className="snap-row lg:grid lg:grid-cols-3 lg:gap-5">
           {[...LOTS].sort((x, y) => x.endsInHours - y.endsInHours).slice(0, 3).map((l) => (
             <div key={l.slug} className="flex w-[84%] sm:w-[46%] lg:w-auto"><LotCard lot={l} endsAt={new Date(Date.now() + l.endsInHours * 3_600_000).toISOString()} /></div>
@@ -104,7 +104,7 @@ export default async function Home() {
               const e = tripEstimate([{ from: r.from.code, to: r.to.code }], "super-midsize");
               return (
                 <div key={r.slug} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 border-b border-line py-4 lg:grid-cols-[1.1fr_1.6fr_1fr_1fr_auto] lg:gap-6">
-                  <Link href={`/routes/${r.slug}`} className="code-wide inline-flex min-h-11 items-center text-[14px] text-ink hover:underline">{r.from.code} <span className="mx-1 inline-block h-px w-6 bg-navy/40 align-middle" aria-hidden /> {r.to.code}</Link>
+                  <Link href={`/routes/${r.slug}`} className="code-wide inline-flex min-h-11 items-center text-[17px] text-ink hover:underline lg:text-[15px]">{r.from.code} <span className="mx-1 inline-block h-px w-6 bg-navy/40 align-middle" aria-hidden /> {r.to.code}</Link>
                   <Link href={bookHref(r.from.code, r.to.code)} className="btn-secondary btn-sm row-span-2 lg:order-last lg:row-span-1">Book</Link>
                   <span className="truncate text-[13px] text-graphite lg:text-[14px] lg:text-ink">{r.from.city} to {r.to.city}<span className="lg:hidden">{e.hours ? ` · ${hoursLabel(e.hours)}` : ""}{e.total ? ` · ${usd(e.total)}` : ""}</span></span>
                   <span className="hidden text-[14px] text-ink num lg:block">{e.hours ? hoursLabel(e.hours) : ""}</span>

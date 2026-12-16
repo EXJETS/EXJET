@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 const PRINCIPLES = [
   ["Marketplace first", "Search, compare and book in one place."],
   ["Clear roles", "The named operator holds operational control."],
-  ["One desk", "Charter, empty legs and aircraft sales, worked by the same team."],
+  ["One desk", "Charter, sales and management, worked by the same team."],
   ["Verified participants", "Members, operators and sellers verified before access."],
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <EditorialHero size="md" eyebrow="About EXJET" title="Business aviation for executives." intro="Charter, empty legs and aircraft sales, from Dallas Fort Worth." visual={SERVICE_VISUALS.charter} />
+      <EditorialHero size="md" eyebrow="About EXJET" title="Business aviation for executives." intro="Charter, sales and aircraft management, from Dallas Fort Worth." visual={SERVICE_VISUALS.charter} />
 
       <section className="wrap py-12 lg:py-20">
         <ol className="grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
@@ -45,7 +45,7 @@ export default function AboutPage() {
           <dl className="border border-line bg-white p-6 text-[15px] lg:p-8">
             <p className="eyebrow">Contact</p>
             <div className="mt-6 space-y-5">
-              <div><dt className="text-[12px] text-palladium">Charter and empty legs</dt><dd className="mt-1"><a href="mailto:charter@exjet.com" className="font-medium underline underline-offset-4">charter@exjet.com</a></dd></div>
+              <div><dt className="text-[12px] text-palladium">Charter and one ways</dt><dd className="mt-1"><a href="mailto:charter@exjet.com" className="font-medium underline underline-offset-4">charter@exjet.com</a></dd></div>
               <div><dt className="text-[12px] text-palladium">Aircraft sales and acquisitions</dt><dd className="mt-1"><a href="mailto:sales@exjet.com" className="font-medium underline underline-offset-4">sales@exjet.com</a></dd></div>
               <div><dt className="text-[12px] text-palladium">Based in</dt><dd className="mt-1 font-medium">Dallas Fort Worth, Texas</dd></div>
             </div>

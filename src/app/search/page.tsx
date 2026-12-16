@@ -160,15 +160,15 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           </div>
         </div>
 
-        <p className="mt-5 text-[15px]"><span className="font-medium text-ink">{options.length} {options.length === 1 ? "option" : "options"}</span> <span className="text-graphite">· {tails} tails · {t.pax}+ seats{t.category ? ` · ${categoryName(t.category)}` : ""}</span></p>
+        <p className="mt-6"><span className="xres-count block">{options.length} {options.length === 1 ? "option" : "options"}</span> <span className="mt-2 block text-[14px] text-graphite">{tails} tails · {t.pax}+ seats{t.category ? ` · ${categoryName(t.category)}` : ""}</span></p>
 
         {missingDate && <div className="mt-4"><Notice tone="warn">Add a date to every leg so operators can quote your trip.</Notice></div>}
 
         {groupsByDistance.filter(([, , list]) => list.length > 0).map(([k, label, list]) => (
-          <section key={k} className="mt-8" aria-label={label || "Aircraft"}>
-            {label && <h2 className="mb-3 flex items-center gap-3 text-[13px] font-medium text-charcoal">{label}<span className="h-px flex-1 bg-line" aria-hidden /><span className="text-graphite num">{list.length}</span></h2>}
-            <ul className="overflow-hidden rounded-xl border border-line bg-white">
-              {list.map((o) => <li key={o.a.id} className="border-b border-line last:border-b-0"><TailRow o={o} legs={t.legs} query={base} departure={t.legs[0]?.from} /></li>)}
+          <section key={k} className="mt-10" aria-label={label || "Aircraft"}>
+            {label && <h2 className="xres-group">{label}<i aria-hidden /><span className="num">{list.length}</span></h2>}
+            <ul className="xres-list">
+              {list.map((o) => <li key={o.a.id} className="xres-card"><TailRow o={o} legs={t.legs} query={base} departure={t.legs[0]?.from} /></li>)}
             </ul>
           </section>
         ))}
@@ -234,7 +234,7 @@ function TailRow({ o, legs, query, departure }: { o: TailOption; legs: { from: s
       <JetArt category={cat} type={a.type} className="aspect-[16/10] w-full rounded-lg" label={`${name} drawing`} />
       <div className="min-w-0">
         <p className="text-[12px] text-graphite">{CATEGORIES.find((c) => c.slug === cat)?.short ?? categoryName(cat)}{a.sample ? " · Sample" : ""}</p>
-        <h3 className="mt-0.5 truncate text-[16px] font-medium text-ink lg:text-[17px]">{group || o.proximity === "floating" || !a.year ? name : `${a.year} ${name}`}</h3>
+        <h3 className="xres-title mt-1 truncate text-ink">{group || o.proximity === "floating" || !a.year ? name : `${a.year} ${name}`}</h3>
         <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-graphite">
           <span className="inline-flex items-center gap-1"><CabinSeat size={14} /> {seats}</span>
           {year && <span>{group ? `Years ${year}` : `Built ${year}`}</span>}
@@ -256,7 +256,7 @@ function TailRow({ o, legs, query, departure }: { o: TailOption; legs: { from: s
       ) : <span className="hidden lg:block" />}
       <div className="col-span-2 flex items-center justify-between gap-4 border-t border-line pt-3 sm:col-span-1 sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:block sm:border-0 sm:pt-0 sm:text-right lg:col-start-4 lg:row-span-1">
         <div>
-          <p className="text-[18px] font-medium text-ink num">{est?.total ? usd(est.total) : "Quote"}</p>
+          <p className="xres-price text-ink num">{est?.total ? usd(est.total) : "Quote"}</p>
           <p className="text-[12px] text-graphite">{est?.total ? "Estimate, all legs" : "On request"}</p>
         </div>
         <span className="btn-primary btn-sm mt-0 sm:mt-3">Select</span>

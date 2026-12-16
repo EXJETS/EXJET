@@ -4,37 +4,36 @@ import { fitPhoto } from "@/lib/service-visuals";
 import { CLASS_SPECS, usd } from "@/lib/pricing";
 import type { CategorySlug } from "@/lib/catalog";
 
-/** Aircraft class card, after the deck's aircraft slide: the whole aircraft, the class,
- *  a short rule, passengers, range and baggage over hairlines, and the hourly rate under
- *  a navy rule. */
+/** Aircraft class card (wireframe v3, Dec 16 2026): a night card, the whole aircraft fading
+ *  into it, the class in large light type, the hourly rate beside it, and passengers, range and
+ *  baggage as one quiet line under the image. */
 export function ClassCard({ slug, name, types, href }: { slug: CategorySlug; name: string; types: string[]; href: string }) {
   const s = CLASS_SPECS[slug];
   const fit = s.photo ? fitPhoto(s.photo, 4 / 3) : null;
-  const rows: [string, string][] = [["Passengers", `Up to ${s.maxSeats}`], ["Range", `${s.rangeNm.toLocaleString()} nm`], ["Baggage", `${s.bags} bags`]];
   return (
-    <Link href={href} id={`class-${slug}`} className="group flex h-full flex-col border border-line bg-white transition hover:border-navy/50">
-      <div className="aspect-[4/3] overflow-hidden bg-night">
+    <Link href={href} id={`class-${slug}`} className="group block h-full">
+      <div className="relative overflow-hidden bg-night text-white">
+        <div className="relative aspect-[4/3] overflow-hidden">
         {fit
           // eslint-disable-next-line @next/next/no-img-element
           ? <img src={fit.src} alt={`${name} jet`} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" style={{ objectPosition: fit.position }} />
           : <div className="grid h-full place-items-center px-8"><JetArt dark category={slug} className="w-full" label={`${name} jet illustration`} /></div>}
-      </div>
-      <div className="flex flex-1 flex-col p-5 lg:p-6">
-        <p className="caption truncate leading-normal">{types.slice(0, 2).join(", ")} or similar</p>
-        <h3 className="mt-2 text-[21px] tracking-[-0.015em] text-ink">{name}</h3>
-        <dl className="mt-4 divide-y divide-line border-y border-line">
-          {rows.map(([c, v]) => (
-            <div key={c} className="flex items-center justify-between py-2.5"><dt className="caption">{c}</dt><dd className="text-[13.5px] text-ink num">{v}</dd></div>
-          ))}
-        </dl>
-        <div className="min-h-5 flex-1" />
-        <div className="flex items-end justify-between">
-          <div>
-            <p className="caption">{s.ratePerHour ? "From, per hour" : "Price"}</p>
-            <p className="mt-2 text-[19px] font-medium tracking-[-0.01em] text-ink num">{s.ratePerHour ? usd(s.ratePerHour) : "On request"}</p>
-          </div>
-          <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink underline decoration-rule underline-offset-[6px] group-hover:decoration-navy">View aircraft</span>
+          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,#06213e,rgba(6,33,62,0))]" aria-hidden />
         </div>
+        <div className="px-6 pb-7 pt-2 lg:px-7">
+          <p className="caption-light truncate leading-normal">{types.slice(0, 2).join(", ")}</p>
+          <div className="mt-3 flex items-end justify-between gap-4">
+            <h3 className="text-[30px] font-light leading-[1.02] tracking-[-0.03em] lg:text-[34px]">{name}</h3>
+            <p className="shrink-0 text-right">
+              <span className="block text-[17px] font-light num">{s.ratePerHour ? usd(s.ratePerHour) : "On request"}</span>
+              {s.ratePerHour ? <span className="caption-light mt-1 block">Per hour</span> : null}
+            </p>
+          </div>
+        </div>
+      </div>
+      <div className="flex items-center justify-between border-b border-line py-4 text-[13px] text-graphite">
+        <span className="num">{s.maxSeats} seats · {s.rangeNm.toLocaleString()} nm · {s.bags} bags</span>
+        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-ink">View</span>
       </div>
     </Link>
   );

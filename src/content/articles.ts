@@ -54,7 +54,7 @@ export const articles: Article[] = [
       { type: "h2", text: "Positioning and repositioning" },
       {
         type: "p",
-        text: "If the aircraft is not based where your trip begins, it has to fly there first. That empty leg is called positioning, and it is usually billed at the same hourly rate as the occupied flight. On a one way trip, the aircraft may also need to fly home afterward, which is called repositioning. These empty legs are often the single largest reason two quotes for the same route differ.",
+        text: "If the aircraft is not based where your trip begins, it has to fly there first. That flight is called positioning, and it is usually billed at the same hourly rate as the occupied flight. On a one way trip, the aircraft may also need to fly home afterward, which is called repositioning. These positioning flights are often the single largest reason two quotes for the same route differ.",
       },
       {
         type: "p",
@@ -229,7 +229,7 @@ export const articles: Article[] = [
       "one way private jet",
       "round trip charter",
       "multi leg charter",
-      "empty leg",
+      "positioning flight",
       "crew duty time",
       "waiting day fee",
     ],
@@ -241,11 +241,11 @@ export const articles: Article[] = [
       { type: "h2", text: "One way charter" },
       {
         type: "p",
-        text: "On a one way charter you pay for the flight you take, plus any positioning needed to bring the aircraft to your departure airport and, in many cases, the repositioning flight that returns it to base. If the jet is based at your departure airport, you may effectively pay for a round trip: your occupied leg out and an empty leg home.",
+        text: "On a one way charter you pay for the flight you take, plus any positioning needed to bring the aircraft to your departure airport and, in many cases, the repositioning flight that returns it to base. If the jet is based at your departure airport, you may effectively pay for a round trip: your occupied leg out and a positioning flight home.",
       },
       {
         type: "p",
-        text: "One way pricing improves when an aircraft is based near your destination, or when the operator already has a reason to fly the return leg. That return leg is what the market calls an empty leg, and it is sometimes offered to another traveler at a lower price.",
+        text: "One way pricing improves when an aircraft is based near your destination, or when the operator already has a reason to fly the return leg. That return flight is sometimes offered to another traveler as a confirmed one way, at a lower price.",
       },
       { type: "h2", text: "Round trip charter" },
       {
@@ -254,7 +254,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "Operators compare the cost of waiting against the cost of two extra empty legs and quote whichever is lower, or present both options so you can choose.",
+        text: "Operators compare the cost of waiting against the cost of two extra positioning flights and quote whichever is lower, or present both options so you can choose.",
       },
       { type: "h2", text: "Multi leg charter" },
       {
@@ -282,7 +282,7 @@ export const articles: Article[] = [
       },
       {
         type: "quote",
-        text: "Tell the operator your real schedule and flexibility. Small changes in timing can remove an overnight or an empty leg entirely.",
+        text: "Tell the operator your real schedule and flexibility. Small changes in timing can remove an overnight or a positioning flight entirely.",
       },
       { type: "h2", text: "Practical tips" },
       {
@@ -306,7 +306,7 @@ export const articles: Article[] = [
       },
       {
         q: "Is it cheaper for the jet to wait or fly home during a round trip?",
-        a: "For short stays, waiting is usually cheaper. For stays of several days, two empty legs can cost less than waiting days and crew overnights. Ask for both options.",
+        a: "For short stays, waiting is usually cheaper. For stays of several days, two positioning flights can cost less than waiting days and crew overnights. Ask for both options.",
       },
       {
         q: "What are crew duty limits in charter?",
@@ -828,30 +828,30 @@ export const articles: Article[] = [
   },
   {
     slug: "empty-leg-flights-explained",
-    title: "Empty Leg Flights: How They Work and When to Book",
+    title: "Confirmed One Ways: How They Work and When to Book",
     description:
-      "How empty leg private jet flights work: why operators release them, how they are priced, what can change, and what to check before you book a one way leg.",
+      "Confirmed one way private jet flights: why they exist, how they are priced, what can change, and what to check before you book.",
     summary:
-      "An empty leg is a flight an aircraft would otherwise fly without passengers, usually to position for its next trip. Operators release it one way, on a set route and date, priced below a standard one way charter. The route and time follow the original trip, so they can move or be cancelled.",
+      "A confirmed one way is a point to point flight an aircraft is already scheduled to make, usually to position for its next trip. It is offered on a set route and date, below a standard one way charter. The route and time follow the original trip, so they can move.",
     category: "Guides",
     readMinutes: 4,
     publishedAt: "2026-12-13",
     keywords: [
-      "empty leg flights",
-      "empty leg private jet",
       "one way private jet",
-      "empty leg charter",
-      "private jet empty legs",
+      "confirmed one way flights",
+      "point to point private jet",
+      "one way charter",
+      "private jet one way deals",
     ],
     body: [
-      { type: "h2", text: "What an empty leg is" },
+      { type: "h2", text: "What a confirmed one way is" },
       {
         type: "p",
-        text: "Charter aircraft often fly without passengers. An aircraft that drops a client in Aspen and returns to its base in Dallas flies the return leg empty. An aircraft collected from maintenance flies to its first trip empty. Those positioning flights are empty legs.",
+        text: "Aircraft move between trips. One that leaves a client in Aspen returns to its base in Dallas; one collected from maintenance flies to its first trip. Those flights are scheduled whether or not anyone is aboard.",
       },
       {
         type: "p",
-        text: "The operator would fly the leg either way, so it can offer the seats for less than a standard one way charter on the same route.",
+        text: "Because the operator flies the route either way, it can offer the aircraft for less than a standard one way charter on the same route.",
       },
       { type: "h2", text: "What you give up" },
       {
@@ -859,18 +859,18 @@ export const articles: Article[] = [
         items: [
           "Route and date: set by the original trip, not by you.",
           "Timing: departure can move if the original client changes plans.",
-          "Certainty: the leg can be cancelled if the original trip is cancelled.",
-          "The return: you arrange it separately.",
+          "Certainty: the flight can be withdrawn if the original trip is cancelled.",
+          "The return: arranged separately.",
         ],
       },
       {
         type: "quote",
-        text: "An empty leg suits a flexible one way trip. It does not suit a fixed meeting time.",
+        text: "A confirmed one way suits a flexible schedule. A fixed meeting time calls for charter.",
       },
       { type: "h2", text: "Who it suits" },
       {
         type: "p",
-        text: "Travelers with flexible dates, one way needs, or a second home on a common route. Companies moving a team on short notice when a leg happens to match. Anyone who keeps a backup plan for the day of travel.",
+        text: "Travelers with flexible dates, one way needs, or a second home on a common route. Companies moving a team on short notice when a flight happens to match.",
       },
       { type: "h2", text: "What to check before you book" },
       {
@@ -879,31 +879,31 @@ export const articles: Article[] = [
           "The operator's name and Part 135 certificate.",
           "The aircraft type, year and seat count.",
           "What the price includes: the 7.5 percent federal excise tax, segment fees, catering and de icing.",
-          "What happens if the leg moves or is cancelled, and whether payment is refunded.",
+          "What happens if the flight moves or is withdrawn, and whether payment is refunded.",
           "When the operator confirms the flight.",
         ],
       },
-      { type: "h2", text: "How EXJET handles empty legs" },
+      { type: "h2", text: "How EXJET handles one ways" },
       {
         type: "p",
-        text: "Register the routes you fly. EXJET passes matching legs as operators release them. The operator is named on every leg and confirms the flight before you pay.",
+        text: "Register the routes you fly. EXJET passes matching flights as operators release them. The operator is named on every flight and confirms it before you pay.",
       },
     ],
     faq: [
       {
-        q: "Are empty leg flights safe?",
-        a: "An empty leg is flown by the same operator, aircraft and crew under the same rules as any charter flight. Check that the operator holds a Part 135 certificate and is named on the quote.",
+        q: "Are confirmed one ways safe?",
+        a: "They are flown by the same operator, aircraft and crew under the same rules as any charter flight. Check that the operator holds a Part 135 certificate and is named on the quote.",
       },
       {
-        q: "Can I change the date or route of an empty leg?",
+        q: "Can I change the date or route?",
         a: "Usually not. The route and date follow the original trip. A change makes it a new charter, priced as one.",
       },
       {
-        q: "Can an empty leg be cancelled?",
-        a: "Yes. If the original trip moves or is cancelled, the positioning flight may change or not happen. Read the refund terms before you pay.",
+        q: "Can a confirmed one way be withdrawn?",
+        a: "Yes. If the original trip moves or is cancelled, the flight may change or not happen. Read the refund terms before you pay.",
       },
       {
-        q: "Are taxes included in empty leg prices?",
+        q: "Are taxes included in one way prices?",
         a: "Not always. Ask whether the price includes the 7.5 percent federal excise tax and segment fees, and see them listed on the quote.",
       },
     ],

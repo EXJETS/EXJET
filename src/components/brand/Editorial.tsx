@@ -31,7 +31,7 @@ export function EditorialHero({ eyebrow, title, intro, visual, crumbs, children,
       <PhoneVisual visual={visual} />
       {bleed && photo && <BleedVisual photo={photo} />}
       <div
-        className={`wrap relative pb-6 ${pm ? "mt-[var(--rise)] lg:mt-0" : visual?.kind === "art" ? "pt-2" : "pt-10"} ${bleed ? "lg:flex lg:flex-1 lg:flex-col lg:justify-end lg:pb-12 lg:pt-16" : split ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-x-14 lg:py-16" : "lg:py-20"}`}
+        className={`wrap relative pb-8 ${pm ? "mt-[var(--rise)] lg:mt-0" : visual?.kind === "art" ? "pt-2" : "pt-10"} ${bleed ? "lg:flex lg:flex-1 lg:flex-col lg:justify-end lg:pb-12 lg:pt-16" : split ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-x-14 lg:py-16" : "lg:py-20"}`}
         style={pm ? ({ "--rise": `-${rise.toFixed(1)}vw` } as React.CSSProperties) : undefined}
       >
         <div>
@@ -43,13 +43,14 @@ export function EditorialHero({ eyebrow, title, intro, visual, crumbs, children,
             </nav>
           )}
           <div className="max-w-4xl">
-            {eyebrow && <p className="eyebrow-light">{eyebrow}</p>}
-            <h1 className={`mt-3 font-semibold tracking-[-0.025em] ${tall ? "text-[36px] leading-[1.08] sm:text-[48px] lg:text-[64px]" : "text-[32px] leading-[1.1] sm:text-[40px] lg:text-[48px]"}`}>{title}</h1>
-            {intro && <p className="mt-4 max-w-xl text-[17px] leading-[1.5] text-white/80 lg:mt-5 lg:text-[21px]">{intro}</p>}
+            {eyebrow && <p className="eyebrow-light flex items-center gap-3"><span className="h-px w-8 bg-platinum/60" aria-hidden />{eyebrow}</p>}
+            <h1 className={`mt-4 font-light tracking-[-0.035em] ${tall ? "text-[42px] leading-[1.02] sm:text-[56px] lg:text-[76px]" : "text-[38px] leading-[1.04] sm:text-[48px] lg:text-[60px]"}`}>{title}</h1>
+            <span className="coachline-light mt-6" aria-hidden />
+            {intro && <p className="mt-6 max-w-xl text-[16px] leading-[1.55] text-white/75 lg:text-[19px]">{intro}</p>}
           </div>
         </div>
         {split && visual && <FrameVisual visual={visual} />}
-        {children && <div className={`mt-8 ${bleed ? "lg:mt-10" : split ? "lg:col-span-2 lg:mt-12" : "lg:mt-12"}`}>{children}</div>}
+        {children && <div className={`mt-9 ${bleed ? "lg:mt-10" : split ? "lg:col-span-2 lg:mt-12" : "lg:mt-12"}`}>{children}</div>}
       </div>
     </section>
   );
@@ -181,7 +182,7 @@ export function Steps({ steps }: { steps: { title: string; body?: string }[] }) 
 
 /** Closing panel at the foot of each main page, as the deck's section slide: navy, the
  *  title, the short rule and two actions. */
-export function ClosingCta({ title = "Where are you flying next?", line = "No charge to request.", primary = ["/search", "Search aircraft"], secondary = ["/jets-for-sale", "Aircraft sales"] }: {
+export function ClosingCta({ title = "Where are you flying next?", line = "No charge to request.", primary = ["/search", "Search aircraft"], secondary = ["/jets-for-sale", "Sales"] }: {
   title?: string; line?: string; primary?: [string, string]; secondary?: [string, string];
 }) {
   return (

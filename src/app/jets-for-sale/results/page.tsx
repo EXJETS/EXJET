@@ -18,7 +18,7 @@ const usd = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", c
 export default function ResultsPage() {
   return (
     <>
-      <PageHead eyebrow="Aircraft sales & acquisitions" title="Results" intro="Closed sales, with the record as listed at the time of sale." />
+      <PageHead eyebrow="Sales" title="Results" intro="Closed sales, with the record as listed at the time of sale." />
       <SalesNav at="/jets-for-sale/results" />
       <div className="wrap space-y-10 py-8 lg:py-12">
         {SOLD.map((a) => (

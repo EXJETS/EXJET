@@ -14,7 +14,8 @@ export default async function ContactPage() {
   const user = await currentUser();
   const topics = [
     { value: "private-jet-charter", label: "Jet charter" },
-    { value: "empty-legs", label: "Empty legs" },
+    { value: "empty-legs", label: "Confirmed one ways" },
+    { value: "management", label: "Aircraft management" },
     { value: "sales-acquisition", label: "Buying an aircraft" },
     { value: "jet-for-sale", label: "Selling an aircraft" },
     { value: "partnership", label: "Operator or partner inquiry" },
@@ -28,7 +29,7 @@ export default async function ContactPage() {
           defaults={user ? { name: [user.first_name, user.last_name].filter(Boolean).join(" "), email: user.email, phone: user.phone ?? "", company: user.company_name ?? "" } : {}} />
         <aside className="space-y-4">
           <div className="rounded-lg bg-mist p-5">
-            <p className="text-[13px] text-graphite">Charter and empty legs</p>
+            <p className="text-[13px] text-graphite">Charter and one ways</p>
             <a href="mailto:charter@exjet.com" className="font-semibold underline">charter@exjet.com</a>
           </div>
           <div className="rounded-lg bg-mist p-5">

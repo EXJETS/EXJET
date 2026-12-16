@@ -174,6 +174,7 @@ export const JetCargo = make("cargo", <>{jetAt(0, -3.5)}<path d="M8.5 16h7v5h-7z
 export const JetLease = make("lease", <>{jetAt(0, -3.5)}<path d="M3 16h4.5v4.5H3zM7.5 18.25h13M17.5 18.25v2.25M20.5 18.25V20" /></>);
 export const JetFractional = make("fractional", <>{jetAt(0, -3.5)}<path d="M8.5 15h7v6.5h-7zM12 15v3.25h3.5" /></>);
 export const JetMember = make("member", <><path d="M2.5 5h19v14h-19zM6 15.5h5M15 15.5h3" />{jetAt(5, 5.5, 0.55)}</>);
+export const JetManage = make("manage", <>{jetAt(0, -4)}<path d="M3 21v-3a9 3.5 0 0 1 18 0v3M8.5 21v-2.5h7V21" /></>);
 export const JetSale = make("sale", <>{jetAt(0, -3.5)}<path d="M12.5 15H19l2.5 2.75L19 20.5h-6.5zM17.5 17.75h.5" /></>);
 
 export type JetIcon = typeof JetProfile;

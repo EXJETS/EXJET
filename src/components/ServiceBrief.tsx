@@ -79,7 +79,7 @@ export function ServiceBrief({ k, headline, facts, topic, inbox, submitLabel, fi
           )}
           <div className="mt-10 border-t border-ink pt-5">
             <p className="eyebrow">Direct line</p>
-            <p className="mt-3 text-[15px] leading-relaxed text-graphite">A charter advisor replies by email. No charge to request.</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-graphite">An advisor replies by email. No charge to enquire.</p>
           </div>
         </aside>
        </div>
@@ -87,7 +87,7 @@ export function ServiceBrief({ k, headline, facts, topic, inbox, submitLabel, fi
 
       <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">Also from EXJET</p>
-        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-semibold tracking-[-0.01em]">One desk for all of it</h2>
+        <h2 className="mt-3 h2">One desk for all of it</h2>
         <div className="mt-8"><ServiceTiles exclude={k} compact /></div>
       </section>
       {note && <p className="wrap muted -mt-6 pb-4 text-[12px] lg:-mt-14">{note}</p>}

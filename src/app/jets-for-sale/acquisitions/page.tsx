@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AcquisitionsPage() {
   return (
     <>
-      <PageHead eyebrow="Aircraft sales & acquisitions" title="Acquisitions" intro="One brief. Searched on and off market, in confidence." />
+      <PageHead eyebrow="Sales" title="Acquisitions" intro="One brief. Searched on and off market, in confidence." />
       <SalesNav at="/jets-for-sale/acquisitions" />
       <div className="wrap grid gap-10 py-8 lg:grid-cols-[1fr_1.4fr] lg:py-12">
         <div>

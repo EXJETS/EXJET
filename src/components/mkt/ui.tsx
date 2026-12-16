@@ -21,10 +21,11 @@ export function BackLink({ href, children }: { href: string; children: React.Rea
 
 export function PageTitle({ title, sub, aside }: { title: React.ReactNode; sub?: React.ReactNode; aside?: React.ReactNode }) {
   return (
-    <div className="mt-2 flex items-start justify-between gap-3">
+    <div className="mt-4 flex items-start justify-between gap-3 lg:mt-6">
       <div className="min-w-0">
-        <h1 className="text-[21px] leading-[1.2] lg:text-[25px] font-semibold tracking-[-0.01em]">{title}</h1>
-        {sub && <p className="mt-1.5 text-[15px] text-graphite">{sub}</p>}
+        <h1 className="text-[34px] font-light leading-[1.05] tracking-[-0.032em] lg:text-[44px]">{title}</h1>
+        <span className="coachline mt-5" aria-hidden />
+        {sub && <p className="mt-5 text-[15px] text-graphite">{sub}</p>}
       </div>
       {aside}
     </div>
@@ -34,9 +35,9 @@ export function PageTitle({ title, sub, aside }: { title: React.ReactNode; sub?:
 /** Section heading with generous space above it. */
 export function SectionHead({ title, sub, id }: { title: string; sub?: string; id?: string }) {
   return (
-    <div className="mb-3 mt-9">
-      <h2 id={id} className="text-[20px] font-semibold tracking-[-0.02em]">{title}</h2>
-      {sub && <p className="mt-0.5 text-[14px] text-graphite">{sub}</p>}
+    <div className="mb-4 mt-12 border-t border-line pt-6">
+      <h2 id={id} className="text-[24px] font-light tracking-[-0.025em] lg:text-[28px]">{title}</h2>
+      {sub && <p className="mt-1.5 text-[14px] text-graphite">{sub}</p>}
     </div>
   );
 }
@@ -52,21 +53,21 @@ export function PhotoCard({ photo, alt, badge, title, sub, price, priceNote, chi
   price?: React.ReactNode; priceNote?: React.ReactNode; children?: React.ReactNode; href?: string; representative?: boolean; kind?: PlaceholderKind;
 }) {
   const media = (
-    <div className={`relative overflow-hidden rounded-lg bg-mist ${photo ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[16/9]"}`}>
+    <div className={`relative overflow-hidden bg-mist ${photo ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[16/9]"}`}>
       {photo ? <img src={photo} alt={alt ?? ""} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: fitPhoto(photo, 4 / 3).position }} /> : <Placeholder kind={kind} />}
       {badge && <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">{badge}</div>}
       {photo && representative && <span className="absolute bottom-3 left-3 rounded-sm bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal backdrop-blur">Representative photo</span>}
     </div>
   );
   const body = (
-    <div className="mt-3 flex items-start justify-between gap-3">
+    <div className="mt-4 flex items-start justify-between gap-3 border-b border-line pb-4">
       <div className="min-w-0">
-        <p className="truncate text-[17px] font-semibold tracking-[-0.01em]">{title}</p>
-        {sub && <p className="mt-0.5 text-[14px] text-graphite">{sub}</p>}
+        <p className="truncate text-[24px] font-light leading-[1.15] tracking-[-0.025em]">{title}</p>
+        {sub && <p className="mt-1 text-[14px] text-graphite">{sub}</p>}
       </div>
       {price && (
         <div className="shrink-0 text-right">
-          <p className="text-[17px] font-semibold">{price}</p>
+          <p className="text-[22px] font-light tracking-[-0.02em]">{price}</p>
           {priceNote && <p className="text-[12px] text-graphite">{priceNote}</p>}
         </div>
       )}

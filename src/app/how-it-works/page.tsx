@@ -27,7 +27,7 @@ export default function HowItWorksPage() {
   };
   return (
     <>
-      <PageHead eyebrow="How it works" title="From search to wheels up" intro="Seven steps. One trip page." />
+      <PageHead eyebrow="How it works" title="From search to wheels up" intro="Seven steps. One trip page. Nothing left to chance." />
       <div className="wrap py-12">
         <ol className="relative space-y-4">
           {STEPS.map((s, i) => (

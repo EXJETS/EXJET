@@ -85,7 +85,7 @@ export default async function MembershipPage() {
       {/* What's included: hairline ledger */}
       <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">What you get</p>
-        <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-semibold tracking-[-0.01em]">Membership, without the hour blocks</h2>
+        <h2 className="mt-3 h2">Membership, without the hour blocks</h2>
         <div className="mt-10 grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-line">
           {INCLUDED.map(({ icon: Icon, title, body }) => (
             <div key={title} className="border-b border-line py-6 sm:pr-6 lg:border-b-0 lg:px-8 lg:py-8 lg:first:pl-0">
@@ -101,7 +101,7 @@ export default async function MembershipPage() {
       <section id="compare" className="scroll-mt-14 bg-mist lg:scroll-mt-[72px]">
         <div className="wrap py-12 lg:py-24">
           <p className="eyebrow">Compare</p>
-          <h2 className="mt-3 text-[23px] leading-[1.2] lg:text-[31px] font-semibold tracking-[-0.01em]">Membership vs a jet card</h2>
+          <h2 className="mt-3 h2">Membership vs a jet card</h2>
           <div className="mt-8 divide-y divide-line border-y border-ink lg:hidden">
             {COMPARE.map(([row, m, c]) => (
               <div key={row} className="py-5">

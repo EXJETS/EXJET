@@ -18,7 +18,7 @@ export default function PrivateSalesPage() {
   const a = OFF_MARKET[0];
   return (
     <>
-      <PageHead eyebrow="Aircraft sales & acquisitions" title="Private sales" intro="Off market aircraft. Shown to qualified buyers only." />
+      <PageHead eyebrow="Sales" title="Private sales" intro="Off market aircraft. Shown to qualified buyers only." />
       <SalesNav at="/jets-for-sale/private" />
       <div className="wrap grid gap-10 py-8 lg:grid-cols-[1.1fr_1fr] lg:py-12">
         <div>

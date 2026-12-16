@@ -6,7 +6,7 @@ import { JsonLd, absUrl, breadcrumbs } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "EXJET business aviation services: private jet charter, empty leg flights, and aircraft sales and acquisitions.",
+  description: "EXJET business aviation services: private jet charter, aircraft sales and acquisitions, and aircraft management.",
   alternates: { canonical: "/services" },
 };
 
@@ -20,7 +20,7 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={[list, breadcrumbs([["Services", "/services"]])]} />
-      <PageHead eyebrow="Services" title="Three services. One desk." />
+      <PageHead eyebrow="Services" title="Charter. Sales. Management." />
       <div className="wrap py-10 lg:py-16"><ServiceTiles /></div>
       <ClosingCta />
     </>

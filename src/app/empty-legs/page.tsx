@@ -13,7 +13,7 @@ import { emptyLegAction } from "@/app/_mkt/traveler-actions";
 import { EmptyLegBoard, legWindow } from "@/components/EmptyLegBoard";
 import { getSampleLeg } from "@/content/empty-legs";
 
-export const metadata: Metadata = { title: "Empty Leg Private Jet Flights", description: "Empty leg private jet flights: one way business jet legs as operators release them, operator named on every leg and confirmed before you pay.", alternates: { canonical: "/empty-legs" } };
+export const metadata: Metadata = { title: "Confirmed One Way Private Jet Flights", description: "Confirmed one way private jet flights: point to point, whole aircraft, the operator named and the flight confirmed before you pay.", alternates: { canonical: "/empty-legs" } };
 export const dynamic = "force-dynamic";
 
 export default async function EmptyLegs({ searchParams }: { searchParams: Promise<{ from?: string; to?: string; df?: string; dt?: string; seats?: string; ok?: string; err?: string; leg?: string }> }) {
@@ -27,7 +27,7 @@ export default async function EmptyLegs({ searchParams }: { searchParams: Promis
   const here = `/empty-legs?${new URLSearchParams(Object.entries({ from: sp.from, to: sp.to, df: sp.df, dt: sp.dt, seats: sp.seats }).filter(([, v]) => v) as [string, string][])}`;
   return (
     <AppPage>
-      <PageTitle title="Empty legs" sub="One way. Operator confirmed." />
+      <PageTitle title="Confirmed one ways" sub="Point to point. Whole aircraft. Confirmed by the operator." />
       <div className="mt-3"><StagingNote /></div>
       <div className="mt-3"><Flash sp={sp} /></div>
       <form className="mt-5 grid grid-cols-2 gap-3 rounded-lg bg-mist p-4 sm:grid-cols-5 sm:items-end" role="search">
@@ -79,10 +79,10 @@ function PublicEmptyLegs({ leg }: { leg?: string }) {
   const l = getSampleLeg(leg);
   return (
     <ServiceBrief board={<EmptyLegBoard />} hidden={l ? { leg: `${l.ref} ${l.from} to ${l.to}, ${l.maker} ${l.type}` } : undefined}
-      selected={l ? <><span className="font-medium">{l.ref}</span> · {l.from} to {l.to} · {l.maker} {l.type} · {legWindow(l)}</> : undefined} guide={{ href: "/insights/empty-leg-flights-explained", title: "How empty legs work" }} serviceType="Empty leg private jet flights" k="empty-legs" headline="Empty legs" topic="empty-legs" inbox="charter@exjet.com" submitLabel={l ? "Request this leg" : "Register for empty legs"}
+      selected={l ? <><span className="font-medium">{l.ref}</span> · {l.from} to {l.to} · {l.maker} {l.type} · {legWindow(l)}</> : undefined} guide={{ href: "/insights/empty-leg-flights-explained", title: "How confirmed one ways work" }} serviceType="One way private jet flights" k="empty-legs" headline="Confirmed one ways" topic="empty-legs" inbox="charter@exjet.com" submitLabel={l ? "Request this flight" : "Register your routes"}
       facts={[
         { title: "Fixed route and date", body: "One way, on the operator's schedule." },
-        { title: "Operator named", body: "Shown on every leg before you request." },
+        { title: "Operator named", body: "Shown on every flight before you request." },
         { title: "Confirmed before you pay", body: "The operator confirms the flight first." },
       ]}
       // A chosen leg only needs the seat count (contact comes from the form itself);

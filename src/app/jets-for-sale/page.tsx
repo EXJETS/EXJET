@@ -30,7 +30,7 @@ export default async function SalesHub({ searchParams }: { searchParams: Promise
 
   return (
     <>
-      <PageHead eyebrow="Aircraft sales & acquisitions" title="Auctions, private sales, acquisitions" intro="Records reviewed before a lot opens. Bidders verified before they bid." />
+      <PageHead eyebrow="Sales" title="Acquire. Sell. In confidence." intro="Private sales, acquisitions and timed auctions. Records reviewed before any aircraft is shown." />
       <SalesNav at="/jets-for-sale" />
 
       <div className="wrap py-8 lg:py-12">
