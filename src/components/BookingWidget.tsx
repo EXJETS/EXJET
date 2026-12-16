@@ -2,7 +2,8 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpDown, Calendar, Clock, Minus, Plus, X, ArrowRight } from "@/components/icons";
-import { CabinSeat, type IconType, JetArrival, JetDeparture, JetProfile } from "@/components/icons";
+import { CabinSeat, CarryOn, GolfBag, type IconType, JetArrival, JetDeparture, JetProfile, Luggage, OversizeItem, SkiGear } from "@/components/icons";
+import { BAG_KEYS, type Bags, bagsText, bagTotal, encodeBags, parseBags } from "@/lib/bags";
 import { AirportField } from "./AirportField";
 import type { ServiceKind } from "@/lib/services";
 import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
@@ -15,13 +16,18 @@ const TABS: [TripType, string][] = [["one_way", "One way"], ["round_trip", "Roun
 // Jet charter only on the site (EXJET services, Dec 13 2026). Tabs show again if another kind is added.
 const SERVICE_TABS: [ServiceKind, string, IconType][] = [["jet", "Jet charter", JetProfile]];
 const MAX_PAX: Record<ServiceKind, number> = { jet: 50, airliner: 450, cargo: 1 };
+const BAG_ROWS: { key: (typeof BAG_KEYS)[number]; label: string; Icon: IconType }[] = [
+  { key: "Carry on", label: "Carry on", Icon: CarryOn }, { key: "Checked", label: "Checked", Icon: Luggage },
+  { key: "Ski gear", label: "Ski gear", Icon: SkiGear }, { key: "Golf bags", label: "Golf bags", Icon: GolfBag },
+  { key: "Oversize", label: "Oversize", Icon: OversizeItem },
+];
 
 // Blacklane style booking widget. "card" stacks fields for the desktop hero;
 // "bar" lays one leg out in a single row on desktop; "sheet" fills the full
 // screen search sheet on phones (see MobileSearch) with a sticky Search button.
 export function BookingWidget({ variant = "card", initial, extra = "", service = "jet", showServices = false }: {
   variant?: "card" | "bar" | "sheet";
-  initial?: Partial<{ trip: TripType; legs: Leg[]; pax: number }>;
+  initial?: Partial<{ trip: TripType; legs: Leg[]; pax: number; bags: string }>;
   extra?: string;
   service?: ServiceKind;
   showServices?: boolean;
@@ -42,6 +48,8 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
   const [cat, setCat] = useState<string>(initialCat);
   const fits = CATEGORIES.filter((c) => CLASS_SPECS[c.slug as CategorySlug].maxSeats >= pax);
   const catOk = !cat || fits.some((c) => c.slug === cat);
+  // Bags come after passengers, as on an airline booking. "No bags" is a choice too.
+  const [bags, setBags] = useState<Bags | null>(() => parseBags(initial?.bags));
   const [error, setError] = useState("");
   const today = new Date().toISOString().slice(0, 10);
   const shown = trip === "multi_leg" ? legs : legs.slice(0, 1);
@@ -65,8 +73,10 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
     if (out.some((l) => l.from === l.to)) return setError("Departure and arrival must be different airports.");
     if (out.some((l) => !l.date)) return setError(trip === "round_trip" ? "Pick departure and return dates." : "Pick a date.");
     if (out.some((l, i) => i > 0 && l.date < out[i - 1].date)) return setError("Each flight must be on or after the one before it.");
+    if (svc === "jet" && !bags) return setError("Add your bags, or pick No bags.");
     setError("");
     const p = new URLSearchParams({ trip, pax: String(svc === "cargo" ? 1 : pax), legs: JSON.stringify(out) });
+    if (svc === "jet" && bags) p.set("bags", encodeBags(bags));
     if (svc !== "jet") p.set("service", svc);
     if (svc === "jet") {
       if (cat && catOk) p.set("category", cat);
@@ -145,6 +155,10 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
 
         {!bar && svc !== "cargo" && <div className="rounded-lg border border-line px-3.5 py-2"><PaxStepper pax={pax} setPax={setPax} max={MAX_PAX[svc]} /></div>}
 
+        {svc === "jet" && (bar
+          ? <details className="rounded-lg border border-line"><summary className="flex h-12 cursor-pointer list-none items-center gap-3 px-3.5 text-[14px]"><Luggage size={16} className="text-palladium" /><span className="caption">Bags</span><span className="text-ink">{bags ? bagsText(bags) : "Add bags for the group"}</span></summary><div className="border-t border-line px-3.5 py-3"><BagPicker bags={bags} setBags={(b) => { setBags(b); setError(""); }} /></div></details>
+          : <div className="rounded-lg border border-line px-3.5 py-3"><BagPicker bags={bags} setBags={(b) => { setBags(b); setError(""); }} /></div>)}
+
         {svc === "jet" && (
           <fieldset className={`border border-line px-3.5 py-2.5 ${bar ? "lg:flex lg:items-center lg:gap-4" : ""}`}>
             <legend className="sr-only">Aircraft category</legend>
@@ -166,6 +180,34 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
       {!bar && <p className="mt-2.5 text-center text-[12px] text-graphite">{svc === "jet" ? "Next: the aircraft available from your departure airport." : svc === "airliner" ? "Choose an airliner class next." : "Add weight and dimensions next."} No charge to request.</p>}
       </div>
     </form>
+  );
+}
+
+function BagPicker({ bags, setBags }: { bags: Bags | null; setBags: (b: Bags) => void }) {
+  const none = !!bags && bagTotal(bags) === 0;
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-3">
+        <span className="flex items-center gap-3"><Luggage size={16} className="text-palladium" /><span><span className="caption mb-1.5 block leading-none">Bags for the group</span><span className="text-[13px] text-graphite">{bags ? bagsText(bags) : "Count every piece"}</span></span></span>
+        <button type="button" aria-pressed={none} onClick={() => setBags({})} className={`chip shrink-0 ${none ? "chip-on" : ""}`}>No bags</button>
+      </div>
+      <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {BAG_ROWS.map(({ key, label, Icon }) => {
+          const n = bags?.[key] ?? 0;
+          const put = (v: number) => setBags({ ...(bags ?? {}), [key]: Math.min(40, Math.max(0, v)) });
+          return (
+            <div key={key} className="flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2 text-[14px] text-ink"><Icon size={15} className="text-palladium" /> {label}</span>
+              <span className="flex items-center gap-1">
+                <button type="button" aria-label={`Fewer ${label.toLowerCase()}`} disabled={n <= 0} onClick={() => put(n - 1)} className="grid h-11 w-11 place-items-center border border-line hover:bg-mist disabled:opacity-40 lg:h-9 lg:w-9"><Minus size={14} /></button>
+                <span className="code w-8 text-center text-[14px] font-medium">{n}</span>
+                <button type="button" aria-label={`More ${label.toLowerCase()}`} disabled={n >= 40} onClick={() => put(n + 1)} className="grid h-11 w-11 place-items-center border border-line hover:bg-mist disabled:opacity-40 lg:h-9 lg:w-9"><Plus size={14} /></button>
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState, useTransition } from "react";
+import { parseBags } from "@/lib/bags";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Check, ChevronDown, ChevronLeft, Circle, Gauge, Luggage, MapPin, Minus, PawPrint, Plus, ShieldCheck, X, Utensils, Wifi, UserRound, Sparkles, Info, Pencil, Truck, FileCheck2, Bus, Building2, Paintbrush, Thermometer, TriangleAlert } from "@/components/icons";
@@ -48,7 +49,7 @@ const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
 const TRIP_LABEL: Record<TripType, string> = { one_way: "One way", round_trip: "Round trip", multi_leg: "Multi leg" };
 
 export function BookFlow({ initial, aircraft, account, resume }: {
-  initial: { service: ServiceKind; trip: TripType; pax: number; category: string; legs: Leg[] };
+  initial: { service: ServiceKind; trip: TripType; pax: number; category: string; legs: Leg[]; bags?: string };
   aircraft: AircraftInfo;
   account: { signedIn: boolean; nextStep: string | null; email: string | null; approval?: "pending" | "approved" | "declined" | null };
   resume: boolean;
@@ -64,7 +65,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
     if (initial.trip === "multi_leg" && legs.length < 2) legs.push({ ...blank(), from: legs[0].to });
     return {
       service: initial.service, cargo: blankCargo(), trip: initial.trip, legs, pax: initial.service === "cargo" ? 1 : initial.pax, category: aircraft?.category ?? initial.category, types: [], aircraft: aircraft?.slug ?? "",
-      bags: {}, pets: false, addons: [], notes: "",
+      bags: parseBags(initial.bags) ?? {}, pets: false, addons: [], notes: "",
     };
   });
 
@@ -80,7 +81,8 @@ export function BookFlow({ initial, aircraft, account, resume }: {
     return "";
   }, [d.legs, today]);
 
-  const [bagsChosen, setBagsChosen] = useState(false);
+  // Bags picked in the search panel arrive ready; the step still lets them change.
+  const [bagsChosen, setBagsChosen] = useState(() => parseBags(initial.bags) != null);
   const [step, setStep] = useState(() => (initial.legs.length && !routeError ? (aircraft ? 2 : 1) : 0));
 
   useEffect(() => {

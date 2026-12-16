@@ -1,7 +1,8 @@
 import type { Leg } from "./format";
+import { cleanBags } from "./bags";
 
 export type TripType = "one_way" | "round_trip" | "multi_leg";
-export type TripParams = { trip: TripType; pax: number; legs: Leg[]; category: string };
+export type TripParams = { trip: TripType; pax: number; legs: Leg[]; category: string; bags?: string };
 
 const CODE = /^[A-Z0-9]{3,4}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -25,7 +26,7 @@ export function parseTrip(sp: Record<string, string | string[] | undefined>): Tr
       })).filter((l) => CODE.test(l.from) && CODE.test(l.to));
     }
   } catch { legs = []; }
-  return { trip, pax, legs, category: s("category").replace(/[^a-z-]/g, "") };
+  return { trip, pax, legs, category: s("category").replace(/[^a-z-]/g, ""), bags: cleanBags(s("bags")) };
 }
 
 export function tripQuery(t: Partial<TripParams>) {
@@ -34,5 +35,6 @@ export function tripQuery(t: Partial<TripParams>) {
   if (t.pax) p.set("pax", String(t.pax));
   if (t.legs?.length) p.set("legs", JSON.stringify(t.legs));
   if (t.category) p.set("category", t.category);
+  if (t.bags) p.set("bags", t.bags);
   return p.toString();
 }

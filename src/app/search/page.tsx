@@ -17,6 +17,7 @@ import { Notice } from "@/components/Section";
 import { CATEGORIES, AMENITIES, categoryName } from "@/lib/catalog";
 import { listAircraft } from "@/lib/data";
 import { parseTrip, tripQuery } from "@/lib/trip";
+import { bagsText, parseBags } from "@/lib/bags";
 import { TRIP_TYPES } from "@/lib/format";
 import { RoutePair } from "@/components/Iata";
 import { localArrival } from "@/lib/airports";
@@ -81,7 +82,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     { title: "Cabin", items: AMENITY_CHIPS.map((am) => ({ href: link({ amenity: amenity === am ? "" : am }), label: am, on: amenity === am })) },
     { title: "Sort by", items: SORTS.map(([v, l]) => ({ href: link({ sort: v }), label: l, on: sort === v })) },
   ];
-  const widgetInitial = { trip: t.trip, pax: t.pax, legs: t.legs.map((l) => ({ ...l, time: l.time ?? "" })) };
+  const widgetInitial = { trip: t.trip, pax: t.pax, bags: t.bags, legs: t.legs.map((l) => ({ ...l, time: l.time ?? "" })) };
+  const bagLine = t.bags ? bagsText(parseBags(t.bags)) : "";
   const widgetExtra = t.category ? `category=${t.category}` : "";
 
   // Airline style date strip: the same trip a few days either side, every leg moved together.
@@ -112,7 +114,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                 <span className="inline-flex flex-wrap items-center gap-3 text-[15px] font-medium text-ink">{t.legs.map((l, i) => <RoutePair key={i} from={l.from} to={l.to} />)}</span>
                 <span className="h-5 w-px bg-rule" aria-hidden />
                 <span className="inline-flex items-center gap-2 text-[15px] text-charcoal"><CalendarDays size={16} /> {t.legs.map((l) => l.date ? dayLabel(l.date) : "Date needed").join(", ")}</span>
-                <span className="inline-flex items-center gap-2 text-[15px] text-charcoal"><CabinSeat size={16} /> {t.pax} {t.pax === 1 ? "passenger" : "passengers"} · {TRIP_TYPES[t.trip]}</span>
+                <span className="inline-flex items-center gap-2 text-[15px] text-charcoal"><CabinSeat size={16} /> {t.pax} {t.pax === 1 ? "passenger" : "passengers"}{bagLine ? ` · ${bagLine}` : ""} · {TRIP_TYPES[t.trip]}</span>
                 <span className="btn-secondary btn-sm ml-auto group-open:hidden">Modify search</span>
                 <span className="btn-ghost btn-sm ml-auto hidden group-open:inline-flex">Close</span>
               </summary>

@@ -18,7 +18,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
   return (
     <>
     <BookFlow
-        initial={{ service: "jet", trip: t.trip, pax: t.pax, category: a?.category ?? t.category, legs: t.legs.map((l) => ({ from: l.from, to: l.to, date: l.date, time: l.time ?? "" })) }}
+        initial={{ service: "jet", trip: t.trip, pax: t.pax, category: a?.category ?? t.category, legs: t.legs.map((l) => ({ from: l.from, to: l.to, date: l.date, time: l.time ?? "" })), bags: t.bags ?? "" }}
         aircraft={a && a.active ? { slug: a.slug, name: `${a.year ?? ""} ${a.manufacturer} ${a.type}`.trim(), seats: a.seats_confirmed === false ? 0 : a.seats, category: a.category, photo: a.photos[0] ?? null, sample: a.sample } : null}
         account={{ signedIn: !!user, nextStep: v?.nextStep ?? null, email: user?.email ?? null, approval: v?.approval ?? null }}
         resume={sp.resume === "1"}

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Search, X } from "@/components/icons";
 import { type IconType, JetProfile } from "@/components/icons";
 import { BookingWidget } from "./BookingWidget";
+import { bagsText, parseBags } from "@/lib/bags";
 import type { ServiceKind } from "@/lib/services";
 
 type Leg = { from: string; to: string; date: string; time: string };
@@ -13,7 +14,7 @@ const TITLE: Record<ServiceKind, string> = { jet: "Book a private jet", airliner
 // sheet with the booking form. Desktop uses BookingWidget inline instead.
 export function MobileSearch({ service = "jet", showServices = false, initial, extra, dark = false }: {
   service?: ServiceKind; showServices?: boolean; dark?: boolean;
-  initial?: Partial<{ trip: "one_way" | "round_trip" | "multi_leg"; legs: Leg[]; pax: number }>; extra?: string;
+  initial?: Partial<{ trip: "one_way" | "round_trip" | "multi_leg"; legs: Leg[]; pax: number; bags: string }>; extra?: string;
 }) {
   const [svc, setSvc] = useState<ServiceKind>(service);
   const [open, setOpen] = useState(false);
@@ -31,7 +32,7 @@ export function MobileSearch({ service = "jet", showServices = false, initial, e
   const legs = initial?.legs?.filter((l) => l.from && l.to) ?? [];
   const title = legs.length ? legs.map((l) => `${l.from} → ${l.to}`).join(", ") : "Where to?";
   const sub = legs.length
-    ? `${legs[0].date ? new Date(legs[0].date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "Add a date"}${svc === "cargo" ? "" : ` · ${initial?.pax ?? 2} passengers`}`
+    ? `${legs[0].date ? new Date(legs[0].date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "Add a date"}${svc === "cargo" ? "" : ` · ${initial?.pax ?? 2} passengers`}${initial?.bags ? ` · ${bagsText(parseBags(initial.bags))}` : ""}`
     : svc === "cargo" ? "Route · ready date · weight" : "Route · date · passengers";
 
   return (
