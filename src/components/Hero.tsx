@@ -10,9 +10,9 @@ import { G700_SRCSET } from "@/lib/service-visuals";
 export function Hero() {
   return (
     <EditorialHero
-      eyebrow="Business aviation for executives"
-      title="Private jet charter, booked in minutes."
-      intro="Search, compare and book like a flight. Empty legs and aircraft sales from the same desk."
+      eyebrow="Private aviation, made to measure"
+      title="Private jet charter, tailored to you."
+      intro="Search, compare and book in minutes. Empty legs and aircraft sales from one desk."
       visual={{ kind: "photo", src: "/images/hero-g700-2000.webp", srcSet: G700_SRCSET, alt: "Gulfstream G700 flying over turquoise water" }}
     >
       <div role="tablist" aria-label="Charter, empty legs or aircraft sales" className="inline-flex rounded-full bg-black/35 p-1 backdrop-blur">

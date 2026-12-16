@@ -20,14 +20,23 @@ export async function Header() {
       ...(a.orgs.length ? [["/partner", "Partner portal"] as [string, string]] : []), ...(isStaff(a) ? [["/ops", "EXJET operations"] as [string, string]] : [])];
   }
   return (
+    <>
+    {/* Utility bar (Dec 16 2026, bespoke pass): small quiet links above the main bar, desktop only. */}
+    <div className="hidden border-b border-white/10 bg-[#041a31] text-white lg:block">
+      <div className="wrap flex h-9 items-center justify-end gap-7">
+        {([["/how-it-works", "How it works"], ["/insights", "Insights"], ["/help", "Help"], ["/contact", "Contact"]] as const).map(([h, l]) => (
+          <Link key={h} href={h} className="text-[11px] font-medium uppercase tracking-[0.2em] text-white/55 transition-colors duration-300 hover:text-white">{l}</Link>
+        ))}
+      </div>
+    </div>
     <header className="sticky top-0 z-40 border-b border-white/10 bg-navy text-white">
       <div className="wrap flex h-[60px] items-center gap-8 lg:h-[84px]">
         {/* The primary lockup: EXJET over GLOBAL ACCESS ON-DEMAND, tagline centred to one width. */}
         <span className="flex lg:hidden"><Logo light lockup width={140} /></span>
         <span className="hidden lg:flex"><Logo light lockup width={200} /></span>
-        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-9 lg:flex">
+        <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-8 lg:flex">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="relative inline-flex h-11 items-center text-[14px] font-medium text-white/80 transition-colors after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-silver after:transition-transform after:duration-200 hover:text-white hover:after:scale-x-100">
+            <Link key={n.href} href={n.href} className="relative inline-flex h-11 items-center text-[12px] font-medium uppercase tracking-[0.16em] text-white/75 transition-colors duration-300 after:absolute after:inset-x-0 after:bottom-2 after:h-px after:origin-left after:scale-x-0 after:bg-platinum after:transition-transform after:duration-500 hover:text-white hover:after:scale-x-100">
               {n.label}
             </Link>
           ))}
@@ -48,5 +57,6 @@ export async function Header() {
         </div>
       </div>
     </header>
+    </>
   );
 }

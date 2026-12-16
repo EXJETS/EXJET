@@ -123,9 +123,9 @@ function Confirmation({ d }: { d: Data }) {
   if (!b) return null;
   const names = (view?.manifest?.passengers ?? []).map((p) => p.split(" · ")[0]);
   return (
-    <section aria-label="Booking confirmation" className="mt-6 rounded-2xl bg-navy p-6 text-white sm:p-8 lg:p-10">
+    <section aria-label="Booking confirmation" className="ticket-frame mt-6 rounded-2xl bg-[linear-gradient(160deg,#0b2b4e_0%,#06213e_55%,#041a31_100%)] p-7 text-white sm:p-10 lg:p-12">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div><p className="caption-light">Booking confirmation</p><p className="caption-light mt-5">Booking reference</p><p className="code-wide mt-2 text-[22px] lg:text-[26px]">{b.ref}</p></div>
+        <div><p className="doc-title text-platinum">Booking confirmation</p><span className="coachline-light mt-5" aria-hidden /><p className="caption-light mt-6">Booking reference</p><p className="code-wide mt-2 text-[22px] lg:text-[26px]">{b.ref}</p></div>
         <span className="inline-flex h-8 items-center gap-2 rounded-full bg-white/10 px-3 text-[13px] font-medium text-white"><span className="live-dot" aria-hidden /> Confirmed</span>
       </div>
       <div className="mt-8 space-y-6">
@@ -158,7 +158,7 @@ function Confirmation({ d }: { d: Data }) {
           <ol className="mt-3 grid gap-x-6 gap-y-2 text-[14px] sm:grid-cols-2">{names.map((n, i) => <li key={i} className="flex gap-3"><span className="w-5 text-silver num">{i + 1}</span>{n}</li>)}</ol>
         </div>
       )}
-      <p className="mt-8 text-[12px] text-silver">Bring the government photo ID each name was booked under. A passport on international flights.</p>
+      <p className="mt-10 border-t border-dashed border-white/20 pt-6 text-[12px] text-silver">Bring the government photo ID each name was booked under. A passport on international flights.</p>
     </section>
   );
 }
