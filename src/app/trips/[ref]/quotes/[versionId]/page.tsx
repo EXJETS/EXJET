@@ -12,6 +12,7 @@ import { Notice } from "@/components/Section";
 import { FloorPlan, QuoteBadges, QuoteFacts, TERM_LABEL, jetName, quotePhotos, flightMinutes, hm } from "@/components/mkt/quotes";
 import { BookingSteps } from "@/components/BookingSteps";
 import { JetArt } from "@/components/JetArt";
+import { FitImg } from "@/components/FitImg";
 import type { CategorySlug } from "@/lib/catalog";
 import { loadTrip } from "../../trip-data";
 import { selectOfferAction } from "../../native-actions";
@@ -59,7 +60,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
         <ul className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto" aria-label="Photos">
           {photos.map((p, i) => (
             <li key={i} className="relative aspect-[4/3] w-full shrink-0 snap-start bg-mist">
-              <img src={p.url} alt={p.alt} className="h-full w-full object-cover" loading={i ? "lazy" : "eager"} />
+              <FitImg src={p.url} alt={p.alt} frame={4 / 3} loading={i ? "lazy" : "eager"} />
               <span className="absolute bottom-3 right-3 rounded-sm bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white">{i + 1} / {photos.length}</span>
             </li>
           ))}
@@ -96,7 +97,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
             const p = photos[i];
             return (
               <div key={i} className={`relative bg-mist ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
-                {p ? <img src={p.url} alt={p.alt} className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center bg-mist text-[12px] text-palladium">{i === 1 ? "Cabin photo on request" : i === 2 ? "Galley" : i === 3 ? "Seating" : "Baggage"}</div>}
+                {p ? <FitImg src={p.url} alt={p.alt} frame={i === 0 ? 1 : 4 / 3} /> : <div className="grid h-full place-items-center bg-mist text-[12px] text-palladium">{i === 1 ? "Cabin photo on request" : i === 2 ? "Galley" : i === 3 ? "Seating" : "Baggage"}</div>}
                 {i === 0 && p?.representative && <span className="absolute bottom-3 left-3 rounded-sm bg-white/90 px-2.5 py-1 text-[11px] font-medium text-charcoal">{p.placeholder ? "Photos on request" : "Representative photo"}</span>}
               </div>
             );

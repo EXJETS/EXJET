@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { CategorySlug } from "@/lib/catalog";
 import { fitPhoto } from "@/lib/service-visuals";
 import { JetArt } from "./JetArt";
+import { FitImg } from "@/components/FitImg";
 
 // One listing card for charter tails, one ways and aircraft sales lots (wireframe v3, Dec 16
 // 2026): a catalogue plate. Square edges, a deep image, the name in large light type, facts on
@@ -18,8 +19,7 @@ export function ListingCard({ href, photo, category, alt, flags, strip, eyebrow,
       <Link href={href} className="absolute inset-0 z-10" aria-label={title} />
       <div className="relative aspect-[4/3] overflow-hidden bg-mist">
         {fit ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={fit.src} alt={alt} loading="lazy" className={`h-full w-full transition duration-700 group-hover:scale-[1.02] ${fit.fit === "cover" ? "object-cover" : "object-contain"}`} style={{ objectPosition: fit.position }} />
+          <FitImg src={photo!} alt={alt} loading="lazy" frame={4 / 3} className="transition duration-700 group-hover:scale-[1.02]" />
         ) : (
           <div className="grid h-full place-items-center px-6"><JetArt category={category} type={alt} className="w-full !bg-transparent" label={alt} /></div>
         )}

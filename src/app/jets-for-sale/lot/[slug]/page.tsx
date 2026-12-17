@@ -6,6 +6,7 @@ import { bidIncrement, getLot, lotTitle } from "@/content/auctions";
 import { categoryName } from "@/lib/catalog";
 import { fitPhoto } from "@/lib/service-visuals";
 import { JetArt } from "@/components/JetArt";
+import { FitImg } from "@/components/FitImg";
 import { Flag } from "@/components/ListingCard";
 import { StagingNote } from "@/components/mkt/Fictional";
 import { SalesNav } from "@/components/sales/SalesNav";
@@ -46,8 +47,8 @@ export default async function LotPage({ params }: { params: Promise<{ slug: stri
       <div className="wrap mt-5 grid gap-2 lg:grid-cols-[2fr_1fr]">
         <div className="relative aspect-[16/9] overflow-hidden bg-night">
           {fit ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={fit.src} alt={lotTitle(lot)} className={`h-full w-full ${fit.fit === "cover" ? "object-cover" : "object-contain"}`} style={{ objectPosition: fit.position }} />
+             
+            <FitImg src={fit.src} alt={lotTitle(lot)} frame={16 / 9} eager />
           ) : <div className="grid h-full place-items-center px-10"><JetArt dark category={lot.category} type={lotTitle(lot)} className="w-full !bg-transparent" label={lotTitle(lot)} /></div>}
         </div>
         <div className="hidden flex-col bg-night p-5 text-white lg:flex">

@@ -550,13 +550,13 @@ label.x-lb{font-family:"Inter Variable",Inter,sans-serif;font-size:12.5px;font-w
 .x-lk{overflow:visible;flex:none}
 .x-svc.x-s3{grid-template-columns:1fr}
 @media (min-width:640px){.x-svc.x-s3{grid-template-columns:repeat(3,1fr)}}
-.x-hero .x-ph{height:250px}
-.x-hero .x-ph:after{background:linear-gradient(180deg,rgba(6,33,62,0) 35%,rgba(6,33,62,.72) 78%,#06213E 100%)}
+.x-hero .x-ph{height:clamp(300px,78vw,560px)}
+.x-hero .x-ph:after{background:linear-gradient(180deg,rgba(6,33,62,0) 55%,rgba(6,33,62,.72) 84%,#06213E 100%)}
 .x-hero .x-copy{bottom:14px}
 .x-hero h1{font-size:22px}
-.x-hero .x-ph img{object-position:50% 45%}
+.x-hero .x-ph img{object-position:50% 10%}
 .x-hero+.x-bk{padding-top:4px}
-@media (min-width:960px){.x-hero .x-ph{height:480px}
+@media (min-width:960px){.x-hero .x-ph{height:clamp(520px,40vw,820px)}
 .x-hero .x-copy{bottom:36px}
 .x-hero h1{font-size:40px}
 .x-hero+.x-bk{padding-top:8px}}

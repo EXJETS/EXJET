@@ -17,6 +17,7 @@ import { parsePhase } from "@/lib/flightdata";
 import { BookingSteps } from "@/components/BookingSteps";
 import { RouteHero } from "@/components/Iata";
 import { localDateTime } from "@/components/mkt/status";
+import { FitImg } from "@/components/FitImg";
 
 export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: string; err?: string; new?: string; sort?: string; flight?: string } }) {
   const d = await loadTrip(tripRef);
@@ -39,7 +40,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
       <div className="mt-2 flex items-start gap-4">
         {heroPhoto && b && (
           <div className="relative hidden aspect-[4/3] w-40 shrink-0 overflow-hidden bg-mist sm:block">
-            <img src={heroPhoto} alt={selected ? `${selected.aircraft.manufacturer} ${selected.aircraft.model}` : "Private jet"} className="h-full w-full object-cover" />
+            <FitImg src={heroPhoto} alt={selected ? `${selected.aircraft.manufacturer} ${selected.aircraft.model}` : "Private jet"} frame={4 / 3} />
           </div>
         )}
         <div className="min-w-0 flex-1">
@@ -96,7 +97,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
           <aside className="lg:pt-9">
             <div className="rounded-xl border border-line bg-white p-5 lg:sticky lg:top-28">
               <p className="caption mb-4">Charter quote</p>
-              {heroPhoto && <div className="relative mb-4 aspect-[16/10] overflow-hidden bg-mist sm:hidden lg:block"><img src={heroPhoto} alt="" className="h-full w-full object-cover" /><span className="absolute bottom-2 left-2 rounded-sm bg-white/90 px-2 py-0.5 text-[11px] font-medium">{heroPlaceholder ? "Photos on request" : "Representative photo"}</span></div>}
+              {heroPhoto && <div className="relative mb-4 aspect-[16/10] overflow-hidden bg-mist sm:hidden lg:block"><FitImg src={heroPhoto} alt="" frame={16 / 10} /><span className="absolute bottom-2 left-2 rounded-sm bg-white/90 px-2 py-0.5 text-[11px] font-medium">{heroPlaceholder ? "Photos on request" : "Representative photo"}</span></div>}
               {selected && <p className="font-semibold">{selected.aircraft.manufacturer} {selected.aircraft.model}</p>}
               {selected && <p className="text-[13px] text-graphite">{selected.aircraft.seats} seats · {selected.carrier.name}</p>}
               <div className="rule-key mt-4 flex items-baseline justify-between pt-4"><span className="caption">Total</span><span className="text-[20px] font-medium text-ink num">{formatMoney(checkout.total_minor, checkout.currency)}</span></div>

@@ -13,6 +13,7 @@ import { findAirport } from "@/lib/airports";
 import { AirportField } from "@/components/AirportField";
 import { RouteMap } from "@/components/RouteMap";
 import { JetArt } from "@/components/JetArt";
+import { FitImg } from "@/components/FitImg";
 import { submitRfq } from "./actions";
 import { Iata, RoutePair } from "@/components/Iata";
 
@@ -314,9 +315,9 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
               {aircraft && d.aircraft ? (
                 <div className="card mt-5 flex flex-col gap-4 p-3 sm:flex-row sm:items-center">
-                  <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg sm:w-48">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {aircraft.photo ? <img src={aircraft.photo} alt={aircraft.name} className="h-full w-full object-cover" /> : <JetArt category={aircraft.category as CategorySlug} type={aircraft.name} className="h-full" />}
+                  <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg sm:w-48">
+                    { }
+                    {aircraft.photo ? <FitImg src={aircraft.photo} alt={aircraft.name} frame={16 / 10} /> : <JetArt category={aircraft.category as CategorySlug} type={aircraft.name} className="h-full" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="eyebrow">Selected aircraft</p>
@@ -378,9 +379,9 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                         <li key={c.slug}>
                           <button type="button" disabled={tooSmall} onClick={() => up({ category: c.slug, types: on ? d.types : [] })}
                             className={`card grid w-full grid-cols-[96px_1fr] gap-4 p-3 text-left transition sm:grid-cols-[150px_1fr_auto] sm:items-center ${on ? "border-ink! ring-1 ring-ink" : "card-hover"} ${tooSmall ? "cursor-not-allowed opacity-50" : ""}`}>
-                            <div className="aspect-[16/10] overflow-hidden rounded-lg">
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              {spec.photo ? <img src={spec.photo} alt={`${c.short} example`} className="h-full w-full object-cover" /> : <JetArt category={c.slug} className="h-full" />}
+                            <div className="relative aspect-[16/10] overflow-hidden rounded-lg">
+                              { }
+                              {spec.photo ? <FitImg src={spec.photo} alt={`${c.short} example`} frame={16 / 10} /> : <JetArt category={c.slug} className="h-full" />}
                             </div>
                             <div className="min-w-0">
                               <div className="flex items-center gap-2"><p className="font-semibold">{c.short}</p>{on && <Check size={16} />}</div>

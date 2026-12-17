@@ -12,6 +12,7 @@ import { loadTrip } from "../trip-data";
 import { TripTimeline, PricePanel, CarSection, SignSection, PaySection, ExtrasSection } from "../parts";
 import { manifestAction } from "../native-actions";
 import { currentUser } from "@/lib/session";
+import { FitImg } from "@/components/FitImg";
 
 // The database driver may hand back a Date for a date column; the form needs YYYY-MM-DD.
 function isoDate(d: unknown): string {
@@ -68,7 +69,7 @@ export default async function Checkout({ params, searchParams }: { params: Promi
   const summary = (
     <div className="rounded-2xl border border-line bg-white p-5">
       <p className="caption">Charter quote</p>
-      {photo && <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-xl bg-mist"><img src={photo.url} alt={photo.alt} className="h-full w-full object-cover" /></div>}
+      {photo && <div className="relative mt-4 aspect-[16/10] overflow-hidden rounded-xl bg-mist"><FitImg src={photo.url} alt={photo.alt} frame={16 / 10} /></div>}
       {selected && <p className="mt-4 text-[19px] font-semibold tracking-[-0.01em] text-ink">{selected.aircraft.manufacturer} {selected.aircraft.model}</p>}
       <p className="mt-1 text-[14px] text-graphite">{d.title} · {d.subline}</p>
       {selected && <div className="mt-2"><QuoteFacts c={selected} /></div>}

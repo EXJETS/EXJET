@@ -13,6 +13,7 @@ import { myTrips } from "@/lib/mkt/requests";
 import { tripStatus, localDateTime } from "@/components/mkt/status";
 import { AppPage, PageTitle, SectionHead, jetPhoto } from "@/components/mkt/ui";
 import { XFTabs } from "@/components/x/XBookBox";
+import { FitImg } from "@/components/FitImg";
 
 export const metadata: Metadata = { title: "Trips", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -66,7 +67,7 @@ export default async function Trips() {
                   <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-mist">
                     {t.kind === "chauffeur" ? (
                       <div className="grid h-full w-full place-items-center bg-mist"><JetChauffeur size={44} strokeWidth={1.25} className="text-charcoal" aria-hidden /></div>
-                    ) : <img src={jetPhoto(null, t.category_pref)} alt="" className="h-full w-full object-cover" />}
+                    ) : <FitImg src={jetPhoto(null, t.category_pref)} alt="" frame={16 / 10} />}
                     <span className="absolute left-3 top-3"><StatusPill tone={st.tone}>{st.label}</StatusPill></span>
                   </div>
                   <div className="mt-3 flex items-start justify-between gap-3">
