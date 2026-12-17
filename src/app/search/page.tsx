@@ -21,6 +21,7 @@ import { bagsText, parseBags } from "@/lib/bags";
 import { TRIP_TYPES } from "@/lib/format";
 import { RoutePair } from "@/components/Iata";
 import { localArrival } from "@/lib/airports";
+import { Departures, ResultsHead } from "@/components/x/Departures";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -98,8 +99,15 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   };
   const clearAll = link({ category: "", amenity: "", sort: "", audit: "", year: "", cal: "", within: "" });
 
+  const cab = one("cab");
   return (
     <>
+      {hasTrip ? (
+        <>
+          <ResultsHead t={t} cab={cab} />
+          <Departures t={t} cab={cab} />
+        </>
+      ) : (<>
       <div className="border-b border-line bg-white">
         <div className="wrap py-4 lg:py-6"><BookingSteps at={hasTrip ? 2 : 1} /></div>
       </div>
@@ -144,9 +152,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           </nav>
         )}
       </div>
-
+      </>)}
       <div className="wrap py-6 lg:py-8">
-        {hasTrip && <h1 className="sr-only">Aircraft from {t.legs[0].from}</h1>}
+        {hasTrip && <div className="x-jets"><h2>Or choose a specific jet</h2><p>Aircraft available from {t.legs[0].from}, each confirmed by its operator with your quote.</p></div>}
         {/* One row: class chips, one Filters sheet for everything else, and sort. */}
         <div className="flex items-center gap-2">
           <FilterSheet groups={groups} count={options.length} clearHref={clearAll} />

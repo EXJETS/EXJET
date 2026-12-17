@@ -12,6 +12,7 @@ import { actorFor, marketplaceEnabled } from "@/lib/mkt/core";
 import { myTrips } from "@/lib/mkt/requests";
 import { tripStatus, localDateTime } from "@/components/mkt/status";
 import { AppPage, PageTitle, SectionHead, jetPhoto } from "@/components/mkt/ui";
+import { XFTabs } from "@/components/x/XBookBox";
 
 export const metadata: Metadata = { title: "Trips", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -44,8 +45,10 @@ export default async function Trips() {
     </li>
   );
   return (
+    <>
+    <div className="x-bk"><div className="x-wrap"><XFTabs on="trips" /></div></div>
     <AppPage>
-      <PageTitle title="Trips" aside={<Link href="/book" aria-label="New request" className="grid h-11 w-11 place-items-center rounded-full bg-ink text-white"><Plus size={20} aria-hidden /></Link>} />
+      <PageTitle title="My trips" aside={<Link href="/book" aria-label="New request" className="grid h-11 w-11 place-items-center rounded-full bg-ink text-white"><Plus size={20} aria-hidden /></Link>} />
       {v.nextStep && <div className="mt-4"><Notice tone="warn">Confirm your email and phone codes to send requests. <Link href={v.nextStep} className="font-semibold underline">Continue</Link></Notice></div>}
       {native.length > 0 && (
         <ul className="mt-5 space-y-6">
@@ -94,5 +97,6 @@ export default async function Trips() {
         </>
       )}
     </AppPage>
+    </>
   );
 }

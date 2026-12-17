@@ -1,0 +1,103 @@
+/* Repo additions to the EXJET booking design (xd.css): links where the prototype had buttons,
+   the footer legal line, and pieces the prototype did not need. */
+.x-hd .x-r a{width:40px;height:40px;display:grid;place-items:center;border-radius:3px;color:#fff}
+.x-hd .x-mainhd>a{display:flex;align-items:center;flex:none}
+.x-hd .x-mainhd>a:hover{opacity:.9}
+.x-hd .x-r{align-items:center}
+.x-ft .x-lk{color:#fff}
+.x-ft a:hover{color:#fff}
+.x-ft .x-disc{padding-top:20px;color:#9BA6B3;font-size:12px;line-height:1.6;max-width:760px}
+.x-ft .x-lg{border-top:0;padding-top:14px}
+.x-ft .x-legal{display:flex;flex-wrap:wrap;gap:6px 16px}
+.x-ft{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
+@media (min-width:960px){.x-ft{padding-bottom:36px}.x-hd .x-r .x-acct{display:flex;width:auto;padding:0 14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}}
+.x-tb a{text-decoration:none}
+.x-btn:hover{background:var(--n7)}
+.x-btn.x-ghost:hover,.x-btn.x-lt:hover{background:var(--mist)}
+.x-btn[disabled]{opacity:.5;pointer-events:none}
+.x-err{margin-top:12px;font-size:13.5px;color:#B3261E}
+.x-fld{cursor:pointer}
+
+/* Booking box inputs (repo) */
+.x-in-f{position:relative;cursor:text}
+.x-fld input,.x-fld select{display:block;width:100%;min-width:0;font:600 16px/1.3 "Inter Variable",Inter,sans-serif;color:var(--ink);background:transparent;border:0;outline:0;padding:2px 0 0;margin:0;appearance:none;-webkit-appearance:none}
+.x-fld input::placeholder{font-weight:400;color:#8a929c}
+.x-fld input[type=date]{min-height:22px}
+.x-fld input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.x-fld select{cursor:pointer}
+.x-fld .x-sub{display:block;font-style:normal;font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.x-fld:focus-within{box-shadow:inset 0 -2px 0 var(--navy)}
+.x-fld .x-cd{width:16px;height:16px;margin-left:auto;color:var(--ink2)}
+.x-dd{position:absolute;left:0;right:0;top:100%;z-index:60;background:#fff;border:1px solid var(--hair);border-radius:4px;box-shadow:0 18px 40px rgba(4,26,49,.18);padding:4px;min-width:300px;list-style:none;margin:2px 0 0}
+.x-dd button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:3px;text-align:left}
+.x-dd button.x-on{background:var(--mist)}
+.x-dd .x-code{font:600 12px/1 "Inter Variable";letter-spacing:.04em;border:1px solid var(--hair);border-radius:3px;padding:5px 0;width:48px;text-align:center;flex:none}
+.x-dd b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.x-dd small{display:block;font-size:12px;color:var(--ink2)}
+.x-popw{position:relative}
+.x-pop{position:absolute;left:0;top:100%;z-index:60;width:min(380px,calc(100vw - 32px));background:#fff;border:1px solid var(--hair);border-radius:4px;box-shadow:0 24px 48px rgba(4,26,49,.22);padding:6px 18px 16px;color:var(--ink)}
+.x-pop .x-cnt{border-top:0}
+.x-popa{display:flex;gap:10px;justify-content:flex-end;padding-top:14px}
+.x-popa .x-btn{width:auto;padding:0 24px;height:40px}
+.x-popa .x-ebtn{height:40px}
+.x-bkg.x-more{border-top:1px solid var(--hair)}
+.x-go{display:flex;gap:10px;align-items:center}
+.x-go .x-add{flex:none;height:56px}
+.x-rm{color:var(--ink2);cursor:pointer}
+.x-bkf .x-err{margin:0 16px 14px}
+@media (max-width:959px){.x-pop{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:85svh;overflow:auto;border-radius:12px 12px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom));z-index:90}}
+@media (min-width:960px){.x-bkg.x-g6{grid-template-columns:2.2fr 1fr 1fr 1.4fr 1fr auto}
+.x-bkg.x-g6>.x-fld,.x-bkg.x-g6>.x-popw>.x-fld{border-right:1px solid var(--hair)}
+.x-bkg>.x-popw>.x-fld{border-bottom:0;border-right:1px solid var(--hair);height:100%}
+.x-bkg>label.x-fld{border-bottom:0;border-right:1px solid var(--hair)}
+.x-bkg.x-more{grid-template-columns:2.2fr 1fr 1fr auto}}
+
+/* Repo pages in the design */
+.x-pg{padding-top:24px;padding-bottom:56px}
+.x-pg .x-ph2{margin-bottom:18px}
+.x-tl2{display:grid;gap:12px}
+@media (min-width:960px){.x-tl2{grid-template-columns:1fr 1fr}.x-pg{padding-top:40px;padding-bottom:80px}}
+.x-bk:has(+.x-pg),.x-bk:has(+.x-wrap){padding-bottom:0}
+.x-bk:has(+.x-pg) .x-ftabs a.x-on{border-radius:4px 4px 0 0}
+
+/* Search: links in place of the design's buttons */
+.x-rhead{top:0}
+.x-days a{flex:1 0 82px;padding:10px 6px;text-align:center;border-bottom:2px solid transparent;font-size:12px;color:var(--ink2)}
+.x-days a b{display:block;font-size:13.5px;color:var(--ink);font-weight:600}
+.x-days a.x-on{border-color:var(--navy);background:var(--mist)}
+.x-ctabs a{padding:10px 2px 9px;font-size:12px;color:var(--ink2);border-right:1px solid var(--hair);line-height:1.3;white-space:nowrap;text-align:center}
+.x-ctabs a:last-child{border-right:0}
+.x-ctabs a b{display:block;font-size:13.5px;color:var(--ink);font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.x-ctabs a.x-on{background:var(--navy);color:#C7CCD2}
+.x-ctabs a.x-on b{color:#fff}
+.x-edit summary{list-style:none;display:inline-flex;align-items:center;cursor:pointer}
+.x-edit summary::-webkit-details-marker{display:none}
+.x-edit[open] summary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.x-editp{position:absolute;left:0;right:0;top:100%;background:var(--navy);padding:16px var(--pad) 20px;z-index:40;box-shadow:0 20px 40px rgba(4,26,49,.25)}
+.x-editp .x-bkf{max-width:var(--max);margin:0 auto;border-radius:4px}
+.x-rhead{position:sticky}
+.x-jets{margin-top:36px;padding-top:28px;border-top:1px solid var(--hair)}
+.x-jets h2{font-family:Michroma,"Inter Variable";font-weight:400;font-size:17px;color:var(--navy);margin-bottom:6px}
+.x-jets>p{font-size:13px;color:var(--ink2);margin-bottom:16px}
+
+/* Membership and service pages */
+.x-faq details{border-bottom:1px solid var(--hair);padding:14px 0}
+.x-faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;cursor:pointer}
+.x-faq summary::-webkit-details-marker{display:none}
+.x-faq details[open] .x-cd{transform:rotate(180deg)}
+.x-faq p{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.5}
+.x-apply{border:1px solid var(--hair);border-radius:4px;padding:20px;background:#fff;scroll-margin-top:72px}
+.x-apply h2{font-family:Michroma,"Inter Variable";font-weight:400;font-size:18px;color:var(--navy);margin-top:8px}
+.x-apply .x-cap{color:var(--ink2)}
+.x-mgrid{display:grid;gap:28px}
+@media (min-width:960px){.x-mgrid{grid-template-columns:1fr 420px;gap:56px;align-items:start}.x-apply{padding:28px;position:sticky;top:84px}}
+.x-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:4px 0 18px}
+.x-chips a{flex:none;height:36px;padding:0 14px;border:1px solid var(--plat);border-radius:3px;display:inline-flex;align-items:center;font-size:13px;font-weight:500;color:var(--ink)}
+.x-chips a.x-on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* Booking flow step bar (repo) */
+.x-progb{position:sticky;top:0;z-index:40}
+.x-progb .x-wrap{align-items:stretch}
+.x-progb .x-pb{flex:none;width:44px;display:grid;place-items:center;color:#fff;margin-left:-10px}
+.x-progb span i{font-style:normal}
+@media (min-width:960px){.x-progb span .x-t{display:inline}}

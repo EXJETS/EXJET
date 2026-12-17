@@ -15,7 +15,6 @@ import { RouteMap } from "@/components/RouteMap";
 import { JetArt } from "@/components/JetArt";
 import { submitRfq } from "./actions";
 import { Iata, RoutePair } from "@/components/Iata";
-import { BookingSteps } from "@/components/BookingSteps";
 
 type TripType = "one_way" | "round_trip" | "multi_leg";
 type Leg = { from: string; to: string; date: string; time: string };
@@ -42,9 +41,8 @@ const ADDON_ICONS: Record<string, typeof Utensils> = {
   ground_transport: Bus, private_terminal: Building2, custom_branding: Paintbrush,
   pickup: Truck, delivery: Truck, customs: FileCheck2, onboard_courier: UserRound, insurance: ShieldCheck,
 };
-const STEPS_BY: Record<ServiceKind, string[]> = { jet: ["Flights", "Aircraft", "Passengers & bags", "Review"], airliner: ["Trip", "Airliner", "Group", "Review"], cargo: ["Route", "Freighter", "Shipment", "Review"] };
+const STEPS_BY: Record<ServiceKind, string[]> = { jet: ["Flights", "Aircraft", "Travelers and bags", "Review"], airliner: ["Trip", "Airliner", "Group", "Review"], cargo: ["Route", "Freighter", "Shipment", "Review"] };
 // Where each screen of the request sits on the six step journey.
-const JOURNEY_AT = [1, 2, 3, 3] as const;
 const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
 const TRIP_LABEL: Record<TripType, string> = { one_way: "One way", round_trip: "Round trip", multi_leg: "Multi leg" };
 
@@ -226,20 +224,15 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
   return (
     <div className="pb-28 lg:pb-0">
-      {/* Progress: one control, the six step journey. Back on the left, as in an airline app. */}
-      <div className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur lg:static lg:bg-white">
-        <div className="wrap flex min-h-16 items-center gap-4 py-3">
+      {/* Progress: the design's navy step bar, Back or Close on the left. */}
+      <div className="x-prog x-progb">
+        <div className="x-wrap">
           {step > 0 ? (
-            <button type="button" onClick={() => { setError(""); setStep(step - 1); }} className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line hover:bg-mist" aria-label="Back"><ChevronLeft size={18} /></button>
-          ) : <Link href="/" className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line hover:bg-mist" aria-label="Close"><X size={18} /></Link>}
-          {svc === "jet" ? (
-            <BookingSteps at={JOURNEY_AT[step]} sub={step >= 2 ? STEPS[step] : undefined} fraction={step === 3 ? 1 : 0} />
-          ) : (
-            <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-graphite">Step {step + 1} of {STEPS.length}</p>
-              <p className="mt-1 truncate text-[15px] font-medium text-ink">{STEPS[step]}</p>
-            </div>
-          )}
+            <button type="button" className="x-pb" onClick={() => { setError(""); setStep(step - 1); }} aria-label="Back"><ChevronLeft size={18} /></button>
+          ) : <Link href="/" className="x-pb" aria-label="Close"><X size={18} /></Link>}
+          {STEPS.map((s2, k) => (
+            <span key={s2} className={k < step ? "x-done" : k === step ? "x-on" : undefined} aria-current={k === step ? "step" : undefined}><b>{k + 1}</b><i className="x-t">{s2}</i></span>
+          ))}
         </div>
       </div>
 

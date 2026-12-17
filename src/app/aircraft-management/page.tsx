@@ -4,6 +4,8 @@ import { currentUser } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  // Not shown on the site for now (EXJET, Dec 17 2026: Jet charter, one ways, membership only).
+  robots: { index: false, follow: false },
   title: "Aircraft Management",
   description: "Aircraft management through EXJET: crew, maintenance oversight, charter revenue and the paperwork, run to an owner's standard.",
   alternates: { canonical: "/aircraft-management" },

@@ -1155,7 +1155,7 @@ export const articles: Article[] = [
       { type: "h2", text: "EXJET founding membership" },
       {
         type: "p",
-        text: "EXJET founding membership starts at $25,000 a year for individual founding members. No prepaid hours.",
+        text: "EXJET Membership is $75,000 a year. No prepaid hours.",
       },
     ],
     faq: [
@@ -1169,7 +1169,7 @@ export const articles: Article[] = [
       },
       {
         q: "How much does an EXJET membership cost?",
-        a: "EXJET founding membership starts at $25,000 a year for individual founding members.",
+        a: "EXJET Membership is $75,000 a year.",
       },
     ],
   },

@@ -22,7 +22,7 @@ export function UserMenu({ name, admin, extra = [] }: { name: string; admin: boo
           <p className="truncate px-3 py-2 font-medium">{name}</p>
           <div className="divider my-1" />
           {[
-            ["/book", "Book a jet"], ["/trips", "Trips"], ...extra, ["/inbox", "Inbox"], ["/account", "Account settings"], ["/jets-for-sale/list", "List a jet for sale"],
+            ["/", "Book a flight"], ["/trips", "My trips"], ...extra, ["/account", "Account settings"],
             ...(admin ? [["/admin", "Operations console"]] : []),
           ].map(([href, label]) => (
             <Link key={href} href={href} onClick={() => setOpen(false)} className="mx-1.5 block rounded-md px-2.5 py-2 text-graphite hover:bg-mist hover:text-ink">{label}</Link>

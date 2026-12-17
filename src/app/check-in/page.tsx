@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { currentUser } from "@/lib/session";
+import { XFTabs } from "@/components/x/XBookBox";
+import { XI } from "@/components/x/icons";
+import { CodeForm, TripCard } from "@/components/x/TripPanels";
+import { cleanCode, myTripRows } from "@/components/x/tripLookup";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Check in", description: "Check in for your EXJET flight: confirm travelers, ID and bags, and get your e-ticket.", alternates: { canonical: "/check-in" } };
+
+export default async function CheckIn({ searchParams }: { searchParams: Promise<{ code?: string; last?: string }> }) {
+  const sp = await searchParams;
+  const code = cleanCode(sp.code);
+  const user = await currentUser();
+  const rows = await myTripRows(user);
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = rows.filter((r) => r.status !== "cancelled" && (r.legs.at(-1)?.date ?? "") >= today);
+  const hit = code ? rows.find((r) => r.ref.toUpperCase() === code) : undefined;
+  if (hit) redirect(`/trips/${hit.ref}#checkin`);
+  return (
+    <>
+      <div className="x-bk"><div className="x-wrap"><XFTabs on="checkin" /></div></div>
+      <div className="x-wrap x-pg">
+        <div className="x-ph2"><div className="x-cap">Check in</div><h1>Check in and get your e-ticket</h1><p>Opens 24 hours before departure. Confirm IDs and bags in one minute.</p></div>
+        {code && <p className="x-err" role="alert">{user ? `No trip ${code} on this account.` : `Sign in with the account that booked ${code} to check in.`}</p>}
+        <CodeForm action="/check-in" code={code} last={sp.last} label="Find my flight" />
+        {user ? (
+          upcoming.length > 0 && <div className="x-blk" style={{ marginTop: 30 }}><h2>Your upcoming flights</h2><div className="x-tl2">{upcoming.map((r) => <TripCard key={r.ref} r={r} href={`/trips/${r.ref}#checkin`} />)}</div></div>
+        ) : (
+          <p className="x-note"><XI n="info" />Trips booked on your account show here once you <Link href="/login?next=/check-in" className="x-lnk">sign in</Link>.</p>
+        )}
+        <ul className="x-ul" style={{ marginTop: 28 }}>
+          <li><XI n="ccheck" /><span><b>Names match ID.</b> TSA Secure Flight checks every traveler.</span></li>
+          <li><XI n="ccheck" /><span><b>Bags fit the hold.</b> Ski gear and golf bags counted.</span></li>
+          <li><XI n="ccheck" /><span><b>Arrive 15 minutes early.</b> Drive to the aircraft at the FBO.</span></li>
+        </ul>
+      </div>
+    </>
+  );
+}

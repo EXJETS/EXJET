@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
 import "@fontsource/michroma/400.css";
 import "./globals.css";
+import "./xd.css";
+import "./xd2.css";
 import { GeistMono } from "geist/font/mono";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -13,7 +15,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://exjet.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: "EXJET | Business aviation charter for executives", template: "%s | EXJET" },
-  description: "Business aviation for executives: private jet charter, aircraft sales and acquisitions, and aircraft management. Global Access, On-Demand.",
+  description: "Private jet charter booked like a flight. Confirmed one ways and EXJET Membership. Global Access, On-Demand.",
   applicationName: "EXJET",
   openGraph: { type: "website", siteName: "EXJET", images: [{ url: "/brand/exjet-og.jpg", width: 1200, height: 630, alt: "EXJET. Global Access, On-Demand." }] },
   twitter: { card: "summary_large_image" },
@@ -37,8 +39,8 @@ const orgJsonLd = {
   slogan: "Global Access, On-Demand.",
   url: SITE,
   logo: `${SITE}/brand/exjet-logo.png`,
-  description: "Business aviation company based in Dallas Fort Worth, Texas: private jet charter, aircraft sales and acquisitions, and aircraft management.",
-  knowsAbout: ["Private jet charter", "One way private jet flights", "Aircraft management", "Business aviation", "Aircraft sales"],
+  description: "Business aviation company based in Dallas Fort Worth, Texas: private jet charter, confirmed one way flights and membership.",
+  knowsAbout: ["Private jet charter", "One way private jet flights", "Private jet membership", "Business aviation"],
   areaServed: "Worldwide",
   address: { "@type": "PostalAddress", addressLocality: "Dallas", addressRegion: "TX", addressCountry: "US" },
   contactPoint: [

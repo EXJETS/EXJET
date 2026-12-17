@@ -11,6 +11,8 @@ import { LotCard } from "@/components/sales/LotCard";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
+  // Not shown on the site for now (EXJET, Dec 17 2026: Jet charter, one ways, membership only).
+  robots: { index: false, follow: false },
   title: "Aircraft sales & acquisitions",
   description: "Business aircraft auctions, private sales for qualified buyers, closed results and buyer acquisition searches through EXJET.",
   alternates: { canonical: "/jets-for-sale" },
