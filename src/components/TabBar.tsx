@@ -5,7 +5,7 @@ import { hideTabBar } from "./chrome-routes";
 import { XTABS } from "./x/nav";
 import { XI } from "./x/icons";
 
-// Phone tab bar from the EXJET booking design (Dec 17 2026): Book, My trips, Check in, Status, Member.
+// Phone tab bar from the EXJET booking design (Dec 17 2026): Charter, Fleet, One ways, Member, Trips.
 export function TabBar() {
   const path = usePathname();
   if (hideTabBar(path)) return null;

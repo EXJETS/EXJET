@@ -44,7 +44,7 @@ const GROUPS: { id: string; title: string; faqs: [string, string][] }[] = [
   {
     id: "fbos", title: "FBOs",
     faqs: [
-      ["Where do I go on the day?", "The private terminal (FBO) named on your e-ticket. No security lines. Arrive 15 minutes before departure."],
+      ["Where do I go on the day?", "The private terminal (FBO) named on your trip confirmation. No security lines. Arrive 15 minutes before departure."],
       ["Can I drive to the aircraft?", "At most FBOs, yes. The operator confirms on your trip."],
     ],
   },

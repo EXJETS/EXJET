@@ -1,12 +1,13 @@
 import { XBookBox, XFTabs } from "@/components/x/XBookBox";
-import { OneWayRail, RouteRows, SecHead, Services, TravelInfo } from "@/components/x/cards";
+import { FleetRail, HowCharter, OneWayRail, RouteRows, SecHead, Services, TravelInfo } from "@/components/x/cards";
 import { XI } from "@/components/x/icons";
 
 export const dynamic = "force-dynamic";
 export const metadata = { alternates: { canonical: "/" } };
 
-// Home (EXJET booking design, Dec 17 2026): G700 hero, booking box first,
-// confirmed one ways, popular routes, travel information, three services.
+// Home (EXJET, a jet charter company, Dec 17 2026): G700 hero, charter
+// search first, the fleet, how charter works, confirmed one ways, popular
+// routes, travel information, three services.
 export default function Home() {
   return (
     <>
@@ -32,6 +33,16 @@ export default function Home() {
           <span><XI n="tix" />Total price, taxes included</span>
           <span className="x-dsk"><XI n="user" />Operator named before you pay</span>
         </div>
+      </div></div>
+
+      <div className="x-sec"><div className="x-wrap">
+        <SecHead cap="The fleet" title="Choose your aircraft" href="/fleet" />
+        <FleetRail />
+      </div></div>
+
+      <div className="x-sec"><div className="x-wrap">
+        <SecHead cap="Jet charter" title="How it works" />
+        <HowCharter />
       </div></div>
 
       <div className="x-sec"><div className="x-wrap">

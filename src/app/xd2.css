@@ -101,3 +101,35 @@
 .x-progb .x-pb{flex:none;width:44px;display:grid;place-items:center;color:#fff;margin-left:-10px}
 .x-progb span i{font-style:normal}
 @media (min-width:960px){.x-progb span .x-t{display:inline}}
+/* Charter results: Choose your aircraft (Dec 17 2026) */
+.x-air{display:grid;grid-template-columns:1fr;gap:16px}
+.x-airc{background:#fff;border:1px solid var(--hair);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.x-airc.x-on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.x-airc.x-na{opacity:.55}
+.x-airp{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--night)}
+.x-airt{position:absolute;left:12px;top:12px;z-index:2;font-family:Michroma,"Inter Variable";font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;background:#fff;color:var(--navy);padding:6px 9px;border-radius:3px}
+.x-airb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px;flex:1}
+.x-airh h2{font-size:19px;font-weight:500;color:var(--navy);letter-spacing:-.01em}
+.x-airh span{display:block;font-size:13px;color:var(--ink2);margin-top:3px}
+.x-airs{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink)}
+.x-airs li{display:flex;align-items:center;gap:6px}
+.x-airs .x-i{width:16px;height:16px;color:var(--ink2)}
+.x-airf{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--hair)}
+.x-airf b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.x-airf b.x-dim{font-size:15px;font-weight:500;color:var(--ink2)}
+.x-airf span{font-size:12px;color:var(--ink2)}
+.x-airf .x-btn{height:44px;padding:0 22px}
+.x-btn.x-off{opacity:.5;pointer-events:none}
+@media (min-width:640px){.x-air{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.x-air{grid-template-columns:repeat(3,1fr);gap:20px}}
+.x-airl .x-airf>.x-i{color:var(--navy)}
+.x-fleet .x-airc{width:78vw;max-width:320px}
+@media (min-width:960px){.x-fleet .x-airc{width:auto;max-width:none}.x-fleet .x-airs{gap:10px;font-size:12px}.x-fleet .x-airf b{font-size:18px}}
+.x-how{display:grid;grid-template-columns:1fr;gap:12px;counter-reset:none}
+.x-how li{background:#fff;border:1px solid var(--hair);border-radius:6px;padding:18px;display:grid;grid-template-columns:40px 1fr;column-gap:14px;row-gap:2px;align-items:start}
+.x-how .x-ic{grid-row:1/4;width:40px;height:40px;border-radius:3px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.x-how small{font-family:Michroma,"Inter Variable";font-size:9px;letter-spacing:.2em;color:var(--ink2)}
+.x-how h3{font-size:16px;font-weight:600;color:var(--ink)}
+.x-how p{font-size:13.5px;color:var(--ink2);line-height:1.45}
+@media (min-width:960px){.x-how{grid-template-columns:repeat(3,1fr);gap:20px}.x-how li{padding:24px}}
+.x-airt.x-off{display:none}

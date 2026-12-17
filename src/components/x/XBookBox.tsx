@@ -21,7 +21,7 @@ const BAG_ROWS: { key: (typeof BAG_KEYS)[number]; label: string; sub: string; ic
 const dayLabel = (iso: string) => iso ? new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }) : "";
 
 export function XFTabs({ on }: { on: "book" | "trips" | "checkin" | "status" }) {
-  const T: [typeof on, string, string, string][] = [["book", "/", "plane", "Book"], ["trips", "/trips", "tix", "My trips"], ["checkin", "/check-in", "ccheck", "Check in"], ["status", "/flight-status", "act", "Flight status"]];
+  const T: [typeof on, string, string, string][] = [["book", "/", "plane", "Charter"], ["trips", "/trips", "tix", "My trips"], ["checkin", "/check-in", "ccheck", "Passengers"], ["status", "/flight-status", "act", "Flight status"]];
   return (
     <nav className="x-ftabs" aria-label="Booking">
       {T.map(([k, href, n, l]) => <a key={k} href={href} className={k === on ? "x-on" : undefined} aria-current={k === on ? "page" : undefined}><XI n={n} />{l}</a>)}

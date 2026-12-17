@@ -42,7 +42,7 @@ const ADDON_ICONS: Record<string, typeof Utensils> = {
   ground_transport: Bus, private_terminal: Building2, custom_branding: Paintbrush,
   pickup: Truck, delivery: Truck, customs: FileCheck2, onboard_courier: UserRound, insurance: ShieldCheck,
 };
-const STEPS_BY: Record<ServiceKind, string[]> = { jet: ["Flights", "Aircraft", "Travelers and bags", "Review"], airliner: ["Trip", "Airliner", "Group", "Review"], cargo: ["Route", "Freighter", "Shipment", "Review"] };
+const STEPS_BY: Record<ServiceKind, string[]> = { jet: ["Trip", "Aircraft", "Travelers and bags", "Review"], airliner: ["Trip", "Airliner", "Group", "Review"], cargo: ["Route", "Freighter", "Shipment", "Review"] };
 // Where each screen of the request sits on the six step journey.
 const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
 const TRIP_LABEL: Record<TripType, string> = { one_way: "One way", round_trip: "Round trip", multi_leg: "Multi leg" };

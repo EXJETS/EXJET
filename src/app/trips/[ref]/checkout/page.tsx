@@ -104,7 +104,7 @@ export default async function Checkout({ params, searchParams }: { params: Promi
 
           {step === 2 && (<>
             <h1 className="h2">Passengers</h1>
-            <p className="text-[15px] text-graphite">As on an airline ticket: each name exactly as it appears on the government photo ID that passenger will show at the FBO, and date of birth. Bring a passport on international flights.</p>
+            <p className="text-[15px] text-graphite">Each name exactly as it appears on the government photo ID that passenger will show at the FBO, and date of birth. Bring a passport on international flights.</p>
             <form id="pax-form" action={manifestAction} className="space-y-4">
               <input type="hidden" name="bookingRef" value={b.ref} />
               <input type="hidden" name="count" value={paxCount} />

@@ -1,20 +1,19 @@
 import Link from "next/link";
 import { CLASS_SPECS, flightHoursAt, tripEstimate, usd } from "@/lib/pricing";
 import { findAirport } from "@/lib/airports";
-import type { CategorySlug } from "@/lib/catalog";
-import { bagsText, parseBags } from "@/lib/bags";
+import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
+import { bagTotal, bagsText, parseBags } from "@/lib/bags";
+import { FitImg } from "@/components/FitImg";
 import { tripQuery, type TripParams } from "@/lib/trip";
 import { XBookBox } from "./XBookBox";
 import { XI } from "./icons";
 
-// "Choose a departure": an airline style fare grid for a private charter.
-// Departure times are suggested slots; every fare is EXJET's published class
-// rate for the route, an estimate until the operator quotes.
-const SLOTS = ["07:00", "09:00", "11:30", "14:00", "17:15"];
-const CABINS: [CategorySlug, string, string][] = [["light", "Light", "Light"], ["midsize", "Midsize", "Midsize"], ["super-midsize", "Super midsize", "Super mid"], ["heavy", "Heavy", "Heavy"]];
+// "Choose your aircraft": charter results. The client books the whole jet,
+// so results are aircraft classes, each with one total price, not seats or
+// fixed departure slots. Prices are EXJET's class rates, estimates until the
+// operator confirms.
+const FLEET: CategorySlug[] = ["light", "midsize", "super-midsize", "heavy", "ultra-long-range"];
 const short = (c: string) => (c.length === 4 && c.startsWith("K") ? c.slice(1) : c);
-const clock = (t: string) => { const [h, m] = t.split(":").map(Number); return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`; };
-const plus = (t: string, mins: number) => { const [h, m] = t.split(":").map(Number); const x = h * 60 + m + mins; return { t: `${String(Math.floor(x / 60) % 24).padStart(2, "0")}:${String(x % 60).padStart(2, "0")}`, next: x >= 1440 }; };
 const dur = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
 const dayShort = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
 const shift = (iso: string, n: number) => { const x = new Date(`${iso}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
@@ -24,7 +23,7 @@ export function ResultsHead({ t, cab }: { t: TripParams; cab: string }) {
   const bags = parseBags(t.bags);
   const today = new Date().toISOString().slice(0, 10);
   const strip = l0?.date ? [-3, -2, -1, 0, 1, 2, 3].map((n) => ({ n, d: shift(l0.date, n) })).filter((x) => x.d >= today) : [];
-  const low = Math.min(...CABINS.map(([c]) => (CLASS_SPECS[c].maxSeats >= t.pax ? tripEstimate(t.legs, c).total ?? Infinity : Infinity)));
+  const low = Math.min(...FLEET.map((c) => (CLASS_SPECS[c].maxSeats >= t.pax ? tripEstimate(t.legs, c).total ?? Infinity : Infinity)));
   const href = (n: number) => `/search?${tripQuery({ ...t, legs: t.legs.map((l) => ({ ...l, date: l.date ? shift(l.date, n) : l.date })) })}${cab ? `&cab=${cab}` : ""}`;
   return (
     <div className="x-rhead">
@@ -52,44 +51,43 @@ export function ResultsHead({ t, cab }: { t: TripParams; cab: string }) {
 }
 
 export function Departures({ t, cab }: { t: TripParams; cab: string }) {
-  const l0 = t.legs[0];
-  const mcab = (CABINS.find(([c]) => c === cab)?.[0] ?? CABINS.find(([c]) => CLASS_SPECS[c].maxSeats >= t.pax && c !== "light")?.[0] ?? "heavy") as CategorySlug;
-  const mins = (c: CategorySlug) => Math.round((flightHoursAt([l0], CLASS_SPECS[c].cruiseKts) ?? 1) * 60);
-  const fare = (c: CategorySlug) => (CLASS_SPECS[c].maxSeats < t.pax ? "few" : tripEstimate(t.legs, c).total);
-  const book = (c: CategorySlug, time: string) => `/book?${tripQuery({ ...t, category: c, legs: t.legs.map((l, i) => (i === 0 ? { ...l, time } : l)) })}`;
-  const cabHref = (c: string) => `/search?${tripQuery(t)}&cab=${c}#flights`;
-  const lowest = (c: CategorySlug) => fare(c);
-  const m = mins("super-midsize");
+  const party = bagTotal(parseBags(t.bags));
+  const fits = (c: CategorySlug) => CLASS_SPECS[c].maxSeats >= t.pax && CLASS_SPECS[c].bags >= party;
+  const rec = (FLEET.find((c) => c !== "light" && fits(c)) ?? FLEET.find(fits)) as CategorySlug | undefined;
+  const pick = (FLEET.find((c) => c === cab) ?? rec) as CategorySlug | undefined;
+  const mins = (c: CategorySlug) => Math.round((flightHoursAt(t.legs, CLASS_SPECS[c].cruiseKts) ?? 1) * 60);
+  const book = (c: CategorySlug) => `/book?${tripQuery({ ...t, category: c })}`;
   return (
     <div className="x-wrap" id="flights">
-      <div className="x-rtop"><h1>Choose a departure</h1><p>{SLOTS.length} suggested departures{t.legs.length > 1 ? `, first flight of ${t.legs.length}` : ""} · total for the whole aircraft · <span className="x-smp">Estimate</span></p></div>
-      <div className="x-fgh x-dsk"><span />{CABINS.map(([, l]) => <span key={l}>{l}</span>)}</div>
-      <div className="x-ctabs">
-        {CABINS.map(([c, , s]) => { const f = lowest(c); return <Link key={c} href={cabHref(c)} className={c === mcab ? "x-on" : undefined}>{s}<b>{f === "few" ? "Full" : f ? usd(f) : "Request"}</b></Link>; })}
+      <div className="x-rtop"><h1>Choose your aircraft</h1><p>The whole jet, one total price · {t.legs.length > 1 ? `${t.legs.length} flights · ` : ""}<span className="x-smp">Estimate</span></p></div>
+      <div className="x-air">
+        {FLEET.map((c) => {
+          const cat = CATEGORIES.find((k) => k.slug === c)!;
+          const s = CLASS_SPECS[c];
+          const ok = fits(c);
+          const total = ok ? tripEstimate(t.legs, c).total : null;
+          const why = s.maxSeats < t.pax ? `Seats ${s.maxSeats}` : `Bags ${s.bags} max`;
+          return (
+            <article key={c} data-cat={c} data-seats={s.maxSeats} data-bags={s.bags} className={`x-airc${c === pick ? " x-on" : ""}${ok ? "" : " x-na"}`}>
+              <div className="x-airp"><FitImg src={s.photo ?? "/images/jet-placeholder.svg"} alt={`${cat.short}, ${cat.types[0]}`} frame={16 / 10} loading="lazy" /><span className={`x-airt${c === rec ? "" : " x-off"}`}>Recommended</span></div>
+              <div className="x-airb">
+                <div className="x-airh"><h2>{cat.name}</h2><span>{cat.types.slice(0, 3).join(" · ")}</span></div>
+                <ul className="x-airs">
+                  <li><XI n="users" />{s.maxSeats} seats</li>
+                  <li><XI n="lug" />{s.bags} bags</li>
+                  <li><XI n="clock" />{dur(mins(c))}</li>
+                </ul>
+                <div className="x-airf">
+                  {ok ? <div><b>{total ? usd(total) : "On request"}</b><span>{total ? "Total, taxes included" : "Priced by the operator"}</span></div>
+                    : <div><b className="x-dim">Too small</b><span>{why}</span></div>}
+                  {ok ? <Link className="x-btn" href={book(c)}>Select</Link> : <span className="x-btn x-ghost x-off" aria-disabled>Select</span>}
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
-      {SLOTS.map((time) => {
-        const arr = plus(time, m);
-        const mf = fare(mcab);
-        return (
-          <div key={time} className="x-fl">
-            <div className="x-fi"><div className="x-tl">
-              <div className="x-tm"><b>{clock(time)}</b><small>{short(l0.from)}</small></div>
-              <div className="x-mid">{dur(m)}<i />Nonstop</div>
-              <div className="x-tm x-r"><b>{clock(arr.t)}{arr.next ? " +1" : ""}</b><small>{short(l0.to)}</small></div>
-            </div></div>
-            {mf === "few" ? <div className="x-mp x-na"><b>Too few seats</b></div>
-              : <Link className="x-mp" href={book(mcab, time)}><b>{mf ? usd(mf) : "Request"}</b><span>{CLASS_SPECS[mcab].maxSeats} seats</span></Link>}
-            <div className="x-fares">
-              {CABINS.map(([c, l]) => {
-                const f = fare(c);
-                if (f === "few") return <div key={c} className="x-fare x-na"><small>{l}</small><b>Too few seats</b><span>&nbsp;</span></div>;
-                return <Link key={c} className="x-fare" href={book(c, time)}><small>{l}</small><b>{f ? usd(f) : "Request"}</b><span>{CLASS_SPECS[c].maxSeats} seats</span></Link>;
-              })}
-            </div>
-          </div>
-        );
-      })}
-      <p className="x-note" style={{ marginTop: 16 }}><XI n="info" />Any other time can be requested. Times are local at {findAirport(l0.from)?.name ?? l0.from}; the operator confirms the final schedule and price.</p>
+      <p className="x-note" style={{ marginTop: 16 }}><XI n="info" />You set the departure time next. Your jet waits for you: times are local at {findAirport(t.legs[0].from)?.name ?? t.legs[0].from}, and the operator confirms aircraft, crew and price before you pay.</p>
     </div>
   );
 }

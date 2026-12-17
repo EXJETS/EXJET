@@ -5,8 +5,8 @@ import { Lockup } from "./x/icons";
 // Travel information, Flight desk) and the legal line. Services shown: Jet charter, Confirmed
 // one ways and Membership only.
 const COLS: { title: string; links: [string, string][] }[] = [
-  { title: "Book", links: [["/", "Flights"], ["/empty-legs", "Confirmed one ways"], ["/membership", "Membership"], ["/routes", "Popular routes"]] },
-  { title: "Manage", links: [["/trips", "My trips"], ["/check-in", "Check in"], ["/flight-status", "Flight status"], ["/account", "Account"]] },
+  { title: "Charter", links: [["/", "Jet charter"], ["/fleet", "The fleet"], ["/empty-legs", "Confirmed one ways"], ["/membership", "Membership"], ["/routes", "Popular routes"]] },
+  { title: "Manage", links: [["/trips", "My trips"], ["/check-in", "Passengers"], ["/flight-status", "Flight status"], ["/account", "Account"]] },
   { title: "Travel information", links: [["/help#bags", "Bags"], ["/help#pets", "Pets"], ["/help#id", "ID and safety"], ["/how-it-works", "How it works"]] },
   { title: "Flight desk", links: [["mailto:charter@exjet.com", "charter@exjet.com"], ["/contact", "Contact"], ["/about", "About EXJET"], ["/insights", "Insights"]] },
 ];

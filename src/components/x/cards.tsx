@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { SAMPLE_LEGS, type SampleLeg } from "@/content/empty-legs";
 import { routes } from "@/content/routes";
-import { tripEstimate, usd } from "@/lib/pricing";
+import { CLASS_SPECS, tripEstimate, usd } from "@/lib/pricing";
+import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
+import { FitImg } from "@/components/FitImg";
 import { XI } from "./icons";
 
 const short = (c: string) => (c.length === 4 && c.startsWith("K") ? c.slice(1) : c);
@@ -66,7 +68,7 @@ export const TRAVEL_INFO: [string, string, string, string][] = [
   ["/help#bags", "lug", "Bags", "Hold space by aircraft"],
   ["/help#fbos", "pin", "FBOs", "Private terminals, no lines"],
   ["/help#pets", "paw", "Pets", "In the cabin with you"],
-  ["/help#id", "shield", "ID and safety", "What to bring, who flies you"],
+  ["/help#id", "shield", "Safety", "Part 135 operators, vetted crews"],
 ];
 
 export function TravelInfo() {
@@ -76,7 +78,7 @@ export function TravelInfo() {
 export function Services() {
   return (
     <div className="x-svc x-s3">
-      <Link href="/search" className="x-sv"><span className="x-ic"><XI n="plane" /></span><h3>Jet charter</h3><p>The whole cabin, any route, booked like a flight.</p></Link>
+      <Link href="/search" className="x-sv"><span className="x-ic"><XI n="plane" /></span><h3>Jet charter</h3><p>The whole aircraft. Your schedule, any airport.</p></Link>
       <Link href="/empty-legs" className="x-sv"><span className="x-ic"><XI n="tko" /></span><h3>Confirmed one ways</h3><p>Set departures. Firm prices.</p></Link>
       <Link href="/membership" className="x-sv"><span className="x-ic"><XI n="gem" /></span><h3>Membership</h3><p>$75,000 a year. Rates held, priority aircraft.</p></Link>
     </div>
@@ -87,5 +89,50 @@ export function SecHead({ cap, title, href, label = "All" }: { cap: string; titl
   return (
     <div className="x-sh"><div><div className="x-cap">{cap}</div><h2>{title}</h2></div>
       {href && <Link href={href} className="x-lnk">{label}<XI n="cr" style={{ width: 16, height: 16 }} /></Link>}</div>
+  );
+}
+
+/** The five charter classes EXJET sells, smallest first. */
+export const FLEET: CategorySlug[] = ["light", "midsize", "super-midsize", "heavy", "ultra-long-range"];
+
+/** One aircraft class: photo, types, seats, range and hourly rate. */
+export function FleetCard({ c, book = false }: { c: CategorySlug; book?: boolean }) {
+  const cat = CATEGORIES.find((k) => k.slug === c)!;
+  const s = CLASS_SPECS[c];
+  const body = (<>
+    <div className="x-airp"><FitImg src={s.photo ?? "/images/jet-placeholder.svg"} alt={`${cat.short}, ${cat.types[0]}`} frame={16 / 10} loading="lazy" /></div>
+    <div className="x-airb">
+      <div className="x-airh"><h2>{cat.name}</h2><span>{cat.types.slice(0, 3).join(" · ")}</span></div>
+      <ul className="x-airs">
+        <li><XI n="users" />{s.maxSeats} seats</li>
+        <li><XI n="ruler" />{s.rangeNm.toLocaleString("en-US")} nm</li>
+        <li><XI n="lug" />{s.bags} bags</li>
+      </ul>
+      <div className="x-airf">
+        <div><b>{s.ratePerHour ? usd(s.ratePerHour) : "On request"}</b><span>{s.ratePerHour ? "An hour, whole aircraft" : "Priced per trip"}</span></div>
+        {book ? <Link className="x-btn" href={`/book?category=${c}`}>Charter</Link> : <XI n="cr" />}
+      </div>
+    </div>
+  </>);
+  if (book) return <article id={c} className="x-airc">{body}</article>;
+  return <Link href={`/fleet#${c}`} className="x-airc x-airl">{body}</Link>;
+}
+
+export function FleetRail() {
+  return <div className="x-rail x-c5 x-fleet">{FLEET.map((c) => <FleetCard key={c} c={c} />)}</div>;
+}
+
+/** How a charter works, in three steps. */
+export const CHARTER_STEPS: [string, string, string][] = [
+  ["search", "Request", "Route, date and party. One total price per aircraft."],
+  ["shield", "Confirm", "Operator, tail and crew named before you pay."],
+  ["plane", "Fly", "Private terminal. Arrive minutes before wheels up."],
+];
+
+export function HowCharter() {
+  return (
+    <ol className="x-how">
+      {CHARTER_STEPS.map(([i, h, p], n) => <li key={h}><span className="x-ic"><XI n={i} /></span><small>{String(n + 1).padStart(2, "0")}</small><h3>{h}</h3><p>{p}</p></li>)}
+    </ol>
   );
 }
