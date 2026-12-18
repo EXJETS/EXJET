@@ -133,7 +133,7 @@ export function ServiceArt({ k, className = "", frame = 1.25 }: { k: SiteService
 export function ServiceTiles({ exclude, compact = false }: { exclude?: SiteServiceKey; compact?: boolean }) {
   const list = SITE_SERVICES.filter((s) => s.key !== exclude);
   return (
-    <div className={compact ? "snap-row lg:grid lg:grid-cols-3 lg:gap-4" : "snap-row lg:grid lg:grid-cols-3 lg:gap-5"}>
+    <div className={`snap-row lg:grid ${list.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} ${compact ? "lg:gap-4" : "lg:gap-5"}`}>
       {list.map(({ key, label, href, line }, i) => (
         <Link key={key} href={href} className={`group flex flex-col bg-navy text-white ${compact ? "w-[72%] sm:w-[40%] lg:w-auto" : "w-[84%] sm:w-[46%] lg:w-auto"}`}>
           <div className="relative aspect-[16/10] overflow-hidden bg-night"><ServiceArt k={key} frame={1.6} /></div>
@@ -182,7 +182,7 @@ export function Steps({ steps }: { steps: { title: string; body?: string }[] }) 
 
 /** Closing panel at the foot of each main page, as the deck's section slide: navy, the
  *  title, the short rule and two actions. */
-export function ClosingCta({ title = "Where are you flying next?", line = "No charge to request.", primary = ["/search", "Search aircraft"], secondary = ["/jets-for-sale", "Sales"] }: {
+export function ClosingCta({ title = "Where are you flying next?", line = "No charge to request.", primary = ["/search", "Search aircraft"], secondary = ["/empty-legs", "Confirmed one ways"] }: {
   title?: string; line?: string; primary?: [string, string]; secondary?: [string, string];
 }) {
   return (

@@ -2,9 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, ChevronDown, Gauge, Luggage } from "@/components/icons";
 import { CabinSeat, JetCargo } from "@/components/icons";
-import { BookingWidget } from "./BookingWidget";
-import { MobileSearch } from "./MobileSearch";
 import { XCargoBox, XGroupBox } from "./x/XServiceBox";
+import { XBookBox } from "./x/XBookBox";
 import { JetArt } from "./JetArt";
 import { CATEGORIES } from "@/lib/catalog";
 import { CLASS_SPECS, hoursLabel, rateLabel, tripEstimate, usd } from "@/lib/pricing";
@@ -64,7 +63,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
         visual={s.heroImage ? { kind: "photo", src: s.heroImage, srcSet: s.heroImage.includes("hero-g700") ? G700_SRCSET : undefined, alt: s.heroAlt ?? "" } : undefined}>
         {s.kind === "airliner" ? <div className="x-svw"><XGroupBox /></div>
           : s.kind === "cargo" ? <div className="x-svw"><XCargoBox /></div>
-          : <><MobileSearch service={s.kind} /><div className="hidden text-ink lg:block"><BookingWidget variant="bar" service={s.kind} /></div></>}
+          : <div className="x-svw"><XBookBox /></div>}
       </EditorialHero>
 
       {/* Points */}
@@ -180,7 +179,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       <section className="wrap py-12 lg:py-24">
         <p className="eyebrow">Also from EXJET</p>
         <h2 className="mt-3 h2">One desk for all of it</h2>
-        <div className="mt-8"><ServiceTiles exclude="charter" compact /></div>
+        <div className="mt-8"><ServiceTiles exclude={s.slug === "group-charter" ? "group" : s.slug === "cargo-charter" ? "cargo" : "charter"} compact /></div>
         <p className="muted mt-8 text-[12px] leading-relaxed">{BROKER_SHORT} {SINGLE_ENTITY}{s.slug === "cargo-charter" ? " Shipments must meet the operator's acceptance rules, including dangerous goods rules. EXJET does not act as a freight forwarder." : ""}</p>
       </section>
 

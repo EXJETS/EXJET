@@ -153,7 +153,7 @@ export default async function QuoteDetail({ params, searchParams }: { params: Pr
                   <p className="font-medium">{c.carrier.name}</p>
                   <p className="text-graphite">{c.carrier.authority ? `Holds ${c.carrier.authority} operating authority` : "Operating authority checked by EXJET before you sign"}{c.carrier.country ? ` · ${c.carrier.country}` : ""}</p>
                   {c.via && <p className="text-graphite">Quoted via {c.via.name} (broker)</p>}
-                  <p className="mt-2 text-graphite">The operator holds operational control of the flight. EXJET is the booking platform, not the air carrier.</p>
+                  <p className="mt-2 text-graphite">The operator holds operational control of the flight. EXJET acts as broker, not the air carrier.</p>
                 </div>
               </div>
             </section>

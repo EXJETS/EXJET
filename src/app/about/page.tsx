@@ -6,21 +6,21 @@ import { SERVICE_VISUALS } from "@/lib/service-visuals";
 
 export const metadata: Metadata = {
   title: "About EXJET",
-  description: "EXJET is a private jet charter marketplace and business aviation services company based in Dallas Fort Worth, Texas.",
+  description: "EXJET is a private jet charter company based in Dallas Fort Worth, Texas: jet charter, confirmed one ways, group charter and cargo charter.",
   alternates: { canonical: "/about" },
 };
 
 const PRINCIPLES = [
-  ["Marketplace first", "Search, compare and book in one place."],
+  ["Book online", "Search, compare and book in one place."],
   ["Clear roles", "The named operator holds operational control."],
-  ["One desk", "Charter, sales and management, worked by the same team."],
-  ["Verified participants", "Members, operators and sellers verified before access."],
+  ["One desk", "Jets, airliners and freighters, worked by the same team."],
+  ["Verified operators", "Every operator checked before it quotes."],
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <EditorialHero size="md" eyebrow="About EXJET" title="Business aviation for executives." intro="Charter, sales and aircraft management, from Dallas Fort Worth." visual={SERVICE_VISUALS.charter} />
+      <EditorialHero size="md" eyebrow="About EXJET" title="Business aviation for executives." intro="Jet, group and cargo charter, from Dallas Fort Worth." visual={SERVICE_VISUALS.charter} />
 
       <section className="wrap py-12 lg:py-20">
         <ol className="grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
@@ -39,14 +39,13 @@ export default function AboutPage() {
           <div>
             <p className="eyebrow">Operational control</p>
             <h2 className="h2 mt-4">EXJET is not an air carrier.</h2>
-            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-charcoal">The Part 135 operator named on your quote operates each flight and holds operational control. EXJET runs the marketplace and the desk.</p>
+            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-charcoal">The Part 135 operator named on your quote operates each flight and holds operational control. EXJET arranges the charter as broker and runs the desk.</p>
             <Link href="/legal/marketplace" className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium">Marketplace disclosure <ArrowRight size={15} /></Link>
           </div>
           <dl className="border border-line bg-white p-6 text-[15px] lg:p-8">
             <p className="eyebrow">Contact</p>
             <div className="mt-6 space-y-5">
               <div><dt className="text-[12px] text-palladium">Charter and one ways</dt><dd className="mt-1"><a href="mailto:charter@exjet.com" className="font-medium underline underline-offset-4">charter@exjet.com</a></dd></div>
-              <div><dt className="text-[12px] text-palladium">Aircraft sales and acquisitions</dt><dd className="mt-1"><a href="mailto:sales@exjet.com" className="font-medium underline underline-offset-4">sales@exjet.com</a></dd></div>
               <div><dt className="text-[12px] text-palladium">Based in</dt><dd className="mt-1 font-medium">Dallas Fort Worth, Texas</dd></div>
             </div>
           </dl>
@@ -55,7 +54,7 @@ export default function AboutPage() {
 
       <section className="wrap py-12 lg:py-20">
         <p className="eyebrow">Services</p>
-        <h2 className="h2 mt-4">Three services. One desk.</h2>
+        <h2 className="h2 mt-4">Four services. One desk.</h2>
         <div className="mt-8"><ServiceTiles compact /></div>
       </section>
       <ClosingCta />

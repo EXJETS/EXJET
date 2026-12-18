@@ -12,7 +12,7 @@ export function Hero() {
     <EditorialHero
       eyebrow="Private aviation, made to measure"
       title="Private jet charter, tailored to you."
-      intro="Charter, sales and aircraft management. One desk."
+      intro="Jet, group and cargo charter. One desk."
       visual={{ kind: "photo", src: "/images/hero-g700-2000.webp", srcSet: G700_SRCSET, alt: "Gulfstream G700 flying over turquoise water" }}
     >
       <div className="bg-white px-5 pb-5 pt-1 text-ink shadow-[0_40px_80px_-40px_rgba(0,0,0,.75)] ring-1 ring-black/5 lg:px-8 lg:pb-7 lg:pt-2">

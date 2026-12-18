@@ -45,7 +45,6 @@ const orgJsonLd = {
   address: { "@type": "PostalAddress", addressLocality: "Dallas", addressRegion: "TX", addressCountry: "US" },
   contactPoint: [
     { "@type": "ContactPoint", contactType: "charter", email: "charter@exjet.com" },
-    { "@type": "ContactPoint", contactType: "sales", email: "sales@exjet.com" },
   ],
 };
 

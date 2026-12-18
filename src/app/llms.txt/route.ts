@@ -10,7 +10,7 @@ export function GET() {
   const lines = [
     "# EXJET",
     "",
-    "> EXJET is a private jet charter marketplace based in Dallas Fort Worth, Texas. Travelers search aircraft, request quotes from FAA certificated Part 135 operators, and book and track trips online. EXJET is a booking platform. It does not operate aircraft and does not hold operational control; the operator named in each quote and contract does.",
+    "> EXJET is a private jet charter company based in Dallas Fort Worth, Texas. Travelers search aircraft, request quotes from FAA certificated Part 135 operators, and book and track trips online. EXJET is an air charter broker. It does not operate aircraft and does not hold operational control; the operator named in each quote and contract does.",
     "",
     "## Services",
     ...SITE_SERVICES.map((s) => `- [${s.label}](${SITE}${s.href}): ${s.line}`),
@@ -21,7 +21,6 @@ export function GET() {
     "## Key pages",
     `- [Search jets](${SITE}/search): search one way, round trip and multi leg trips by category and passengers.`,
     `- [Find a flight](${SITE}/find-a-flight): alternate flight search.`,
-    `- [Aircraft sales and acquisitions](${SITE}/jets-for-sale): auction style listings, private sales for qualified buyers, closed results and buyer acquisition briefs. Off market now: a 2010 Gulfstream G550. Recently sold: a 2014 Cessna Citation M2.`,
     `- [How it works](${SITE}/how-it-works)`,
     `- [Marketplace disclosure](${SITE}/legal/marketplace)`,
     "",
@@ -36,7 +35,6 @@ export function GET() {
     "",
     "## Contact",
     "- Charter: charter@exjet.com",
-    "- Aircraft sales and acquisitions: sales@exjet.com",
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });

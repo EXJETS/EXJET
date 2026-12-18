@@ -123,7 +123,7 @@ export default async function JetPage({ params, searchParams }: { params: Promis
             <h2 className="h3 flex items-center gap-2"><Building2 size={16} /> Operator</h2>
             <p className="muted mt-2 text-[15px] leading-relaxed">
               Flown by an FAA Part 135 certificated operator{a.safety_tier && a.safety_tier !== "Not rated" ? ` with a ${a.safety_tier} third party safety rating` : ""}.
-              The operator is named on your quote and contract and holds operational control of the flight. EXJET is the booking platform.
+              The operator is named on your quote and contract and holds operational control of the flight. EXJET acts as broker, not the air carrier.
             </p>
           </section>
 
