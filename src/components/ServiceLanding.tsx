@@ -4,6 +4,7 @@ import { ArrowRight, ChevronDown, Gauge, Luggage } from "@/components/icons";
 import { CabinSeat, JetCargo } from "@/components/icons";
 import { BookingWidget } from "./BookingWidget";
 import { MobileSearch } from "./MobileSearch";
+import { XCargoBox, XGroupBox } from "./x/XServiceBox";
 import { JetArt } from "./JetArt";
 import { CATEGORIES } from "@/lib/catalog";
 import { CLASS_SPECS, hoursLabel, rateLabel, tripEstimate, usd } from "@/lib/pricing";
@@ -61,8 +62,9 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       <EditorialHero size="md" eyebrow={s.name} title={s.headline} intro={s.intro}
         crumbs={[["Home", "/"], ["Services", "/services"], [s.name]]}
         visual={s.heroImage ? { kind: "photo", src: s.heroImage, srcSet: s.heroImage.includes("hero-g700") ? G700_SRCSET : undefined, alt: s.heroAlt ?? "" } : undefined}>
-        <MobileSearch service={s.kind} />
-        <div className="hidden text-ink lg:block"><BookingWidget variant="bar" service={s.kind} /></div>
+        {s.kind === "airliner" ? <div className="x-svw"><XGroupBox /></div>
+          : s.kind === "cargo" ? <div className="x-svw"><XCargoBox /></div>
+          : <><MobileSearch service={s.kind} /><div className="hidden text-ink lg:block"><BookingWidget variant="bar" service={s.kind} /></div></>}
       </EditorialHero>
 
       {/* Points */}

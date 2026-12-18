@@ -12,6 +12,8 @@ export type ServiceClass = {
   types: string[];         // types the client can pick as preferred
   seats?: number;          // airliner: typical maximum seats
   payloadLb?: number;      // cargo: typical maximum payload
+  volumeCuft?: number;     // cargo: typical usable volume, main and lower deck
+  piece?: { l: number; w: number; h: number }; // cargo: largest single piece, inches
   rangeNm: number;
   cruiseKts: number;
   scale: number;           // drawing size on the class card
@@ -25,9 +27,9 @@ export const AIRLINER_CLASSES: ServiceClass[] = [
 ];
 
 export const CARGO_CLASSES: ServiceClass[] = [
-  { slug: "narrowbody-freighter", name: "Narrow body freighter", short: "Narrow body", types: ["B737-400F", "B737-800BCF", "B757-200F", "A321P2F"], examples: ["B737-800BCF", "B757-200F", "A321P2F"], payloadLb: 87000, rangeNm: 2500, cruiseKts: 450, scale: 0.82, bestFor: "Full pallet loads, e-commerce and automotive parts" },
-  { slug: "widebody-freighter", name: "Wide body freighter", short: "Wide body", types: ["B767-300F", "A330-200F", "A330P2F", "MD-11F", "B777F", "B747-400F", "B747-8F"], examples: ["B767-300F", "B777F", "B747-8F"], payloadLb: 300000, rangeNm: 4400, cruiseKts: 470, scale: 1, bestFor: "Main deck pallets, perishables, livestock and project cargo" },
-  { slug: "outsize", name: "Outsize freighter", short: "Outsize", types: ["An-124"], examples: ["An-124"], payloadLb: 260000, rangeNm: 2900, cruiseKts: 430, scale: 1, bestFor: "Oversize machinery, energy equipment and heavy vehicles" },
+  { slug: "narrowbody-freighter", name: "Narrow body freighter", short: "Narrow body", types: ["B737-400F", "B737-800BCF", "B757-200F", "A321P2F"], examples: ["B737-800BCF", "B757-200F", "A321P2F"], payloadLb: 87000, volumeCuft: 6600, piece: { l: 238, w: 125, h: 80 }, rangeNm: 2500, cruiseKts: 450, scale: 0.82, bestFor: "Full pallet loads, e-commerce and automotive parts" },
+  { slug: "widebody-freighter", name: "Wide body freighter", short: "Wide body", types: ["B767-300F", "A330-200F", "A330P2F", "MD-11F", "B777F", "B747-400F", "B747-8F"], examples: ["B767-300F", "B777F", "B747-8F"], payloadLb: 300000, volumeCuft: 30000, piece: { l: 480, w: 125, h: 118 }, rangeNm: 4400, cruiseKts: 470, scale: 1, bestFor: "Main deck pallets, perishables, livestock and project cargo" },
+  { slug: "outsize", name: "Outsize freighter", short: "Outsize", types: ["An-124"], examples: ["An-124"], payloadLb: 260000, volumeCuft: 35000, piece: { l: 1400, w: 252, h: 170 }, rangeNm: 2900, cruiseKts: 430, scale: 1, bestFor: "Oversize machinery, energy equipment and heavy vehicles" },
 ];
 
 export function classesFor(kind: ServiceKind): ServiceClass[] {

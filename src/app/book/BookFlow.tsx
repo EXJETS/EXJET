@@ -49,7 +49,7 @@ const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
 const TRIP_LABEL: Record<TripType, string> = { one_way: "One way", round_trip: "Round trip", multi_leg: "Multi leg" };
 
 export function BookFlow({ initial, aircraft, account, resume }: {
-  initial: { service: ServiceKind; trip: TripType; pax: number; category: string; legs: Leg[]; bags?: string };
+  initial: { service: ServiceKind; trip: TripType; pax: number; category: string; legs: Leg[]; bags?: string; cargo?: Partial<Cargo> };
   aircraft: AircraftInfo;
   account: { signedIn: boolean; nextStep: string | null; email: string | null; approval?: "pending" | "approved" | "declined" | null };
   resume: boolean;
@@ -64,7 +64,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
     if (initial.trip === "round_trip" && legs.length < 2) legs.push({ ...blank(), from: legs[0].to, to: legs[0].from });
     if (initial.trip === "multi_leg" && legs.length < 2) legs.push({ ...blank(), from: legs[0].to });
     return {
-      service: initial.service, cargo: blankCargo(), trip: initial.trip, legs, pax: initial.service === "cargo" ? 1 : initial.pax, category: aircraft?.category ?? initial.category, types: [], aircraft: aircraft?.slug ?? "",
+      service: initial.service, cargo: { ...blankCargo(), ...(initial.cargo ?? {}) }, trip: initial.trip, legs, pax: initial.service === "cargo" ? 1 : initial.pax, category: aircraft?.category ?? initial.category, types: [], aircraft: aircraft?.slug ?? "",
       bags: parseBags(initial.bags) ?? {}, pets: false, addons: [], notes: "",
     };
   });
