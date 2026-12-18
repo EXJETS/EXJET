@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Terms of service", description: "The
 
 const SECTIONS: LegalSection[] = [
   { title: "Who we are and what we do", body: [
-    "EXJET LLC (\"EXJET\", \"we\") operates a marketplace booking platform that lets clients search for private aircraft, send requests for quotes and communicate with air carriers and other providers. EXJET is not an air carrier, not an aircraft operator and not a charter broker acting as your agent. EXJET does not own, lease out for flight, crew or maintain aircraft offered through the platform for charter, and EXJET never holds operational control of any flight.",
+    "EXJET LLC (\"EXJET\", \"we\") is an air charter broker under 14 CFR Part 295. EXJET arranges single entity charter flights, where one client charters the whole aircraft, with FAA certificated air carriers. EXJET is not a direct air carrier and not an aircraft operator. The capacity in which EXJET acts on your trip is stated in your quote and charter agreement. EXJET does not own, lease out for flight, crew or maintain aircraft offered through the platform for charter, and EXJET never holds operational control of any flight.",
     "Every charter flight is operated by the FAA certificated air carrier operating under 14 CFR Part 135, or the foreign equivalent, named in your quote and contract (the \"Operator\"). The Operator holds operational control and is responsible for the safety and conduct of the flight.",
   ] },
   { title: "Eligibility", body: [[
@@ -20,7 +20,8 @@ const SECTIONS: LegalSection[] = [
   { title: "Requests, quotes and contracts", body: [
     "A request for quote is not a booking. Quotes come from Operators and show the aircraft type, operator name, price and the terms that apply. Prices, availability and aircraft are not guaranteed until the Operator confirms them in writing.",
     "When you accept a quote you enter into a charter agreement directly with the Operator. The Operator's charter agreement names you, or the company you represent, as the client. That agreement, not these terms, governs the flight, including payment, taxes and fees, passenger and baggage limits, delays, substitutions, refunds and cancellation.",
-    "Cancellation and refund rights follow the Operator's contract for your trip. EXJET cannot change those terms and does not issue refunds on behalf of an Operator unless EXJET collected the funds and the Operator's contract entitles you to a refund.",
+    "Cancellation and refund rights follow the Operator's contract for your trip and the Refund policy, which forms part of these terms. If a flight cannot be performed, EXJET refunds the amounts it collected for that flight as the Refund policy and 14 CFR 295.26 require.",
+    "Before you contract for a flight, EXJET discloses the operating air carrier, EXJET's role, the total price, fees paid to others and EXJET's liability insurance, as 14 CFR 295.24 requires. If that information changes and EXJET does not tell you within a reasonable time, you may cancel and receive a full refund.",
   ] },
   { title: "Payments", body: [
     "Where payment is collected through the platform, EXJET or its payment processor collects it as limited payment collection agent for the Operator, and payment to EXJET satisfies your obligation to the Operator for that amount. Applicable federal excise tax, segment fees and international fees are shown in the quote. The test version of this site does not collect payments.",

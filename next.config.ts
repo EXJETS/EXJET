@@ -10,7 +10,10 @@ const nextConfig: NextConfig = {
       { source: "/services/charter", destination: "/private-jet-charter", permanent: true },
       { source: "/services/acmi", destination: "/private-jet-charter", permanent: true },
       // EXJET's six services (Dec 13 2026). Group and cargo charter are no longer offered on the site.
-      ...["airliner-charter", "air-cargo-charter"].flatMap((s) => [`/${s}`, `/services/${s}`]).map((source) => ({ source, destination: "/private-jet-charter", permanent: false })),
+      { source: "/airliner-charter", destination: "/group-charter", permanent: false },
+      { source: "/services/airliner-charter", destination: "/group-charter", permanent: false },
+      { source: "/air-cargo-charter", destination: "/cargo-charter", permanent: false },
+      { source: "/services/air-cargo-charter", destination: "/cargo-charter", permanent: false },
       ...["private-jet-charter", "dry-lease", "fractional"].map((s) => ({ source: `/services/${s}`, destination: `/${s}`, permanent: true })),
       ...old.map((s) => ({ source: `/services/${s}`, destination: "/services", permanent: true })),
     ];

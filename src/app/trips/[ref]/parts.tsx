@@ -292,3 +292,28 @@ export function ChangeSection({ d }: { d: TripData }) {
     </div>
   );
 }
+
+// DOT 14 CFR 295.24: what an air charter broker must disclose before the client
+// contracts for a flight. Draft for aviation counsel; the insurance line needs
+// EXJET's own answer before go live.
+export function BrokerDisclosures({ d }: { d: TripData }) {
+  const { checkout, selected } = d;
+  if (!checkout) return null;
+  const c = selected?.carrier;
+  const operator = c ? `${c.legalName || c.name}${c.name && c.legalName && c.name !== c.legalName ? `, doing business as ${c.name}` : ""}${c.authority ? ` (${c.authority})` : ""}` : "Named in your quote";
+  return (
+    <Disclosure open icon={<FileText size={17} aria-hidden />} title="Charter disclosures" sub="Required for air charter brokers, 14 CFR 295.24">
+      <Rows
+        rows={[
+          { label: "Operating air carrier", value: operator },
+          { label: "EXJET's role", value: "Air charter broker, not a direct air carrier" },
+          { label: "Total price", value: `${formatMoney(checkout.total_minor, checkout.currency)}, taxes and fees included` },
+          { label: "Fees paid to others", value: "None, unless listed in your quote" },
+          { label: "Ties to this operator", value: "Disclosed on request" },
+          { label: "Broker liability insurance", value: <span className="text-warn">Draft: to be confirmed</span> },
+        ]}
+      />
+      <p className="mt-3 text-[13px] text-graphite">If any of this changes and we do not tell you in reasonable time, you may cancel for a full refund. <Link href="/legal/refunds" className="underline">Refund policy</Link></p>
+    </Disclosure>
+  );
+}

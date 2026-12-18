@@ -17,6 +17,8 @@ export const SERVICE_VISUALS: Record<SiteServiceKey, ServiceVisual> = {
   membership: { kind: "card" },
   sale: { kind: "photo", src: "/images/bombardier-global-8000-coast.webp", alt: "Bombardier Global 8000 over the coast" },
   management: { kind: "photo", src: "/images/gulfstream-g550-hills.webp", alt: "Gulfstream G550 in flight over hills" },
+  group: { kind: "photo", src: "/images/boeing-bbj-clouds.webp", alt: "Boeing Business Jet above the clouds" },
+  cargo: { kind: "art", category: "heavy" },
 };
 
 // Where the aircraft sits in each EXJET photo, as fractions of the frame

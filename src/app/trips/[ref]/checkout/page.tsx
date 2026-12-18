@@ -9,7 +9,7 @@ import { StagingNote } from "@/components/mkt/Fictional";
 import { ActionBar } from "@/components/mkt/ui";
 import { quotePhotos, QuoteFacts } from "@/components/mkt/quotes";
 import { loadTrip } from "../trip-data";
-import { TripTimeline, PricePanel, CarSection, SignSection, PaySection, ExtrasSection } from "../parts";
+import { TripTimeline, PricePanel, BrokerDisclosures, CarSection, SignSection, PaySection, ExtrasSection } from "../parts";
 import { manifestAction } from "../native-actions";
 import { currentUser } from "@/lib/session";
 import { FitImg } from "@/components/FitImg";
@@ -100,6 +100,7 @@ export default async function Checkout({ params, searchParams }: { params: Promi
             <div className="rounded-2xl border border-line bg-white p-5"><TripTimeline d={d} /></div>
             <h2 className="h3 pt-2">Price</h2>
             <PricePanel d={d} />
+            <BrokerDisclosures d={d} />
           </>)}
 
           {step === 2 && (<>
@@ -143,7 +144,7 @@ export default async function Checkout({ params, searchParams }: { params: Promi
 
           {step === 4 && (<>
             <h1 className="h2">Agreement</h1>
-            <p className="text-[15px] text-graphite">The operator named in the agreement flies your trip and holds operational control. EXJET is the booking platform.</p>
+            <p className="text-[15px] text-graphite">The operator named in the agreement flies your trip and holds operational control. EXJET acts as an air charter broker, not a direct air carrier.</p>
             <SignSection d={d} />
           </>)}
 

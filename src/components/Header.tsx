@@ -2,11 +2,11 @@ import Link from "next/link";
 import { currentUser, displayName } from "@/lib/session";
 import { UserMenu } from "./UserMenu";
 import { actorFor, isStaff, marketplaceEnabled } from "@/lib/mkt/core";
-import { Lockup, XI } from "./x/icons";
+import { ChevronLogo, XI } from "./x/icons";
 import { HeaderNav } from "./x/HeaderNav";
 
 // Top bar from the EXJET booking design (Dec 17 2026): navy, the lockup, the six traveler
-// places (Charter, Fleet, One ways, Membership, My trips) and the account.
+// places (Charter, One ways, Group charter, Cargo charter, My trips) and the account.
 export async function Header() {
   const user = await currentUser();
   let extra: [string, string][] = [];
@@ -18,7 +18,7 @@ export async function Header() {
   return (
     <header className="x-hd">
       <div className="x-wrap x-mainhd">
-        <Link href="/" aria-label="EXJET home"><Lockup /></Link>
+        <Link href="/" aria-label="EXJET home"><ChevronLogo /></Link>
         <HeaderNav />
         <div className="x-r">
           {user ? (

@@ -77,10 +77,11 @@ export function TravelInfo() {
 
 export function Services() {
   return (
-    <div className="x-svc x-s3">
-      <Link href="/search" className="x-sv"><span className="x-ic"><XI n="plane" /></span><h3>Jet charter</h3><p>The whole aircraft. Your schedule, any airport.</p></Link>
+    <div className="x-svc x-s4">
+      <Link href="/search" className="x-sv"><span className="x-ic"><XI n="plane" /></span><h3>Charter</h3><p>The whole aircraft. Your schedule, any airport.</p></Link>
       <Link href="/empty-legs" className="x-sv"><span className="x-ic"><XI n="tko" /></span><h3>Confirmed one ways</h3><p>Set departures. Firm prices.</p></Link>
-      <Link href="/membership" className="x-sv"><span className="x-ic"><XI n="gem" /></span><h3>Membership</h3><p>$75,000 a year. Rates held, priority aircraft.</p></Link>
+      <Link href="/group-charter" className="x-sv"><span className="x-ic"><XI n="users" /></span><h3>Group charter</h3><p>An airliner for your whole group, 50 to 450 seats.</p></Link>
+      <Link href="/cargo-charter" className="x-sv"><span className="x-ic"><XI n="box" /></span><h3>Cargo charter</h3><p>A dedicated freighter. Express to outsize.</p></Link>
     </div>
   );
 }

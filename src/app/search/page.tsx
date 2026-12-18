@@ -22,6 +22,7 @@ import { TRIP_TYPES } from "@/lib/format";
 import { RoutePair } from "@/components/Iata";
 import { localArrival } from "@/lib/airports";
 import { Departures, ResultsHead } from "@/components/x/Departures";
+import { BROKER_SHORT, SINGLE_ENTITY } from "@/lib/legal";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -106,6 +107,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         <>
           <ResultsHead t={t} cab={cab} />
           <Departures t={t} cab={cab} />
+          <div className="x-wrap"><p className="x-note">{BROKER_SHORT} {SINGLE_ENTITY}</p></div>
         </>
       ) : (<>
       <div className="border-b border-line bg-white">

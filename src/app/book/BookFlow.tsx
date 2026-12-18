@@ -16,6 +16,7 @@ import { JetArt } from "@/components/JetArt";
 import { FitImg } from "@/components/FitImg";
 import { submitRfq } from "./actions";
 import { Iata, RoutePair } from "@/components/Iata";
+import { BROKER_SHORT, SINGLE_ENTITY } from "@/lib/legal";
 
 type TripType = "one_way" | "round_trip" | "multi_leg";
 type Leg = { from: string; to: string; date: string; time: string };
@@ -549,7 +550,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                   return <div key={t as string} className="rounded-lg border border-line p-3"><I size={16} /><p className="mt-2 text-[13px] font-medium">{t as string}</p><p className="muted text-[12px]">{s as string}</p></div>;
                 })}
               </div>
-              <p className="muted mt-4 text-[12px] leading-relaxed">EXJET is a marketplace booking platform, not an air carrier. Each flight is operated by the certificated operator named in your quote, which holds operational control. Cancellation follows the charter contract shown before you accept.</p>
+              <p className="muted mt-4 text-[12px] leading-relaxed">{BROKER_SHORT} {SINGLE_ENTITY} Cancellation follows the charter agreement shown before you accept.</p>
               {!account.signedIn && <p className="mt-3 text-[14px]">You&apos;ll log in or create an account next. Your request is saved on this device.</p>}
               {account.signedIn && account.nextStep?.startsWith("/verify") && <p className="mt-3 text-[14px]">One more step: confirm the codes sent to your email and phone. Your request is saved on this device.</p>}
               {held && (

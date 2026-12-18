@@ -1,11 +1,12 @@
 // One list of the EXJET traveler screens, shared by the header, tab bar and footer.
-// Charter company first (Dec 17 2026): Charter, Fleet, One ways, Membership, Trips.
+// Services set Dec 18 2026: Charter, One ways (empty legs), Group, Cargo, then Trips.
+// Fleet sits under Charter (header link on desktop, home and footer); Membership is not shown.
 // Passengers (check in) and Flight status live under Trips and in the footer.
 export const XNAV: { href: string; label: string; tab: string; icon: string; match: (p: string) => boolean }[] = [
-  { href: "/", label: "Charter", tab: "Charter", icon: "plane", match: (p) => p === "/" || p.startsWith("/search") || p.startsWith("/book") || p.startsWith("/routes") || p.startsWith("/private-jet-charter") || p.startsWith("/find-a-flight") },
-  { href: "/fleet", label: "Fleet", tab: "Fleet", icon: "seat", match: (p) => p.startsWith("/fleet") || p.startsWith("/jets/") || p.startsWith("/categories") },
+  { href: "/", label: "Charter", tab: "Charter", icon: "plane", match: (p) => p === "/" || p.startsWith("/search") || p.startsWith("/book") || p.startsWith("/routes") || p.startsWith("/private-jet-charter") || p.startsWith("/find-a-flight") || p.startsWith("/fleet") || p.startsWith("/jets/") || p.startsWith("/categories") },
   { href: "/empty-legs", label: "One ways", tab: "One ways", icon: "tko", match: (p) => p.startsWith("/empty-legs") },
-  { href: "/membership", label: "Membership", tab: "Member", icon: "gem", match: (p) => p.startsWith("/membership") },
+  { href: "/group-charter", label: "Group charter", tab: "Group", icon: "users", match: (p) => p.startsWith("/group-charter") },
+  { href: "/cargo-charter", label: "Cargo charter", tab: "Cargo", icon: "box", match: (p) => p.startsWith("/cargo-charter") },
   { href: "/trips", label: "My trips", tab: "Trips", icon: "tix", match: (p) => p.startsWith("/trips") || p.startsWith("/inbox") || p.startsWith("/check-in") || p.startsWith("/flight-status") },
 ];
 /** Tab bar on phones: the same five places. */

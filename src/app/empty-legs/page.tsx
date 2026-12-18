@@ -5,6 +5,7 @@ import { SAMPLE_LEGS, getSampleLeg, type SampleLeg } from "@/content/empty-legs"
 import { OneWayPost } from "@/components/x/cards";
 import { XI } from "@/components/x/icons";
 import { currentUser } from "@/lib/session";
+import { BROKER_SHORT } from "@/lib/legal";
 
 export const metadata: Metadata = { title: "Confirmed One Way Private Jet Flights", description: "Confirmed one way private jet flights: set departures, firm prices, the whole aircraft and the operator named before you pay.", alternates: { canonical: "/empty-legs" } };
 export const dynamic = "force-dynamic";
@@ -41,13 +42,14 @@ export default async function OneWays({ searchParams }: { searchParams: Promise<
       </nav>
       {legs.length ? <div className="x-owl">{legs.map((l) => <OneWayPost key={l.ref} l={l} cta />)}</div>
         : <p className="x-note"><XI n="info" />No one ways in this region this week. Register your routes below to hear first.</p>}
+      <p className="x-note">{BROKER_SHORT} One ways follow the operator&apos;s schedule and are offered until the operator confirms them for you.</p>
 
       <div className="x-mgrid" style={{ marginTop: 40 }}>
         <div className="x-blk" style={{ border: 0, paddingTop: 0 }}><h2>How one ways work</h2>
           <ul className="x-ul">
             <li><XI n="cal" /><span><b>Fixed route and date.</b> One way, on the operator&apos;s schedule.</span></li>
             <li><XI n="user" /><span><b>Operator named.</b> Shown on every flight before you request.</span></li>
-            <li><XI n="shield" /><span><b>Confirmed before you pay.</b> The operator confirms the flight first.</span></li>
+            <li><XI n="shield" /><span><b>Confirmed before you pay.</b> The operator confirms the flight first. If the operator cancels, you get a full refund.</span></li>
           </ul>
         </div>
         <section id="request" className="x-apply">

@@ -13,6 +13,7 @@ import { SITE_URL, bookHref } from "@/lib/content-helpers";
 import { RoutePair } from "./Iata";
 import { EditorialHero, ServiceTiles, Steps } from "./brand/Editorial";
 import { G700_SRCSET } from "@/lib/service-visuals";
+import { BROKER_SHORT, SINGLE_ENTITY } from "@/lib/legal";
 
 // Builds each landing page's metadata from its service line, so every page
 // has its own title, description, canonical URL and social card.
@@ -178,7 +179,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
         <p className="eyebrow">Also from EXJET</p>
         <h2 className="mt-3 h2">One desk for all of it</h2>
         <div className="mt-8"><ServiceTiles exclude="charter" compact /></div>
-        <p className="muted mt-8 text-[12px] leading-relaxed">EXJET is not an air carrier. The operator named on your quote holds operational control.</p>
+        <p className="muted mt-8 text-[12px] leading-relaxed">{BROKER_SHORT} {SINGLE_ENTITY}{s.slug === "cargo-charter" ? " Shipments must meet the operator's acceptance rules, including dangerous goods rules. EXJET does not act as a freight forwarder." : ""}</p>
       </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

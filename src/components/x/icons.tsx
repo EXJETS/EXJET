@@ -33,6 +33,10 @@ const SYM: Record<string, [string, string]> = {
 "0 0 24 24",
 "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/>"
 ],
+"box": [
+"0 0 24 24",
+"<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12\"/><path d=\"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7\"/><path d=\"m7.5 4.27 9 5.15\"/>"
+],
 "lug": [
 "0 0 24 24",
 "<path d=\"M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2\"/><path d=\"M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14\"/><path d=\"M10 20h4\"/><circle cx=\"16\" cy=\"20\" r=\"2\"/><circle cx=\"8\" cy=\"20\" r=\"2\"/>"
@@ -178,4 +182,16 @@ export function XI({ n, className = "x-i", style, label }: { n: string; classNam
 /** The lockup: EXJET over GLOBAL ACCESS ON-DEMAND(TM). */
 export function Lockup({ className = "x-lk", style }: { className?: string; style?: React.CSSProperties }) {
   return <XI n="lk" className={className} style={style} label="EXJET, Global Access On-Demand" />;
+}
+
+// The EXJET chevron logo: chevron over the original EXJET wordmark. Used only in the
+// nav bar (user's call, Dec 18 2026); every other place keeps the Michroma lockup.
+const CHEVRON_LOGO_WORDMARK = "M0 100V0H98.18V10.42H12.5V43.75H94.6V54.17H12.5V89.58H100V100ZM133.4 100 190.24 47.27 137.57 0H155.28L198.89 39.19L241.15 0H258.86L207.94 47.27L266.73 100H249.03L199.22 55.34L151.11 100ZM333.47 100Q321.03 100 314.03 96.42Q307.03 92.84 305.34 82.42Q304.3 76.24 304.3 66.67V62.5H316.8V66.67Q316.8 81.51 320.45 86.07Q322.46 88.54 325.69 89.19Q328.91 89.84 333.47 89.84H362.63Q373.9 89.84 378.68 85.84Q383.47 81.84 383.47 70.83V0H395.97V70.83Q395.97 86.72 388.68 93.23Q381.12 100 362.63 100ZM445.19 100V0H543.36V10.42H457.69V43.75H539.78V54.17H457.69V89.58H545.19V100ZM630.54 100V10.42H580.54V0H693.04V10.42H643.04V100Z";
+export function ChevronLogo({ className = "x-chl" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 693 286" role="img" aria-label="EXJET">
+      <polygon fill="currentColor" transform="translate(211.5 0) scale(0.5)" points="270,0 540,249 504,280 270,114 36,280 0,249" />
+      <path fill="currentColor" transform="translate(0 186)" d={CHEVRON_LOGO_WORDMARK} />
+    </svg>
+  );
 }

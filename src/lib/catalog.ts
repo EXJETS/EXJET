@@ -100,7 +100,7 @@ export const AMENITIES = [
 
 export const SAFETY_TIERS = ["Platinum", "Gold+", "Gold", "Not rated"] as const;
 
-export type ServiceSlug = "private-jet-charter" | "airliner-charter" | "air-cargo-charter";
+export type ServiceSlug = "private-jet-charter" | "group-charter" | "cargo-charter";
 
 export type Service = {
   slug: ServiceSlug;
@@ -115,8 +115,8 @@ export type Service = {
 // EXJET's three service lines for now. Landing page copy lives in services.ts.
 export const SERVICES: Service[] = [
   { slug: "private-jet-charter", name: "Private jet charter", tagline: "Book a whole jet, one way, round trip or multi leg.", summary: "Light jets to ultra long range, quoted by FAA Part 135 operators.", inbox: "charter", points: [], fields: [] },
-  { slug: "airliner-charter", name: "Airliner charter", tagline: "A full airliner for teams, tours and corporate groups.", summary: "Regional jets to large widebodies, quoted by certificated carriers.", inbox: "charter", points: [], fields: [] },
-  { slug: "air-cargo-charter", name: "Air cargo charter", tagline: "A dedicated freighter for urgent, oversize or high value cargo.", summary: "Express aircraft to 747s and An-124s, with pickup, customs and delivery.", inbox: "charter", points: [], fields: [] },
+  { slug: "group-charter", name: "Group charter", tagline: "A full airliner for teams, tours and corporate groups.", summary: "Regional jets to large widebodies, quoted by certificated carriers.", inbox: "charter", points: [], fields: [] },
+  { slug: "cargo-charter", name: "Cargo charter", tagline: "A dedicated freighter for urgent, oversize or high value cargo.", summary: "Express aircraft to 747s and An-124s, with pickup, customs and delivery.", inbox: "charter", points: [], fields: [] },
 ];
 
 export function getService(slug: string) {

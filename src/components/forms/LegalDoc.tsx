@@ -4,8 +4,8 @@ import { TERMS_VERSION } from "@/lib/catalog";
 export type LegalSection = { id?: string; title: string; body: (string | string[])[] };
 
 const DOCS = [
-  ["/legal/terms", "Terms of service"], ["/legal/marketplace", "Marketplace disclosure"], ["/legal/privacy", "Privacy policy"],
-  ["/legal/cookies", "Cookie policy"], ["/legal/acceptable-use", "Acceptable use"],
+  ["/legal/terms", "Terms of service"], ["/legal/marketplace", "Broker disclosure"], ["/legal/refunds", "Refund policy"], ["/legal/privacy", "Privacy policy"],
+  ["/legal/cookies", "Cookie policy"], ["/legal/acceptable-use", "Acceptable use"], ["/legal/accessibility", "Accessibility"],
 ] as const;
 
 export function LegalDoc({ title, path, intro, sections }: { title: string; path: string; intro: string; sections: LegalSection[] }) {

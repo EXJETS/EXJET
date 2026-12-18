@@ -591,7 +591,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "EXJET is a marketplace booking platform. It is not a broker and not an operator. Flights booked through EXJET are operated by FAA certificated Part 135 operators that hold operational control, and the operator for each flight is shown before you book.",
+        text: "EXJET is an air charter broker, not a direct air carrier or operator. Flights booked through EXJET are operated by FAA certificated Part 135 operators that hold operational control, and the operator for each flight is shown before you book.",
       },
       {
         type: "quote",
@@ -620,7 +620,7 @@ export const articles: Article[] = [
       },
       {
         q: "Is EXJET a charter broker or an operator?",
-        a: "Neither. EXJET is a marketplace booking platform. Flights are operated by FAA certificated Part 135 operators that hold operational control for each flight.",
+        a: "EXJET is an air charter broker, not an operator. Flights are operated by FAA certificated Part 135 operators that hold operational control for each flight.",
       },
     ],
   },

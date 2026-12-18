@@ -1,16 +1,17 @@
 import Link from "next/link";
+import { BROKER_STATEMENT, SINGLE_ENTITY, MARKS_NOTE } from "@/lib/legal";
 import { Lockup } from "./x/icons";
 
 // Footer from the EXJET booking design (Dec 17 2026): the lockup, four columns (Book, Manage,
-// Travel information, Flight desk) and the legal line. Services shown: Jet charter, Confirmed
-// one ways and Membership only.
+// Travel information, Flight desk) and the legal line. Services shown: Charter, Confirmed
+// one ways, Group charter and Cargo charter.
 const COLS: { title: string; links: [string, string][] }[] = [
-  { title: "Charter", links: [["/", "Jet charter"], ["/fleet", "The fleet"], ["/empty-legs", "Confirmed one ways"], ["/membership", "Membership"], ["/routes", "Popular routes"]] },
+  { title: "Charter", links: [["/", "Charter"], ["/empty-legs", "Confirmed one ways"], ["/group-charter", "Group charter"], ["/cargo-charter", "Cargo charter"], ["/fleet", "The fleet"], ["/routes", "Popular routes"]] },
   { title: "Manage", links: [["/trips", "My trips"], ["/check-in", "Passengers"], ["/flight-status", "Flight status"], ["/account", "Account"]] },
   { title: "Travel information", links: [["/help#bags", "Bags"], ["/help#pets", "Pets"], ["/help#id", "ID and safety"], ["/how-it-works", "How it works"]] },
   { title: "Flight desk", links: [["mailto:charter@exjet.com", "charter@exjet.com"], ["/contact", "Contact"], ["/about", "About EXJET"], ["/insights", "Insights"]] },
 ];
-const LEGAL: [string, string][] = [["/legal/terms", "Terms"], ["/legal/privacy", "Privacy"], ["/legal/privacy#your-choices", "Do not sell or share my info"], ["/legal/cookies", "Cookies"], ["/legal/marketplace", "Marketplace disclosure"]];
+const LEGAL: [string, string][] = [["/legal/terms", "Terms"], ["/legal/privacy", "Privacy"], ["/legal/privacy#your-choices", "Do not sell or share my info"], ["/legal/cookies", "Cookies"], ["/legal/marketplace", "Broker disclosure"], ["/legal/refunds", "Refunds"], ["/legal/accessibility", "Accessibility"]];
 
 export function Footer() {
   return (
@@ -25,7 +26,7 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <p className="x-disc">EXJET does not operate aircraft. Every flight is operated by the FAA Part 135 operator, or foreign equivalent, named on your quote, which holds operational control. EXJET arranges the flight as your agent.</p>
+        <p className="x-disc">{BROKER_STATEMENT} {SINGLE_ENTITY} {MARKS_NOTE}</p>
         <div className="x-lg">
           <span>© {new Date().getFullYear()} EXJET LLC · Dallas Fort Worth, Texas</span>
           <span className="x-legal">{LEGAL.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}</span>

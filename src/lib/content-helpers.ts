@@ -2,7 +2,7 @@ import { JetCargo, JetGroup, JetProfile, type IconType } from "@/components/icon
 import type { ServiceSlug } from "./catalog";
 
 export const SERVICE_ICONS: Record<ServiceSlug, IconType> = {
-  "private-jet-charter": JetProfile, "airliner-charter": JetGroup, "air-cargo-charter": JetCargo,
+  "private-jet-charter": JetProfile, "group-charter": JetGroup, "cargo-charter": JetCargo,
 };
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://exjet.com";
