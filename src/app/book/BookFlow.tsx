@@ -10,6 +10,7 @@ import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
 import { CLASS_SPECS, flightHoursAt, hoursLabel, legEstimates, rateLabel, tripEstimate, usd } from "@/lib/pricing";
 import { ADDONS_BY_SERVICE, classesFor, type ServiceKind } from "@/lib/services";
 import { findAirport } from "@/lib/airports";
+import { fitCargo, fitGroup } from "@/lib/fit";
 import { AirportField } from "@/components/AirportField";
 import { RouteMap } from "@/components/RouteMap";
 import { JetArt } from "@/components/JetArt";
@@ -109,7 +110,11 @@ export function BookFlow({ initial, aircraft, account, resume }: {
   const svc = d.service;
   const bagTotal = Object.values(d.bags).reduce((a, n) => a + (n || 0), 0);
   const STEPS = STEPS_BY[svc];
-  const svcClasses = classesFor(svc);
+  // Only the classes that fit the group or the shipment, best fit first; all of them when nothing is known yet.
+  const bagSum = Object.values(d.bags).reduce((a, b) => a + b, 0);
+  const svcFit = svc === "airliner" ? fitGroup(d.pax, bagSum, d.legs.filter((l) => l.from && l.to))
+    : svc === "cargo" && d.cargo.weightLb > 0 ? fitCargo({ weightLb: d.cargo.weightLb, pieces: d.cargo.pieces, l: d.cargo.length, w: d.cargo.width, h: d.cargo.height, volumeCuft: 0, dg: d.cargo.dg }, d.legs.filter((l) => l.from && l.to)) : null;
+  const svcClasses = classesFor(svc).filter((c) => !svcFit || !svcFit.classes.length || svcFit.classes.includes(c.slug));
   const svcClass = svcClasses.find((c) => c.slug === d.category);
   const cls = (svc === "jet" && d.category && d.category !== "any" ? d.category : "") as CategorySlug | "";
   const otherHours = svc !== "jet" ? flightHoursAt(d.legs, svcClass?.cruiseKts ?? 460) : null;
@@ -340,7 +345,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                           className={`card grid w-full grid-cols-[96px_1fr] gap-4 p-3 text-left transition sm:grid-cols-[150px_1fr_auto] sm:items-center ${on ? "border-ink! ring-1 ring-ink" : "card-hover"} ${tooSmall ? "cursor-not-allowed opacity-50" : ""}`}>
                           <JetArt kind={svc === "cargo" ? "freighter" : "airliner"} scale={c.scale} className="aspect-[16/10] rounded-lg" label={`${c.name} illustration`} />
                           <div className="min-w-0">
-                            <div className="flex items-center gap-2"><p className="font-semibold">{c.name}</p>{on && <Check size={16} />}</div>
+                            <div className="flex items-center gap-2"><p className="font-semibold">{c.name}</p>{svcFit?.best === c.slug && <span className="rounded bg-navy px-1.5 py-0.5 text-[11px] font-semibold text-white">Best fit</span>}{on && <Check size={16} />}</div>
                             <p className="muted truncate text-[13px]">{c.examples.join(", ")} or similar</p>
                             <p className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-graphite">
                               {c.seats ? <span className="inline-flex items-center gap-1"><CabinSeat size={13} /> Up to {c.seats}</span> : null}
