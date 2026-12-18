@@ -171,3 +171,18 @@
 .x-hd .x-r button,.x-hd .x-r a{width:40px;height:40px}
 .x-chl{width:36px;height:19px}
 @media (min-width:960px){.x-hd .x-wrap{height:64px}.x-chl{width:44px;height:23px}.x-hd .x-r .x-acct{width:auto;height:36px}}
+
+/* Choose your aircraft shows only the classes that fit (Dec 18) */
+.x-airc[hidden],.x-big[hidden]{display:none}
+.x-rtop .x-match{margin-top:8px;color:var(--ink)}
+.x-big{display:flex;flex-direction:column;gap:16px;border:1px solid var(--hair);border-radius:6px;padding:24px;background:#fff}
+.x-big p{font-size:14px;color:var(--ink2);line-height:1.5}
+.x-big p b{display:block;font-size:17px;font-weight:500;color:var(--navy);margin-bottom:4px}
+.x-big div{display:flex;gap:12px;flex-wrap:wrap}
+@media (min-width:960px){.x-big{flex-direction:row;align-items:center;justify-content:space-between}}
+.x-steps3{display:grid;grid-template-columns:1fr;gap:12px;margin:8px 0 20px}
+.x-steps3 li{display:grid;grid-template-columns:24px 1fr;column-gap:12px;row-gap:4px;align-items:center;background:#fff;border:1px solid var(--hair);border-radius:6px;padding:16px 20px}
+.x-steps3 .x-i{width:20px;height:20px;color:var(--navy)}
+.x-steps3 b{font-size:15px;font-weight:500;color:var(--navy)}
+.x-steps3 span{grid-column:2;font-size:13px;color:var(--ink2)}
+@media (min-width:960px){.x-steps3{grid-template-columns:repeat(3,1fr);gap:20px}}

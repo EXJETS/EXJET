@@ -23,6 +23,8 @@ import { RoutePair } from "@/components/Iata";
 import { localArrival } from "@/lib/airports";
 import { Departures, ResultsHead } from "@/components/x/Departures";
 import { BROKER_SHORT, SINGLE_ENTITY } from "@/lib/legal";
+import { fitClasses } from "@/lib/fit";
+import { bagTotal } from "@/lib/bags";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -57,8 +59,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   };
   const hasTrip = t.legs.length > 0;
   const maxNm = within === "at" ? 0 : within ? Number(within) : Infinity;
+  // Only the classes that fit the travelers, bags and longest flight, as in Choose your aircraft.
+  const fit = fitClasses(t.pax, bagTotal(parseBags(t.bags)), t.legs);
+  const fitOk = (c: string) => !hasTrip || fit.tooBig || fit.classes.includes(c as CategorySlug);
   const options = byDeparture(results, t.legs[0]?.from, { recommend: !sort })
-    .filter((o) => !hasTrip || o.proximity === "floating" || (o.proximity === "at" ? true : o.nm != null && o.nm <= maxNm));
+    .filter((o) => !hasTrip || o.proximity === "floating" || (o.proximity === "at" ? true : o.nm != null && o.nm <= maxNm))
+    .filter((o) => t.category || fitOk(o.a.category));
   const tails = options.reduce((n, o) => n + o.count, 0);
   const groupsByDistance: [string, string, TailOption[]][] = hasTrip ? [
     ["at", `Based at ${t.legs[0].from}`, options.filter((o) => o.proximity === "at")],
@@ -78,7 +84,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     { title: "Operator calendar", items: [["synced", "Synced"], ["24h", "Updated in 24 h"]].map(([v, l]) => ({ href: toggle("cal", cal, v), label: l, on: cal === v })) },
     ...(hasTrip ? [{ title: "Distance", items: [["at", `At ${t.legs[0].from}`], ["30", "Within 30 nm"], ["60", "Within 60 nm"]].map(([v, l]) => ({ href: toggle("within", within, v), label: l, on: within === v })) }] : []),
   ];
-  const FITS = CATEGORIES.filter((c) => CLASS_SPECS[c.slug as CategorySlug].maxSeats >= t.pax);
+  const FITS = CATEGORIES.filter((c) => CLASS_SPECS[c.slug as CategorySlug].maxSeats >= t.pax && fitOk(c.slug));
   const groups: FilterGroup[] = [
     ...MORE,
     { title: "Cabin", items: AMENITY_CHIPS.map((am) => ({ href: link({ amenity: amenity === am ? "" : am }), label: am, on: amenity === am })) },

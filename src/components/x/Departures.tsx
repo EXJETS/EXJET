@@ -7,12 +7,13 @@ import { FitImg } from "@/components/FitImg";
 import { tripQuery, type TripParams } from "@/lib/trip";
 import { XBookBox } from "./XBookBox";
 import { XI } from "./icons";
+import { JET_CLASSES, fitClasses } from "@/lib/fit";
 
 // "Choose your aircraft": charter results. The client books the whole jet,
 // so results are aircraft classes, each with one total price, not seats or
 // fixed departure slots. Prices are EXJET's class rates, estimates until the
 // operator confirms.
-const FLEET: CategorySlug[] = ["light", "midsize", "super-midsize", "heavy", "ultra-long-range"];
+const FLEET: CategorySlug[] = JET_CLASSES;
 const short = (c: string) => (c.length === 4 && c.startsWith("K") ? c.slice(1) : c);
 const dur = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
 const dayShort = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
@@ -23,7 +24,8 @@ export function ResultsHead({ t, cab }: { t: TripParams; cab: string }) {
   const bags = parseBags(t.bags);
   const today = new Date().toISOString().slice(0, 10);
   const strip = l0?.date ? [-3, -2, -1, 0, 1, 2, 3].map((n) => ({ n, d: shift(l0.date, n) })).filter((x) => x.d >= today) : [];
-  const low = Math.min(...FLEET.map((c) => (CLASS_SPECS[c].maxSeats >= t.pax ? tripEstimate(t.legs, c).total ?? Infinity : Infinity)));
+  const best = fitClasses(t.pax, bagTotal(bags), t.legs).best;
+  const low = best ? tripEstimate(t.legs, best).total ?? Infinity : Infinity;
   const href = (n: number) => `/search?${tripQuery({ ...t, legs: t.legs.map((l) => ({ ...l, date: l.date ? shift(l.date, n) : l.date })) })}${cab ? `&cab=${cab}` : ""}`;
   return (
     <div className="x-rhead">
@@ -52,40 +54,47 @@ export function ResultsHead({ t, cab }: { t: TripParams; cab: string }) {
 
 export function Departures({ t, cab }: { t: TripParams; cab: string }) {
   const party = bagTotal(parseBags(t.bags));
-  const fits = (c: CategorySlug) => CLASS_SPECS[c].maxSeats >= t.pax && CLASS_SPECS[c].bags >= party;
-  const rec = (FLEET.find((c) => c !== "light" && fits(c)) ?? FLEET.find(fits)) as CategorySlug | undefined;
-  const pick = (FLEET.find((c) => c === cab) ?? rec) as CategorySlug | undefined;
+  const fit = fitClasses(t.pax, party, t.legs);
+  const rec = fit.best ?? undefined;
+  const pick = (fit.classes.find((c) => c === cab) ?? rec) as CategorySlug | undefined;
   const mins = (c: CategorySlug) => Math.round((flightHoursAt(t.legs, CLASS_SPECS[c].cruiseKts) ?? 1) * 60);
   const book = (c: CategorySlug) => `/book?${tripQuery({ ...t, category: c })}`;
+  const who = `${t.pax} ${t.pax === 1 ? "traveler" : "travelers"}, ${party} ${party === 1 ? "bag" : "bags"}`;
+  const match = fit.tooBig ? "" : fit.longest == null ? `Matched to ${who}.`
+    : fit.fuelStop ? `Matched to ${who}. No business jet flies ${fit.longest.toLocaleString("en-US")} nm nonstop, so the operator plans a fuel stop.`
+    : `Matched to ${who} and ${fit.longest.toLocaleString("en-US")} nm nonstop.`;
   return (
     <div className="x-wrap" id="flights">
-      <div className="x-rtop"><h1>Choose your aircraft</h1><p>The whole jet, one total price · {t.legs.length > 1 ? `${t.legs.length} flights · ` : ""}<span className="x-smp">Estimate</span></p></div>
+      <div className="x-rtop"><h1>Choose your aircraft</h1><p>The whole jet, one total price · {t.legs.length > 1 ? `${t.legs.length} flights · ` : ""}<span className="x-smp">Estimate</span></p><p className="x-match" data-x="match">{match}</p></div>
       <div className="x-air">
         {FLEET.map((c) => {
           const cat = CATEGORIES.find((k) => k.slug === c)!;
           const s = CLASS_SPECS[c];
-          const ok = fits(c);
+          const ok = fit.classes.includes(c);
           const total = ok ? tripEstimate(t.legs, c).total : null;
-          const why = s.maxSeats < t.pax ? `Seats ${s.maxSeats}` : `Bags ${s.bags} max`;
           return (
-            <article key={c} data-cat={c} data-seats={s.maxSeats} data-bags={s.bags} className={`x-airc${c === pick ? " x-on" : ""}${ok ? "" : " x-na"}`}>
-              <div className="x-airp"><FitImg src={s.photo ?? "/images/jet-placeholder.svg"} alt={`${cat.short}, ${cat.types[0]}`} frame={16 / 10} loading="lazy" /><span className={`x-airt${c === rec ? "" : " x-off"}`}>Recommended</span></div>
+            <article key={c} data-cat={c} data-seats={s.maxSeats} data-bags={s.bags} data-range={s.rangeNm} hidden={!ok} className={`x-airc${c === pick ? " x-on" : ""}`}>
+              <div className="x-airp"><FitImg src={s.photo ?? "/images/jet-placeholder.svg"} alt={`${cat.short}, ${cat.types[0]}`} frame={16 / 10} loading="lazy" /><span className={`x-airt${c === rec ? "" : " x-off"}`}>Best fit</span></div>
               <div className="x-airb">
                 <div className="x-airh"><h2>{cat.name}</h2><span>{cat.types.slice(0, 3).join(" · ")}</span></div>
                 <ul className="x-airs">
                   <li><XI n="users" />{s.maxSeats} seats</li>
                   <li><XI n="lug" />{s.bags} bags</li>
+                  <li><XI n="ruler" />{s.rangeNm.toLocaleString("en-US")} nm</li>
                   <li><XI n="clock" />{dur(mins(c))}</li>
                 </ul>
                 <div className="x-airf">
-                  {ok ? <div><b>{total ? usd(total) : "On request"}</b><span>{total ? "Total, taxes included" : "Priced by the operator"}</span></div>
-                    : <div><b className="x-dim">Too small</b><span>{why}</span></div>}
-                  {ok ? <Link className="x-btn" href={book(c)}>Select</Link> : <span className="x-btn x-ghost x-off" aria-disabled>Select</span>}
+                  <div><b>{total ? usd(total) : "On request"}</b><span>{total ? "Total, taxes included" : "Priced by the operator"}</span></div>
+                  <Link className="x-btn" href={book(c)}>Select</Link>
                 </div>
               </div>
             </article>
           );
         })}
+      </div>
+      <div className="x-big" data-x="toobig" hidden={!fit.tooBig}>
+        <p><b>More than one business jet carries</b>The largest jets seat 16 with 18 bags. Group charter flies 50 to 500 travelers.</p>
+        <div><Link className="x-btn" href="/group-charter">Group charter</Link><Link className="x-ebtn" href={`/book?${tripQuery(t)}`}>Request this trip</Link></div>
       </div>
       <p className="x-note" style={{ marginTop: 16 }}><XI n="info" />You set the departure time next. Your jet waits for you: times are local at {findAirport(t.legs[0].from)?.name ?? t.legs[0].from}, and the operator confirms aircraft, crew and price before you pay.</p>
     </div>

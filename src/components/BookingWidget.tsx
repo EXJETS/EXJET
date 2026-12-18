@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpDown, Calendar, Clock, Minus, Plus, X, ArrowRight } from "@/components/icons";
 import { CabinSeat, CarryOn, GolfBag, type IconType, JetArrival, JetDeparture, JetProfile, Luggage, OversizeItem, SkiGear } from "@/components/icons";
+import { fitClasses } from "@/lib/fit";
 import { BAG_KEYS, type Bags, bagsText, bagTotal, encodeBags, parseBags } from "@/lib/bags";
 import { AirportField } from "./AirportField";
 import type { ServiceKind } from "@/lib/services";
@@ -46,13 +47,15 @@ export function BookingWidget({ variant = "card", initial, extra = "", service =
   // Category comes after passengers: only classes that seat that many are offered.
   const initialCat = new URLSearchParams(extra).get("category") ?? "";
   const [cat, setCat] = useState<string>(initialCat);
-  const fits = CATEGORIES.filter((c) => CLASS_SPECS[c.slug as CategorySlug].maxSeats >= pax);
-  const catOk = !cat || fits.some((c) => c.slug === cat);
   // Bags come after passengers, as on an airline booking. "No bags" is a choice too.
   const [bags, setBags] = useState<Bags | null>(() => parseBags(initial?.bags));
   const [error, setError] = useState("");
   const today = new Date().toISOString().slice(0, 10);
   const shown = trip === "multi_leg" ? legs : legs.slice(0, 1);
+  // Only the classes that fit the travelers, bags and longest flight; VIP airliners past 16.
+  const fit = fitClasses(pax, bagTotal(bags), shown.filter((l) => l.from && l.to));
+  const fits = CATEGORIES.filter((c) => fit.classes.includes(c.slug as CategorySlug) || (fit.tooBig && c.slug === "vip" && CLASS_SPECS.vip.maxSeats >= pax));
+  const catOk = !cat || fits.some((c) => c.slug === cat);
 
   const set = (i: number, patch: Partial<Leg>) => setLegs((ls) => {
     const next = ls.map((l, j) => (j === i ? { ...l, ...patch } : l));

@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { BAG_KEYS, type Bags, encodeBags, parseBags } from "@/lib/bags";
 import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
-import { CLASS_SPECS } from "@/lib/pricing";
+import { fitClasses } from "@/lib/fit";
 import { XAirport } from "./XAirport";
 import { XI } from "./icons";
 
@@ -53,9 +53,11 @@ export function XBookBox({ initial }: { initial?: Partial<{ trip: Trip; legs: Le
   }, [pop]);
 
   const today = new Date().toISOString().slice(0, 10);
-  const fits = CATEGORIES.filter((c) => c.slug !== "vip" && CLASS_SPECS[c.slug as CategorySlug].maxSeats >= pax);
   const shown = trip === "multi_leg" ? legs : legs.slice(0, 1);
   const bagCount = bags ? Object.values(bags).reduce((a, b) => a + b, 0) : 0;
+  // Cabin offers only the classes that fit the travelers, the bags and the longest flight.
+  const fitSet = fitClasses(pax, bagCount, shown.filter((l) => l.from && l.to)).classes;
+  const fits = CATEGORIES.filter((c) => fitSet.includes(c.slug as CategorySlug));
   const set = (i: number, p: Partial<Leg>) => setLegs((ls) => {
     const next = ls.map((l, j) => (j === i ? { ...l, ...p } : l));
     if (i === 0 && trip === "round_trip") next[1] = { ...next[1], from: next[0].to, to: next[0].from };
@@ -128,7 +130,7 @@ export function XBookBox({ initial }: { initial?: Partial<{ trip: Trip; legs: Le
           {i === 0 && (
             <label className="x-fld x-in-f"><XI n="seat" /><span className="x-v"><small>Cabin</small>
               <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Cabin">
-                <option value="">Any cabin</option>
+                <option value="">{fits.length ? `Best fit, ${fits[0].name}` : "Any cabin"}</option>
                 {fits.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
               </select></span><XI n="cd" className="x-i x-cd" /></label>
           )}
