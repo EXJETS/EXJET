@@ -89,9 +89,9 @@ or RFQs.
 
 ## Brand on this branch
 
-EXJET's own identity: the chevron logo and EXJET wordmark (official vector in
-`public/brand/exjet-wordmark.svg`; lockup, chevron and white versions beside it;
-app icons from EXJET's navy chevron file) and the navy of the 2026 flight wrap.
+EXJET's own identity: the wide Michroma EXJET wordmark and lockup (official vector in
+`public/brand/exjet-wordmark.svg`, white and silver versions beside it; favicon, app icons
+and social card built from it by `scripts/brand/build-icons.mjs`) on navy #06213E. The old chevron is retired.
 Ink navy `#0A1F44` with white and metal, green only for live status, yellow only
 for departure and arrival codes. Michroma display and small caps, Inter text,
 tabular figures, no decorative gradients or textures. Logo components are in

@@ -75,4 +75,4 @@ Source: the EXJET corporate identity set (Dec 14 2026). The site now follows it:
 - Colors: navy #06213E, white, platinum #D5D9DF, silver #9BA6B3 (tagline on navy), ink #344054, hairline #E1E4E8, rule #C7CCD2, panel #F3F4F6.
 - Type: Michroma for the lockup, the hero slogan and short labels, in capitals with wide tracking. Inter SemiBold for headings, names and totals; Inter Medium for tracked captions (form labels, card captions, footer column titles); Inter Regular for text.
 - Spacing: 4 px steps, the screen version of the 1/16 in unit.
-- Chevron: favicon and app icon only (public/favicon.*, public/apple-touch-icon.png, public/brand/exjet-app-icon-*.png), never beside the wordmark.
+- Chevron: retired Dec 18 2026. Favicon, app icons, Safari pinned tab and the social card now carry the Michroma wordmark, built by `scripts/brand/build-icons.mjs`.

@@ -4,7 +4,8 @@
 //   tagline is centred under EXJET. X = 0.127 W, gap 0.5 X, tagline cap 0.24 X, TM hangs
 //   outside W. On navy: white wordmark, silver #9BA6B3 tagline. On white: the whole lockup navy.
 //   Wordmark: EXJET alone, tracked 0.20 em, for tight spots.
-//   The chevron is the small symbol (favicon, app icon) and never sits beside the wordmark.
+//   Favicon, app icons and social card carry the wordmark too (scripts/brand/build-icons.mjs).
+//   The old chevron symbol is retired and appears nowhere.
 // Never stretch, outline, shadow or recolour the marks.
 import {
   LOCKUP_W, LOCKUP_H, LOCKUP_TM_OVERHANG, LOCKUP_WORDMARK_D, LOCKUP_TAGLINE_D, LOCKUP_TM_D,

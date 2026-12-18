@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   applicationName: "EXJET",
   openGraph: { type: "website", siteName: "EXJET", images: [{ url: "/brand/exjet-og.jpg", width: 1200, height: 630, alt: "EXJET. Global Access, On-Demand." }] },
   twitter: { card: "summary_large_image" },
-  // Chevron favicon and app icon from the corporate identity set (digital/favicon).
+  // Favicon and app icons: the EXJET Michroma wordmark on navy (scripts/brand/build-icons.mjs).
   icons: {
     icon: [{ url: "/favicon.ico", sizes: "48x48" }, { url: "/favicon.svg", type: "image/svg+xml" }, { url: "/brand/exjet-app-icon-192.png", sizes: "192x192", type: "image/png" }],
     apple: "/apple-touch-icon.png",

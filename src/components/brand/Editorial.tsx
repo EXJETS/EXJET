@@ -189,7 +189,7 @@ export function ClosingCta({ title = "Where are you flying next?", line = "No ch
     <section className="wrap pt-12 lg:pt-24">
       <div className="bg-navy px-6 py-12 text-white sm:px-10 lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-10 lg:px-16 lg:py-20">
         <div>
-          <p className="caption-light">EXJET</p>
+          <ExjetWordmark height={11} className="text-white" />
           <h2 className="mt-5 text-[26px] leading-[1.18] tracking-[-0.02em] lg:text-[40px]">{title}</h2>
           <span className="rule-short mt-5 text-platinum" aria-hidden />
           <p className="mt-4 text-[15px] text-white/70">{line}</p>
