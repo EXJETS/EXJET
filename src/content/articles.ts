@@ -170,7 +170,7 @@ export const articles: Article[] = [
       { type: "h2", text: "VIP airliners" },
       {
         type: "p",
-        text: "VIP airliners are converted narrowbody or widebody airliners with custom interiors. They suit large delegations, sports teams, entertainment tours and government travel. Seating ranges from a few dozen passengers in a bespoke layout to well over a hundred in a premium configuration. They require larger airports and more planning.",
+        text: "VIP airliners are converted narrow body or wide body airliners with custom interiors. They suit large delegations, sports teams, entertainment tours and government travel. Seating ranges from a few dozen passengers in a bespoke layout to well over a hundred in a premium configuration. They require larger airports and more planning.",
       },
       { type: "h2", text: "How to choose" },
       {

@@ -12,7 +12,7 @@ export const ALL_SERVICES: SiteService[] = [
   { key: "management", label: "Management", href: "/aircraft-management", line: "Your aircraft, kept to an owner's standard.", icon: JetManage },
   { key: "empty-legs", label: "Confirmed one ways", href: "/empty-legs", line: "Point to point flights, confirmed by the operator.", icon: JetEmptyLeg },
   { key: "group", label: "Group charter", href: "/group-charter", line: "An airliner for your whole group, 50 to 450 seats.", icon: JetGroup },
-  { key: "cargo", label: "Cargo charter", href: "/cargo-charter", line: "A dedicated freighter, express to outsize.", icon: JetCargo },
+  { key: "cargo", label: "Cargo charter", href: "/cargo-charter", line: "A dedicated freighter, B737 to B747.", icon: JetCargo },
   { key: "dry-lease", label: "Dry lease", href: "/dry-lease", line: "The aircraft alone, under your operation.", icon: JetLease },
   { key: "fractional", label: "Fractional", href: "/fractional", line: "A share of an aircraft, sized to your hours.", icon: JetFractional },
   { key: "membership", label: "Membership", href: "/membership", line: "$75,000 a year. Priority access, fixed terms.", icon: JetMember },

@@ -80,7 +80,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
       {/* Classes */}
       <section className="wrap border-t border-line py-12 lg:py-24">
         <p className="eyebrow">{s.kind === "cargo" ? "Freighter classes" : "Aircraft classes"}</p>
-        <h2 className="mt-3 h2">{s.kind === "jet" ? "From light jets to ultra long range" : s.kind === "airliner" ? "From regional jets to large widebodies" : "From express freighters to outsize lift"}</h2>
+        <h2 className="mt-3 h2">{s.kind === "jet" ? "From light jets to ultra long range" : s.kind === "airliner" ? "Regional, narrow body and wide body" : "Narrow body, wide body and outsize freighters"}</h2>
         <div className="mt-10 border-t border-ink">
           <div className="hidden grid-cols-[1.4fr_1.6fr_120px_120px_150px] gap-4 border-b border-line px-0 py-3 text-[11px] font-medium uppercase tracking-[0.06em] text-palladium lg:grid">
             <span>Class</span><span>Example aircraft</span><span>{s.kind === "cargo" ? "Payload" : "Seats"}</span><span>Range</span><span className="text-right">{s.kind === "jet" ? "From" : "Price"}</span>
@@ -94,7 +94,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
                 );
               })
             : classes.map((c) => (
-                <Row key={c.slug} name={c.name} art={<JetArt kind={s.kind === "cargo" ? "freighter" : "airliner"} scale={c.scale} className="h-12 w-20 rounded-md" />} examples={c.examples.join(", ")}
+                <Row key={c.slug} name={c.name} art={<JetArt kind={s.kind === "cargo" ? "freighter" : "airliner"} scale={c.scale} className="h-12 w-20 rounded-md" />} examples={c.types.join(", ")}
                   cap={c.seats ? <><CabinSeat size={13} /> {c.seats}</> : <><JetCargo size={13} /> {c.payloadLb?.toLocaleString()} lb</>} range={c.rangeNm} price="Quote on request"
                   href={`/book?service=${s.kind}&category=${c.slug}`} />
               ))}
@@ -192,7 +192,7 @@ function Row({ name, art, examples, cap, range, price, href }: { name: string; a
     <Link href={href} className="group grid grid-cols-[80px_1fr] items-center gap-x-4 gap-y-1 border-b border-line px-4 py-3 last:border-b-0 hover:bg-mist lg:grid-cols-[1.4fr_1.6fr_120px_120px_150px] lg:gap-4">
       <span className="row-span-3 flex items-center gap-3 lg:row-span-1">{art}<span className="hidden text-[14px] font-semibold lg:inline">{name}</span></span>
       <span className="text-[14px] font-semibold lg:hidden">{name}</span>
-      <span className="muted truncate text-[13px]">{examples}</span>
+      <span className="muted text-[13px]">{examples}</span>
       <span className="col-start-2 flex items-center justify-between gap-2 text-[12px] lg:hidden">
         <span className="code inline-flex items-center gap-1 text-graphite">{cap} · {range.toLocaleString()} nm</span>
         <span className="code font-medium">{price}</span>

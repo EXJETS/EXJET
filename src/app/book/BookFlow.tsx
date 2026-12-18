@@ -297,7 +297,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                 {svc !== "cargo" && (
                   <div className="card flex items-center justify-between gap-4 p-4">
                     <div className="flex items-center gap-3"><CabinSeat size={18} aria-hidden /><div><p className="font-medium">Passengers</p><p className="muted text-[13px]">Adults and children over 2</p></div></div>
-                    <Stepper value={d.pax} min={1} max={svc === "airliner" ? 450 : 50} label="passengers" onChange={(n) => up({ pax: n })} />
+                    <Stepper value={d.pax} min={1} max={svc === "airliner" ? 500 : 50} label="passengers" onChange={(n) => up({ pax: n })} />
                   </div>
                 )}
               </div>
@@ -336,7 +336,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                     const stop = longest > c.rangeNm;
                     return (
                       <li key={c.slug}>
-                        <button type="button" disabled={tooSmall} onClick={() => up({ category: c.slug })}
+                        <button type="button" disabled={tooSmall} onClick={() => up({ category: c.slug, types: on ? d.types : [] })}
                           className={`card grid w-full grid-cols-[96px_1fr] gap-4 p-3 text-left transition sm:grid-cols-[150px_1fr_auto] sm:items-center ${on ? "border-ink! ring-1 ring-ink" : "card-hover"} ${tooSmall ? "cursor-not-allowed opacity-50" : ""}`}>
                           <JetArt kind={svc === "cargo" ? "freighter" : "airliner"} scale={c.scale} className="aspect-[16/10] rounded-lg" label={`${c.name} illustration`} />
                           <div className="min-w-0">
@@ -359,7 +359,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                     );
                   })}
                   <li>
-                    <button type="button" onClick={() => up({ category: "any" })}
+                    <button type="button" onClick={() => up({ category: "any", types: [] })}
                       className={`card flex w-full items-center gap-4 p-4 text-left ${d.category === "any" ? "border-ink! ring-1 ring-ink" : "card-hover"}`}>
                       <span className="grid h-10 w-10 place-items-center rounded-full bg-mist"><Sparkles size={16} /></span>
                       <span className="flex-1"><span className="block font-semibold">Let the desk recommend</span><span className="muted block text-[13px]">{svc === "cargo" ? "We match a freighter to your weight, dimensions and route." : "We match an airliner to your group size and route."}</span></span>
@@ -367,7 +367,20 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                     </button>
                   </li>
                 </ul>
-              ) : (
+              ) : null}
+              {!(d.aircraft && aircraft) && svc !== "jet" && svcClass && (
+                <div className="card mt-4 p-4">
+                  <p className="font-medium">Preferred aircraft types <span className="muted font-normal">(optional)</span></p>
+                  <p className="muted text-[13px]">Your request goes to every operator flying the types you pick. Leave blank to hear from all {svcClass.name.toLowerCase()} operators.</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {svcClass.types.map((t) => {
+                      const sel = d.types.includes(t);
+                      return <button key={t} type="button" onClick={() => up({ types: sel ? d.types.filter((x) => x !== t) : [...d.types, t] })} className={`chip ${sel ? "chip-on" : ""}`}>{sel && <Check size={13} />}{t}</button>;
+                    })}
+                  </div>
+                </div>
+              )}
+              {svc === "jet" && !(d.aircraft && aircraft) && (
                 <>
                   <ul className="mt-5 space-y-3">
                     {CATEGORIES.map((c) => {

@@ -9,6 +9,7 @@ export type ServiceClass = {
   name: string;
   short: string;
   examples: string[];
+  types: string[];         // types the client can pick as preferred
   seats?: number;          // airliner: typical maximum seats
   payloadLb?: number;      // cargo: typical maximum payload
   rangeNm: number;
@@ -18,20 +19,15 @@ export type ServiceClass = {
 };
 
 export const AIRLINER_CLASSES: ServiceClass[] = [
-  { slug: "regional", name: "Regional jet", short: "Regional", examples: ["Embraer E175", "CRJ900", "Embraer E190"], seats: 100, rangeNm: 2000, cruiseKts: 430, scale: 0.7, bestFor: "Teams, wedding parties and short hops into smaller airports" },
-  { slug: "narrowbody", name: "Narrowbody airliner", short: "Narrowbody", examples: ["Airbus A320", "Boeing 737-800", "Airbus A321"], seats: 220, rangeNm: 3000, cruiseKts: 450, scale: 0.8, bestFor: "Sports teams, tours and corporate groups up to about 220" },
-  { slug: "long-range-narrowbody", name: "Long range narrowbody", short: "Long range narrowbody", examples: ["Boeing 757-200", "Airbus A321LR", "Boeing 737 MAX 8"], seats: 220, rangeNm: 3900, cruiseKts: 460, scale: 0.85, bestFor: "Transatlantic groups and longer domestic trips" },
-  { slug: "widebody", name: "Widebody airliner", short: "Widebody", examples: ["Boeing 767-300ER", "Airbus A330", "Boeing 787"], seats: 330, rangeNm: 6000, cruiseKts: 470, scale: 0.92, bestFor: "Large groups, events and long haul programs" },
-  { slug: "large-widebody", name: "Large widebody", short: "Large widebody", examples: ["Boeing 777-300ER", "Airbus A350", "Boeing 747-8"], seats: 450, rangeNm: 7300, cruiseKts: 485, scale: 1, bestFor: "Pilgrimages, tours and evacuations at the largest scale" },
+  { slug: "regional", name: "Regional", short: "Regional", types: ["CRJ200", "CRJ550", "CRJ700", "CRJ900", "CRJ1000", "ERJ135", "ERJ145", "ERJ170", "ERJ190", "ERJ195"], examples: ["CRJ900", "ERJ145", "ERJ190"], seats: 130, rangeNm: 1800, cruiseKts: 430, scale: 0.7, bestFor: "Teams, wedding parties and short hops into smaller airports" },
+  { slug: "narrowbody", name: "Narrow body", short: "Narrow body", types: ["A220", "A320", "B737", "B757"], examples: ["A320", "B737", "B757"], seats: 240, rangeNm: 3500, cruiseKts: 450, scale: 0.82, bestFor: "Sports teams, tours and corporate groups" },
+  { slug: "widebody", name: "Wide body", short: "Wide body", types: ["A330", "A340", "A350", "A380", "B747", "B767", "B777", "B787"], examples: ["B767", "B777", "A330"], seats: 500, rangeNm: 7500, cruiseKts: 480, scale: 1, bestFor: "Large groups, events and long haul programs" },
 ];
 
 export const CARGO_CLASSES: ServiceClass[] = [
-  { slug: "express", name: "Express freighter", short: "Express", examples: ["Cessna Caravan", "Pilatus PC-12", "Learjet 35 freighter"], payloadLb: 3000, rangeNm: 1000, cruiseKts: 260, scale: 0.6, bestFor: "Urgent parts, AOG spares and time critical documents" },
-  { slug: "turboprop", name: "Turboprop freighter", short: "Turboprop", examples: ["ATR 72F", "Saab 340F", "Dash 8 freighter"], payloadLb: 16000, rangeNm: 900, cruiseKts: 270, scale: 0.72, bestFor: "Regional pallets and island or short runway deliveries" },
-  { slug: "narrowbody-freighter", name: "Narrowbody freighter", short: "Narrowbody", examples: ["Boeing 737-800BCF", "Boeing 757-200F", "Airbus A321P2F"], payloadLb: 85000, rangeNm: 2500, cruiseKts: 450, scale: 0.82, bestFor: "Full pallet loads, e-commerce and automotive parts" },
-  { slug: "widebody-freighter", name: "Widebody freighter", short: "Widebody", examples: ["Boeing 767-300F", "Airbus A330-200F"], payloadLb: 125000, rangeNm: 3200, cruiseKts: 465, scale: 0.92, bestFor: "Main deck pallets, perishables and project cargo" },
-  { slug: "heavy-freighter", name: "Heavy freighter", short: "Heavy", examples: ["Boeing 777F", "Boeing 747-400F", "Boeing 747-8F"], payloadLb: 230000, rangeNm: 4400, cruiseKts: 480, scale: 1, bestFor: "Intercontinental volume, livestock and humanitarian lift" },
-  { slug: "outsize", name: "Outsize freighter", short: "Outsize", examples: ["Antonov An-124", "Boeing 747 nose loader"], payloadLb: 260000, rangeNm: 2900, cruiseKts: 430, scale: 1, bestFor: "Oversize machinery, energy equipment and heavy vehicles" },
+  { slug: "narrowbody-freighter", name: "Narrow body freighter", short: "Narrow body", types: ["B737-400F", "B737-800BCF", "B757-200F", "A321P2F"], examples: ["B737-800BCF", "B757-200F", "A321P2F"], payloadLb: 87000, rangeNm: 2500, cruiseKts: 450, scale: 0.82, bestFor: "Full pallet loads, e-commerce and automotive parts" },
+  { slug: "widebody-freighter", name: "Wide body freighter", short: "Wide body", types: ["B767-300F", "A330-200F", "A330P2F", "MD-11F", "B777F", "B747-400F", "B747-8F"], examples: ["B767-300F", "B777F", "B747-8F"], payloadLb: 300000, rangeNm: 4400, cruiseKts: 470, scale: 1, bestFor: "Main deck pallets, perishables, livestock and project cargo" },
+  { slug: "outsize", name: "Outsize freighter", short: "Outsize", types: ["An-124"], examples: ["An-124"], payloadLb: 260000, rangeNm: 2900, cruiseKts: 430, scale: 1, bestFor: "Oversize machinery, energy equipment and heavy vehicles" },
 ];
 
 export function classesFor(kind: ServiceKind): ServiceClass[] {
@@ -125,22 +121,22 @@ export const SERVICE_LINES: ServiceLine[] = [
     slug: "group-charter",
     name: "Group charter",
     nav: "Group charter",
-    seoTitle: "Group Charter | Airliner Charter Flights for 50 to 450 Passengers",
-    seoDescription: "Charter a full airliner for teams, tours, events and corporate groups. Regional jets to Boeing 777s, quoted by certificated airlines and charter operators.",
+    seoTitle: "Group Charter | Airliner Charter Flights for 50 to 500 Passengers",
+    seoDescription: "Charter a full airliner for teams, tours, events and corporate groups. Regional jets to the Boeing 777 and Airbus A380, quoted by certificated airlines and charter operators.",
     keywords: ["airliner charter", "group charter flight", "charter a Boeing 737", "sports team charter", "corporate group charter"],
     eyebrow: "Group charter",
     headline: "Charter an airliner for your whole group.",
-    intro: "Regional jets to widebodies, 50 to 450 seats.",
+    intro: "Regional, narrow body and wide body. 50 to 500 seats.",
     heroImage: null,
     points: [
-      { title: "50 to 450 seats", body: "Regional to large widebody." },
+      { title: "50 to 500 seats", body: "Regional to wide body." },
       { title: "Your schedule", body: "Your times, your airports." },
       { title: "Certificated carriers", body: "Part 121 and Part 135." },
       { title: "One request", body: "Manifest, catering, ground, branding." },
     ],
     uses: ["Sports teams and fans", "Tours, cruises and incentive trips", "Conferences and corporate events", "Government and humanitarian moves"],
     faqs: [
-      { q: "How many passengers can an airliner charter carry?", a: "About 50 on a regional jet to over 400 on a 777." },
+      { q: "How many passengers can an airliner charter carry?", a: "About 50 on a CRJ200 to about 500 on a wide body." },
       { q: "How far ahead should I book?", a: "Four to eight weeks. Short notice on request." },
       { q: "Who operates the flight?", a: "The certificated carrier named on your quote." },
       { q: "How is an airliner charter priced?", a: "All in: aircraft, positioning, fees and taxes." },
@@ -152,14 +148,14 @@ export const SERVICE_LINES: ServiceLine[] = [
     name: "Cargo charter",
     nav: "Cargo charter",
     seoTitle: "Cargo Charter | Dedicated Freighter Flights Worldwide",
-    seoDescription: "Charter a dedicated freighter for urgent, oversize or high value cargo. Express aircraft to Boeing 747s and An-124s, with pickup, customs and delivery.",
+    seoDescription: "Charter a dedicated freighter for urgent, oversize or high value cargo. Boeing 737 to 747 and 777 freighters, and the An-124, with pickup, customs and delivery.",
     keywords: ["air cargo charter", "cargo charter flight", "freighter charter", "AOG charter", "outsize cargo charter"],
     eyebrow: "Cargo charter",
     headline: "A whole freighter for your shipment.",
-    intro: "Express to outsize. Door to door.",
+    intro: "B737 to B747 freighters. Door to door.",
     heroImage: null,
     points: [
-      { title: "3,000 to 260,000 lb", body: "Express to outsize." },
+      { title: "To 300,000 lb", body: "Narrow body to outsize." },
       { title: "Door to door", body: "Pickup, customs, delivery." },
       { title: "Dangerous goods", body: "Qualified operators only." },
       { title: "AOG first", body: "Urgent moves worked first." },

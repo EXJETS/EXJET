@@ -35,13 +35,13 @@ const Rfq = z.object({
   service: z.enum(["jet", "airliner", "cargo"]).optional().default("jet"),
   trip: z.enum(["one_way", "round_trip", "multi_leg"]),
   legs: z.array(Leg).min(1).max(8),
-  pax: z.number().int().min(0).max(450),
+  pax: z.number().int().min(0).max(500),
   category: z.string().max(40),
   aircraft: z.string().max(120).optional().default(""),
   bags: z.record(z.string().max(40), z.number().int().min(0).max(40)),
   pets: z.boolean(),
   notes: z.string().max(2000).optional().default(""),
-  types: z.array(z.string().refine((t) => APPROVED_TYPES.some((x) => x.type === t), "Unknown aircraft type")).max(12).optional().default([]),
+  types: z.array(z.string().max(40)).max(12).optional().default([]),
   addons: z.array(z.string().max(40)).max(8).optional().default([]),
   cargo: Cargo.optional(),
 }).superRefine((d, ctx) => {
@@ -56,7 +56,11 @@ const Rfq = z.object({
     if (d.pax < 1) ctx.addIssue({ code: "custom", message: "Add at least one passenger.", path: ["pax"] });
     if (svc === "jet" && d.pax > 50) ctx.addIssue({ code: "custom", message: "For more than 50 passengers, choose airliner charter.", path: ["pax"] });
   }
-  if (svc !== "jet" && (d.aircraft || d.types.length || d.pets)) ctx.addIssue({ code: "custom", message: "Pick an airliner or freighter class instead of a jet.", path: ["aircraft"] });
+  const okTypes = svc === "jet"
+    ? d.types.every((t) => APPROVED_TYPES.some((x) => x.type === t))
+    : d.types.every((t) => classesFor(svc).find((x) => x.slug === d.category)?.types.includes(t));
+  if (!okTypes) ctx.addIssue({ code: "custom", message: "Unknown aircraft type", path: ["types"] });
+  if (svc !== "jet" && (d.aircraft || d.pets)) ctx.addIssue({ code: "custom", message: "Pick an airliner or freighter class instead of a jet.", path: ["aircraft"] });
 });
 
 export type BookResult = { ok: false; error: string; next?: string } | { ok: true };
