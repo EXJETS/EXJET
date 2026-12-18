@@ -164,5 +164,5 @@
 @media (min-width:640px){.x-svc.x-s4{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:960px){.x-svc.x-s4{grid-template-columns:repeat(4,1fr)}}
 /* Nav bar: the chevron logo (Dec 18 2026). Chevron over EXJET, white on navy. */
-.x-chl{display:block;flex:none;width:88px;height:36px;color:#fff;fill:currentColor}
-@media (min-width:960px){.x-chl{width:102px;height:42px}}
+.x-chl{display:block;flex:none;width:46px;height:24px;color:#fff;fill:currentColor}
+@media (min-width:960px){.x-chl{width:54px;height:28px}}
