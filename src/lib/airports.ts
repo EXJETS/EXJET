@@ -58,6 +58,23 @@ export const AIRPORTS: Airport[] = [
   { code: "EGGW", name: "London Luton", city: "London, UK", lat: 51.87, lon: -0.37 },
   { code: "LFPB", name: "Paris Le Bourget", city: "Paris, FR", lat: 48.97, lon: 2.44 },
   { code: "LFMN", name: "Nice Cote d'Azur", city: "Nice, FR", lat: 43.66, lon: 7.22 },
+  // Airline and cargo hubs, for Group charter and Cargo charter.
+  { code: "KMIA", name: "Miami Intl", city: "Miami, FL", lat: 25.79, lon: -80.29 },
+  { code: "KORD", name: "Chicago O'Hare Intl", city: "Chicago, IL", lat: 41.98, lon: -87.9 },
+  { code: "KLAX", name: "Los Angeles Intl", city: "Los Angeles, CA", lat: 33.94, lon: -118.41 },
+  { code: "KONT", name: "Ontario Intl", city: "Ontario, CA", lat: 34.06, lon: -117.6 },
+  { code: "KEWR", name: "Newark Liberty Intl", city: "Newark, NJ", lat: 40.69, lon: -74.17 },
+  { code: "KMEM", name: "Memphis Intl", city: "Memphis, TN", lat: 35.04, lon: -89.98 },
+  { code: "KSDF", name: "Louisville Muhammad Ali Intl", city: "Louisville, KY", lat: 38.17, lon: -85.74 },
+  { code: "KCVG", name: "Cincinnati Northern Kentucky Intl", city: "Cincinnati, OH", lat: 39.05, lon: -84.66 },
+  { code: "KDEN", name: "Denver Intl", city: "Denver, CO", lat: 39.86, lon: -104.67 },
+  { code: "KPHX", name: "Phoenix Sky Harbor Intl", city: "Phoenix, AZ", lat: 33.43, lon: -112.01 },
+  { code: "PANC", name: "Ted Stevens Anchorage Intl", city: "Anchorage, AK", lat: 61.17, lon: -150.0 },
+  { code: "MMMX", name: "Mexico City Intl", city: "Mexico City, MX", lat: 19.44, lon: -99.07 },
+  { code: "EGLL", name: "London Heathrow", city: "London, UK", lat: 51.47, lon: -0.45 },
+  { code: "EHAM", name: "Amsterdam Schiphol", city: "Amsterdam, NL", lat: 52.31, lon: 4.76 },
+  { code: "EDDF", name: "Frankfurt", city: "Frankfurt, DE", lat: 50.03, lon: 8.57 },
+  { code: "OMDB", name: "Dubai Intl", city: "Dubai, AE", lat: 25.25, lon: 55.36 },
 ];
 
 export function findAirport(code: string | null | undefined) {
@@ -89,9 +106,11 @@ const ZONE_BY_REGION: Record<string, string> = {
   FL: "America/New_York", NY: "America/New_York", MA: "America/New_York", GA: "America/New_York", DC: "America/New_York",
   CO: "America/Denver", WY: "America/Denver", ID: "America/Boise", AZ: "America/Phoenix",
   CA: "America/Los_Angeles", NV: "America/Los_Angeles", WA: "America/Los_Angeles",
+  NJ: "America/New_York", KY: "America/New_York", OH: "America/New_York", AK: "America/Anchorage",
+  NL: "Europe/Amsterdam", DE: "Europe/Berlin", AE: "Asia/Dubai",
   BS: "America/Nassau", "St. Maarten": "America/Lower_Princes", UK: "Europe/London", FR: "Europe/Paris",
 };
-const ZONE_BY_CODE: Record<string, string> = { MMUN: "America/Cancun", MMSD: "America/Mazatlan" };
+const ZONE_BY_CODE: Record<string, string> = { MMUN: "America/Cancun", MMSD: "America/Mazatlan", MMMX: "America/Mexico_City" };
 
 export function airportTz(code: string | null | undefined): string | undefined {
   const a = findAirport(code);

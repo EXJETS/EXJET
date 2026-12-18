@@ -25,3 +25,14 @@ describe("cargo charter fit", () => {
   it("a 150 in tall piece needs an outsize freighter", () => expect(fitCargo({ ...base, h: 150 }, dalHou).classes).toEqual(["outsize"]));
   it("400,000 lb is more than one freighter", () => expect(fitCargo({ ...base, weightLb: 400000 }, dalHou).tooBig).toBe(true));
 });
+
+describe("airline and cargo hubs", () => {
+  it("lists the main hubs with a time zone", async () => {
+    const { findAirport, airportTz, searchAirports } = await import("@/lib/airports");
+    for (const c of ["KMIA", "KORD", "KMEM", "KSDF", "PANC", "EGLL", "OMDB"]) {
+      expect(findAirport(c)?.code).toBe(c);
+      expect(airportTz(c)).toBeTruthy();
+    }
+    expect(searchAirports("mia")[0].code).toBe("KMIA");
+  });
+});
