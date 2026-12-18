@@ -166,3 +166,8 @@
 /* Nav bar: the chevron logo (Dec 18 2026). Chevron over EXJET, white on navy. */
 .x-chl{display:block;flex:none;width:46px;height:24px;color:#fff;fill:currentColor}
 @media (min-width:960px){.x-chl{width:54px;height:28px}}
+/* Slim nav bar (Dec 18): 52px phone, 64px desktop */
+.x-hd .x-wrap{height:52px}
+.x-hd .x-r button,.x-hd .x-r a{width:40px;height:40px}
+.x-chl{width:36px;height:19px}
+@media (min-width:960px){.x-hd .x-wrap{height:64px}.x-chl{width:44px;height:23px}.x-hd .x-r .x-acct{width:auto;height:36px}}
