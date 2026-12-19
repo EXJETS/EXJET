@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Users, Gauge, Clock } from "lucide-react";
+import { ArrowRight, Gauge, Clock } from "@/components/icons";
+import { CabinSeat } from "@/components/icons";
 import { CATEGORIES, getCategory } from "@/lib/catalog";
 import { listAircraft } from "@/lib/data";
 import { AircraftCard } from "@/components/AircraftCard";
+import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 
 export const dynamic = "force-dynamic";
 
@@ -26,13 +28,14 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <div className="border-b border-platinum bg-mist/60">
+      <JsonLd data={breadcrumbs([["Charter categories", "/search"], [`${c.name} jets`, `/categories/${c.slug}`]])} />
+      <div className="border-b border-line bg-mist/60">
         <div className="wrap py-12 lg:py-16">
           <Link href="/search" className="eyebrow hover:text-ink">Charter categories</Link>
-          <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.02em] lg:text-[48px]">{c.name} jets</h1>
+          <h1 className="mt-2 text-[24px] lg:text-[31px] font-semibold tracking-[-0.01em]">{c.name} jets</h1>
           <p className="muted mt-3 max-w-2xl text-[17px]">{c.bestFor}.</p>
           <div className="mt-6 flex flex-wrap gap-3 text-[14px]">
-            <span className="chip"><Users size={15} /> {c.seats}</span>
+            <span className="chip"><CabinSeat size={15} /> {c.seats}</span>
             <span className="chip"><Gauge size={15} /> {c.range}</span>
             <span className="chip"><Clock size={15} /> {c.bestFor}</span>
           </div>

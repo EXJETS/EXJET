@@ -1,65 +1,35 @@
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
-import { Logo } from "./Logo";
-import { CATEGORIES } from "@/lib/catalog";
-import { SERVICE_LINES } from "@/lib/services";
+import { BROKER_STATEMENT, SINGLE_ENTITY, MARKS_NOTE } from "@/lib/legal";
+import { Lockup } from "./x/icons";
 
-// Desktop: five columns. Phones: each column folds into a row you tap open,
-// so the footer stays short above the tab bar.
+// Footer from the EXJET booking design (Dec 17 2026): the lockup, four columns (Book, Manage,
+// Travel information, Flight desk) and the legal line. Services shown: Charter, Confirmed
+// one ways, Group charter and Cargo charter.
+const COLS: { title: string; links: [string, string][] }[] = [
+  { title: "Charter", links: [["/", "Charter"], ["/empty-legs", "Confirmed one ways"], ["/group-charter", "Group charter"], ["/cargo-charter", "Cargo charter"], ["/fleet", "The fleet"], ["/routes", "Popular routes"]] },
+  { title: "Manage", links: [["/trips", "My trips"], ["/check-in", "Passengers"], ["/flight-status", "Flight status"], ["/account", "Account"]] },
+  { title: "Travel information", links: [["/help#bags", "Bags"], ["/help#pets", "Pets"], ["/help#id", "ID and safety"], ["/how-it-works", "How it works"]] },
+  { title: "Flight desk", links: [["mailto:charter@exjet.com", "charter@exjet.com"], ["mailto:group@exjet.com", "group@exjet.com"], ["mailto:cargo@exjet.com", "cargo@exjet.com"], ["/contact", "Contact"], ["/about", "About EXJET"], ["/insights", "Insights"]] },
+];
+const LEGAL: [string, string][] = [["/legal/terms", "Terms"], ["/legal/privacy", "Privacy"], ["/legal/privacy#your-choices", "Do not sell or share my info"], ["/legal/cookies", "Cookies"], ["/legal/marketplace", "Broker disclosure"], ["/legal/refunds", "Refunds"], ["/legal/accessibility", "Accessibility"]];
+
 export function Footer() {
-  const cols: { title: string; links: [string, string][] }[] = [
-    { title: "Services", links: [...SERVICE_LINES.map((s) => [`/${s.slug}`, s.name] as [string, string]), ["/services", "All services"] as [string, string]] },
-    { title: "Book", links: [["/book", "Book a charter"], ["/search", "Fleet"], ["/find-a-flight", "Find a flight"], ["/routes", "Popular routes"], ...CATEGORIES.map((c) => [`/categories/${c.slug}`, c.short] as [string, string])] },
-    { title: "Company", links: [["/membership", "Membership"], ["/about", "About"], ["/how-it-works", "How it works"], ["/jets-for-sale", "Jets for sale"], ["/insights", "Insights"], ["/help", "Help center"], ["/contact", "Contact"]] },
-    { title: "Legal", links: [["/legal/terms", "Terms"], ["/legal/marketplace", "Marketplace disclosure"], ["/legal/privacy", "Privacy"], ["/legal/privacy#your-choices", "Do not sell or share my info"], ["/legal/cookies", "Cookies"], ["/legal/acceptable-use", "Acceptable use"]] },
-  ];
-  const links = (c: (typeof cols)[number], size: string) => (
-    <ul className="space-y-2">
-      {c.links.map(([href, label]) => (
-        <li key={href + label}><Link href={href} className={`${size} muted transition-colors hover:text-ink`}>{label}</Link></li>
-      ))}
-    </ul>
-  );
   return (
-    <footer className="mt-16 border-t border-platinum pb-[calc(72px+env(safe-area-inset-bottom))] lg:mt-24 lg:pb-0">
-      {/* Desktop */}
-      <div className="wrap hidden gap-10 py-12 lg:grid lg:grid-cols-5">
-        <div className="space-y-3">
-          <Logo />
-          <p className="text-[13px] muted">Global Access On-Demand.™</p>
-          <p className="code text-[13px] muted">charter@exjet.com<br />sales@exjet.com</p>
-        </div>
-        {cols.map((c) => (
-          <div key={c.title}>
-            <p className="mb-3 text-[13px] font-medium">{c.title}</p>
-            {links(c, "text-[13px]")}
-          </div>
-        ))}
-      </div>
-
-      {/* Phones and tablets */}
-      <div className="wrap py-6 lg:hidden">
-        <div className="flex items-center justify-between">
-          <Logo />
-          <p className="text-[12px] muted">Global Access On-Demand.™</p>
-        </div>
-        <div className="mt-4 divide-y divide-platinum border-y border-platinum">
-          {cols.map((c) => (
-            <details key={c.title} className="group">
-              <summary className="flex h-12 cursor-pointer list-none items-center justify-between text-[15px] font-medium">
-                {c.title}<ChevronDown size={16} className="text-palladium transition group-open:rotate-180" />
-              </summary>
-              <div className="pb-4">{links(c, "text-[15px]")}</div>
-            </details>
+    <footer className="x-ft">
+      <div className="x-wrap">
+        <Lockup />
+        <div className="x-cols">
+          {COLS.map((c) => (
+            <div key={c.title}>
+              <h4>{c.title}</h4>
+              <ul>{c.links.map(([h, l]) => <li key={h}>{h.startsWith("mailto:") ? <a href={h}>{l}</a> : <Link href={h}>{l}</Link>}</li>)}</ul>
+            </div>
           ))}
         </div>
-        <p className="code mt-4 text-[13px] muted">charter@exjet.com · sales@exjet.com</p>
-      </div>
-
-      <div className="border-t border-platinum">
-        <div className="wrap flex flex-col gap-3 py-6 text-[12px] leading-relaxed text-graphite lg:flex-row lg:items-start lg:justify-between">
-          <p className="max-w-3xl">EXJET is a marketplace booking platform. EXJET does not operate aircraft and does not hold operational control. Every flight is operated by the FAA certificated Part 135 operator, or foreign equivalent, named in your quote and contract, which holds operational control.</p>
-          <p className="shrink-0">© {new Date().getFullYear()} EXJET LLC · Fort Worth, Texas</p>
+        <p className="x-disc">{BROKER_STATEMENT} {SINGLE_ENTITY} {MARKS_NOTE}</p>
+        <div className="x-lg">
+          <span>© {new Date().getFullYear()} EXJET LLC · Dallas Fort Worth, Texas</span>
+          <span className="x-legal">{LEGAL.map(([h, l]) => <Link key={h} href={h}>{l}</Link>)}</span>
         </div>
       </div>
     </footer>

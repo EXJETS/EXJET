@@ -11,6 +11,10 @@ export type Article = {
   category: "Guides" | "Aircraft" | "Ownership" | "Industry" | "Destinations";
   readMinutes: number;
   publishedAt: string; // YYYY-MM-DD
+  /** Last substantive review, YYYY-MM-DD. Shown on the page and in structured data. */
+  updatedAt?: string;
+  /** The direct answer in one or two sentences, shown first for readers and AI search. */
+  summary?: string;
   keywords: string[];
   body: Block[];
   faq: { q: string; a: string }[];
@@ -50,7 +54,7 @@ export const articles: Article[] = [
       { type: "h2", text: "Positioning and repositioning" },
       {
         type: "p",
-        text: "If the aircraft is not based where your trip begins, it has to fly there first. That empty leg is called positioning, and it is usually billed at the same hourly rate as the occupied flight. On a one way trip, the aircraft may also need to fly home afterward, which is called repositioning. These empty legs are often the single largest reason two quotes for the same route differ.",
+        text: "If the aircraft is not based where your trip begins, it has to fly there first. That flight is called positioning, and it is usually billed at the same hourly rate as the occupied flight. On a one way trip, the aircraft may also need to fly home afterward, which is called repositioning. These positioning flights are often the single largest reason two quotes for the same route differ.",
       },
       {
         type: "p",
@@ -166,7 +170,7 @@ export const articles: Article[] = [
       { type: "h2", text: "VIP airliners" },
       {
         type: "p",
-        text: "VIP airliners are converted narrowbody or widebody airliners with custom interiors. They suit large delegations, sports teams, entertainment tours and government travel. Seating ranges from a few dozen passengers in a bespoke layout to well over a hundred in a premium configuration. They require larger airports and more planning.",
+        text: "VIP airliners are converted narrow body or wide body airliners with custom interiors. They suit large delegations, sports teams, entertainment tours and government travel. Seating ranges from a few dozen passengers in a bespoke layout to well over a hundred in a premium configuration. They require larger airports and more planning.",
       },
       { type: "h2", text: "How to choose" },
       {
@@ -225,7 +229,7 @@ export const articles: Article[] = [
       "one way private jet",
       "round trip charter",
       "multi leg charter",
-      "empty leg",
+      "positioning flight",
       "crew duty time",
       "waiting day fee",
     ],
@@ -237,11 +241,11 @@ export const articles: Article[] = [
       { type: "h2", text: "One way charter" },
       {
         type: "p",
-        text: "On a one way charter you pay for the flight you take, plus any positioning needed to bring the aircraft to your departure airport and, in many cases, the repositioning flight that returns it to base. If the jet is based at your departure airport, you may effectively pay for a round trip: your occupied leg out and an empty leg home.",
+        text: "On a one way charter you pay for the flight you take, plus any positioning needed to bring the aircraft to your departure airport and, in many cases, the repositioning flight that returns it to base. If the jet is based at your departure airport, you may effectively pay for a round trip: your occupied leg out and a positioning flight home.",
       },
       {
         type: "p",
-        text: "One way pricing improves when an aircraft is based near your destination, or when the operator already has a reason to fly the return leg. That return leg is what the market calls an empty leg, and it is sometimes offered at a discount to another traveler.",
+        text: "One way pricing improves when an aircraft is based near your destination, or when the operator already has a reason to fly the return leg. That return flight is sometimes offered to another traveler as a confirmed one way, at a lower price.",
       },
       { type: "h2", text: "Round trip charter" },
       {
@@ -250,7 +254,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "Operators compare the cost of waiting against the cost of two extra empty legs and quote whichever is lower, or present both options so you can choose.",
+        text: "Operators compare the cost of waiting against the cost of two extra positioning flights and quote whichever is lower, or present both options so you can choose.",
       },
       { type: "h2", text: "Multi leg charter" },
       {
@@ -278,7 +282,7 @@ export const articles: Article[] = [
       },
       {
         type: "quote",
-        text: "Tell the operator your real schedule and flexibility. Small changes in timing can remove an overnight or an empty leg entirely.",
+        text: "Tell the operator your real schedule and flexibility. Small changes in timing can remove an overnight or a positioning flight entirely.",
       },
       { type: "h2", text: "Practical tips" },
       {
@@ -302,7 +306,7 @@ export const articles: Article[] = [
       },
       {
         q: "Is it cheaper for the jet to wait or fly home during a round trip?",
-        a: "For short stays, waiting is usually cheaper. For stays of several days, two empty legs can cost less than waiting days and crew overnights. Ask for both options.",
+        a: "For short stays, waiting is usually cheaper. For stays of several days, two positioning flights can cost less than waiting days and crew overnights. Ask for both options.",
       },
       {
         q: "What are crew duty limits in charter?",
@@ -587,7 +591,7 @@ export const articles: Article[] = [
       },
       {
         type: "p",
-        text: "EXJET is a marketplace booking platform. It is not a broker and not an operator. Flights booked through EXJET are operated by FAA certificated Part 135 operators that hold operational control, and the operator for each flight is shown before you book.",
+        text: "EXJET is an air charter broker, not a direct air carrier or operator. Flights booked through EXJET are operated by FAA certificated Part 135 operators that hold operational control, and the operator for each flight is shown before you book.",
       },
       {
         type: "quote",
@@ -616,7 +620,7 @@ export const articles: Article[] = [
       },
       {
         q: "Is EXJET a charter broker or an operator?",
-        a: "Neither. EXJET is a marketplace booking platform. Flights are operated by FAA certificated Part 135 operators that hold operational control for each flight.",
+        a: "EXJET is an air charter broker, not an operator. Flights are operated by FAA certificated Part 135 operators that hold operational control for each flight.",
       },
     ],
   },
@@ -819,6 +823,353 @@ export const articles: Article[] = [
       {
         q: "Does Addison Airport have airline service?",
         a: "No. Addison is a dedicated general aviation airport with no scheduled airline service, which makes it popular for business aviation in north Dallas.",
+      },
+    ],
+  },
+  {
+    slug: "empty-leg-flights-explained",
+    title: "Confirmed One Ways: How They Work and When to Book",
+    description:
+      "Confirmed one way private jet flights: why they exist, how they are priced, what can change, and what to check before you book.",
+    summary:
+      "A confirmed one way is a point to point flight an aircraft is already scheduled to make, usually to position for its next trip. It is offered on a set route and date, below a standard one way charter. The route and time follow the original trip, so they can move.",
+    category: "Guides",
+    readMinutes: 4,
+    publishedAt: "2026-12-13",
+    keywords: [
+      "one way private jet",
+      "confirmed one way flights",
+      "point to point private jet",
+      "one way charter",
+      "private jet one way deals",
+    ],
+    body: [
+      { type: "h2", text: "What a confirmed one way is" },
+      {
+        type: "p",
+        text: "Aircraft move between trips. One that leaves a client in Aspen returns to its base in Dallas; one collected from maintenance flies to its first trip. Those flights are scheduled whether or not anyone is aboard.",
+      },
+      {
+        type: "p",
+        text: "Because the operator flies the route either way, it can offer the aircraft for less than a standard one way charter on the same route.",
+      },
+      { type: "h2", text: "What you give up" },
+      {
+        type: "ul",
+        items: [
+          "Route and date: set by the original trip, not by you.",
+          "Timing: departure can move if the original client changes plans.",
+          "Certainty: the flight can be withdrawn if the original trip is cancelled.",
+          "The return: arranged separately.",
+        ],
+      },
+      {
+        type: "quote",
+        text: "A confirmed one way suits a flexible schedule. A fixed meeting time calls for charter.",
+      },
+      { type: "h2", text: "Who it suits" },
+      {
+        type: "p",
+        text: "Travelers with flexible dates, one way needs, or a second home on a common route. Companies moving a team on short notice when a flight happens to match.",
+      },
+      { type: "h2", text: "What to check before you book" },
+      {
+        type: "ul",
+        items: [
+          "The operator's name and Part 135 certificate.",
+          "The aircraft type, year and seat count.",
+          "What the price includes: the 7.5 percent federal excise tax, segment fees, catering and de icing.",
+          "What happens if the flight moves or is withdrawn, and whether payment is refunded.",
+          "When the operator confirms the flight.",
+        ],
+      },
+      { type: "h2", text: "How EXJET handles one ways" },
+      {
+        type: "p",
+        text: "Register the routes you fly. EXJET passes matching flights as operators release them. The operator is named on every flight and confirms it before you pay.",
+      },
+    ],
+    faq: [
+      {
+        q: "Are confirmed one ways safe?",
+        a: "They are flown by the same operator, aircraft and crew under the same rules as any charter flight. Check that the operator holds a Part 135 certificate and is named on the quote.",
+      },
+      {
+        q: "Can I change the date or route?",
+        a: "Usually not. The route and date follow the original trip. A change makes it a new charter, priced as one.",
+      },
+      {
+        q: "Can a confirmed one way be withdrawn?",
+        a: "Yes. If the original trip moves or is cancelled, the flight may change or not happen. Read the refund terms before you pay.",
+      },
+      {
+        q: "Are taxes included in one way prices?",
+        a: "Not always. Ask whether the price includes the 7.5 percent federal excise tax and segment fees, and see them listed on the quote.",
+      },
+    ],
+  },
+  {
+    slug: "what-is-a-dry-lease",
+    title: "What Is a Dry Lease? Business Jet Dry Leasing Explained",
+    description:
+      "A business jet dry lease provides the aircraft without crew. Learn who holds operational control, the FAA truth in leasing rules and what to settle first.",
+    summary:
+      "A dry lease provides an aircraft without crew. The lessee holds operational control and is responsible for crew, maintenance oversight and compliance, typically flying under Part 91 for its own travel. It is not a way to sell flights to others.",
+    category: "Ownership",
+    readMinutes: 4,
+    publishedAt: "2026-12-13",
+    keywords: [
+      "dry lease",
+      "aircraft dry lease",
+      "business jet dry lease",
+      "dry lease vs wet lease",
+      "truth in leasing",
+    ],
+    body: [
+      { type: "h2", text: "Dry lease and wet lease" },
+      {
+        type: "ul",
+        items: [
+          "Dry lease: the aircraft only. The lessee supplies crew and holds operational control.",
+          "Wet lease: aircraft and crew together. The lessor keeps operational control.",
+        ],
+      },
+      { type: "h2", text: "Who uses a dry lease" },
+      {
+        type: "p",
+        text: "Companies with their own flight department that need an additional aircraft or a different type for a period. Owners who hold an aircraft in one entity and fly it from another. Operators covering an aircraft out for maintenance.",
+      },
+      { type: "h2", text: "Operational control" },
+      {
+        type: "p",
+        text: "Operational control means authority over starting, conducting and ending each flight. In a dry lease it sits with the lessee. The lessee hires and qualifies the crew, decides whether a flight goes, and carries the regulatory responsibility for it.",
+      },
+      {
+        type: "quote",
+        text: "Whoever holds operational control carries the responsibility. Settle it in writing before the first flight.",
+      },
+      { type: "h2", text: "FAA truth in leasing" },
+      {
+        type: "p",
+        text: "For a US registered large civil aircraft, over 12,500 pounds maximum takeoff weight, 14 CFR 91.23 applies. The lease must carry a truth in leasing statement naming who holds operational control. A copy goes to the FAA within 24 hours of signing, a copy stays aboard, and the local Flight Standards District Office is notified at least 48 hours before the first flight.",
+      },
+      { type: "h2", text: "Where dry leases go wrong" },
+      {
+        type: "p",
+        text: "A dry lease paired with a crew supplied by the lessor can amount to illegal charter: transportation sold without a Part 135 certificate. Insurance may not respond to a flight flown outside the lease's terms. Aviation counsel should review the lease and the crew arrangement.",
+      },
+      { type: "h2", text: "What to settle first" },
+      {
+        type: "ul",
+        items: [
+          "Aircraft type, base and term.",
+          "Crew: who supplies them and their qualification on type.",
+          "Maintenance program and who oversees it.",
+          "Insurance: hull and liability limits, named insureds.",
+          "Rate basis: monthly, hourly or both.",
+        ],
+      },
+      { type: "h2", text: "Dry lease through EXJET" },
+      {
+        type: "p",
+        text: "EXJET quotes a dry lease by aircraft and term. Lessee crew, maintenance and insurance requirements are set out in the lease.",
+      },
+    ],
+    faq: [
+      {
+        q: "Who holds operational control in a dry lease?",
+        a: "The lessee. It supplies and qualifies the crew and is responsible for each flight.",
+      },
+      {
+        q: "Can I sell flights on a dry leased aircraft?",
+        a: "No. Selling transportation to others requires a Part 135 certificate. A dry lease is for the lessee's own use.",
+      },
+      {
+        q: "What is the truth in leasing rule?",
+        a: "14 CFR 91.23 requires leases of US registered large civil aircraft to state who holds operational control, to be sent to the FAA within 24 hours of signing, and the local FSDO to be notified at least 48 hours before the first flight.",
+      },
+      {
+        q: "Is a dry lease the same as a wet lease?",
+        a: "No. A wet lease includes crew and the lessor keeps operational control. A dry lease is the aircraft only.",
+      },
+    ],
+  },
+  {
+    slug: "how-fractional-jet-ownership-works",
+    title: "How Fractional Jet Ownership Works",
+    description:
+      "How fractional jet ownership works: share sizes and annual hours, the three costs, contract terms, what Part 91 Subpart K covers and what to compare.",
+    summary:
+      "Fractional ownership is the purchase of a share in a specific aircraft. The share sets your annual hours, commonly about 50 hours for a one sixteenth share. The program supplies crews, maintenance and availability in return for a monthly fee and an hourly rate.",
+    category: "Ownership",
+    readMinutes: 5,
+    publishedAt: "2026-12-13",
+    keywords: [
+      "fractional jet ownership",
+      "fractional ownership",
+      "fractional private jet",
+      "fractional jet cost",
+      "Part 91 Subpart K",
+    ],
+    body: [
+      { type: "h2", text: "Share size and hours" },
+      {
+        type: "p",
+        text: "Shares are sold as fractions of one aircraft. A one sixteenth share commonly corresponds to about 50 flight hours a year, a one eighth to about 100, a one quarter to about 200. You fly your hours on that aircraft or an equivalent one in the program's fleet.",
+      },
+      { type: "h2", text: "The three costs" },
+      {
+        type: "ul",
+        items: [
+          "Acquisition: the price of the share, paid at the start.",
+          "Monthly management fee: crews, hangar, training, insurance and fixed maintenance.",
+          "Occupied hourly rate: charged for each hour flown, often with a fuel component.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Federal excise tax and segment fees can also apply. Model all three costs over the full term, not the first year.",
+      },
+      { type: "h2", text: "Term and exit" },
+      {
+        type: "p",
+        text: "Contracts commonly run about five years. At the end, the program buys the share back at a value tied to the aircraft's market price, so depreciation is part of the cost. Some programs offer leased shares, which lower the upfront amount and raise the monthly fee.",
+      },
+      {
+        type: "quote",
+        text: "The share buys availability. Depreciation and the monthly fee are the price of it.",
+      },
+      { type: "h2", text: "How it is regulated" },
+      {
+        type: "p",
+        text: "In the United States, fractional programs operate under 14 CFR Part 91 Subpart K. It sets program management, crew rest, training and maintenance standards above those of ordinary Part 91 flying.",
+      },
+      { type: "h2", text: "Who it suits" },
+      {
+        type: "p",
+        text: "Flyers with roughly 50 to 200 hours a year, steady patterns and a preference for one aircraft type. Under about 50 hours, charter or a membership usually costs less. Above about 200, whole ownership or a long term lease deserves a model.",
+      },
+      { type: "h2", text: "What to compare" },
+      {
+        type: "ul",
+        items: [
+          "Guaranteed availability and the notice it requires.",
+          "Peak day rules and blackout periods.",
+          "Minimum daily flight time and repositioning charges.",
+          "Interchange: flying a larger or smaller aircraft, and the rate for it.",
+          "Buyback terms and early exit costs.",
+        ],
+      },
+      { type: "h2", text: "Fractional through EXJET" },
+      {
+        type: "p",
+        text: "The EXJET sales desk sizes a share to your annual hours and aircraft class, light jet to ultra long range.",
+      },
+    ],
+    faq: [
+      {
+        q: "How many hours does a fractional share include?",
+        a: "Commonly about 50 hours a year for a one sixteenth share, scaling with share size. Each program sets its own figures.",
+      },
+      {
+        q: "What are the ongoing costs of fractional ownership?",
+        a: "A monthly management fee and an occupied hourly rate for each hour flown, plus applicable taxes and fees.",
+      },
+      {
+        q: "What happens at the end of a fractional contract?",
+        a: "The program usually buys back the share at a value tied to the aircraft's market price at that time.",
+      },
+      {
+        q: "Which FAA rules govern fractional programs?",
+        a: "14 CFR Part 91 Subpart K, which sets standards for program management, crews, training and maintenance.",
+      },
+    ],
+  },
+  {
+    slug: "jet-card-vs-membership-vs-on-demand-charter",
+    title: "Jet Card vs Membership vs On Demand Charter",
+    description:
+      "Jet card, private jet membership or on demand charter: how each one is paid for, what it commits you to, and which suits your annual flight hours.",
+    summary:
+      "On demand charter is paid trip by trip with no commitment. A jet card prepays a block of hours for fixed or capped rates. A membership charges an annual fee for access and member pricing, without prepaying hours.",
+    category: "Guides",
+    readMinutes: 4,
+    publishedAt: "2026-12-13",
+    keywords: [
+      "jet card vs membership",
+      "private jet membership",
+      "jet card",
+      "on demand charter",
+      "private jet card comparison",
+    ],
+    body: [
+      { type: "h2", text: "The three models" },
+      {
+        type: "ul",
+        items: [
+          "On demand charter: a quote for each trip. No fee, no deposit, no commitment.",
+          "Jet card: hours or a deposit paid up front, in return for fixed or capped hourly rates.",
+          "Membership: an annual fee for access and member pricing. Hours are not prepaid.",
+        ],
+      },
+      { type: "h2", text: "On demand charter" },
+      {
+        type: "p",
+        text: "You choose the aircraft for each mission and pay for that trip only. Prices move with demand and positioning, and peak days can be tight. It suits flyers with few or irregular trips.",
+      },
+      { type: "h2", text: "Jet card" },
+      {
+        type: "p",
+        text: "A jet card fixes the hourly rate for an aircraft category and promises availability with set notice. The price of certainty is capital paid in advance and terms that vary widely between programs.",
+      },
+      { type: "h2", text: "Membership" },
+      {
+        type: "p",
+        text: "A membership keeps capital in your hands. You pay an annual fee and fly at member pricing on each trip. It suits flyers who want better terms than open charter without buying hours.",
+      },
+      {
+        type: "quote",
+        text: "Compare the terms, not the headline rate. Peak days and minimums decide the real cost.",
+      },
+      { type: "h2", text: "What to compare" },
+      {
+        type: "ul",
+        items: [
+          "Peak day surcharges and blackout dates.",
+          "Minimum daily flight time per leg or per day.",
+          "Callout notice for guaranteed availability.",
+          "Whether a deposit is refundable, and when it expires.",
+          "Rate escalation and fuel surcharges over the term.",
+          "Interchange between aircraft categories.",
+        ],
+      },
+      { type: "h2", text: "By annual hours" },
+      {
+        type: "ul",
+        items: [
+          "Under about 50 hours: on demand charter, a membership or a jet card.",
+          "About 50 to 200 hours: jet cards, memberships and fractional ownership deserve a model.",
+          "Above about 200 hours: whole ownership or a long term lease.",
+        ],
+      },
+      { type: "h2", text: "EXJET founding membership" },
+      {
+        type: "p",
+        text: "EXJET Membership is $75,000 a year. No prepaid hours.",
+      },
+    ],
+    faq: [
+      {
+        q: "What is the difference between a jet card and a membership?",
+        a: "A jet card prepays hours or a deposit for fixed or capped rates. A membership charges an annual fee for access and member pricing without prepaying hours.",
+      },
+      {
+        q: "Is a jet card worth it?",
+        a: "It can be for steady flyers who value fixed rates and guaranteed availability. Compare peak day rules, minimums and deposit terms against charter on your actual routes.",
+      },
+      {
+        q: "How much does an EXJET membership cost?",
+        a: "EXJET Membership is $75,000 a year.",
       },
     ],
   },

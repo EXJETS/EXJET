@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { q } from "@/lib/db";
 import { CATEGORIES } from "@/lib/catalog";
-import { SERVICE_LINES } from "@/lib/services";
+import { SITE_SERVICES } from "@/lib/site-services";
 import { articles } from "@/content/articles";
 import { routes } from "@/content/routes";
 
@@ -9,16 +9,17 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://exjet.com";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
+  // Fixed content date: a lastmod that changes on every build tells crawlers nothing.
+  const now = new Date("2026-12-13");
   const url = (path: string, priority = 0.6, lastModified: Date = now): MetadataRoute.Sitemap[number] => ({ url: `${SITE}${path}`, lastModified, priority });
   const statics = [
-    url("/", 1), url("/search", 0.9), url("/find-a-flight", 0.8), url("/jets-for-sale", 0.8), url("/services", 0.8), url("/membership", 0.9),
+    url("/", 1), url("/fleet", 0.9), url("/search", 0.9), url("/find-a-flight", 0.8), url("/services", 0.8),
     url("/insights", 0.7), url("/routes", 0.7), url("/about", 0.5), url("/how-it-works", 0.6), url("/help", 0.5), url("/contact", 0.5),
     url("/legal/terms", 0.2), url("/legal/privacy", 0.2), url("/legal/marketplace", 0.2), url("/legal/cookies", 0.2), url("/legal/acceptable-use", 0.2),
   ];
   const cats = CATEGORIES.map((c) => url(`/categories/${c.slug}`, 0.8));
-  const svcs = SERVICE_LINES.map((s) => url(`/${s.slug}`, 0.9));
-  const arts = articles.map((a) => url(`/insights/${a.slug}`, 0.6, new Date(a.publishedAt)));
+  const svcs = SITE_SERVICES.map((s) => url(s.href, 0.9));
+  const arts = articles.map((a) => url(`/insights/${a.slug}`, 0.6, new Date(a.updatedAt ?? a.publishedAt)));
   const rts = routes.map((r) => url(`/routes/${r.slug}`, 0.6));
   let jets: MetadataRoute.Sitemap = [];
   let sales: MetadataRoute.Sitemap = [];

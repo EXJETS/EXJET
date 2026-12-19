@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Check, Circle, Clock } from "lucide-react";
+import { Check, Circle, Clock } from "@/components/icons";
 import { requireUser, verificationState, displayName } from "@/lib/session";
 import { Notice } from "@/components/Section";
+import { ApprovalCard } from "@/components/auth/ApprovalCard";
 import { ProfileForm, PasswordForm, DeleteForm } from "@/components/auth/AccountForms";
 import { dateShort } from "@/lib/format";
 
@@ -21,13 +22,17 @@ export default async function Account({ searchParams }: { searchParams: Promise<
   ];
   return (
     <div className="wrap max-w-3xl py-8 lg:py-12">
-      <h1 className="text-[30px] font-semibold tracking-[-0.04em]">{displayName(user)}</h1>
+      <h1 className="h1">{displayName(user)}</h1>
       <p className="muted mt-1">{user.account_type === "business" ? `${user.company_name ?? "Business"} account` : "Individual account"} · Member since {dateShort(user.created_at)}</p>
       {sp.verified && <div className="mt-5"><Notice tone="ok">Thanks. Your license is in review. You can list an aircraft once it is approved.</Notice></div>}
 
-      <section className="card mt-8 p-6">
+      {/* Membership card section is kept in MemberCard.tsx and returns when Membership is shown again. */}
+
+      <div className="mt-6"><ApprovalCard approval={v.approval} codesDone={v.email && v.phone} /></div>
+
+      <section className="card mt-6 p-6">
         <h2 className="h3">Verification</h2>
-        <ul className="mt-4 divide-y divide-platinum">
+        <ul className="mt-4 divide-y divide-line">
           {items.map((i) => (
             <li key={i.label} className="flex items-center justify-between gap-4 py-3">
               <div className="flex items-center gap-3">
@@ -58,7 +63,7 @@ export default async function Account({ searchParams }: { searchParams: Promise<
           <li><Link href="/legal/privacy" className="underline">Privacy Policy</Link> · <Link href="/legal/privacy#your-choices" className="underline">Your privacy choices</Link></li>
           <li>Text messages: reply STOP to any EXJET text to opt out.</li>
         </ul>
-        <div className="mt-6 border-t border-platinum pt-6"><DeleteForm /></div>
+        <div className="mt-6 border-t border-line pt-6"><DeleteForm /></div>
       </section>
 
       <form action="/logout" method="post" className="mt-8">

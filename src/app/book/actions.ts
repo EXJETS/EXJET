@@ -5,8 +5,13 @@ import { q, one } from "@/lib/db";
 import { currentUser, verificationState } from "@/lib/session";
 import { refCode } from "@/lib/security";
 import { onRfqCreated } from "@/lib/automation";
-import { CATEGORIES, APPROVED_TYPES } from "@/lib/catalog";
+import { CATEGORIES, APPROVED_TYPES, deskFor } from "@/lib/catalog";
 import { ADDONS_BY_SERVICE, classesFor } from "@/lib/services";
+import { actorFor, marketplaceEnabled } from "@/lib/mkt/core";
+import { airportByCode } from "@/lib/mkt/airports";
+import { createCharterRequest } from "@/lib/mkt/requests";
+import { tailLabel } from "@/lib/tails";
+import type { Aircraft } from "@/lib/data";
 
 const Leg = z.object({
   from: z.string().regex(/^[A-Z0-9]{3,4}$/, "Use a 3 or 4 letter airport code"),
@@ -30,13 +35,13 @@ const Rfq = z.object({
   service: z.enum(["jet", "airliner", "cargo"]).optional().default("jet"),
   trip: z.enum(["one_way", "round_trip", "multi_leg"]),
   legs: z.array(Leg).min(1).max(8),
-  pax: z.number().int().min(0).max(450),
+  pax: z.number().int().min(0).max(500),
   category: z.string().max(40),
   aircraft: z.string().max(120).optional().default(""),
   bags: z.record(z.string().max(40), z.number().int().min(0).max(40)),
   pets: z.boolean(),
   notes: z.string().max(2000).optional().default(""),
-  types: z.array(z.string().refine((t) => APPROVED_TYPES.some((x) => x.type === t), "Unknown aircraft type")).max(12).optional().default([]),
+  types: z.array(z.string().max(40)).max(12).optional().default([]),
   addons: z.array(z.string().max(40)).max(8).optional().default([]),
   cargo: Cargo.optional(),
 }).superRefine((d, ctx) => {
@@ -51,7 +56,11 @@ const Rfq = z.object({
     if (d.pax < 1) ctx.addIssue({ code: "custom", message: "Add at least one passenger.", path: ["pax"] });
     if (svc === "jet" && d.pax > 50) ctx.addIssue({ code: "custom", message: "For more than 50 passengers, choose airliner charter.", path: ["pax"] });
   }
-  if (svc !== "jet" && (d.aircraft || d.types.length || d.pets)) ctx.addIssue({ code: "custom", message: "Pick an airliner or freighter class instead of a jet.", path: ["aircraft"] });
+  const okTypes = svc === "jet"
+    ? d.types.every((t) => APPROVED_TYPES.some((x) => x.type === t))
+    : d.types.every((t) => classesFor(svc).find((x) => x.slug === d.category)?.types.includes(t));
+  if (!okTypes) ctx.addIssue({ code: "custom", message: "Unknown aircraft type", path: ["types"] });
+  if (svc !== "jet" && (d.aircraft || d.pets)) ctx.addIssue({ code: "custom", message: "Pick an airliner or freighter class instead of a jet.", path: ["aircraft"] });
 });
 
 export type BookResult = { ok: false; error: string; next?: string } | { ok: true };
@@ -60,9 +69,14 @@ export async function submitRfq(input: unknown): Promise<BookResult> {
   const user = await currentUser();
   if (!user) return { ok: false, error: "Sign in to send your request.", next: "/login?next=%2Fbook%3Fresume%3D1" };
   const v = verificationState(user);
+  if (v.email && v.phone && v.approval === "pending") return { ok: false, error: "Your account is under review by EXJET. Your trip is saved, and you can send it once you are approved.", next: "/account/status" };
+  if (v.email && v.phone && v.approval === "declined") return { ok: false, error: "This account was not approved for requests. Message the EXJET desk if you think this is a mistake.", next: "/account/status" };
   if (!v.canRequest) return { ok: false, error: "Confirm the codes sent to your email and phone to send requests.", next: `${v.nextStep}${v.nextStep?.includes("?") ? "&" : "?"}next=%2Fbook%3Fresume%3D1` };
 
-  const parsed = Rfq.safeParse(input);
+  // The form always carries a blank cargo block. Only a cargo request is checked against it;
+  // before this, every jet and airliner request failed on "Add the total weight of the shipment."
+  const raw = input && typeof input === "object" && (input as { service?: string }).service !== "cargo" ? { ...(input as object), cargo: undefined } : input;
+  const parsed = Rfq.safeParse(raw);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the trip details." };
   const d = parsed.data;
   const today = new Date(Date.now() - 36 * 3600_000).toISOString().slice(0, 10);
@@ -73,21 +87,65 @@ export async function submitRfq(input: unknown): Promise<BookResult> {
   let aircraftId: string | null = null;
   let category = d.category || null;
   if (d.aircraft && d.service === "jet") {
-    const a = await one<{ id: string; category: string; seats: number }>("select id, category, seats from aircraft where slug = $1 and active", [d.aircraft]);
-    if (a) { aircraftId = a.id; category = a.category; if (d.pax > a.seats) return { ok: false, error: `This aircraft seats up to ${a.seats}. Lower the passenger count or pick a larger jet.` }; }
+    const a = await one<{ id: string; category: string; seats: number; seats_confirmed: boolean }>("select id, category, seats, coalesce((to_jsonb(aircraft)->>'seats_confirmed')::boolean, true) as seats_confirmed from aircraft where slug = $1 and active", [d.aircraft]);
+    if (a) { aircraftId = a.id; category = a.category; if (a.seats_confirmed !== false && d.pax > a.seats) return { ok: false, error: `This aircraft seats up to ${a.seats}. Lower the passenger count or pick a larger jet.` }; }
   }
 
   // Simple abuse guard: at most 10 requests per user per hour.
-  const recent = await one<{ n: number }>("select count(*)::int as n from rfqs where user_id = $1 and created_at > now() - interval '1 hour'", [user.id]);
-  if ((recent?.n ?? 0) >= 10) return { ok: false, error: "You have sent several requests in the last hour. Our desk will be in touch shortly." };
+  const recent = await one<{ n: number | string }>(`select (select count(*) from rfqs where user_id = $1 and created_at > now() - interval '1 hour')${marketplaceEnabled() ? " + (select count(*) from mkt_trips where user_id = $1 and created_at > now() - interval '1 hour')" : ""} as n`, [user.id]);
+  if (Number(recent?.n ?? 0) >= 10) return { ok: false, error: "You have sent several requests in the last hour. Our desk will be in touch shortly." };
+
+  // Native EXJET intake (staging): when every airport is in the EXJET airport
+  // database, the request goes to EXJET operations for an operator shortlist.
+  if (marketplaceEnabled() && d.service === "jet") {
+    const native = await nativeRequest(user, d);
+    if ("error" in native) return { ok: false, error: native.error };
+    if (native.tripRef) redirect(`/trips/${native.tripRef}?new=1`);
+  }
 
   const ref = refCode("EXJ");
   const bags = Object.fromEntries(Object.entries(d.bags).filter(([, n]) => n > 0));
   const [row] = await q<{ id: string }>(
     `insert into rfqs (ref, user_id, trip_type, legs, passengers, category, aircraft_id, bags, pets, notes, inbox, types, addons, service, cargo)
-     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'charter',$11,$12,$13,$14) returning id`,
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$15,$11,$12,$13,$14) returning id`,
     [ref, user.id, d.trip, JSON.stringify(d.legs), d.service === "cargo" ? 0 : d.pax, category, aircraftId, JSON.stringify(d.service === "cargo" ? {} : bags), d.pets, d.notes || null,
-      JSON.stringify(d.types), JSON.stringify([...new Set(d.addons)]), d.service, d.service === "cargo" && d.cargo ? JSON.stringify(d.cargo) : null]);
+      JSON.stringify(d.types), JSON.stringify([...new Set(d.addons)]), d.service, d.service === "cargo" && d.cargo ? JSON.stringify(d.cargo) : null, deskFor(d.service).inbox]);
   await onRfqCreated(row.id, user);
   redirect(`/trips/${ref}?new=1`);
+}
+
+type Parsed = z.infer<typeof Rfq>;
+
+async function nativeRequest(user: NonNullable<Awaited<ReturnType<typeof currentUser>>>, d: Parsed): Promise<{ tripRef: string | null } | { error: string }> {
+  const legs = [];
+  for (const l of d.legs) {
+    const from = await airportByCode(l.from);
+    const to = await airportByCode(l.to);
+    if (!from || !to) return { tripRef: null }; // not in the native airport data yet: use the existing desk flow
+    const carryOn = d.bags["Carry on"] ?? 0;
+    const checked = Object.entries(d.bags).filter(([k]) => k !== "Carry on").reduce((a, [, n]) => a + n, 0);
+    const oversize = Object.entries(d.bags).filter(([k, n]) => n > 0 && ["Golf bags", "Ski gear", "Skis", "Oversize"].includes(k)).map(([k, n]) => `${n} ${k === "Oversize" ? (n === 1 ? "oversize item" : "oversize items") : k === "Golf bags" && n === 1 ? "golf bag" : k === "Skis" ? "ski gear" : k.toLowerCase()}`).join(", ");
+    legs.push({
+      fromAirportId: from.id, toAirportId: to.id, departLocal: `${l.date}T${l.time || "09:00"}`, passengers: d.pax,
+      luggage: { checked, carryOn, ...(oversize ? { oversize } : {}) },
+      chauffeurPickup: d.addons.includes("car_departure"), chauffeurDropoff: d.addons.includes("car_arrival"),
+    });
+  }
+  try {
+    const actor = await actorFor(user);
+    let aircraftPref: { slug: string; label: string; category?: string; registration?: string; sample: boolean } | undefined;
+    if (d.aircraft) {
+      const a = await one<Pick<Aircraft, "slug" | "type" | "manufacturer" | "year" | "category" | "tail" | "sample">>(
+        "select slug, type, manufacturer, year, category, tail, sample from aircraft where slug = $1 and active", [d.aircraft]);
+      if (a) aircraftPref = { slug: a.slug, label: [a.year, a.manufacturer, a.type].filter(Boolean).join(" "), category: a.category, registration: tailLabel(a), sample: !!a.sample };
+    }
+    const res = await createCharterRequest(actor, {
+      tripType: d.trip, legs, categoryPref: (aircraftPref?.category ?? d.category) || undefined,
+      aircraftPref, addons: d.addons, bags: Object.fromEntries(Object.entries(d.bags).filter(([, n]) => n > 0)),
+      notes: [d.notes, d.pets ? "Travelling with pets." : ""].filter(Boolean).join(" ") || undefined,
+    });
+    return { tripRef: res.tripRef };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : "Check the trip details." };
+  }
 }

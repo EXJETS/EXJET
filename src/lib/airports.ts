@@ -10,6 +10,10 @@ export const AIRPORTS: Airport[] = [
   { code: "KDFW", name: "Dallas Fort Worth Intl", city: "Dallas, TX", lat: 32.9, lon: -97.04 },
   { code: "KFTW", name: "Fort Worth Meacham", city: "Fort Worth, TX", lat: 32.82, lon: -97.36 },
   { code: "KAFW", name: "Fort Worth Alliance", city: "Fort Worth, TX", lat: 32.99, lon: -97.32 },
+  { code: "KRBD", name: "Dallas Executive", city: "Dallas, TX", lat: 32.68, lon: -96.87 },
+  { code: "KFWS", name: "Fort Worth Spinks", city: "Fort Worth, TX", lat: 32.57, lon: -97.31 },
+  { code: "KGYI", name: "North Texas Regional", city: "Sherman, TX", lat: 33.71, lon: -96.67 },
+  { code: "KGDJ", name: "Granbury Regional", city: "Granbury, TX", lat: 32.44, lon: -97.82 },
   { code: "KHOU", name: "William P. Hobby", city: "Houston, TX", lat: 29.65, lon: -95.28 },
   { code: "KIAH", name: "George Bush Intercontinental", city: "Houston, TX", lat: 29.98, lon: -95.34 },
   { code: "KAUS", name: "Austin Bergstrom", city: "Austin, TX", lat: 30.19, lon: -97.67 },
@@ -54,6 +58,23 @@ export const AIRPORTS: Airport[] = [
   { code: "EGGW", name: "London Luton", city: "London, UK", lat: 51.87, lon: -0.37 },
   { code: "LFPB", name: "Paris Le Bourget", city: "Paris, FR", lat: 48.97, lon: 2.44 },
   { code: "LFMN", name: "Nice Cote d'Azur", city: "Nice, FR", lat: 43.66, lon: 7.22 },
+  // Airline and cargo hubs, for Group charter and Cargo charter.
+  { code: "KMIA", name: "Miami Intl", city: "Miami, FL", lat: 25.79, lon: -80.29 },
+  { code: "KORD", name: "Chicago O'Hare Intl", city: "Chicago, IL", lat: 41.98, lon: -87.9 },
+  { code: "KLAX", name: "Los Angeles Intl", city: "Los Angeles, CA", lat: 33.94, lon: -118.41 },
+  { code: "KONT", name: "Ontario Intl", city: "Ontario, CA", lat: 34.06, lon: -117.6 },
+  { code: "KEWR", name: "Newark Liberty Intl", city: "Newark, NJ", lat: 40.69, lon: -74.17 },
+  { code: "KMEM", name: "Memphis Intl", city: "Memphis, TN", lat: 35.04, lon: -89.98 },
+  { code: "KSDF", name: "Louisville Muhammad Ali Intl", city: "Louisville, KY", lat: 38.17, lon: -85.74 },
+  { code: "KCVG", name: "Cincinnati Northern Kentucky Intl", city: "Cincinnati, OH", lat: 39.05, lon: -84.66 },
+  { code: "KDEN", name: "Denver Intl", city: "Denver, CO", lat: 39.86, lon: -104.67 },
+  { code: "KPHX", name: "Phoenix Sky Harbor Intl", city: "Phoenix, AZ", lat: 33.43, lon: -112.01 },
+  { code: "PANC", name: "Ted Stevens Anchorage Intl", city: "Anchorage, AK", lat: 61.17, lon: -150.0 },
+  { code: "MMMX", name: "Mexico City Intl", city: "Mexico City, MX", lat: 19.44, lon: -99.07 },
+  { code: "EGLL", name: "London Heathrow", city: "London, UK", lat: 51.47, lon: -0.45 },
+  { code: "EHAM", name: "Amsterdam Schiphol", city: "Amsterdam, NL", lat: 52.31, lon: 4.76 },
+  { code: "EDDF", name: "Frankfurt", city: "Frankfurt, DE", lat: 50.03, lon: 8.57 },
+  { code: "OMDB", name: "Dubai Intl", city: "Dubai, AE", lat: 25.25, lon: 55.36 },
 ];
 
 export function findAirport(code: string | null | undefined) {
@@ -75,4 +96,55 @@ export function searchAirports(query: string, limit = 6) {
     return 9;
   };
   return AIRPORTS.map((a) => [score(a), a] as const).filter(([n]) => n < 9).sort((x, y) => x[0] - y[0]).slice(0, limit).map(([, a]) => a);
+}
+
+// Time zone of each listed airport, from the state or country in its city
+// line, with a few codes set by hand. Unlisted codes have no zone, so the
+// search page shows "Arrival" without a clock rather than a wrong time.
+const ZONE_BY_REGION: Record<string, string> = {
+  TX: "America/Chicago", IL: "America/Chicago", TN: "America/Chicago", LA: "America/Chicago",
+  FL: "America/New_York", NY: "America/New_York", MA: "America/New_York", GA: "America/New_York", DC: "America/New_York",
+  CO: "America/Denver", WY: "America/Denver", ID: "America/Boise", AZ: "America/Phoenix",
+  CA: "America/Los_Angeles", NV: "America/Los_Angeles", WA: "America/Los_Angeles",
+  NJ: "America/New_York", KY: "America/New_York", OH: "America/New_York", AK: "America/Anchorage",
+  NL: "Europe/Amsterdam", DE: "Europe/Berlin", AE: "Asia/Dubai",
+  BS: "America/Nassau", "St. Maarten": "America/Lower_Princes", UK: "Europe/London", FR: "Europe/Paris",
+};
+const ZONE_BY_CODE: Record<string, string> = { MMUN: "America/Cancun", MMSD: "America/Mazatlan", MMMX: "America/Mexico_City" };
+
+export function airportTz(code: string | null | undefined): string | undefined {
+  const a = findAirport(code);
+  if (!a) return undefined;
+  if (ZONE_BY_CODE[a.code]) return ZONE_BY_CODE[a.code];
+  const region = a.city.includes(", ") ? a.city.split(", ").pop()! : a.city;
+  return ZONE_BY_REGION[region];
+}
+
+/** Offset of a zone from UTC, in minutes, at a given instant. */
+function zoneOffset(tz: string, at: Date) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" })
+      .formatToParts(at).map((p) => [p.type, p.value]),
+  );
+  const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute);
+  return Math.round((asUtc - at.getTime()) / 60000);
+}
+
+/**
+ * Local arrival time ("13:05") at `to`, for a departure at local `time` on
+ * `date` from `from`, after `hours` in the air. Returns undefined when either
+ * zone is unknown. `dayShift` is +1 when it lands the next local day.
+ */
+export function localArrival(from: string, to: string, date: string | undefined, time: string, hours: number) {
+  const fz = airportTz(from), tz = airportTz(to);
+  if (!fz || !tz) return undefined;
+  const [y, mo, d] = (date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : new Date().toISOString().slice(0, 10)).split("-").map(Number);
+  const [h, m] = time.split(":").map(Number);
+  const guess = new Date(Date.UTC(y, mo - 1, d, h, m));
+  const depart = new Date(guess.getTime() - zoneOffset(fz, guess) * 60000);
+  const land = new Date(depart.getTime() + Math.round(hours * 60) * 60000);
+  const local = new Date(land.getTime() + zoneOffset(tz, land) * 60000);
+  const hhmm = `${String(local.getUTCHours()).padStart(2, "0")}:${String(local.getUTCMinutes()).padStart(2, "0")}`;
+  const dayShift = Math.round((Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate()) - Date.UTC(y, mo - 1, d)) / 86400000);
+  return { hhmm, dayShift };
 }

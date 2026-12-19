@@ -2,34 +2,47 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
 
-export function MobileMenu({ items }: { items: { href: string; label: string }[] }) {
+// Phone navigation (wireframe v3, Dec 16 2026): a quiet "Menu" label in the bar opens a full
+// screen night panel. The three services lead, large and numbered; the rest sit in two quiet
+// columns; one action closes the panel. Styles are plain CSS (.xmenu) so the website copy's
+// script builds the same panel.
+const MORE: [string, string][] = [
+  ["/trips", "Trips"], ["/inbox", "Inbox"], ["/how-it-works", "How it works"], ["/find-a-flight", "Find a flight"],
+  ["/routes", "Popular routes"], ["/insights", "Insights"], ["/help", "Help center"], ["/contact", "Contact"],
+];
+
+export function MobileMenu({ items, signedIn = false }: { items: { href: string; label: string }[]; signedIn?: boolean }) {
   const [open, setOpen] = useState(false);
+  const [top, setTop] = useState(60);
   const path = usePathname();
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) setTop(Math.max(0, document.querySelector("header")?.getBoundingClientRect().bottom ?? 60));
     return () => { document.body.style.overflow = ""; };
   }, [open]);
+  const more: [string, string][] = [...MORE, signedIn ? ["/account", "Account"] : ["/login", "Sign in"]];
   return (
     <>
-      <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}
-        className="grid h-8 w-8 place-items-center rounded-md border border-platinum lg:hidden">
-        {open ? <X size={16} /> : <Menu size={16} />}
+      <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)} className="xmenu-btn lg:hidden">
+        {open ? <>Close <span className="xmenu-x" aria-hidden /></> : <>Menu <span className="xmenu-bars" aria-hidden><i /><i /></span></>}
       </button>
       {open && (
-        <div className="fixed inset-x-0 bottom-0 top-14 z-50 overflow-y-auto bg-white lg:hidden">
-          <nav aria-label="Mobile" className="wrap py-4">
-            <ul className="divide-y divide-platinum">
-              {items.map((n) => (
-                <li key={n.href}><Link href={n.href} className="flex h-12 items-center text-[16px] font-medium">{n.label}</Link></li>
+        <div className="xmenu lg:hidden" style={{ top }}>
+          <nav aria-label="Mobile">
+            <ol className="xmenu-main">
+              {items.map((n, i) => (
+                <li key={n.href}><Link href={n.href}><small>{String(i + 1).padStart(2, "0")}</small>{n.label}</Link></li>
               ))}
-              {[["/how-it-works", "How it works"], ["/find-a-flight", "Find a flight"], ["/insights", "Insights"], ["/help", "Help center"], ["/contact", "Contact"]].map(([href, label]) => (
-                <li key={href}><Link href={href} className="flex h-12 items-center text-[16px] text-graphite">{label}</Link></li>
-              ))}
+            </ol>
+            <p className="xmenu-cap">More</p>
+            <ul className="xmenu-sub">
+              {more.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}
             </ul>
           </nav>
+          <Link href="/search" className="xmenu-cta">Search aircraft</Link>
+          <p className="xmenu-foot">EXJET · Private aviation, made to measure</p>
         </div>
       )}
     </>

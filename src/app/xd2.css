@@ -1,0 +1,207 @@
+/* Repo additions to the EXJET booking design (xd.css): links where the prototype had buttons,
+   the footer legal line, and pieces the prototype did not need. */
+.x-hd .x-r a{width:40px;height:40px;display:grid;place-items:center;border-radius:3px;color:#fff}
+.x-hd .x-mainhd>a{display:flex;align-items:center;flex:none}
+.x-hd .x-mainhd>a:hover{opacity:.9}
+.x-hd .x-r{align-items:center}
+.x-ft .x-lk{color:#fff}
+.x-ft a:hover{color:#fff}
+.x-ft .x-disc{padding-top:20px;color:#9BA6B3;font-size:12px;line-height:1.6;max-width:760px}
+.x-ft .x-lg{border-top:0;padding-top:16px}
+.x-ft .x-legal{display:flex;flex-wrap:wrap;gap:8px 16px}
+.x-ft{padding-bottom:calc(36px + 72px + env(safe-area-inset-bottom))}
+@media (min-width:960px){.x-ft{padding-bottom:36px}.x-hd .x-r .x-acct{display:flex;width:auto;padding:0 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}}
+.x-tb a{text-decoration:none}
+.x-btn:hover{background:var(--n7)}
+.x-btn.x-ghost:hover,.x-btn.x-lt:hover{background:var(--mist)}
+.x-btn[disabled]{opacity:.5;pointer-events:none}
+.x-err{margin-top:12px;font-size:14px;color:#B3261E}
+.x-fld{cursor:pointer}
+
+/* Booking box inputs (repo) */
+.x-in-f{position:relative;cursor:text}
+.x-fld input,.x-fld select{display:block;width:100%;min-width:0;font:600 16px/1.3 "Inter Variable",Inter,sans-serif;color:var(--ink);background:transparent;border:0;outline:0;padding:2px 0 0;margin:0;appearance:none;-webkit-appearance:none}
+.x-fld input::placeholder{font-weight:400;color:#8a929c}
+.x-fld input[type=date]{min-height:22px}
+.x-fld input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.x-fld select{cursor:pointer}
+.x-fld .x-sub{display:block;font-style:normal;font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.x-fld:focus-within{box-shadow:inset 0 -2px 0 var(--navy)}
+.x-fld .x-cd{width:16px;height:16px;margin-left:auto;color:var(--ink2)}
+.x-dd{position:absolute;left:0;right:0;top:100%;z-index:60;background:#fff;border:1px solid var(--hair);border-radius:4px;box-shadow:0 18px 40px rgba(4,26,49,.18);padding:4px;min-width:300px;list-style:none;margin:2px 0 0}
+.x-dd button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 12px;border-radius:3px;text-align:left}
+.x-dd button.x-on{background:var(--mist)}
+.x-dd .x-code{font:600 12px/1 "Inter Variable";letter-spacing:.04em;border:1px solid var(--hair);border-radius:3px;padding:8px 0;width:48px;text-align:center;flex:none}
+.x-dd b{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.x-dd small{display:block;font-size:12px;color:var(--ink2)}
+.x-popw{position:relative}
+.x-pop{position:absolute;left:0;top:100%;z-index:60;width:min(380px,calc(100vw - 32px));background:#fff;border:1px solid var(--hair);border-radius:4px;box-shadow:0 24px 48px rgba(4,26,49,.22);padding:8px 20px 16px;color:var(--ink)}
+.x-pop .x-cnt{border-top:0}
+.x-popa{display:flex;gap:12px;justify-content:flex-end;padding-top:16px}
+.x-popa .x-btn{width:auto;padding:0 24px;height:40px}
+.x-popa .x-ebtn{height:40px}
+.x-bkg.x-more{border-top:1px solid var(--hair)}
+.x-go{display:flex;gap:12px;align-items:center}
+.x-go .x-add{flex:none;height:56px}
+.x-rm{color:var(--ink2);cursor:pointer}
+.x-bkf .x-err{margin:0 16px 16px}
+@media (max-width:959px){.x-pop{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:85svh;overflow:auto;border-radius:12px 12px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom));z-index:90}}
+@media (min-width:960px){.x-bkg.x-g6{grid-template-columns:2.2fr 1fr 1fr 1.4fr 1fr auto}
+.x-bkg.x-g6>.x-fld,.x-bkg.x-g6>.x-popw>.x-fld{border-right:1px solid var(--hair)}
+.x-bkg>.x-popw>.x-fld{border-bottom:0;border-right:1px solid var(--hair);height:100%}
+.x-bkg>label.x-fld{border-bottom:0;border-right:1px solid var(--hair)}
+.x-bkg.x-more{grid-template-columns:2.2fr 1fr 1fr auto}}
+
+/* Repo pages in the design */
+.x-pg{padding-top:24px;padding-bottom:56px}
+.x-pg .x-ph2{margin-bottom:20px}
+.x-tl2{display:grid;gap:12px}
+@media (min-width:960px){.x-tl2{grid-template-columns:1fr 1fr}.x-pg{padding-top:40px;padding-bottom:80px}}
+.x-bk:has(+.x-pg),.x-bk:has(+.x-wrap){padding-bottom:0}
+.x-bk:has(+.x-pg) .x-ftabs a.x-on{border-radius:4px 4px 0 0}
+
+/* Search: links in place of the design's buttons */
+.x-rhead{top:0}
+.x-days a{flex:1 0 82px;padding:12px 8px;text-align:center;border-bottom:2px solid transparent;font-size:12px;color:var(--ink2)}
+.x-days a b{display:block;font-size:14px;color:var(--ink);font-weight:600}
+.x-days a.x-on{border-color:var(--navy);background:var(--mist)}
+.x-ctabs a{padding:12px 2px 12px;font-size:12px;color:var(--ink2);border-right:1px solid var(--hair);line-height:1.3;white-space:nowrap;text-align:center}
+.x-ctabs a:last-child{border-right:0}
+.x-ctabs a b{display:block;font-size:14px;color:var(--ink);font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.x-ctabs a.x-on{background:var(--navy);color:#C7CCD2}
+.x-ctabs a.x-on b{color:#fff}
+.x-edit summary{list-style:none;display:inline-flex;align-items:center;cursor:pointer}
+.x-edit summary::-webkit-details-marker{display:none}
+.x-edit[open] summary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.x-editp{position:absolute;left:0;right:0;top:100%;background:var(--navy);padding:16px var(--pad) 20px;z-index:40;box-shadow:0 20px 40px rgba(4,26,49,.25)}
+.x-editp .x-bkf{max-width:var(--max);margin:0 auto;border-radius:4px}
+.x-rhead{position:sticky}
+.x-jets{margin-top:36px;padding-top:28px;border-top:1px solid var(--hair)}
+.x-jets h2{font-family:Michroma,"Inter Variable";font-weight:400;font-size:17px;color:var(--navy);margin-bottom:8px}
+.x-jets>p{font-size:13px;color:var(--ink2);margin-bottom:16px}
+
+/* Membership and service pages */
+.x-faq details{border-bottom:1px solid var(--hair);padding:16px 0}
+.x-faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;cursor:pointer}
+.x-faq summary::-webkit-details-marker{display:none}
+.x-faq details[open] .x-cd{transform:rotate(180deg)}
+.x-faq p{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.5}
+.x-apply{border:1px solid var(--hair);border-radius:4px;padding:20px;background:#fff;scroll-margin-top:72px}
+.x-apply h2{font-family:Michroma,"Inter Variable";font-weight:400;font-size:18px;color:var(--navy);margin-top:8px}
+.x-apply .x-cap{color:var(--ink2)}
+.x-mgrid{display:grid;gap:28px}
+@media (min-width:960px){.x-mgrid{grid-template-columns:1fr 420px;gap:56px;align-items:start}.x-apply{padding:28px;position:sticky;top:84px}}
+.x-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:4px 0 20px}
+.x-chips a{flex:none;height:36px;padding:0 16px;border:1px solid var(--plat);border-radius:3px;display:inline-flex;align-items:center;font-size:13px;font-weight:500;color:var(--ink)}
+.x-chips a.x-on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* Booking flow step bar (repo) */
+.x-progb{position:sticky;top:0;z-index:40}
+.x-progb .x-wrap{align-items:stretch}
+.x-progb .x-pb{flex:none;width:44px;display:grid;place-items:center;color:#fff;margin-left:-12px}
+.x-progb span i{font-style:normal}
+@media (min-width:960px){.x-progb span .x-t{display:inline}}
+/* Charter results: Choose your aircraft (Dec 17 2026) */
+.x-air{display:grid;grid-template-columns:1fr;gap:16px}
+.x-airc{background:#fff;border:1px solid var(--hair);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.x-airc.x-on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.x-airc.x-na{opacity:.55}
+.x-airp{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--night)}
+.x-airt{position:absolute;left:12px;top:12px;z-index:2;font-family:Michroma,"Inter Variable";font-size:10px;letter-spacing:.18em;text-transform:uppercase;background:#fff;color:var(--navy);padding:8px 12px;border-radius:3px}
+.x-airb{padding:16px 20px 20px;display:flex;flex-direction:column;gap:16px;flex:1}
+.x-airh h2{font-size:19px;font-weight:500;color:var(--navy);letter-spacing:-.01em}
+.x-airh span{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+.x-airs{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--ink)}
+.x-airs li{display:flex;align-items:center;gap:8px}
+.x-airs .x-i{width:16px;height:16px;color:var(--ink2)}
+.x-airf{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--hair)}
+.x-airf b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.x-airf b.x-dim{font-size:15px;font-weight:500;color:var(--ink2)}
+.x-airf span{font-size:12px;color:var(--ink2)}
+.x-airf .x-btn{height:44px;padding:0 24px}
+.x-btn.x-off{opacity:.5;pointer-events:none}
+@media (min-width:640px){.x-air{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.x-air{grid-template-columns:repeat(3,1fr);gap:20px}}
+.x-airl .x-airf>.x-i{color:var(--navy)}
+.x-fleet .x-airc{width:78vw;max-width:320px}
+@media (min-width:960px){.x-fleet .x-airc{width:auto;max-width:none}.x-fleet .x-airs{gap:12px;font-size:12px}.x-fleet .x-airf b{font-size:18px}}
+.x-how{display:grid;grid-template-columns:1fr;gap:12px;counter-reset:none}
+.x-how li{background:#fff;border:1px solid var(--hair);border-radius:6px;padding:20px;display:grid;grid-template-columns:40px 1fr;column-gap:16px;row-gap:2px;align-items:start}
+.x-how .x-ic{grid-row:1/4;width:40px;height:40px;border-radius:3px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.x-how small{font-family:Michroma,"Inter Variable";font-size:10px;letter-spacing:.2em;color:var(--ink2)}
+.x-how h3{font-size:16px;font-weight:600;color:var(--ink)}
+.x-how p{font-size:14px;color:var(--ink2);line-height:1.45}
+@media (min-width:960px){.x-how{grid-template-columns:repeat(3,1fr);gap:20px}.x-how li{padding:24px}}
+.x-airt.x-off{display:none}
+
+/* Clean spacing pass (Dec 18 2026). All spacing sits on a 4 px grid, no text below 11 px,
+   every tap target at least 40 px and most 44 px (Apple), and more air between sections. */
+:root{--pad:24px}
+.x-sec{padding:56px 0 16px}
+.x-sec.x-mist{padding-bottom:56px;margin-top:48px}
+.x-sh{margin-bottom:24px}
+.x-ph2{padding:32px 0 16px}
+.x-ph2 p{max-width:560px;line-height:1.5}
+.x-rtop{padding:24px 0 16px}
+.x-note{line-height:1.5}
+.x-hd .x-r button{width:44px;height:44px}
+.x-back{height:44px}
+.x-swap{width:44px;height:44px}
+.x-stp button{width:40px;height:40px}
+.x-chips button,.x-chips a{height:40px}
+.x-seg2 button{height:40px}
+.x-ebtn{height:40px}
+.x-popa .x-btn,.x-popa .x-ebtn{height:44px}
+@media (min-width:960px){
+  :root{--pad:40px}
+  .x-sec{padding-top:96px}
+  .x-sec.x-mist{padding-bottom:96px;margin-top:80px}
+  .x-sh{margin-bottom:32px}
+  .x-ph2{padding:56px 0 24px}
+  .x-rtop{padding:32px 0 20px}
+}
+.x-svc.x-s4{grid-template-columns:1fr}
+@media (min-width:640px){.x-svc.x-s4{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.x-svc.x-s4{grid-template-columns:repeat(4,1fr)}}
+/* Nav bar: the chevron logo (Dec 18 2026). Chevron over EXJET, white on navy. */
+.x-chl{display:block;flex:none;width:46px;height:24px;color:#fff;fill:currentColor}
+@media (min-width:960px){.x-chl{width:54px;height:28px}}
+/* Slim nav bar (Dec 18): 52px phone, 64px desktop */
+.x-hd .x-wrap{height:52px}
+.x-hd .x-r button,.x-hd .x-r a{width:40px;height:40px}
+.x-chl{width:36px;height:19px}
+@media (min-width:960px){.x-hd .x-wrap{height:64px}.x-chl{width:44px;height:23px}.x-hd .x-r .x-acct{width:auto;height:36px}}
+
+/* Choose your aircraft shows only the classes that fit (Dec 18) */
+.x-airc[hidden],.x-big[hidden]{display:none}
+.x-rtop .x-match{margin-top:8px;color:var(--ink)}
+.x-big{display:flex;flex-direction:column;gap:16px;border:1px solid var(--hair);border-radius:6px;padding:24px;background:#fff}
+.x-big p{font-size:14px;color:var(--ink2);line-height:1.5}
+.x-big p b{display:block;font-size:17px;font-weight:500;color:var(--navy);margin-bottom:4px}
+.x-big div{display:flex;gap:12px;flex-wrap:wrap}
+@media (min-width:960px){.x-big{flex-direction:row;align-items:center;justify-content:space-between}}
+.x-steps3{display:grid;grid-template-columns:1fr;gap:12px;margin:8px 0 20px}
+.x-steps3 li{display:grid;grid-template-columns:24px 1fr;column-gap:12px;row-gap:4px;align-items:center;background:#fff;border:1px solid var(--hair);border-radius:6px;padding:16px 20px}
+.x-steps3 .x-i{width:20px;height:20px;color:var(--navy)}
+.x-steps3 b{font-size:15px;font-weight:500;color:var(--navy)}
+.x-steps3 span{grid-column:2;font-size:13px;color:var(--ink2)}
+@media (min-width:960px){.x-steps3{grid-template-columns:repeat(3,1fr);gap:20px}}
+
+/* Group and cargo search bars */
+.x-svw{color:var(--ink)}
+.x-svb .x-bkl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink2);height:42px;margin:0}
+.x-svb .x-bkl .x-i{width:16px;height:16px;color:var(--navy)}
+.x-stp input{width:64px;height:32px;border:1px solid var(--hair);border-radius:3px;text-align:center;font:600 15px/1 "Inter Variable";color:var(--ink);background:#fff}
+.x-dims{display:flex;gap:6px}
+.x-dim{display:flex;flex-direction:column;align-items:center;gap:2px}
+.x-dim small{font-size:11px;color:var(--ink2)}
+.x-dim input{width:52px;height:32px;border:1px solid var(--hair);border-radius:3px;text-align:center;font:600 14px/1 "Inter Variable";color:var(--ink)}
+.x-cr .x-seg2{flex:none}
+.x-fitr{border-top:1px solid var(--hair);padding:12px 16px;font-size:13px;color:var(--ink2);display:grid;gap:6px}
+.x-fitr:empty{display:none}
+.x-fitr p{margin:0}
+.x-fitr b{color:var(--ink);font-weight:600;margin-right:4px}
+.x-fitb{display:inline-block;background:var(--navy);color:#fff;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 8px;border-radius:3px;margin-right:8px;vertical-align:1px}
+.x-fitn{display:flex;gap:8px;align-items:flex-start}
+.x-fitn .x-i{width:15px;height:15px;flex:none;margin-top:1px;color:var(--navy)}
+.x-fitn a{color:var(--navy);text-decoration:underline;text-underline-offset:2px}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "@/components/icons";
 import { submitInquiry, type FormState } from "./actions";
 
 export type InquiryField = { name: string; label: string; type?: "text" | "number" | "date" | "select" | "textarea"; options?: string[] };

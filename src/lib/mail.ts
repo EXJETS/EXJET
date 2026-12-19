@@ -1,4 +1,12 @@
 import { q } from "./db";
+import { isStaging, safeRecipient } from "./mkt/core";
+
+// Outside production, real delivery is allowed only to safe test recipients
+// (STAGING_SAFE_RECIPIENT_DOMAINS, default example.test). Everything else is
+// recorded in the outbox as blocked and never leaves the app.
+function stagingBlocks(to: string) {
+  return isStaging() && !safeRecipient(to);
+}
 
 export function deliveryMode() {
   return {
@@ -12,6 +20,10 @@ export async function sendEmail(to: string, subject: string, body: string, relat
     "insert into outbox (to_addr, subject, body, related, status) values ($1,$2,$3,$4,'queued') returning id",
     [to, subject, body, related ?? null],
   );
+  if (stagingBlocks(to)) {
+    await q("update outbox set status = 'blocked_staging' where id = $1", [row.id]);
+    return { delivered: false };
+  }
   if (!process.env.RESEND_API_KEY) {
     await q("update outbox set status = 'not_configured' where id = $1", [row.id]);
     return { delivered: false };
@@ -34,6 +46,7 @@ export async function sendEmail(to: string, subject: string, body: string, relat
 export async function sendSms(to: string, body: string) {
   const sid = process.env.TWILIO_ACCOUNT_SID, token = process.env.TWILIO_AUTH_TOKEN, from = process.env.TWILIO_FROM;
   if (!sid || !token || !from) return { delivered: false };
+  if (isStaging()) return { delivered: false }; // no real texts outside production
   const res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
     method: "POST",
     headers: { Authorization: "Basic " + Buffer.from(`${sid}:${token}`).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" },

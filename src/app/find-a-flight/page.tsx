@@ -1,26 +1,41 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { PageHead } from "@/components/Section";
-import { AvinodeFrame } from "@/components/forms/AvinodeFrame";
+import { XBookBox, XFTabs } from "@/components/x/XBookBox";
+import { XI } from "@/components/x/icons";
 
 export const metadata: Metadata = {
   title: "Find a flight",
-  description: "Search available private jet aircraft and empty legs worldwide through the EXJET aircraft search, powered by Avinode.",
+  description: "Private jet charter worldwide with EXJET. Enter the route, travelers and bags; EXJET shows the jet classes that fit, with one total price.",
   alternates: { canonical: "/find-a-flight" },
 };
+
+// Find a flight (Dec 18): the same booking box as Home. Results show only the
+// jet classes that fit the travelers, bags and longest flight, best fit first.
+const STEPS: [string, string, string][] = [
+  ["plane", "Your trip", "Route, date, travelers and bags."],
+  ["seat", "Best fit", "Only jets with the seats, hold and range."],
+  ["tix", "One total price", "Operator named before you pay."],
+];
 
 export default function FindAFlightPage() {
   return (
     <>
-      <PageHead eyebrow="Find a flight" title="Search aircraft worldwide" intro="Search live aircraft availability across operators worldwide, powered by Avinode. Requests from this search go to charter@exjet.com." />
-      <div className="wrap py-10">
-        <div className="mb-6 flex flex-col gap-3 rounded-xl bg-mist p-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[15px] text-charcoal">Prefer to browse aircraft by photo, seats and amenities? Use the EXJET marketplace search.</p>
-          <Link href="/search" className="btn-secondary btn-sm shrink-0">Browse the marketplace <ArrowRight size={15} /></Link>
+      <div className="x-bk"><div className="x-wrap">
+        <XFTabs on="book" />
+        <XBookBox />
+        <div className="x-trust">
+          <span><XI n="shield" />Part 135 operators only</span>
+          <span><XI n="tix" />Total price, taxes included</span>
+          <span className="x-dsk"><XI n="user" />Operator named before you pay</span>
         </div>
-        <AvinodeFrame />
-      </div>
+      </div></div>
+      <div className="x-sec"><div className="x-wrap">
+        <div className="x-ph2"><div className="x-cap">Find a flight</div><h1>Matched to your trip</h1><p>Every search shows only the jet classes that carry your party, your bags and your longest flight nonstop.</p></div>
+        <ol className="x-steps3">
+          {STEPS.map(([n, t, b]) => <li key={t}><XI n={n} /><b>{t}</b><span>{b}</span></li>)}
+        </ol>
+        <p className="x-note"><XI n="info" />Flexible on dates? <Link href="/empty-legs" className="x-lnk">See confirmed one ways</Link>.</p>
+      </div></div>
     </>
   );
 }

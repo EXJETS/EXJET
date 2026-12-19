@@ -5,7 +5,7 @@ import type { Db } from "./db";
 // operator and listing data through Admin > Data import.
 
 const OPERATORS = [
-  { name: "Sample Operator A", base: "KDAL", tier: "Platinum", floating: true },
+  { name: "Sample Operator A", base: "KDAL", tier: "Platinum", floating: false },
   { name: "Sample Operator B", base: "KTEB", tier: "Gold+", floating: false },
   { name: "Sample Operator C", base: "KVNY", tier: "Platinum", floating: true },
 ];
@@ -46,7 +46,12 @@ export async function seedIfEmpty(db: Db) {
   // Seed placeholder data once per database. Removing samples later (admin
   // import page) does not bring them back, because the flag stays set.
   const flag = await db.query<{ value: string }>("select value from app_meta where key = 'sample_seeded'");
-  if (flag.length) return;
+  if (flag.length) {
+    // Older seeds carried draft copy on sample rows; bring it in line. Sample rows only.
+    await db.query("update aircraft set description = replace(replace(description, 'Sample listing for the wireframe.', 'Sample listing.'), 'Replace with the real tail, photos and cabin details.', 'The operator confirms the tail, photos and cabin details with your quote.') where sample and description like 'Sample listing for the wireframe.%'");
+    await db.query("update sale_listings set description = replace(description, 'Sample listing for the wireframe.', 'Sample listing.') where sample and description like 'Sample listing for the wireframe.%'");
+    return;
+  }
   const [{ n }] = await db.query<{ n: number }>("select count(*)::int as n from aircraft");
   await db.query("insert into app_meta (key, value) values ('sample_seeded', now()::text) on conflict (key) do nothing");
   if (n > 0) return;
@@ -65,7 +70,7 @@ export async function seedIfEmpty(db: Db) {
       [
         `${slugify(a.type)}-${a.base.toLowerCase()}-${i + 1}`, a.type, a.manufacturer, a.category, a.year, a.seats,
         a.range, a.cruise, a.base, a.city, JSON.stringify(a.amenities), JSON.stringify(a.photos),
-        `Sample listing for the wireframe. A ${a.year} ${a.manufacturer} ${a.type} based at ${a.base}, seating up to ${a.seats}. Replace with the real tail, photos and cabin details.`,
+        `Sample listing. A ${a.year} ${a.manufacturer} ${a.type} based at ${a.base}, seating up to ${a.seats}. The operator confirms the tail, photos and cabin details with your quote.`,
         opIds[a.op], a.featured ?? false,
       ],
     );
@@ -81,7 +86,7 @@ export async function seedIfEmpty(db: Db) {
           { name: "Major inspection", status: "Due in 18 months" },
           { name: "Landing gear overhaul", status: "Not due" },
         ]),
-        "Sample listing for the wireframe. Real listings require proof of ownership, a mandate or representative agreement, and maintenance records before they go live.",
+        "Sample listing. Real listings require proof of ownership, a mandate or representative agreement, and maintenance records before they go live.",
       ],
     );
   }

@@ -4,7 +4,7 @@ import { q, one } from "./db";
 import { ADDON_LABEL, SERVICE_LABEL, cargoSummary, parseService, serviceClassName, type CargoDetails } from "./services";
 import { sendEmail } from "./mail";
 import { logEvent } from "./events";
-import { inboxAddress, categoryName, getService } from "./catalog";
+import { inboxAddress, categoryName, getService, deskFor } from "./catalog";
 import { TRIP_TYPES, money, type Leg } from "./format";
 import { displayName, type User } from "./session";
 
@@ -38,11 +38,11 @@ export async function onRfqCreated(rfqId: string, user: User) {
   const bagLine = svc === "cargo" ? "" : `\nBags: ${Object.entries(rfq.bags).filter(([, v]) => v).map(([k, v]) => `${v} ${k}`).join(", ") || "none listed"}`;
   const summary = `${SERVICE_LABEL[svc]}\n${TRIP_TYPES[rfq.trip_type]}, ${who}, ${cls}${chosen}\n${legLines(rfq.legs)}${bagLine}${rfq.pets ? "\nTraveling with pets" : ""}${rfq.types?.length ? `\nPreferred types (blast operators of these): ${rfq.types.join(", ")}` : ""}${rfq.addons?.length ? `\nAdd ons: ${rfq.addons.map((x) => ADDON_LABEL[x] ?? x).join(", ")}` : ""}${rfq.notes ? `\nNotes: ${rfq.notes}` : ""}`;
   // 2. Route to the charter desk with everything needed to blast operators.
-  await sendEmail(inboxAddress("charter"), `${svc === "cargo" ? "Cargo RFQ" : svc === "airliner" ? "Airliner RFQ" : "RFQ"} ${rfq.ref}: ${rfq.legs[0]?.from} to ${rfq.legs[0]?.to}`,
+  await sendEmail(deskFor(svc).email, `${svc === "cargo" ? "Cargo RFQ" : svc === "airliner" ? "Airliner RFQ" : "RFQ"} ${rfq.ref}: ${rfq.legs[0]?.from} to ${rfq.legs[0]?.to}`,
     `New charter request from ${displayName(user)} (${user.email}, ${user.phone ?? "no phone"}).\nKYC: ${user.kyc_status}\n\n${summary}\n\nMatched aircraft in database: ${matched?.n ?? 0}\nQuote target: ${sla.toISOString()}\n\nOpen: ${SITE}/admin/rfqs/${rfq.ref}`, rfq.ref);
   // 3. Acknowledge the client.
   await sendEmail(user.email, `We received your request ${rfq.ref}`,
-    `Your request ${rfq.ref} is with our charter desk.\n\n${summary}\n\nQuotes appear in your trip as operators respond. Track it at ${SITE}/trips/${rfq.ref}`, rfq.ref);
+    `Your request ${rfq.ref} is with our ${deskFor(svc).name} at ${deskFor(svc).email}.\n\n${summary}\n\nQuotes appear in your trip as operators respond. Track it at ${SITE}/trips/${rfq.ref}`, rfq.ref);
   await q("insert into messages (rfq_id, sender, body) values ($1,'system',$2)", [rfqId,
     svc === "jet"
     ? `Request received. We are sourcing ${categoryName(rfq.category).toLowerCase()} aircraft from certificated operators. ${matched?.n ?? 0} aircraft in our network match your trip so far.`
@@ -64,22 +64,22 @@ export async function onQuoteAdded(rfqId: string, quoteId: string, actor: string
 }
 
 export async function onQuoteAccepted(rfqId: string, quoteId: string, user: User) {
-  const rfq = await one<{ ref: string }>("select ref from rfqs where id = $1", [rfqId]);
+  const rfq = await one<{ ref: string; service: string | null }>("select ref, service from rfqs where id = $1", [rfqId]);
   const quote = await one<{ aircraft_type: string; operator_name: string | null; price_cents: string; taxes_cents: string }>("select * from quotes where id = $1", [quoteId]);
   if (!rfq || !quote) return;
   await q("update quotes set status = case when id = $2 then 'accepted' else 'declined' end where rfq_id = $1 and status = 'offered'", [rfqId, quoteId]);
   await q("update rfqs set status = 'accepted', updated_at = now() where id = $1", [rfqId]);
   await q("insert into messages (rfq_id, sender, body) values ($1,'system',$2)", [rfqId,
     `You accepted the ${quote.aircraft_type} quote. The operator's charter contract, in your name, and the payment link come next.`]);
-  await sendEmail(inboxAddress("charter"), `Quote accepted on ${rfq.ref}`,
+  await sendEmail(deskFor(rfq.service).email, `Quote accepted on ${rfq.ref}`,
     `${displayName(user)} accepted the ${quote.aircraft_type} quote (${money(Number(quote.price_cents) + Number(quote.taxes_cents))}) from ${quote.operator_name ?? "operator"}.\nNext: request the operator contract naming the client and the payment link.\n${SITE}/admin/rfqs/${rfq.ref}`, rfq.ref);
   await logEvent("quote.accepted", rfq.ref, user.email, { quoteId });
 }
 
 export async function onClientMessage(rfqId: string, user: User, body: string) {
-  const rfq = await one<{ ref: string }>("select ref from rfqs where id = $1", [rfqId]);
+  const rfq = await one<{ ref: string; service: string | null }>("select ref, service from rfqs where id = $1", [rfqId]);
   if (!rfq) return;
-  await sendEmail(inboxAddress("charter"), `Message on ${rfq.ref}`, `${displayName(user)} wrote:\n\n${body}\n\n${SITE}/admin/rfqs/${rfq.ref}`, rfq.ref);
+  await sendEmail(deskFor(rfq.service).email, `Message on ${rfq.ref}`, `${displayName(user)} wrote:\n\n${body}\n\n${SITE}/admin/rfqs/${rfq.ref}`, rfq.ref);
   await logEvent("message.client", rfq.ref, user.email, {});
 }
 
