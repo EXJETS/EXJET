@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Check, ChevronDown, ChevronLeft, Circle, Gauge, Luggage, MapPin, Minus, PawPrint, Plus, ShieldCheck, X, Utensils, Wifi, UserRound, Sparkles, Info, Pencil, Truck, FileCheck2, Bus, Building2, Paintbrush, Thermometer, TriangleAlert } from "@/components/icons";
 import { CarryOn, SkiGear, GolfBag, OversizeItem } from "@/components/icons";
 import { CabinSeat, JetArrival, JetCargo, JetChauffeur, JetDeparture } from "@/components/icons";
-import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
+import { CATEGORIES, deskFor, type CategorySlug } from "@/lib/catalog";
 import { CLASS_SPECS, flightHoursAt, hoursLabel, legEstimates, rateLabel, tripEstimate, usd } from "@/lib/pricing";
 import { ADDONS_BY_SERVICE, classesFor, type ServiceKind } from "@/lib/services";
 import { findAirport } from "@/lib/airports";
@@ -205,6 +205,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
           <Row k={svc === "cargo" ? "Freighter" : "Aircraft"} v={className} />
           {d.types.length > 0 && <Row k="Preferred types" v={d.types.join(", ")} />}
           {d.addons.length > 0 && <Row k="Add ons" v={`${d.addons.length} selected`} />}
+          <Row k="Sent to" v={deskFor(svc).email} />
         </dl>
         <div className="mt-4 rounded-lg bg-mist p-3">
           {svc !== "jet" ? (

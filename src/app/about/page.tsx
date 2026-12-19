@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "@/components/icons";
 import { EditorialHero, ServiceTiles, ClosingCta } from "@/components/brand/Editorial";
 import { SERVICE_VISUALS } from "@/lib/service-visuals";
+import { DESKS, inboxAddress } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "About EXJET",
@@ -45,7 +46,7 @@ export default function AboutPage() {
           <dl className="border border-line bg-white p-6 text-[15px] lg:p-8">
             <p className="eyebrow">Contact</p>
             <div className="mt-6 space-y-5">
-              <div><dt className="text-[12px] text-palladium">Charter and one ways</dt><dd className="mt-1"><a href="mailto:charter@exjet.com" className="font-medium underline underline-offset-4">charter@exjet.com</a></dd></div>
+              {DESKS.map((d) => <div key={d.inbox}><dt className="text-[12px] text-palladium">{d.label}</dt><dd className="mt-1"><a href={`mailto:${inboxAddress(d.inbox)}`} className="font-medium underline underline-offset-4">{inboxAddress(d.inbox)}</a></dd></div>)}
               <div><dt className="text-[12px] text-palladium">Based in</dt><dd className="mt-1 font-medium">Dallas Fort Worth, Texas</dd></div>
             </div>
           </dl>

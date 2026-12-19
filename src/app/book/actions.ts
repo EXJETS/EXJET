@@ -5,7 +5,7 @@ import { q, one } from "@/lib/db";
 import { currentUser, verificationState } from "@/lib/session";
 import { refCode } from "@/lib/security";
 import { onRfqCreated } from "@/lib/automation";
-import { CATEGORIES, APPROVED_TYPES } from "@/lib/catalog";
+import { CATEGORIES, APPROVED_TYPES, deskFor } from "@/lib/catalog";
 import { ADDONS_BY_SERVICE, classesFor } from "@/lib/services";
 import { actorFor, marketplaceEnabled } from "@/lib/mkt/core";
 import { airportByCode } from "@/lib/mkt/airports";
@@ -107,9 +107,9 @@ export async function submitRfq(input: unknown): Promise<BookResult> {
   const bags = Object.fromEntries(Object.entries(d.bags).filter(([, n]) => n > 0));
   const [row] = await q<{ id: string }>(
     `insert into rfqs (ref, user_id, trip_type, legs, passengers, category, aircraft_id, bags, pets, notes, inbox, types, addons, service, cargo)
-     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'charter',$11,$12,$13,$14) returning id`,
+     values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$15,$11,$12,$13,$14) returning id`,
     [ref, user.id, d.trip, JSON.stringify(d.legs), d.service === "cargo" ? 0 : d.pax, category, aircraftId, JSON.stringify(d.service === "cargo" ? {} : bags), d.pets, d.notes || null,
-      JSON.stringify(d.types), JSON.stringify([...new Set(d.addons)]), d.service, d.service === "cargo" && d.cargo ? JSON.stringify(d.cargo) : null]);
+      JSON.stringify(d.types), JSON.stringify([...new Set(d.addons)]), d.service, d.service === "cargo" && d.cargo ? JSON.stringify(d.cargo) : null, deskFor(d.service).inbox]);
   await onRfqCreated(row.id, user);
   redirect(`/trips/${ref}?new=1`);
 }

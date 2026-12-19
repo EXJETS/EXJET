@@ -101,13 +101,14 @@ export const AMENITIES = [
 export const SAFETY_TIERS = ["Platinum", "Gold+", "Gold", "Not rated"] as const;
 
 export type ServiceSlug = "private-jet-charter" | "group-charter" | "cargo-charter";
+export type Inbox = "charter" | "group" | "cargo" | "sales";
 
 export type Service = {
   slug: ServiceSlug;
   name: string;
   tagline: string;
   summary: string;
-  inbox: "charter" | "sales";
+  inbox: Inbox;
   points: string[];
   fields: { name: string; label: string; type?: "text" | "number" | "date" | "select" | "textarea"; options?: string[] }[];
 };
@@ -115,18 +116,37 @@ export type Service = {
 // EXJET's three service lines for now. Landing page copy lives in services.ts.
 export const SERVICES: Service[] = [
   { slug: "private-jet-charter", name: "Private jet charter", tagline: "Book a whole jet, one way, round trip or multi leg.", summary: "Light jets to ultra long range, quoted by FAA Part 135 operators.", inbox: "charter", points: [], fields: [] },
-  { slug: "group-charter", name: "Group charter", tagline: "A full airliner for teams, tours and corporate groups.", summary: "Regional, narrow body and wide body, quoted by certificated carriers.", inbox: "charter", points: [], fields: [] },
-  { slug: "cargo-charter", name: "Cargo charter", tagline: "A dedicated freighter for urgent, oversize or high value cargo.", summary: "Boeing 737 to 747 freighters and the An-124, with pickup, customs and delivery.", inbox: "charter", points: [], fields: [] },
+  { slug: "group-charter", name: "Group charter", tagline: "A full airliner for teams, tours and corporate groups.", summary: "Regional, narrow body and wide body, quoted by certificated carriers.", inbox: "group", points: [], fields: [] },
+  { slug: "cargo-charter", name: "Cargo charter", tagline: "A dedicated freighter for urgent, oversize or high value cargo.", summary: "Boeing 737 to 747 freighters and the An-124, with pickup, customs and delivery.", inbox: "cargo", points: [], fields: [] },
 ];
 
 export function getService(slug: string) {
   return SERVICES.find((s) => s.slug === slug);
 }
 
-export function inboxAddress(inbox: "charter" | "sales") {
-  return inbox === "charter"
-    ? process.env.CHARTER_INBOX || "charter@exjet.com"
-    : process.env.SALES_INBOX || "sales@exjet.com";
+// Request inboxes set by EXJET on Dec 18 2026: every jet charter request, empty legs included,
+// goes to charter@exjet.com; group charter to group@exjet.com; cargo charter to cargo@exjet.com.
+export function inboxAddress(inbox: Inbox) {
+  switch (inbox) {
+    case "group": return process.env.GROUP_INBOX || "group@exjet.com";
+    case "cargo": return process.env.CARGO_INBOX || "cargo@exjet.com";
+    case "sales": return process.env.SALES_INBOX || "sales@exjet.com";
+    default: return process.env.CHARTER_INBOX || "charter@exjet.com";
+  }
 }
+
+/** The desk that takes a request: by service kind (jet, airliner, cargo) or service slug. */
+export function deskFor(kind: string | null | undefined): { inbox: Inbox; name: string; email: string } {
+  const inbox: Inbox = kind === "airliner" || kind === "group" || kind === "group-charter" ? "group"
+    : kind === "cargo" || kind === "cargo-charter" ? "cargo" : "charter";
+  return { inbox, name: inbox === "group" ? "group desk" : inbox === "cargo" ? "cargo desk" : "charter desk", email: inboxAddress(inbox) };
+}
+
+/** Shown wherever EXJET lists its request inboxes. */
+export const DESKS: { label: string; inbox: Inbox }[] = [
+  { label: "Charter and confirmed one ways", inbox: "charter" },
+  { label: "Group charter", inbox: "group" },
+  { label: "Cargo charter", inbox: "cargo" },
+];
 
 export const TERMS_VERSION = "2026-12-10";

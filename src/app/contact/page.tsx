@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { currentUser } from "@/lib/session";
 import { PageHead } from "@/components/Section";
 import { InquiryForm } from "@/components/forms/InquiryForm";
+import { DESKS, inboxAddress } from "@/lib/catalog";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact EXJET in Dallas Fort Worth. Jet, group and cargo charter: charter@exjet.com.",
+  description: "Contact EXJET in Dallas Fort Worth. Charter and confirmed one ways: charter@exjet.com. Group charter: group@exjet.com. Cargo charter: cargo@exjet.com.",
   alternates: { canonical: "/contact" },
 };
 
@@ -27,10 +28,12 @@ export default async function ContactPage() {
         <InquiryForm topics={topics} submitLabel="Send message"
           defaults={user ? { name: [user.first_name, user.last_name].filter(Boolean).join(" "), email: user.email, phone: user.phone ?? "", company: user.company_name ?? "" } : {}} />
         <aside className="space-y-4">
-          <div className="rounded-lg bg-mist p-5">
-            <p className="text-[13px] text-graphite">Charter, group and cargo</p>
-            <a href="mailto:charter@exjet.com" className="font-semibold underline">charter@exjet.com</a>
-          </div>
+          {DESKS.map((d) => (
+            <div key={d.inbox} className="rounded-lg bg-mist p-5">
+              <p className="text-[13px] text-graphite">{d.label}</p>
+              <a href={`mailto:${inboxAddress(d.inbox)}`} className="font-semibold underline">{inboxAddress(d.inbox)}</a>
+            </div>
+          ))}
           <p className="muted text-[13px]">Dallas Fort Worth, Texas</p>
         </aside>
       </div>

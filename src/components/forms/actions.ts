@@ -2,7 +2,7 @@
 
 import { z } from "zod";
 import { one } from "@/lib/db";
-import { getService, inboxAddress, APPROVED_TYPES, categoryForType } from "@/lib/catalog";
+import { getService, inboxAddress, type Inbox, APPROVED_TYPES, categoryForType } from "@/lib/catalog";
 import { refCode } from "@/lib/security";
 import { currentUser, verificationState } from "@/lib/session";
 import { onInquiryCreated, onListingSubmitted } from "@/lib/automation";
@@ -18,7 +18,7 @@ const contactSchema = z.object({
 
 // Topics that are not one of the three charter services. General questions go to the charter desk;
 // aircraft sales requests (including "Request details" on a listing) go to the sales desk.
-const EXTRA_TOPICS: Record<string, "charter" | "sales"> = { membership: "charter", "empty-legs": "charter", management: "sales", "dry-lease": "sales", fractional: "sales", general: "charter", "jet-for-sale": "sales", "sales-acquisition": "sales", "sell-aircraft": "sales", partnership: "sales" };
+const EXTRA_TOPICS: Record<string, Inbox> = { membership: "charter", "empty-legs": "charter", management: "sales", "dry-lease": "sales", fractional: "sales", general: "charter", "jet-for-sale": "sales", "sales-acquisition": "sales", "sell-aircraft": "sales", partnership: "sales" };
 const NEEDS_MESSAGE = new Set(["general", "partnership", "jet-for-sale"]);
 
 export async function submitInquiry(_prev: FormState, fd: FormData): Promise<FormState> {

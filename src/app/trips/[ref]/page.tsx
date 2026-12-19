@@ -7,7 +7,7 @@ import { CabinSeat, JetProfile } from "@/components/icons";
 import { q, one } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { RFQ_STATUS, TRIP_TYPES, dateShort, dateTime, money, statusTone, type Leg } from "@/lib/format";
-import { categoryName } from "@/lib/catalog";
+import { categoryName, deskFor } from "@/lib/catalog";
 import { StatusPill } from "@/components/Badges";
 import { Notice } from "@/components/Section";
 import { acceptQuote, sendMessage, cancelRequest } from "./actions";
@@ -59,7 +59,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
       </div>
 
       <div className="mt-5 space-y-3">
-        {sp.new && <Notice tone="ok">Request sent. Our charter desk is sourcing aircraft now and you will get an email as each quote arrives.</Notice>}
+        {sp.new && <Notice tone="ok">Request sent to our {deskFor(svc).name} at {deskFor(svc).email}. We are sourcing aircraft now and you will get an email as each quote arrives.</Notice>}
         {sp.accepted && <Notice tone="ok">Quote accepted. The operator's charter contract in your name and the payment link come next, here and by email.</Notice>}
         {sp.err && ERRORS[sp.err] && <Notice tone="bad">{ERRORS[sp.err]}</Notice>}
       </div>
@@ -135,7 +135,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
                 <form action={sendMessage} className="mt-4 flex gap-2 border-t border-line pt-4">
                   <input type="hidden" name="ref" value={rfq.ref} />
                   <label className="sr-only" htmlFor="msg">Message</label>
-                  <input id="msg" name="body" maxLength={4000} required placeholder="Message the charter desk" className="field" />
+                  <input id="msg" name="body" maxLength={4000} required placeholder={`Message the ${deskFor(svc).name}`} className="field" />
                   <button aria-label="Send message" className="btn-primary h-12 w-12 shrink-0 px-0"><Send size={16} /></button>
                 </form>
               )}

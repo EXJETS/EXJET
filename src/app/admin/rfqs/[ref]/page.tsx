@@ -3,7 +3,7 @@ import { ADDON_LABEL, SERVICE_LABEL, cargoSummary, parseService, serviceClassNam
 import { notFound } from "next/navigation";
 import { q, one } from "@/lib/db";
 import { dateTime, money, RFQ_STATUS, TRIP_TYPES, type Leg } from "@/lib/format";
-import { CATEGORIES, SAFETY_TIERS, categoryName } from "@/lib/catalog";
+import { CATEGORIES, SAFETY_TIERS, categoryName, deskFor } from "@/lib/catalog";
 import { StatusPill } from "@/components/Badges";
 import { Notice } from "@/components/Section";
 import { AdminTitle, Table, td, rfqTone } from "../../_ui/Table";
@@ -58,7 +58,7 @@ export default async function AdminRfq({ params, searchParams }: { params: Promi
             <dt className="muted">Add ons</dt><dd>{r.addons?.length ? r.addons.map((x) => ADDON_LABEL[x] ?? x).join(", ") : "None"}</dd>
             <dt className="muted">Requested aircraft</dt><dd>{chosen ? <Link className="underline" href={`/jets/${chosen.slug}`}>{chosen.type} at {chosen.base_icao}</Link> : "Any in category"}</dd>
             <dt className="muted">Quote target</dt><dd>{r.sla_due_at ? dateTime(r.sla_due_at) : ""}</dd>
-            <dt className="muted">Routed to</dt><dd>{r.inbox}</dd>
+            <dt className="muted">Routed to</dt><dd>{deskFor(r.service).email}</dd>
           </dl>
           {r.notes && <p className="mt-4 rounded-lg bg-mist p-3 text-[14px]">{r.notes}</p>}
         </div>
