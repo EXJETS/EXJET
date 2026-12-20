@@ -29,10 +29,10 @@ export function Ledger({ items, tone = "light" }: { items: { figure: string; lab
 const STEP_ICONS = ["search", "shield", "tix", "plane", "user", "check", "mail"];
 
 /** Numbered steps as cards. */
-export function Steps({ steps }: { steps: { title: string; body?: string }[] }) {
+export function Steps({ steps }: { steps: { title: string; body?: string; icon?: string }[] }) {
   return (
     <ol className={`x-how${steps.length >= 4 ? " x-h4" : ""}`}>
-      {steps.map((s, i) => <li key={s.title}><span className="x-ic"><XI n={STEP_ICONS[i % STEP_ICONS.length]} /></span><small>{String(i + 1).padStart(2, "0")}</small><h3>{s.title}</h3>{s.body && <p>{s.body}</p>}</li>)}
+      {steps.map((s, i) => <li key={s.title}><span className="x-ic"><XI n={s.icon ?? STEP_ICONS[i % STEP_ICONS.length]} /></span><small>{String(i + 1).padStart(2, "0")}</small><h3>{s.title}</h3>{s.body && <p>{s.body}</p>}</li>)}
     </ol>
   );
 }

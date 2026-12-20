@@ -4,6 +4,8 @@ import { InquiryForm } from "@/components/forms/InquiryForm";
 import { SAMPLE_LEGS, getSampleLeg, type SampleLeg } from "@/content/empty-legs";
 import { OneWayPost } from "@/components/x/cards";
 import { XI } from "@/components/x/icons";
+import { OneDesk, XFaq, XHead, XRequest, XSection } from "@/components/x/page";
+import { Steps } from "@/components/brand/Editorial";
 import { currentUser } from "@/lib/session";
 import { BROKER_SHORT } from "@/lib/legal";
 
@@ -18,6 +20,12 @@ const REGIONS: [string, string, string[]][] = [
   ["florida", "Florida", ["KPBI", "KOPF", "KFLL", "KMIA", "KAPF"]],
   ["west", "West", ["KVNY", "KLAS", "KSDL", "KSNA", "KSFO"]],
   ["international", "International", []],
+];
+const FAQ = [
+  { q: "What is a confirmed one way?", a: "An aircraft repositioning on a set route and date. You book the whole cabin at a firm price." },
+  { q: "Can the time move?", a: "The flight follows the operator's schedule. The trip desk confirms the time before you pay." },
+  { q: "Who operates the flight?", a: "The Part 135 operator named on the flight. EXJET does not operate aircraft." },
+  { q: "What if the operator cancels?", a: "You get a full refund." },
 ];
 const inRegion = (l: SampleLeg, r: string) => {
   const reg = REGIONS.find(([k]) => k === r);
@@ -34,39 +42,49 @@ export default async function OneWays({ searchParams }: { searchParams: Promise<
   const user = await currentUser();
   const defaults = user ? { name: [user.first_name, user.last_name].filter(Boolean).join(" "), email: user.email, phone: user.phone ?? "", company: user.company_name ?? "" } : {};
   return (
-    <div className="x-wrap x-pg">
-      <div className="x-ph2"><div className="x-cap">Confirmed one ways</div><h1>Set departures. Firm prices.</h1><p>Aircraft already flying your way. Book the whole cabin. <span className="x-smp">Sample</span></p></div>
-      <nav className="x-chips" aria-label="Region">
-        <Link href="/empty-legs" className={!r ? "x-on" : undefined}>All</Link>
-        {REGIONS.map(([k, l]) => <Link key={k} href={`/empty-legs?r=${k}`} className={r === k ? "x-on" : undefined}>{l}</Link>)}
-      </nav>
-      {legs.length ? <div className="x-owl">{legs.map((l) => <OneWayPost key={l.ref} l={l} cta />)}</div>
-        : <p className="x-note"><XI n="info" />No one ways in this region this week. Register your routes below to hear first.</p>}
-      <p className="x-note">{BROKER_SHORT} One ways follow the operator&apos;s schedule and are offered until the operator confirms them for you.</p>
+    <>
+      <XHead cap="Confirmed one ways" title="Set departures. Firm prices." intro="Aircraft already flying your way. Book the whole cabin."
+        actions={<><a href="#flights" className="x-btn x-lt">See this week</a><a href="#request" className="x-btn x-ol">Register your routes</a></>}
+        facts={[{ k: "Whole aircraft", v: "The cabin is yours." }, { k: "Operator named", v: "On every flight, before you request." }, { k: "Confirmed first", v: "Then you pay. Full refund if the operator cancels." }]} />
 
-      <div className="x-mgrid" style={{ marginTop: 40 }}>
-        <div className="x-blk" style={{ border: 0, paddingTop: 0 }}><h2>How one ways work</h2>
-          <ul className="x-ul">
-            <li><XI n="cal" /><span><b>Fixed route and date.</b> One way, on the operator&apos;s schedule.</span></li>
-            <li><XI n="user" /><span><b>Operator named.</b> Shown on every flight before you request.</span></li>
-            <li><XI n="shield" /><span><b>Confirmed before you pay.</b> The operator confirms the flight first. If the operator cancels, you get a full refund.</span></li>
-          </ul>
+      <section className="x-sec" id="flights"><div className="x-wrap">
+        <div className="x-sh"><div><div className="x-cap">This week</div><h2>One ways by region</h2><p className="x-shp">Sample flights on this preview.</p></div></div>
+        <nav className="x-chips" aria-label="Region">
+          <Link href="/empty-legs#flights" className={!r ? "x-on" : undefined}>All</Link>
+          {REGIONS.map(([k, l]) => <Link key={k} href={`/empty-legs?r=${k}#flights`} className={r === k ? "x-on" : undefined}>{l}</Link>)}
+        </nav>
+        {legs.length ? <div className="x-owl">{legs.map((l) => <OneWayPost key={l.ref} l={l} cta />)}</div>
+          : <p className="x-note"><XI n="info" />No one ways in this region this week. Register your routes below to hear first.</p>}
+      </div></section>
+
+      <XSection cap="Confirmed one ways" title="How it works">
+        <Steps steps={[
+          { icon: "tko", title: "Pick a flight", body: "Fixed route and date, on the operator's schedule." },
+          { icon: "mail", title: "Request it", body: "Travelers and contact. No charge yet." },
+          { icon: "shield", title: "Operator confirms", body: "The trip desk confirms the flight with the operator." },
+          { icon: "plane", title: "Pay and fly", body: "One total price. Full refund if the operator cancels." },
+        ]} />
+      </XSection>
+
+      <XRequest cap={pick ? `${pick.ref} · ${pick.from} to ${pick.to}` : "Alerts"} title={pick ? "Request this flight" : "Register your routes"}
+        lead={pick ? `${pick.maker} ${pick.type}, ${pick.seats} seats. The trip desk confirms with the operator before anything is charged.` : "Tell us where you fly. New one ways on your routes come to you first."}
+        points={[["mail", "Requests go to charter@exjet.com.", "Answered by the trip desk."], ["shield", "Nothing is charged", "until the operator confirms."]]}>
+        <div className="x-cap">{pick ? "Request" : "Alerts"}</div>
+        <h2>{pick ? "Your details" : "Your routes"}</h2>
+        <div style={{ marginTop: 16 }}>
+          <InquiryForm service="empty-legs" submitLabel={pick ? "Request this flight" : "Register your routes"} inboxLabel="charter@exjet.com" defaults={defaults}
+            hidden={pick ? { leg: `${pick.ref} ${pick.from} to ${pick.to}, ${pick.maker} ${pick.type}` } : {}}
+            fields={pick ? [{ name: "passengers", label: "Travelers", type: "number" }] : [
+              { name: "routes", label: "Usual routes" },
+              { name: "aircraft_class", label: "Cabin", type: "select", options: ["Any", "Light", "Midsize", "Super midsize", "Heavy", "Ultra long range"] },
+              { name: "passengers", label: "Travelers", type: "number" },
+            ]} />
         </div>
-        <section id="request" className="x-apply">
-          <div className="x-cap">{pick ? `${pick.ref} · ${pick.from} to ${pick.to}` : "Alerts"}</div>
-          <h2>{pick ? "Request this flight" : "Register your routes"}</h2>
-          {pick && <p className="x-note" style={{ marginTop: 6 }}>{pick.maker} {pick.type}, {pick.seats} seats. The trip desk confirms with the operator before anything is charged.</p>}
-          <div style={{ marginTop: 16 }}>
-            <InquiryForm service="empty-legs" submitLabel={pick ? "Request this flight" : "Register your routes"} inboxLabel="charter@exjet.com" defaults={defaults}
-              hidden={pick ? { leg: `${pick.ref} ${pick.from} to ${pick.to}, ${pick.maker} ${pick.type}` } : {}}
-              fields={pick ? [{ name: "passengers", label: "Travelers", type: "number" }] : [
-                { name: "routes", label: "Usual routes" },
-                { name: "aircraft_class", label: "Cabin", type: "select", options: ["Any", "Light", "Midsize", "Super midsize", "Heavy", "Ultra long range"] },
-                { name: "passengers", label: "Travelers", type: "number" },
-              ]} />
-          </div>
-        </section>
-      </div>
-    </div>
+      </XRequest>
+
+      <XSection cap="Questions" title="Before you book"><XFaq items={FAQ} /></XSection>
+
+      <OneDesk exclude="empty-legs" fine={<>{BROKER_SHORT} One ways follow the operator&apos;s schedule and are offered until the operator confirms them for you.</>} />
+    </>
   );
 }

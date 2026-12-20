@@ -11,11 +11,13 @@ import { SITE_SERVICES, type SiteServiceKey } from "@/lib/site-services";
 export type Crumb = [string, string?];
 
 /** Navy head band for inner pages. Optional photo card (right on desktop, under the copy on phones). */
-export function XHead({ cap, title, intro, crumbs, photo, children, actions }: {
+export function XHead({ cap, title, intro, crumbs, photo, aside, facts, children, actions }: {
   cap?: React.ReactNode; title: React.ReactNode; intro?: React.ReactNode; crumbs?: Crumb[];
   photo?: { src: string; srcSet?: string; alt: string; position?: string };
+  aside?: React.ReactNode; facts?: Fact[];
   children?: React.ReactNode; actions?: React.ReactNode;
 }) {
+  const side = photo || aside;
   const copy = (
     <div>
       {crumbs && (
@@ -30,9 +32,10 @@ export function XHead({ cap, title, intro, crumbs, photo, children, actions }: {
     </div>
   );
   return (
-    <div className={`x-mh x-head${photo ? " x-hs" : ""}`}>
-      <div className={`x-wrap${photo ? " x-g" : ""}`}>
+    <div className={`x-mh x-head${side ? " x-hs" : ""}`}>
+      <div className={`x-wrap${side ? " x-g" : ""}`}>
         {copy}
+        {aside && !photo && <div className="x-hside">{aside}</div>}
         {photo && (
           <div className="x-hph">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -40,8 +43,45 @@ export function XHead({ cap, title, intro, crumbs, photo, children, actions }: {
           </div>
         )}
       </div>
+      {facts && <div className="x-wrap x-hkids"><XFacts items={facts} dark /></div>}
       {children && <div className="x-wrap x-hkids">{children}</div>}
     </div>
+  );
+}
+
+export type Fact = { k: string; v: string };
+
+/** Key facts as a hairline grid: two across on phones, up to four on desktop. */
+export function XFacts({ items, dark = false }: { items: Fact[]; dark?: boolean }) {
+  return <dl className={`x-fx x-fx${Math.min(items.length, 4)}${dark ? " x-dk" : ""}`}>{items.map((f) => <div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl>;
+}
+
+/** The request panel used on every service page: what happens on the left, the form on the right. */
+export function XRequest({ id = "request", cap, title, lead, points, fine, children }: {
+  id?: string; cap?: string; title: string; lead?: React.ReactNode; points?: [string, string, string][]; fine?: React.ReactNode; children: React.ReactNode;
+}) {
+  return (
+    <section className="x-sec" id={id}><div className="x-wrap x-mgrid">
+      <div>
+        {cap && <div className="x-cap x-capd">{cap}</div>}
+        <h2 className="x-h2">{title}</h2>
+        {lead && <p className="x-shp">{lead}</p>}
+        {points && <ul className="x-ul" style={{ marginTop: 20 }}>{points.map(([i, b, t]) => <li key={b}><XI n={i} /><span><b>{b}</b> {t}</span></li>)}</ul>}
+        {fine && <p className="x-fine">{fine}</p>}
+      </div>
+      <div className="x-apply">{children}</div>
+    </div></section>
+  );
+}
+
+/** One desk: the other services, closing every service page. */
+export function OneDesk({ exclude, fine }: { exclude: SiteServiceKey | string; fine?: React.ReactNode }) {
+  return (
+    <section className="x-sec x-mist"><div className="x-wrap">
+      <div className="x-sh"><div><div className="x-cap">EXJET</div><h2>One desk for all of it</h2></div></div>
+      <ServiceCards exclude={exclude} />
+      {fine && <p className="x-fine">{fine}</p>}
+    </div></section>
   );
 }
 

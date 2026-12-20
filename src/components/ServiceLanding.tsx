@@ -6,8 +6,8 @@ import { XBookBox } from "./x/XBookBox";
 import { CATEGORIES } from "@/lib/catalog";
 import { classesFor, type ServiceLine } from "@/lib/services";
 import { SITE_URL } from "@/lib/content-helpers";
-import { EditorialHero, ServiceTiles, Steps } from "./brand/Editorial";
-import { XFaq, XSection } from "./x/page";
+import { Steps } from "./brand/Editorial";
+import { OneDesk, XFaq, XHead, XSection } from "./x/page";
 import { FleetRail, HowCharter, OneWayRail, RouteRows } from "./x/cards";
 import { XI } from "./x/icons";
 import { G700_SRCSET } from "@/lib/service-visuals";
@@ -56,18 +56,14 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
 
   return (
     <>
-      <EditorialHero eyebrow={s.name} title={s.headline} intro={s.intro}
+      <XHead cap={s.name} title={s.headline} intro={s.intro}
         crumbs={[["Home", "/"], ["Services", "/services"], [s.name]]}
-        visual={s.heroImage ? { kind: "photo", src: s.heroImage, srcSet: s.heroImage.includes("hero-g700") ? G700_SRCSET : undefined, alt: s.heroAlt ?? "" } : undefined}>
+        photo={s.heroImage ? { src: s.heroImage, srcSet: s.heroImage.includes("hero-g700") ? G700_SRCSET : undefined, alt: s.heroAlt ?? "" } : undefined}
+        facts={s.points.map((p) => ({ k: p.title, v: p.body }))}>
         {s.kind === "airliner" ? <div className="x-svw"><XGroupBox /></div>
           : s.kind === "cargo" ? <div className="x-svw"><XCargoBox /></div>
           : <div className="x-svw"><XBookBox /></div>}
-      </EditorialHero>
-
-      {/* Points, as figures on hairline cards */}
-      <section className="x-sec"><div className="x-wrap">
-        <div className="x-led">{s.points.map((p) => <div key={p.title}><b style={{ fontSize: 17, fontWeight: 600, letterSpacing: 0 }}>{p.title}</b><span>{p.body}</span></div>)}</div>
-      </div></section>
+      </XHead>
 
       {/* Aircraft classes: the fleet cards for jets, a list for airliners and freighters */}
       {s.kind === "jet" ? (
@@ -114,10 +110,8 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
 
       <XSection cap="Questions" title="Before you fly"><XFaq items={s.faqs} /></XSection>
 
-      <XSection cap="EXJET" title="One desk for all of it" mist>
-        <ServiceTiles exclude={s.slug === "group-charter" ? "group" : s.slug === "cargo-charter" ? "cargo" : "charter"} />
-        <p className="x-fine">{BROKER_SHORT} {SINGLE_ENTITY}{s.slug === "cargo-charter" ? " Shipments must meet the operator's acceptance rules, including dangerous goods rules. EXJET does not act as a freight forwarder." : ""}</p>
-      </XSection>
+      <OneDesk exclude={s.slug === "group-charter" ? "group" : s.slug === "cargo-charter" ? "cargo" : "charter"}
+        fine={<>{BROKER_SHORT} {SINGLE_ENTITY}{s.slug === "cargo-charter" ? " Shipments must meet the operator's acceptance rules, including dangerous goods rules. EXJET does not act as a freight forwarder." : ""}</>} />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>

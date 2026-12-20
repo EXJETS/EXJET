@@ -5,6 +5,7 @@ import "./globals.css";
 import "./xd.css";
 import "./xd2.css";
 import "./xd3.css";
+import "./xd4.css";
 import { GeistMono } from "geist/font/mono";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Upload, ClipboardCheck, Timer, Lock } from "@/components/icons";
 import { inboxAddress } from "@/lib/catalog";
-import { PageHead } from "@/components/Section";
+import { Steps } from "@/components/brand/Editorial";
+import { OneDesk, XHead, XRequest, XSection } from "@/components/x/page";
+import { XI } from "@/components/x/icons";
 import { SalesNav } from "@/components/sales/SalesNav";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { SALES_FEE } from "@/lib/sales-fee";
@@ -16,46 +17,41 @@ export const metadata: Metadata = {
 export default function SellPage() {
   return (
     <>
-      <PageHead eyebrow="Sales" title="Sell your aircraft" intro="Timed auction or private sale. Records reviewed first." />
+      <XHead cap="Aircraft sales & acquisitions" title="Sell your aircraft" intro="Private sale or timed auction. Records reviewed first."
+        facts={[{ k: SALES_FEE.flatLabel, v: "Flat fee" }, { k: SALES_FEE.pctLabel, v: "Of the price, whichever is greater" }, { k: "Under NDA", v: "Shown to qualified buyers" }]} />
       <SalesNav at="/jets-for-sale/sell" />
-      <div className="x-wrap x-body">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="border border-line p-6">
-            <Timer size={22} className="text-ink" />
-            <h2 className="mt-4 font-semibold text-[15px] tracking-[-0.01em]">Timed auction</h2>
-            <p className="muted mt-2 text-[14px]">A set closing time, public bids from verified bidders, with or without a reserve.</p>
-          </div>
-          <div className="border border-line p-6">
-            <Lock size={22} className="text-ink" />
-            <h2 className="mt-4 font-semibold text-[15px] tracking-[-0.01em]">Private sale</h2>
-            <p className="muted mt-2 text-[14px]">Off market. Shown only to qualified buyers under NDA.</p>
-          </div>
+      <XSection cap="Sell" title="Two ways to sell">
+        <div className="x-cards x-c3">
+          <div className="x-card"><span className="x-ic"><XI n="shield" /></span><h3>Private sale</h3><p>Off market. Shown only to qualified buyers under NDA.</p></div>
+          <div className="x-card"><span className="x-ic"><XI n="clock" /></span><h3>Timed auction</h3><p>A set closing time, bids from verified bidders, with or without a reserve.</p></div>
         </div>
-
-        <ol className="mt-10 grid gap-6 border-t border-line pt-8 sm:grid-cols-4">
-          {([[Upload, "Submit", "Aircraft, records summary and photos."], [ClipboardCheck, "Review", "Ownership, mandate and records checked."], [Timer, "Launch", "Auction dates or private outreach agreed."], [ArrowRight, "Close", "Purchase agreement, pre buy, closing."]] as const).map(([I, t, d], i) => (
-            <li key={t}><I size={18} className="text-ink" /><p className="mt-2 font-display text-[11px] uppercase tracking-[0.14em]">{i + 1}. {t}</p><p className="muted mt-1 text-[13px]">{d}</p></li>
-          ))}
-        </ol>
-
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_1.4fr]">
-          <div>
-            <p className="eyebrow">Start here</p>
-            <p className="muted mt-3 text-[14px]">Send the basics and the sales desk replies from {inboxAddress("sales")}. Verified owners can also <Link href="/jets-for-sale/list" className="underline">submit a full listing</Link>.</p>
-            <p className="mt-3 text-[14px] font-medium">{SALES_FEE.line}</p>
-            <p className="muted mt-2 text-[13px]">Auction terms are confirmed before launch.</p>
-          </div>
+      </XSection>
+      <XSection cap="Sell" title="How it works">
+        <Steps steps={[
+          { icon: "mail", title: "Submit", body: "Aircraft, records summary and photos." },
+          { icon: "shield", title: "Review", body: "Ownership, mandate and records checked." },
+          { icon: "clock", title: "Launch", body: "Private outreach or auction dates agreed." },
+          { icon: "check", title: "Close", body: "Purchase agreement, pre buy, closing." },
+        ]} />
+      </XSection>
+      <XRequest id="submit" cap="Start here" title="Submit your aircraft"
+        lead={<>The sales desk replies from {inboxAddress("sales")}. Verified owners can also <Link href="/jets-for-sale/list">submit a full listing</Link>.</>}
+        fine={<>{SALES_FEE.line} Auction terms are confirmed before launch.</>}>
+        <div className="x-cap">Seller</div>
+        <h2>Your aircraft</h2>
+        <div style={{ marginTop: 16 }}>
           <InquiryForm service="sell-aircraft" submitLabel="Submit aircraft" inboxLabel={inboxAddress("sales")}
             fields={[
               { name: "aircraft", label: "Year, make and model" },
               { name: "registration", label: "Registration (optional)" },
               { name: "total_time", label: "Total time, hours (optional)", type: "number" },
-              { name: "format", label: "Sale format", type: "select", options: ["Timed auction", "Private sale", "Not sure yet"] },
+              { name: "format", label: "Sale format", type: "select", options: ["Private sale", "Timed auction", "Not sure yet"] },
               { name: "reserve", label: "Reserve", type: "select", options: ["With reserve", "No reserve", "Not sure yet"] },
               { name: "message", label: "Programs, upgrades, known items (optional)", type: "textarea" },
             ]} />
         </div>
-      </div>
+      </XRequest>
+      <OneDesk exclude="sale" />
     </>
   );
 }

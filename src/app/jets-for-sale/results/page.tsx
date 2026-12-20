@@ -4,6 +4,7 @@ import { CLOSED_SAMPLE } from "@/content/auctions";
 import { SOLD } from "@/content/sales-record";
 import { categoryName } from "@/lib/catalog";
 import { PageHead } from "@/components/Section";
+import { OneDesk } from "@/components/x/page";
 import { Flag } from "@/components/ListingCard";
 import { SalesNav } from "@/components/sales/SalesNav";
 
@@ -18,9 +19,9 @@ const usd = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", c
 export default function ResultsPage() {
   return (
     <>
-      <PageHead eyebrow="Sales" title="Results" intro="Closed sales, with the record as listed at the time of sale." />
+      <PageHead eyebrow="Aircraft sales & acquisitions" title="Results" intro="Closed sales, with the record as listed at the time of sale." />
       <SalesNav at="/jets-for-sale/results" />
-      <div className="wrap space-y-10 py-8 lg:py-12">
+      <section className="x-sec"><div className="x-wrap space-y-10">
         {SOLD.map((a) => (
           <article key={a.type + a.year} className="border border-line">
             <div className="flex flex-wrap items-start justify-between gap-4 bg-night p-5 text-white lg:p-7">
@@ -56,7 +57,8 @@ export default function ResultsPage() {
           </ul>
           <p className="mt-2 flex items-center gap-1.5 text-[12px] text-palladium"><CircleCheck size={13} /> Sample rows show the layout. Real results appear after each close.</p>
         </section>}
-      </div>
+      </div></section>
+      <OneDesk exclude="sale" />
     </>
   );
 }
