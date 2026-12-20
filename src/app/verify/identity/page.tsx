@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { safeNext } from "@/lib/safe-next";
 import { redirect } from "next/navigation";
 import { IdentityForm } from "@/components/auth/Forms";
 import { requireUser, verificationState } from "@/lib/session";
@@ -17,7 +18,7 @@ export default async function Identity({ searchParams }: { searchParams: Promise
   const sp = await searchParams;
   const user = await requireUser("/verify/identity");
   const v = verificationState(user);
-  const next = sp.next && sp.next.startsWith("/") && !sp.next.startsWith("//") ? sp.next : "/account";
+  const next = safeNext(sp.next, "/account");
   if (!v.email) redirect(`/verify?channel=email&next=${encodeURIComponent(next)}`);
   if (!v.phone) redirect(`/verify?channel=phone&next=${encodeURIComponent(next)}`);
   if (v.kyc) redirect(next);

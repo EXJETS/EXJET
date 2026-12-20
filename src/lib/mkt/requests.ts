@@ -3,10 +3,11 @@
 // quotes and offers received, and nothing here books or holds an aircraft.
 import { z } from "zod";
 import { q, one, tx } from "../db";
-import { type Actor, MktError, audit, forbidden, invalid, isStaff, isStaging, notFound, notify, ref, requireOrgAccess, zonedToUtc } from "./core";
+import { type Actor, MktError, audit, forbidden, invalid, isStaff, notFound, notify, ref, requireOrgAccess, zonedToUtc } from "./core";
 import { getCategory } from "../catalog";
 import { ADDON_LABEL } from "../services";
 import { airportById } from "./airports";
+import { sendEmail } from "../mail";
 
 export const legInput = z.object({
   fromAirportId: z.string().uuid(),
@@ -80,9 +81,8 @@ async function announceRequest(actor: Actor, a: { tripRef: string; requestRef: s
     "",
     `Review the operator shortlist: /ops/requests?r=${a.requestRef}`,
   ].filter((x, i, arr) => x !== "" || arr[i - 1] !== "").join("\n");
-  const status = isStaging() ? "blocked_staging" : "not_configured";
-  await q("insert into outbox (to_addr, subject, body, related, status) values ($1,$2,$3,$4,$5)",
-    [RFQ_DESK(), `New charter request ${a.requestRef}`, body, a.requestRef, status]);
+  // Delivered through the shared mailer, which applies the staging recipient guard.
+  await sendEmail(RFQ_DESK(), `New charter request ${a.requestRef}`, body, a.requestRef);
   await notify({
     kind: "new_rfq", userId: actor.userId, related: a.tripRef,
     subject: `Request ${a.requestRef} received`,

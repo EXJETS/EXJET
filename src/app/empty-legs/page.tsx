@@ -76,7 +76,7 @@ export default async function OneWays({ searchParams }: { searchParams: Promise<
             hidden={pick ? { leg: `${pick.ref} ${pick.from} to ${pick.to}, ${pick.maker} ${pick.type}` } : {}}
             fields={pick ? [{ name: "passengers", label: "Travelers", type: "number" }] : [
               { name: "routes", label: "Usual routes" },
-              { name: "aircraft_class", label: "Cabin", type: "select", options: ["Any", "Light", "Midsize", "Super midsize", "Heavy", "Ultra long range"] },
+              { name: "aircraft_class", label: "Aircraft category", type: "select", options: ["Any", "Light", "Midsize", "Super midsize", "Heavy", "Ultra long range"] },
               { name: "passengers", label: "Travelers", type: "number" },
             ]} />
         </div>

@@ -7,7 +7,8 @@ import { isFocusRoute, isStaffRoute } from "./chrome-routes";
 // the header but drop the long site footer, so the tab bar is the bottom of
 // the page. Staff screens (operations, partner) have their own workspace and
 // never show the traveler header or footer.
-const APP = ["/trips", "/chauffeur", "/stays", "/empty-legs", "/rewards", "/quote/", "/expay/", "/inbox", "/account"];
+// Only the payment hand off drops the footer on phones; every website page keeps it (no app tab bar).
+const APP = ["/expay/"];
 
 export function ChromeShell({ children, part = "header" }: { children: React.ReactNode; part?: "header" | "footer" }) {
   const path = usePathname();

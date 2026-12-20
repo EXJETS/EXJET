@@ -5,6 +5,7 @@ import { XFTabs } from "@/components/x/XBookBox";
 import { XI } from "@/components/x/icons";
 import { CodeForm, StatusCard } from "@/components/x/TripPanels";
 import { cleanCode, myTripRows } from "@/components/x/tripLookup";
+import { usToday } from "@/lib/today";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Flight status", description: "Status of your EXJET flight: schedule, aircraft and crew confirmation, departure and arrival.", alternates: { canonical: "/flight-status" } };
@@ -14,7 +15,7 @@ export default async function FlightStatus({ searchParams }: { searchParams: Pro
   const code = cleanCode(sp.code);
   const user = await currentUser();
   const rows = await myTripRows(user);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = usToday();
   const hit = code ? rows.find((r) => r.ref.toUpperCase() === code) : rows.find((r) => r.status !== "cancelled" && (r.legs.at(-1)?.date ?? "") >= today);
   const r = hit;
   return (

@@ -5,9 +5,10 @@ import { CLASS_SPECS, tripEstimate, usd } from "@/lib/pricing";
 import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
 import { FitImg } from "@/components/FitImg";
 import { XI } from "./icons";
+import { usToday } from "@/lib/today";
 
 const short = (c: string) => (c.length === 4 && c.startsWith("K") ? c.slice(1) : c);
-const plusDays = (n: number) => { const d = new Date(); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const plusDays = (n: number) => { const d = new Date(`${usToday()}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const dayShort = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
 /** Sample whole aircraft fare for a one way, from EXJET's published class rates. */
@@ -78,7 +79,7 @@ export function TravelInfo() {
 export function Services() {
   return (
     <div className="x-svc x-s4">
-      <Link href="/search" className="x-sv"><span className="x-ic"><XI n="plane" /></span><h3>Jet charter</h3><p>The whole aircraft. Your schedule, any airport.</p></Link>
+      <Link href="/" className="x-sv"><span className="x-ic"><XI n="plane" /></span><h3>Jet charter</h3><p>The whole aircraft. Your schedule, any airport.</p></Link>
       <Link href="/empty-legs" className="x-sv"><span className="x-ic"><XI n="tko" /></span><h3>Confirmed one ways</h3><p>Set departures. Firm prices.</p></Link>
       <Link href="/membership" className="x-sv"><span className="x-ic"><XI n="gem" /></span><h3>Membership</h3><p>$35,000 for 3 years, paid up front. Wholesale rates, one ways, aircraft intelligence.</p></Link>
       <Link href="/jets-for-sale" className="x-sv"><span className="x-ic"><XI n="swap" /></span><h3>Aircraft sales &amp; acquisitions</h3><p>Private sales and searches. $150,000 or 2%, whichever is greater.</p></Link>

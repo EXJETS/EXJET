@@ -30,7 +30,7 @@ export default async function ContactPage() {
         <aside className="x-apply" style={{ position: "static" }}>
           <div className="x-cap">Flight desk</div>
           <dl className="x-kv" style={{ marginTop: 12 }}>
-            {DESKS.map((d) => <div key={d.inbox}><dt>{d.label}</dt><dd><a href={`mailto:${inboxAddress(d.inbox)}`}>{inboxAddress(d.inbox)}</a></dd></div>)}
+            {DESKS.map((d) => <div key={d.label}><dt>{d.label}</dt><dd><a href={`mailto:${inboxAddress(d.inbox)}`}>{inboxAddress(d.inbox)}</a></dd></div>)}
             <div><dt>Based in</dt><dd>Dallas Fort Worth, Texas</dd></div>
           </dl>
         </aside>

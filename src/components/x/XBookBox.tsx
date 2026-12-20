@@ -6,6 +6,7 @@ import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
 import { fitClasses } from "@/lib/fit";
 import { XAirport } from "./XAirport";
 import { XI } from "./icons";
+import { usToday } from "@/lib/today";
 
 type Trip = "one_way" | "round_trip" | "multi_leg";
 type Leg = { from: string; to: string; date: string; time: string };
@@ -52,7 +53,7 @@ export function XBookBox({ initial }: { initial?: Partial<{ trip: Trip; legs: Le
     return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", esc); };
   }, [pop]);
 
-  const today = new Date().toISOString().slice(0, 10);
+  const today = usToday();
   const shown = trip === "multi_leg" ? legs : legs.slice(0, 1);
   const bagCount = bags ? Object.values(bags).reduce((a, b) => a + b, 0) : 0;
   // Cabin offers only the classes that fit the travelers, the bags and the longest flight.

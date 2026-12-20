@@ -25,7 +25,7 @@ export default function ServicesPage() {
       <PageHead eyebrow="Services" title="Charter first. One desk." intro="Jet charter, confirmed one ways, membership and aircraft sales." />
       <XSection cap="EXJET" title="Four services"><ServiceTiles /></XSection>
       <XSection cap="Jet charter" title="How it works"><HowCharter /></XSection>
-      <XSection cap="The fleet" title="Choose your aircraft" href="/fleet"><FleetRail /></XSection>
+      <XSection cap="The fleet" title="Aircraft categories" href="/fleet"><FleetRail /></XSection>
       <ClosingCta />
     </>
   );

@@ -5,10 +5,12 @@ import { StatusPill } from "@/components/Badges";
 import { Notice } from "@/components/Section";
 import { AdminTitle } from "../_ui/Table";
 import { retryOutbox } from "../actions";
+import { requireAdmin } from "@/lib/session";
 
 type M = { id: string; to_addr: string; subject: string; body: string; related: string | null; status: string; error: string | null; created_at: string };
 
 export default async function AdminOutbox() {
+  await requireAdmin();
   const rows = await q<M>("select * from outbox order by created_at desc limit 100");
   const mode = deliveryMode();
   return (

@@ -4,10 +4,12 @@ import { categoryName } from "@/lib/catalog";
 import { StatusPill } from "@/components/Badges";
 import { AdminTitle, Table, td } from "../_ui/Table";
 import { toggleAircraft } from "../actions";
+import { requireAdmin } from "@/lib/session";
 
 type A = { id: string; slug: string; type: string; category: string; year: number | null; tail: string | null; seats: number; base_icao: string | null; active: boolean; featured: boolean; sample: boolean; operator_name: string | null };
 
 export default async function AdminAircraft() {
+  await requireAdmin();
   const rows = await q<A>(`select a.id, a.slug, a.type, a.category, a.year, a.tail, a.seats, a.base_icao, a.active, a.featured, a.sample, o.name as operator_name
     from aircraft a left join operators o on o.id = a.operator_id
     order by array_position(array['light','midsize','super-midsize','heavy','ultra-long-range','vip'], a.category), a.type`);

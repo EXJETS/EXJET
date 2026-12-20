@@ -15,7 +15,7 @@ export default function FleetPage() {
   return (
     <>
       <div className="x-wrap">
-        <div className="x-ph2"><div className="x-cap">The fleet</div><h1>Choose your aircraft</h1><p>Five classes. Part 135 operators only. The whole jet is yours.</p></div>
+        <div className="x-ph2"><div className="x-cap">The fleet</div><h1>Aircraft categories</h1><p>Five classes. Part 135 operators only. The whole jet is yours.</p></div>
       </div>
       <div className="x-sec" style={{ paddingTop: 20 }}><div className="x-wrap">
         <div className="x-air">{FLEET.map((c) => <FleetCard key={c} c={c} book />)}</div>

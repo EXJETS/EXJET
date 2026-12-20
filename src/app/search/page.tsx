@@ -22,6 +22,7 @@ import { Departures, ResultsHead } from "@/components/x/Departures";
 import { BROKER_SHORT, SINGLE_ENTITY } from "@/lib/legal";
 import { fitClasses } from "@/lib/fit";
 import { bagTotal } from "@/lib/bags";
+import { usToday } from "@/lib/today";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -92,7 +93,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   // Airline style date strip: the same trip a few days either side, every leg moved together.
   const first = t.legs[0]?.date;
   const shiftDays = (iso: string, n: number) => { const x = new Date(`${iso}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
-  const today = new Date().toISOString().slice(0, 10);
+  const today = usToday();
   const strip = first ? [-3, -2, -1, 0, 1, 2, 3].map((n) => ({ n, date: shiftDays(first, n) })).filter((x) => x.date >= today) : [];
   const dateHref = (n: number) => {
     const p = new URLSearchParams(link({}).split("?")[1]);
@@ -253,7 +254,7 @@ function TailRow({ o, legs, query, departure }: { o: TailOption; legs: { from: s
           <p className="xres-price text-ink num">{est?.total ? usd(est.total) : "Quote"}</p>
           <p className="text-[12px] text-graphite">{est?.total ? "Estimate, all legs" : "On request"}</p>
         </div>
-        <span className="btn-primary btn-sm mt-0 sm:mt-3">Select</span>
+        <span className="btn-primary btn-sm mt-0 sm:mt-3">Choose</span>
       </div>
     </Link>
   );

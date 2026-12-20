@@ -7,7 +7,7 @@ import { refCode } from "@/lib/security";
 import { onRfqCreated } from "@/lib/automation";
 import { CATEGORIES, APPROVED_TYPES, deskFor } from "@/lib/catalog";
 import { ADDONS_BY_SERVICE, classesFor } from "@/lib/services";
-import { actorFor, marketplaceEnabled } from "@/lib/mkt/core";
+import { MktError, actorFor, marketplaceEnabled } from "@/lib/mkt/core";
 import { airportByCode } from "@/lib/mkt/airports";
 import { createCharterRequest } from "@/lib/mkt/requests";
 import { tailLabel } from "@/lib/tails";
@@ -83,6 +83,9 @@ export async function submitRfq(input: unknown): Promise<BookResult> {
   if (d.legs.some((l) => l.date < today)) return { ok: false, error: "Dates must be today or later." };
   if (d.legs.some((l) => l.from === l.to)) return { ok: false, error: "Departure and destination must be different." };
   for (let i = 1; i < d.legs.length; i++) if (d.legs[i].date < d.legs[i - 1].date) return { ok: false, error: "Each leg must be on or after the one before it." };
+  if (d.trip === "one_way" && d.legs.length !== 1) return { ok: false, error: "A one way trip has one leg." };
+  if (d.trip === "round_trip" && (d.legs.length !== 2 || d.legs[1].from !== d.legs[0].to || d.legs[1].to !== d.legs[0].from)) return { ok: false, error: "A round trip returns from your destination to your departure airport." };
+  if (d.trip === "multi_leg" && d.legs.length < 2) return { ok: false, error: "A multi leg trip has at least two legs." };
 
   let aircraftId: string | null = null;
   let category = d.category || null;
@@ -142,10 +145,13 @@ async function nativeRequest(user: NonNullable<Awaited<ReturnType<typeof current
     const res = await createCharterRequest(actor, {
       tripType: d.trip, legs, categoryPref: (aircraftPref?.category ?? d.category) || undefined,
       aircraftPref, addons: d.addons, bags: Object.fromEntries(Object.entries(d.bags).filter(([, n]) => n > 0)),
-      notes: [d.notes, d.pets ? "Travelling with pets." : ""].filter(Boolean).join(" ") || undefined,
+      notes: [d.notes, d.pets ? "Travelling with pets." : "", d.types.length ? `Preferred types: ${d.types.join(", ")}.` : ""].filter(Boolean).join(" ").slice(0, 2000) || undefined,
     });
     return { tripRef: res.tripRef };
   } catch (e) {
-    return { error: e instanceof Error ? e.message : "Check the trip details." };
+    // Only our own validation messages reach the browser; anything else stays in the server log.
+    if (e instanceof MktError) return { error: e.message };
+    console.error("book.request", e);
+    return { error: "We could not send your request. Check the trip details and try again." };
   }
 }

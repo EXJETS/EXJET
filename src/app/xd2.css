@@ -1,6 +1,6 @@
 /* Repo additions to the EXJET booking design (xd.css): links where the prototype had buttons,
    the footer legal line, and pieces the prototype did not need. */
-.x-hd .x-r a{width:40px;height:40px;display:grid;place-items:center;border-radius:3px;color:#fff}
+.x-hd .x-r>a:not(.x-rq):not(.x-acct){width:40px;height:40px;display:grid;place-items:center;border-radius:3px;color:#fff}
 .x-hd .x-mainhd>a{display:flex;align-items:center;flex:none}
 .x-hd .x-mainhd>a:hover{opacity:.9}
 .x-hd .x-r{align-items:center}
@@ -144,7 +144,7 @@
 .x-ph2 p{max-width:560px;line-height:1.5}
 .x-rtop{padding:24px 0 16px}
 .x-note{line-height:1.5}
-.x-hd .x-r button{width:44px;height:44px}
+.x-hd .x-r>button{width:44px;height:44px}
 .x-back{height:44px}
 .x-swap{width:44px;height:44px}
 .x-stp button{width:40px;height:40px}
@@ -168,7 +168,7 @@
 @media (min-width:960px){.x-chl{width:54px;height:28px}}
 /* Slim nav bar (Dec 18): 52px phone, 64px desktop */
 .x-hd .x-wrap{height:52px}
-.x-hd .x-r button,.x-hd .x-r a{width:40px;height:40px}
+.x-hd .x-r>button,.x-hd .x-r>a:not(.x-rq):not(.x-acct){width:40px;height:40px}
 .x-chl{width:36px;height:19px}
 @media (min-width:960px){.x-hd .x-wrap{height:64px}.x-chl{width:44px;height:23px}.x-hd .x-r .x-acct{width:auto;height:36px}}
 

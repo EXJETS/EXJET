@@ -14,14 +14,14 @@ export function XMenu({ signedIn }: { signedIn: boolean }) {
   return (
     <details className="x-mm" ref={ref}>
       <summary aria-label="Menu"><XI n="menu" /></summary>
-      <div className="x-mmp">
+      <div className="x-mmp" onClick={(e) => { if ((e.target as HTMLElement).closest("a") && ref.current) ref.current.open = false; }}>
         <nav aria-label="Menu">
           {[...XNAV, ...XMORE].map((n) => (
             <Link key={n.href} href={n.href} className={n.match(p) ? "x-on" : undefined} aria-current={n.match(p) ? "page" : undefined}><XI n={n.icon} />{n.label}<XI n="cd" className="x-i x-go" /></Link>
           ))}
           <Link href={signedIn ? "/account" : "/login"}><XI n="user" />{signedIn ? "Account" : "Sign in"}<XI n="cd" className="x-i x-go" /></Link>
         </nav>
-        <Link href="/book" className="x-btn x-w">Request a quote</Link>
+        <Link href="/#quote" className="x-btn x-w">Request a quote</Link>
       </div>
     </details>
   );

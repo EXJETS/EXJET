@@ -6,12 +6,15 @@ import { one } from "./db";
 const COOKIE = "exjet_session";
 const MAX_AGE = 60 * 60 * 12; // 12 hours
 
+// Without SESSION_SECRET, non production servers use a random per process key,
+// so no known secret can be used to forge a session cookie.
+let ephemeral: Uint8Array | null = null;
 function secret() {
   const s = process.env.SESSION_SECRET;
-  if (!s && process.env.NODE_ENV === "production" && process.env.VERCEL_ENV === "production") {
-    throw new Error("SESSION_SECRET is required in production");
-  }
-  return new TextEncoder().encode(s || "exjet-test-mode-secret-change-me-0000000000");
+  if (s) return new TextEncoder().encode(s);
+  if (process.env.VERCEL_ENV === "production") throw new Error("SESSION_SECRET is required in production");
+  if (!ephemeral) ephemeral = crypto.getRandomValues(new Uint8Array(32));
+  return ephemeral;
 }
 
 export type User = {
@@ -59,7 +62,7 @@ export async function requireUser(next = "/account") {
 
 export async function requireAdmin() {
   const user = await requireUser("/admin");
-  if (user.role !== "admin") redirect("/account");
+  if (user.role !== "admin" || !user.email_verified_at) redirect("/account");
   return user;
 }
 

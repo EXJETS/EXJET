@@ -14,7 +14,7 @@ export default function Home() {
       <div className="x-hero">
         <div className="x-ph">
           <picture>
-            <source media="(min-width:960px)" srcSet="/images/hero-g700-2000.webp" />
+            <source media="(min-width:960px)" srcSet="/images/hero-g700-1280.webp 1280w, /images/hero-g700-2000.webp 2000w" sizes="100vw" />
             <img src="/images/hero-g700-mobile.webp" alt="Gulfstream G700 in flight over open water" fetchPriority="high" />
           </picture>
           <div className="x-copy x-wrap">
@@ -25,7 +25,7 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="x-bk"><div className="x-wrap">
+      <div className="x-bk" id="quote"><div className="x-wrap">
         <XBookBox />
         <div className="x-trust">
           <span><XI n="shield" />Part 135 operators only</span>
@@ -35,7 +35,7 @@ export default function Home() {
       </div></div>
 
       <div className="x-sec"><div className="x-wrap">
-        <SecHead cap="The fleet" title="Choose your aircraft" href="/fleet" />
+        <SecHead cap="The fleet" title="Aircraft categories" href="/fleet" />
         <FleetRail />
       </div></div>
 

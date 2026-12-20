@@ -6,6 +6,7 @@ import { XFTabs } from "@/components/x/XBookBox";
 import { XI } from "@/components/x/icons";
 import { CodeForm, TripCard } from "@/components/x/TripPanels";
 import { cleanCode, myTripRows } from "@/components/x/tripLookup";
+import { usToday } from "@/lib/today";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Passengers", description: "Passenger details for your EXJET charter: names, ID and bags, then your trip confirmation.", alternates: { canonical: "/check-in" } };
@@ -15,7 +16,7 @@ export default async function CheckIn({ searchParams }: { searchParams: Promise<
   const code = cleanCode(sp.code);
   const user = await currentUser();
   const rows = await myTripRows(user);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = usToday();
   const upcoming = rows.filter((r) => r.status !== "cancelled" && (r.legs.at(-1)?.date ?? "") >= today);
   const hit = code ? rows.find((r) => r.ref.toUpperCase() === code) : undefined;
   if (hit) redirect(`/trips/${hit.ref}#checkin`);

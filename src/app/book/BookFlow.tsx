@@ -18,6 +18,7 @@ import { FitImg } from "@/components/FitImg";
 import { submitRfq } from "./actions";
 import { Iata, RoutePair } from "@/components/Iata";
 import { BROKER_SHORT, SINGLE_ENTITY } from "@/lib/legal";
+import { usToday } from "@/lib/today";
 
 type TripType = "one_way" | "round_trip" | "multi_leg";
 type Leg = { from: string; to: string; date: string; time: string };
@@ -58,16 +59,18 @@ export function BookFlow({ initial, aircraft, account, resume }: {
   resume: boolean;
 }) {
   const router = useRouter();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = usToday();
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
   const [summaryOpen, setSummaryOpen] = useState(false);
+  // A category from the URL is used only if it is a real class, so a bad link cannot break the passenger step.
+  const initCategory = initial.service === "jet" && initial.category && initial.category !== "any" && !(initial.category in CLASS_SPECS) ? "" : initial.category;
   const [d, setD] = useState<Draft>(() => {
     const legs = initial.legs.length ? initial.legs : [blank()];
     if (initial.trip === "round_trip" && legs.length < 2) legs.push({ ...blank(), from: legs[0].to, to: legs[0].from });
     if (initial.trip === "multi_leg" && legs.length < 2) legs.push({ ...blank(), from: legs[0].to });
     return {
-      service: initial.service, cargo: { ...blankCargo(), ...(initial.cargo ?? {}) }, trip: initial.trip, legs, pax: initial.service === "cargo" ? 1 : initial.pax, category: aircraft?.category ?? initial.category, types: [], aircraft: aircraft?.slug ?? "",
+      service: initial.service, cargo: { ...blankCargo(), ...(initial.cargo ?? {}) }, trip: initial.trip, legs, pax: initial.service === "cargo" ? 1 : initial.pax, category: aircraft?.category ?? initCategory, types: [], aircraft: aircraft?.slug ?? "",
       bags: parseBags(initial.bags) ?? {}, pets: false, addons: [], notes: "",
     };
   });
@@ -86,7 +89,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
   // Bags picked in the search panel arrive ready; the step still lets them change.
   const [bagsChosen, setBagsChosen] = useState(() => parseBags(initial.bags) != null);
-  const [step, setStep] = useState(() => (initial.legs.length && !routeError ? (aircraft || (initial.service === "jet" && initial.category) ? 2 : 1) : 0));
+  const [step, setStep] = useState(() => (initial.legs.length && !routeError ? (aircraft || (initial.service === "jet" && initCategory) ? 2 : 1) : 0));
 
   useEffect(() => {
     if (!resume) return;
@@ -118,7 +121,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
     : svc === "cargo" && d.cargo.weightLb > 0 ? fitCargo({ weightLb: d.cargo.weightLb, pieces: d.cargo.pieces, l: d.cargo.length, w: d.cargo.width, h: d.cargo.height, volumeCuft: 0, dg: d.cargo.dg }, d.legs.filter((l) => l.from && l.to)) : null;
   const svcClasses = classesFor(svc).filter((c) => !svcFit || !svcFit.classes.length || svcFit.classes.includes(c.slug));
   const svcClass = svcClasses.find((c) => c.slug === d.category);
-  const cls = (svc === "jet" && d.category && d.category !== "any" ? d.category : "") as CategorySlug | "";
+  const cls = (svc === "jet" && d.category && d.category in CLASS_SPECS ? d.category : "") as CategorySlug | "";
   const otherHours = svc !== "jet" ? flightHoursAt(d.legs, svcClass?.cruiseKts ?? 460) : null;
   const est = tripEstimate(d.legs, cls);
   const legEst = legEstimates(d.legs, cls || "super-midsize");
@@ -350,7 +353,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
             <section>
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <h1 className="h2">{svc === "jet" ? "Choose your aircraft class" : svc === "airliner" ? "Choose your airliner" : "Choose your freighter"}</h1>
+                  <h1 className="h2">{svc === "jet" ? "Choose a category" : svc === "airliner" ? "Choose your airliner" : "Choose your freighter"}</h1>
                   <p className="muted mt-1 text-[15px]">{svc === "jet" ? "Estimates use this trip's distance and starting hourly rates." : "Flight times use this trip's distance. Operators quote the price."}</p>
                 </div>
                 <button type="button" onClick={() => setStep(0)} className="btn-ghost btn-sm"><Pencil size={14} /> Edit route</button>

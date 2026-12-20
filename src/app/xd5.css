@@ -23,7 +23,7 @@
   .x-hd span.x-dsk{display:contents}
   .x-hd .x-rq{display:inline-flex;align-items:center;height:36px;padding:0 18px;margin-left:8px;border-radius:3px;background:#fff;color:var(--navy);font-size:13px;font-weight:600;white-space:nowrap}
   .x-hd .x-rq:hover{background:var(--plat)}
-  .x-hd nav{gap:28px}
+  .x-hd .x-wrap>nav{gap:28px;white-space:nowrap}
 }
 
 /* Search bar: From/To, Date, Wheels up, Travelers and bags, Choose a category. */
@@ -54,3 +54,20 @@
 .x-nx b{font-size:15px;font-weight:600;color:var(--ink)}
 .x-nx p{font-size:14px;color:var(--ink2);line-height:1.45;margin-top:2px}
 @media (min-width:960px){.x-rfqok{padding:32px}.x-nx{grid-template-columns:repeat(2,1fr)}.x-rfqok h2{font-size:26px}}
+
+/* Code review fixes, Dec 20 2026. */
+/* Sticky bars sit under the sticky top bar instead of sliding beneath it. The top bar is
+   52px on phones, 64px from 960px; on booking pages it shows from 1024px only. */
+.x-rhead{top:calc(52px + env(safe-area-inset-top))}
+.x-progb{top:0;z-index:35}
+@media (min-width:960px){.x-rhead{top:calc(64px + env(safe-area-inset-top))}}
+@media (min-width:1024px){.x-progb:not(.x-flowst){top:calc(64px + env(safe-area-inset-top))}}
+/* Keyboard focus shows on navy surfaces too. */
+.x-hd :focus-visible,.x-ft :focus-visible,.x-bk :focus-visible,.x-post :focus-visible,.x-progb :focus-visible,.x-nx li>span:focus-visible{outline-color:#fff}
+.x-mmp :focus-visible{outline-color:var(--navy)}
+/* Inputs focus in brand navy, not blue. */
+.x-inp:focus{outline-color:var(--navy)}
+/* Readable small grey text (4.5:1 or better on white). */
+label.x-lb i{color:var(--ink2)}
+#quote{scroll-margin-top:calc(52px + env(safe-area-inset-top))}
+@media (min-width:960px){#quote{scroll-margin-top:calc(64px + env(safe-area-inset-top))}}

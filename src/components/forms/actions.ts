@@ -3,7 +3,8 @@
 import { z } from "zod";
 import { one } from "@/lib/db";
 import { getService, inboxAddress, type Inbox, APPROVED_TYPES, categoryForType } from "@/lib/catalog";
-import { refCode } from "@/lib/security";
+import { refCode, sha256 } from "@/lib/security";
+import { headers } from "next/headers";
 import { currentUser, verificationState } from "@/lib/session";
 import { onInquiryCreated, onListingSubmitted } from "@/lib/automation";
 
@@ -38,6 +39,17 @@ export async function submitInquiry(_prev: FormState, fd: FormData): Promise<For
     if (k.startsWith("d_") && typeof v === "string" && v.trim()) details[k.slice(2)] = v.trim().slice(0, 2000);
   }
   if (NEEDS_MESSAGE.has(service) && !details.message) return { ok: false, error: "Add a short message." };
+
+  // Public form: at most 5 requests an hour per email address and per network address,
+  // so it cannot be used to flood the desk or a third party's inbox with acknowledgements.
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "";
+  const ipHash = ip ? sha256(`inq:${ip}`).slice(0, 24) : "";
+  const recent = await one<{ n: number }>(
+    `select count(*)::int as n from inquiries where created_at > now() - interval '1 hour'
+       and (lower(email) = $1 or ($2 <> '' and details->>'_ip' = $2))`,
+    [parsed.data.email, ipHash]);
+  if ((recent?.n ?? 0) >= 5) return { ok: false, error: "We have your recent requests. Our desk will reply shortly; please try again in an hour." };
+  if (ipHash) details._ip = ipHash;
 
   const user = await currentUser();
   const ref = refCode("EXI");

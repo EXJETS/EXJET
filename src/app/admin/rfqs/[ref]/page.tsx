@@ -8,6 +8,7 @@ import { StatusPill } from "@/components/Badges";
 import { Notice } from "@/components/Section";
 import { AdminTitle, Table, td, rfqTone } from "../../_ui/Table";
 import { addQuote, setStatus, sendDeskMessage } from "./actions";
+import { requireAdmin } from "@/lib/session";
 
 type Rfq = {
   id: string; ref: string; trip_type: keyof typeof TRIP_TYPES; legs: Leg[]; passengers: number; category: string | null; aircraft_id: string | null;
@@ -19,6 +20,7 @@ type Msg = { id: string; sender: string; body: string; created_at: string };
 type Match = { slug: string; type: string; seats: number; base_icao: string | null; operator_name: string | null; safety_tier: string | null; sample: boolean };
 
 export default async function AdminRfq({ params, searchParams }: { params: Promise<{ ref: string }>; searchParams: Promise<{ error?: string; ok?: string }> }) {
+  await requireAdmin();
   const { ref } = await params;
   const sp = await searchParams;
   const r = await one<Rfq>(

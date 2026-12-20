@@ -9,7 +9,11 @@ import { hashPassword } from "../security";
 import { marketplaceEnabled } from "./core";
 import { CONTRACT_V1 } from "./contract-text";
 
-export const DEMO_PASSWORD = "ExjetStaging!2026";
+import { randomBytes } from "node:crypto";
+
+// Demo accounts take their password from MKT_DEMO_PASSWORD. Without it they get a
+// random one per process, so no committed password can sign in to a staging admin.
+export const DEMO_PASSWORD = process.env.MKT_DEMO_PASSWORD || randomBytes(18).toString("base64url");
 
 export function marketplaceSeedAllowed() {
   return process.env.VERCEL_ENV !== "production" && process.env.MKT_SEED !== "off" && marketplaceEnabled();

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { safeNext } from "@/lib/safe-next";
 import { redirect } from "next/navigation";
 import { SignupForm } from "@/components/auth/Forms";
 import { currentUser } from "@/lib/session";
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export default async function Signup({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next = "/account" } = await searchParams;
-  const safe = next.startsWith("/") && !next.startsWith("//") ? next : "/account";
+  const safe = safeNext(next, "/account");
   if (await currentUser()) redirect(safe);
   return (
     <AuthShell eyebrow="Membership application" title="Create your account" intro="About two minutes. Verified members can request any aircraft on EXJET."

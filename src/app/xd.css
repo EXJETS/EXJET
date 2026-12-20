@@ -2,7 +2,7 @@
    Every class carries the x- prefix so it never meets the Tailwind utilities. */
 :root{--navy:#06213E;--night:#041A31;--n7:#123862;--mist:#F3F4F6;--plat:#D5D9DF;--hair:#E1E4E8;--silver:#9BA6B3;--ink:#1D2939;--ink2:#5D6672;--gold:#FFC72C;--ok:#16794A;--pad:20px;--max:1180px}
 input,select{font:inherit;color:inherit}
-:where([class*="x-"]) img{display:block;width:100%;height:100%;object-fit:cover}
+:where([class^="x-"],[class*=" x-"]) img{display:block;width:100%;height:100%;object-fit:cover}
 .x-i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .x-lk,.x-wm{display:block;fill:currentColor}
 /* Bolder EXJET (Dec 20 2026): same colour stroke at 2.6 percent of cap height; tagline untouched. */
@@ -17,11 +17,11 @@ input,select{font:inherit;color:inherit}
 .x-hd{position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;padding-top:env(safe-area-inset-top)}
 .x-hd .x-wrap{display:flex;align-items:center;height:60px;gap:28px}
 .x-hd .x-lk{width:136px;height:28.6px}
-.x-hd nav{display:none;gap:32px;margin-left:auto}
-.x-hd nav a{font-family:Michroma,Inter;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#C7CCD2;padding:8px 0;border-bottom:1px solid transparent}
-.x-hd nav a.x-on,.x-hd nav a:hover{color:#fff;border-color:#fff}
+.x-hd .x-wrap>nav{display:none;gap:32px;margin-left:auto}
+.x-hd .x-wrap>nav a{font-family:Michroma,Inter;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#C7CCD2;padding:8px 0;border-bottom:1px solid transparent}
+.x-hd .x-wrap>nav a.x-on,.x-hd .x-wrap>nav a:hover{color:#fff;border-color:#fff}
 .x-hd .x-r{margin-left:auto;display:flex;gap:4px}
-.x-hd .x-r button{width:40px;height:40px;display:grid;place-items:center;border-radius:3px;color:#fff}
+.x-hd .x-r>button{width:40px;height:40px;display:grid;place-items:center;border-radius:3px;color:#fff}
 .x-hd .x-r .x-lbl{display:none}
 .x-back{display:flex;align-items:center;gap:8px;height:40px;margin-left:-8px;padding:0 8px;color:#fff;font-size:14px}
 .x-prog{background:var(--navy);color:#C7CCD2;border-top:1px solid rgba(255,255,255,.08)}
@@ -300,7 +300,7 @@ label.x-lb{display:block;font-family:Michroma,"Inter Variable";font-size:10px;le
 .x-tb{display:none}
 .x-hd .x-wrap{height:76px}
 .x-hd .x-lk{width:200px;height:42px}
-.x-hd nav{display:flex}
+.x-hd .x-wrap>nav{display:flex}
 .x-hd .x-r{margin-left:24px}
 .x-hd .x-r .x-lbl{display:inline;font-size:13px;font-weight:600;margin-left:8px}
 .x-hd .x-r .x-acct{width:auto;padding:0 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}

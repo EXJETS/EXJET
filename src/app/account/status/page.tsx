@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { safeNext } from "@/lib/safe-next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireUser, verificationState, displayName } from "@/lib/session";
@@ -11,7 +12,7 @@ export default async function AccountStatus({ searchParams }: { searchParams: Pr
   const sp = await searchParams;
   const user = await requireUser("/account/status");
   const v = verificationState(user);
-  const next = sp.next && sp.next.startsWith("/") && !sp.next.startsWith("//") ? sp.next : "/";
+  const next = safeNext(sp.next, "/");
   if (v.canRequest && sp.next) redirect(next);
   return (
     <div className="wrap max-w-md py-10 lg:py-16">

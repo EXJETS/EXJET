@@ -1,5 +1,6 @@
 import { AuthShell } from "@/components/auth/AuthShell";
 import type { Metadata } from "next";
+import { safeNext } from "@/lib/safe-next";
 import { redirect } from "next/navigation";
 import { CodeForms } from "@/components/auth/Forms";
 import { Steps } from "@/components/auth/Steps";
@@ -12,7 +13,7 @@ export default async function Verify({ searchParams }: { searchParams: Promise<{
   const sp = await searchParams;
   const user = await requireUser("/verify");
   const v = verificationState(user);
-  const next = sp.next && sp.next.startsWith("/") && !sp.next.startsWith("//") ? sp.next : "/account";
+  const next = safeNext(sp.next, "/account");
   const channel = sp.channel === "phone" ? "phone" : "email";
   if ((channel === "email" && v.email) || (channel === "phone" && v.phone)) redirect(v.nextStep ? `${v.nextStep}${v.nextStep.includes("?") ? "&" : "?"}next=${encodeURIComponent(next)}` : next);
   return (

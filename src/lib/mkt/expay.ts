@@ -175,11 +175,14 @@ export async function startMembershipPayment(actor: Actor, invoiceId: string, me
 // --------------------------------------------------------- provider events
 export type ProviderEvent = { id: string; type: string; object: string; amount_minor?: number; currency?: string; occurred_at: string; reason?: string };
 
+let ephemeralWebhookSecret: string | null = null;
 const webhookSecret = () => {
   const s = process.env.EXPAY_SANDBOX_WEBHOOK_SECRET;
   if (s) return s;
   if (process.env.VERCEL_ENV === "production") throw new Error("EXPAY_SANDBOX_WEBHOOK_SECRET is not set");
-  return "expay-sandbox-staging-only"; // sandbox events only; never a live secret
+  // Random per process when unset, so no committed value can sign a webhook.
+  if (!ephemeralWebhookSecret) ephemeralWebhookSecret = randomBytes(32).toString("hex");
+  return ephemeralWebhookSecret;
 };
 
 export function signEvent(body: string, at = Math.floor(Date.now() / 1000)) {

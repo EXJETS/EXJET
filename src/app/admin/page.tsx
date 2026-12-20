@@ -2,10 +2,12 @@ import Link from "next/link";
 import { q, one } from "@/lib/db";
 import { dateTime } from "@/lib/format";
 import { AdminTitle, Table, td } from "./_ui/Table";
+import { requireAdmin } from "@/lib/session";
 
 type Ev = { id: string; kind: string; ref: string | null; actor: string | null; created_at: string };
 
 export default async function AdminDashboard() {
+  await requireAdmin();
   const c = await one<{ open: number; overdue: number; kyc: number; listings: number; outbox: number; inquiries: number }>(`
     select
       (select count(*)::int from rfqs where status in ('submitted','sourcing','quoted','accepted')) as open,

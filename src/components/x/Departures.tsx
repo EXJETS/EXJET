@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CLASS_SPECS, flightHoursAt, tripEstimate, usd } from "@/lib/pricing";
+import { CLASS_SPECS, flightHoursAt, legEstimates, tripEstimate, usd } from "@/lib/pricing";
 import { findAirport } from "@/lib/airports";
 import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
 import { bagTotal, bagsText, parseBags } from "@/lib/bags";
@@ -8,6 +8,7 @@ import { tripQuery, type TripParams } from "@/lib/trip";
 import { XBookBox } from "./XBookBox";
 import { XI } from "./icons";
 import { JET_CLASSES, fitClasses } from "@/lib/fit";
+import { usToday } from "@/lib/today";
 
 // Step 2 of the website wireframe, "Choose a category": charter results. The client books the whole jet,
 // so results are aircraft classes, each with one total price, not seats or
@@ -22,7 +23,7 @@ const shift = (iso: string, n: number) => { const x = new Date(`${iso}T12:00:00Z
 export function ResultsHead({ t, cab }: { t: TripParams; cab: string }) {
   const l0 = t.legs[0];
   const bags = parseBags(t.bags);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = usToday();
   const strip = l0?.date ? [-3, -2, -1, 0, 1, 2, 3].map((n) => ({ n, d: shift(l0.date, n) })).filter((x) => x.d >= today) : [];
   const best = fitClasses(t.pax, bagTotal(bags), t.legs).best;
   const low = best ? tripEstimate(t.legs, best).total ?? Infinity : Infinity;
@@ -57,7 +58,12 @@ export function Departures({ t, cab }: { t: TripParams; cab: string }) {
   const fit = fitClasses(t.pax, party, t.legs);
   const rec = fit.best ?? undefined;
   const pick = (fit.classes.find((c) => c === cab) ?? rec) as CategorySlug | undefined;
-  const mins = (c: CategorySlug) => Math.round((flightHoursAt(t.legs, CLASS_SPECS[c].cruiseKts) ?? 1) * 60);
+  // Block time shown on the card includes a fuel stop where the price includes one.
+  const mins = (c: CategorySlug) => {
+    const est = legEstimates(t.legs, c);
+    const h = est.length && est.every((e) => e.hours !== null) ? est.reduce((sum, e) => sum + e.hours! + (e.fuelStop ? 0.75 : 0), 0) : flightHoursAt(t.legs, CLASS_SPECS[c].cruiseKts) ?? 1;
+    return Math.round(h * 60);
+  };
   const book = (c: CategorySlug) => `/book?${tripQuery({ ...t, category: c })}`;
   const who = `${t.pax} ${t.pax === 1 ? "traveler" : "travelers"}, ${party} ${party === 1 ? "bag" : "bags"}`;
   const match = fit.tooBig ? "" : fit.longest == null ? `Matched to ${who}.`

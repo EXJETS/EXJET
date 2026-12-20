@@ -96,7 +96,7 @@ export async function onInquiryCreated(inquiryId: string) {
     "select * from inquiries where id = $1", [inquiryId]);
   if (!inq) return;
   const svc = getService(inq.service);
-  const lines = Object.entries(inq.details).filter(([, v]) => v).map(([k, v]) => `  ${k}: ${v}`).join("\n");
+  const lines = Object.entries(inq.details).filter(([k, v]) => v && !k.startsWith("_")).map(([k, v]) => `  ${k}: ${v}`).join("\n");
   await sendEmail(inq.inbox, `${svc?.name ?? (inq.service === "membership" ? "Membership" : inq.service)} inquiry ${inq.ref}: ${inq.name}`,
     `${inq.name}${inq.company ? `, ${inq.company}` : ""}\n${inq.email}${inq.phone ? `, ${inq.phone}` : ""}\n\n${lines}\n\n${SITE}/admin/inquiries`, inq.ref);
   await sendEmail(inq.email, `We received your ${svc?.name ?? ""} inquiry`,

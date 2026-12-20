@@ -1,4 +1,5 @@
 "use server";
+import { safeNext } from "@/lib/safe-next";
 import { actionActor, run, str } from "@/lib/mkt/actions-util";
 import { airportByCode } from "@/lib/mkt/airports";
 import { bookChauffeur, requestEmptyLeg, type Place, type RideMode } from "@/lib/mkt/ground";
@@ -49,7 +50,7 @@ export async function emptyLegAction(f: FormData) {
 }
 
 export async function stayRequestAction(f: FormData) {
-  const back = str(f, "back").startsWith("/") ? str(f, "back") : "/stays";
+  const back = safeNext(str(f, "back"), "/stays");
   const actor = await actionActor(back);
   await run(back, "", async () => {
     const r = await requestHospitality(actor, {

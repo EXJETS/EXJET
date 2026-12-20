@@ -14,6 +14,7 @@ import { tripStatus, localDateTime } from "@/components/mkt/status";
 import { AppPage, PageTitle, SectionHead, jetPhoto } from "@/components/mkt/ui";
 import { XFTabs } from "@/components/x/XBookBox";
 import { FitImg } from "@/components/FitImg";
+import { usToday } from "@/lib/today";
 
 export const metadata: Metadata = { title: "Trips", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -30,7 +31,7 @@ export default async function Trips() {
        (select count(*)::int from quotes x where x.rfq_id = r.id and x.status in ('offered','accepted')) as quotes
      from rfqs r where r.user_id = $1 order by r.created_at desc`, [user.id]);
   const native = marketplaceEnabled() ? await myTrips(await actorFor(user)) : [];
-  const today = new Date().toISOString().slice(0, 10);
+  const today = usToday();
   const upcoming = rows.filter((r) => r.status !== "cancelled" && r.status !== "completed" && (r.legs.at(-1)?.date ?? "") >= today);
   const past = rows.filter((r) => !upcoming.includes(r));
   const Card = ({ r }: { r: Row }) => (

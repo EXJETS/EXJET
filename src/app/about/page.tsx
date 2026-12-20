@@ -46,7 +46,7 @@ export default function AboutPage() {
             <Link href="/legal/marketplace" className="x-lnk" style={{ marginTop: 16 }}>Broker disclosure<XI n="cr" style={{ width: 16, height: 16 }} /></Link>
           </div>
           <dl className="x-apply x-kv" style={{ position: "static" }}>
-            {DESKS.map((d) => <div key={d.inbox}><dt>{d.label}</dt><dd><a href={`mailto:${inboxAddress(d.inbox)}`}>{inboxAddress(d.inbox)}</a></dd></div>)}
+            {DESKS.map((d) => <div key={d.label}><dt>{d.label}</dt><dd><a href={`mailto:${inboxAddress(d.inbox)}`}>{inboxAddress(d.inbox)}</a></dd></div>)}
             <div><dt>Based in</dt><dd>Dallas Fort Worth, Texas</dd></div>
           </dl>
         </div>

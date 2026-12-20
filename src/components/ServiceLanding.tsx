@@ -67,7 +67,7 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
 
       {/* Aircraft classes: the fleet cards for jets, a list for airliners and freighters */}
       {s.kind === "jet" ? (
-        <XSection cap="The fleet" title="Choose your aircraft" intro="Hourly, whole aircraft, before 7.5% FET." href="/fleet">
+        <XSection cap="The fleet" title="Aircraft categories" intro="Hourly, whole aircraft, before 7.5% FET." href="/fleet">
           <FleetRail />
         </XSection>
       ) : (

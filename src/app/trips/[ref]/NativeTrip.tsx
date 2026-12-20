@@ -19,6 +19,7 @@ import { BookingSteps } from "@/components/BookingSteps";
 import { RouteHero } from "@/components/Iata";
 import { localDateTime } from "@/components/mkt/status";
 import { FitImg } from "@/components/FitImg";
+import { usToday } from "@/lib/today";
 
 export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: string; err?: string; new?: string; sort?: string; flight?: string } }) {
   const d = await loadTrip(tripRef);
@@ -29,7 +30,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
   const confirmed = b?.booking_status === "confirmed" || b?.booking_status === "completed";
   const leg0 = d.legs[0];
   // Live status follows the next flight of a round trip or multi leg trip, not always the first.
-  const today = new Date().toISOString().slice(0, 10);
+  const today = usToday();
   const liveLeg = d.legs.find((l) => String(l.departLocal).slice(0, 10) >= today) ?? d.legs.at(-1);
   const sched0 = liveLeg ? view?.schedule.find((x) => x.seq === liveLeg.seq) : undefined;
 

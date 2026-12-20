@@ -30,7 +30,7 @@ export async function Header() {
           ) : (
             <Link href="/login" className="x-acct x-dsk" aria-label="Sign in"><XI n="user" /><span className="x-lbl">Sign in</span></Link>
           )}
-          <Link href="/book" className="x-rq x-dsk">Request a quote</Link>
+          <Link href="/#quote" className="x-rq x-dsk">Request a quote</Link>
           <XMenu signedIn={!!user} />
         </div>
       </div>
