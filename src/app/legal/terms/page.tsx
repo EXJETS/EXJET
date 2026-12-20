@@ -9,7 +9,7 @@ const SECTIONS: LegalSection[] = [
     "Every charter flight is operated by the FAA certificated air carrier operating under 14 CFR Part 135, or the foreign equivalent, named in your quote and contract (the \"Operator\"). The Operator holds operational control and is responsible for the safety and conduct of the flight.",
   ] },
   { title: "Eligibility", body: [[
-    "You must be at least 18 years old and able to form a binding contract.",
+    "You must be at least 18 years old and able to form a binding contract. exjet.com is not directed to children under 13.",
     "You must complete verification before you request a trip: a verified email address, a verified mobile number, and your full legal name and date of birth matched to a government issued driver's license.",
     "You may not use the platform if you are on a US government restricted party list, or on behalf of anyone who is.",
     "If you act for a company, you confirm you are authorized to bind it.",
@@ -25,6 +25,15 @@ const SECTIONS: LegalSection[] = [
   ] },
   { title: "Payments", body: [
     "Where payment is collected through the platform, EXJET or its payment processor collects it as limited payment collection agent for the Operator, and payment to EXJET satisfies your obligation to the Operator for that amount. Applicable federal excise tax, segment fees and international fees are shown in the quote. The test version of this site does not collect payments.",
+  ] },
+  { title: "Prices, taxes and fees", body: [
+    "Prices shown on exjet.com before a quote are estimates for the aircraft category and route. The quote shows the total price, including the 7.5% federal excise tax, segment and international fees and any EXJET fee. Fees you pay others directly, such as de icing or hangar fees, are listed or estimated in the quote. Nothing is charged until you sign.",
+  ] },
+  { title: "Membership and aircraft sales", body: [
+    "EXJET Membership and aircraft sales and acquisition engagements are governed by the Membership and advisory terms, which form part of these terms, and by the agreement you sign.",
+  ] },
+  { title: "Electronic records and signatures", body: [
+    "You agree that EXJET may give you notices, quotes, agreements and records electronically, and that your electronic signature is binding. You may ask for a paper copy at charter@exjet.com. Keep your email address current so you receive them.",
   ] },
   { title: "Your responsibilities as a passenger", body: [[
     "Give accurate passenger names, dates of birth and travel document details for every manifest.",
@@ -57,5 +66,5 @@ const SECTIONS: LegalSection[] = [
 ];
 
 export default function TermsPage() {
-  return <LegalDoc title="Terms of service" path="/legal/terms" intro="These terms govern your use of exjet.com and the EXJET apps. By creating an account or sending a request you accept them." sections={SECTIONS} />;
+  return <LegalDoc title="Terms of service" path="/legal/terms" intro="These terms govern your use of exjet.com. By creating an account or sending a request you accept them." sections={SECTIONS} />;
 }

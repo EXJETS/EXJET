@@ -185,7 +185,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                   return <div key={t as string} className="rounded-lg border border-line p-3"><I size={16} /><p className="mt-2 text-[13px] font-medium">{t as string}</p><p className="muted text-[12px]">{s as string}</p></div>;
                 })}
               </div>
-              <p className="muted mt-4 text-[12px] leading-relaxed">{BROKER_SHORT} {SINGLE_ENTITY} Cancellation follows the charter agreement shown before you accept.</p>
+              <p className="muted mt-4 text-[12px] leading-relaxed">{BROKER_SHORT} {SINGLE_ENTITY} Cancellation follows the charter agreement shown before you accept. By submitting you agree to the <Link href="/legal/terms" className="underline">Terms</Link> and <Link href="/legal/privacy" className="underline">Privacy policy</Link>.</p>
               {!account.signedIn && <p className="mt-3 text-[14px]">You&apos;ll log in or create an account next. Your request is saved on this device.</p>}
               {account.signedIn && account.nextStep?.startsWith("/verify") && <p className="mt-3 text-[14px]">One more step: confirm the codes sent to your email and phone. Your request is saved on this device.</p>}
               {held && (

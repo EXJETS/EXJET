@@ -149,4 +149,4 @@ export const DESKS: { label: string; inbox: Inbox }[] = [
   { label: "Aircraft sales and acquisitions", inbox: "sales" },
 ];
 
-export const TERMS_VERSION = "2026-12-10";
+export const TERMS_VERSION = "2026-12-20";

@@ -180,6 +180,7 @@ export function PaySection({ d }: { d: TripData }) {
               </button>
             </form>
           ))}
+          <p className="text-[12px] leading-relaxed text-graphite sm:col-span-2">Card details are entered on our PCI DSS compliant processor&apos;s secure page. EXJET never sees or stores your full card number. EXJET never changes bank details by email; confirm any change with the EXJET desk before you send funds.</p>
         </div>
       )}
       <div className="space-y-3">

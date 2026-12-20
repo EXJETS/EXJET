@@ -77,6 +77,7 @@ export function InquiryForm({
         <textarea name="d_message" className="field" rows={4} required={!!topics} maxLength={2000} />
       </label>
 
+      <p className="text-[12px] leading-relaxed text-graphite">If you give a phone number, EXJET may call or text you about this request only. Message and data rates may apply; reply STOP to opt out. By sending you agree to the <a href="/legal/terms" className="underline">Terms</a> and <a href="/legal/privacy" className="underline">Privacy policy</a>.</p>
       {state.error && <p className="text-[14px] font-medium text-bad" role="alert">{state.error}</p>}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[12px] text-palladium">By sending, you agree to our <a href="/legal/terms" className="underline">Terms</a> and <a href="/legal/privacy" className="underline">Privacy policy</a>.</p>

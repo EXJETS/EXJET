@@ -19,6 +19,15 @@ const SECTIONS: LegalSection[] = [
   { title: "Consumer disclosures", body: [
     "Before you contract for a flight, EXJET discloses the operating air carrier's legal name and any trade name, EXJET's role, and whether EXJET carries liability insurance and its limits. On request, EXJET also discloses any business ties with the operator, the total price with all taxes and fees, and any fees you pay others directly (14 CFR 295.24). In every advertisement, web page and solicitation, EXJET states that it is an air charter broker and not a direct air carrier (14 CFR 295.23). Complaints about air travel may also be sent to the U.S. Department of Transportation Office of Aviation Consumer Protection.",
   ] },
+  { title: "Insurance and EXJET's role on your trip", body: [
+    "Each quote states whether EXJET acts as your agent or as the operator's agent on that trip, any business tie with the operator that could affect its selection, and whether EXJET carries liability insurance covering you, your passengers and your property, with its limits.",
+  ] },
+  { title: "Advertised prices", body: [
+    "Any price EXJET advertises is the total you pay, including the 7.5% federal excise tax and all government taxes and fees. Prices marked as estimates are for the aircraft category and route; the quote sets the final total before you sign.",
+  ] },
+  { title: "Aircraft shown on exjet.com", body: [
+    "Aircraft shown on exjet.com illustrate types available through operators EXJET works with. The operator's legal name is given on your quote, before you sign. Photos show the aircraft type and may not show the exact aircraft quoted.",
+  ] },
   { title: "Compensation", body: ["EXJET may receive a fee from the Operator, the client or both for use of the platform. Any fee charged to you is shown in your quote."] },
 ];
 

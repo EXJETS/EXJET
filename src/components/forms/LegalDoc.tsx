@@ -1,15 +1,16 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { TERMS_VERSION } from "@/lib/catalog";
 import { XHead } from "@/components/x/page";
 
 export type LegalSection = { id?: string; title: string; body: (string | string[])[] };
 
 const DOCS = [
-  ["/legal/terms", "Terms of service"], ["/legal/marketplace", "Broker disclosure"], ["/legal/refunds", "Refund policy"], ["/legal/privacy", "Privacy policy"],
+  ["/legal/terms", "Terms of service"], ["/legal/marketplace", "Broker disclosure"], ["/legal/refunds", "Refund policy"], ["/legal/privacy", "Privacy policy"], ["/legal/privacy-choices", "Your privacy choices"], ["/legal/membership", "Membership terms"],
   ["/legal/cookies", "Cookie policy"], ["/legal/acceptable-use", "Acceptable use"], ["/legal/accessibility", "Accessibility"],
 ] as const;
 
-export function LegalDoc({ title, path, intro, sections }: { title: string; path: string; intro: string; sections: LegalSection[] }) {
+export function LegalDoc({ title, path, intro, sections, children }: { title: string; path: string; intro: string; sections: LegalSection[]; children?: ReactNode }) {
   return (
     <>
     <XHead cap="Legal" title={title} intro={`Effective ${TERMS_VERSION}. EXJET LLC, Fort Worth, Texas.`} />
@@ -20,6 +21,7 @@ export function LegalDoc({ title, path, intro, sections }: { title: string; path
       <article className="max-w-[760px]">
         <p className="inline-flex rounded-sm bg-[#fbf1dc] px-3 py-1 text-[12px] font-semibold text-warn">Draft for attorney review · Version {TERMS_VERSION}</p>
         <p className="mt-6 text-[17px] leading-relaxed text-charcoal">{intro}</p>
+        {children}
         <ol className="mt-4 space-y-8">
           {sections.map((s, i) => (
             <li key={s.title} id={s.id} className="scroll-mt-24">

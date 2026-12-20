@@ -68,12 +68,12 @@ export default async function MembershipPage() {
         <Steps steps={[
           { icon: "user", title: "Apply", body: "A short application on this page." },
           { icon: "mail", title: "Agreement", body: `The trip desk replies from ${MEMBERSHIP.inbox} with the terms.` },
-          { icon: "tix", title: "Sign and pay", body: `${MEMBERSHIP.feeLabel} for 3 years, paid up front.` },
+          { icon: "tix", title: "Sign and pay", body: `${MEMBERSHIP.feeLabel} for 3 years, paid up front. No automatic renewal.` },
           { icon: "plane", title: "Fly", body: "Book any trip at wholesale operator rates." },
         ]} />
       </XSection>
 
-      <XRequest id="apply" cap="Apply" title="Apply for membership" lead="By application. Terms shown before you sign. Nothing is charged before you sign."
+      <XRequest id="apply" cap="Apply" title="Apply for membership" lead={<>By application. Nothing is charged before you sign. No automatic renewal. See the <Link href="/legal/membership" className="underline">Membership terms</Link>.</>}
         points={[["mail", "Applications go to charter@exjet.com.", "Answered by the trip desk."], ["shield", "Paid up front at signing.", `${MEMBERSHIP.feeLabel} for the 3 year term.`]]}>
         <div className="x-cap">Application</div>
         <h2>Your details</h2>

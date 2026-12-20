@@ -15,7 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const statics = [
     url("/", 1), url("/fleet", 0.9), url("/search", 0.9), url("/find-a-flight", 0.8), url("/services", 0.8),
     url("/insights", 0.7), url("/routes", 0.7), url("/about", 0.5), url("/how-it-works", 0.6), url("/help", 0.5), url("/contact", 0.5),
-    url("/legal/terms", 0.2), url("/legal/privacy", 0.2), url("/legal/marketplace", 0.2), url("/legal/refunds", 0.2), url("/legal/cookies", 0.2), url("/legal/acceptable-use", 0.2), url("/legal/accessibility", 0.2),
+    url("/legal/terms", 0.2), url("/legal/privacy", 0.2), url("/legal/marketplace", 0.2), url("/legal/refunds", 0.2), url("/legal/cookies", 0.2), url("/legal/acceptable-use", 0.2), url("/legal/accessibility", 0.2), url("/legal/privacy-choices", 0.2), url("/legal/membership", 0.2),
   ];
   const cats = CATEGORIES.map((c) => url(`/categories/${c.slug}`, 0.8));
   const svcs = SITE_SERVICES.map((s) => url(s.href, 0.9));
