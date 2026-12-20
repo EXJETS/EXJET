@@ -23,7 +23,8 @@ const usd = (n: number) => new Intl.NumberFormat("en-US", { style: "currency", c
 
 export default async function LotPage({ params }: { params: Promise<{ slug: string }> }) {
   const lot = getLot((await params).slug);
-  if (!lot) notFound();
+  // Sample lots only: off unless sample auctions are switched on.
+  if (!lot || process.env.EXJET_SAMPLE_AUCTIONS !== "on") notFound();
   const endsAt = new Date(Date.now() + lot.endsInHours * 3_600_000).toISOString();
   const fit = lot.photo ? fitPhoto(lot.photo, 16 / 9) : null;
   const specs: [string, string][] = [

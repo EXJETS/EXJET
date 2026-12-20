@@ -7,21 +7,21 @@ import { DESKS, inboxAddress } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "About EXJET",
-  description: "EXJET is a private jet charter company based in Dallas Fort Worth, Texas: jet charter, confirmed one ways, group charter and cargo charter.",
+  description: "EXJET is a private jet charter company based in Dallas Fort Worth, Texas: jet charter, confirmed one ways, membership and aircraft sales and acquisitions.",
   alternates: { canonical: "/about" },
 };
 
 const PRINCIPLES = [
   ["Book online", "Search, compare and book in one place."],
   ["Clear roles", "The named operator holds operational control."],
-  ["One desk", "Jets, airliners and freighters, worked by the same team."],
+  ["One desk", "Charter, membership and sales, worked by the same team."],
   ["Verified operators", "Every operator checked before it quotes."],
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <EditorialHero size="md" eyebrow="About EXJET" title="Business aviation for executives." intro="Jet, group and cargo charter, from Dallas Fort Worth." visual={SERVICE_VISUALS.charter} />
+      <EditorialHero size="md" eyebrow="About EXJET" title="Business aviation for executives." intro="Jet charter, membership and aircraft sales, from Dallas Fort Worth." visual={SERVICE_VISUALS.charter} />
 
       <section className="wrap py-12 lg:py-20">
         <ol className="grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4">

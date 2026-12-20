@@ -7,7 +7,7 @@ import { DESKS, inboxAddress } from "@/lib/catalog";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact EXJET in Dallas Fort Worth. Charter and confirmed one ways: charter@exjet.com. Group charter: group@exjet.com. Cargo charter: cargo@exjet.com.",
+  description: "Contact EXJET in Dallas Fort Worth. Charter, confirmed one ways and membership: charter@exjet.com. Aircraft sales and acquisitions: sales@exjet.com.",
   alternates: { canonical: "/contact" },
 };
 
@@ -16,8 +16,8 @@ export default async function ContactPage() {
   const topics = [
     { value: "private-jet-charter", label: "Jet charter" },
     { value: "empty-legs", label: "Confirmed one ways" },
-    { value: "group-charter", label: "Group charter" },
-    { value: "cargo-charter", label: "Cargo charter" },
+    { value: "membership", label: "Membership" },
+    { value: "sales-acquisition", label: "Aircraft sales & acquisitions" },
     { value: "partnership", label: "Operator or partner inquiry" },
     { value: "general", label: "Something else" },
   ];

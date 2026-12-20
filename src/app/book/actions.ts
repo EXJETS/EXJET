@@ -54,7 +54,7 @@ const Rfq = z.object({
     if (!d.cargo) ctx.addIssue({ code: "custom", message: "Add the shipment details.", path: ["cargo"] });
   } else {
     if (d.pax < 1) ctx.addIssue({ code: "custom", message: "Add at least one passenger.", path: ["pax"] });
-    if (svc === "jet" && d.pax > 50) ctx.addIssue({ code: "custom", message: "For more than 50 passengers, choose airliner charter.", path: ["pax"] });
+    if (svc === "jet" && d.pax > 50) ctx.addIssue({ code: "custom", message: "For more than 50 passengers, email charter@exjet.com and the desk plans the trip.", path: ["pax"] });
   }
   const okTypes = svc === "jet"
     ? d.types.every((t) => APPROVED_TYPES.some((x) => x.type === t))

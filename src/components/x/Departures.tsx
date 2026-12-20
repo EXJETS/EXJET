@@ -93,8 +93,8 @@ export function Departures({ t, cab }: { t: TripParams; cab: string }) {
         })}
       </div>
       <div className="x-big" data-x="toobig" hidden={!fit.tooBig}>
-        <p><b>More than one business jet carries</b>The largest jets seat 16 with 18 bags. Group charter flies 50 to 450 travelers.</p>
-        <div><Link className="x-btn" href="/group-charter">Group charter</Link><Link className="x-ebtn" href={`/book?${tripQuery(t)}`}>Request this trip</Link></div>
+        <p><b>More than one business jet carries</b>The largest jets seat 16 with 18 bags. Request the trip and the desk plans it across more than one aircraft.</p>
+        <div><Link className="x-btn" href={`/book?${tripQuery(t)}`}>Request this trip</Link></div>
       </div>
       <p className="x-note" style={{ marginTop: 16 }}><XI n="info" />You set the departure time next. Your jet waits for you: times are local at {findAirport(t.legs[0].from)?.name ?? t.legs[0].from}, and the operator confirms aircraft, crew and price before you pay.</p>
     </div>

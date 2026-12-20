@@ -6,7 +6,7 @@ import { ChevronLogo, XI } from "./x/icons";
 import { HeaderNav } from "./x/HeaderNav";
 
 // Top bar from the EXJET booking design (Dec 17 2026): navy, the lockup, the six traveler
-// places (Charter, One ways, Group charter, Cargo charter, My trips) and the account.
+// places (Jet charter, One ways, Membership, Aircraft sales, My trips) and the account.
 export async function Header() {
   const user = await currentUser();
   let extra: [string, string][] = [];

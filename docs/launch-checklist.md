@@ -11,23 +11,26 @@ Status: **Done**, **Yours** (waiting on EXJET), **Counsel** (attorney review).
 | Nav bar mark | Done | Chevron alone, slim bar 52 px phone, 64 px desktop |
 | Wordmark | Done | Michroma EXJET everywhere else, navy #06213E and platinum |
 | Icons and favicon | Done | Jet focused set, app icons and favicon from the wordmark |
-| Photography | Counsel | Private jet images; the 747 freighter and 777 hero photos stay in the private preview until rights are cleared |
+| Photography | Done | Private jet images only. Group and cargo photos no longer needed for launch |
 
 ## 2. Services and pages
 
 | Item | Status | Note |
 |---|---|---|
-| Four services | Done | Charter, Confirmed one ways, Group charter, Cargo charter |
-| Empty legs label | Yours | Site says "Confirmed one ways" (Dec 17). Dec 18 list said "Empty Leg" |
-| Hidden pages | Done | Membership, sales, management, dry lease, fractional kept, unlinked, not indexed, out of the sitemap |
-| Search boxes | Done | Charter box, Group box (travelers, bags, airliner class), Cargo box (weight, pieces, freighter class). Best fit by passengers, bags and distance |
+| Four services | Done | Jet charter, Confirmed one ways, Membership, Aircraft sales & acquisitions (Dec 20) |
+| Empty legs label | Yours | Site says "Confirmed one ways" (Dec 17). Dec 20 list said "Empty leg" |
+| Membership price | Yours | Site says $75,000 a year (Dec 17). Earlier founding price was $25,000 |
+| Aircraft sales | Done | 2014 Citation M2 sold (N74KM, $3.3M), off market 2010 G550 under NDA, buyer briefs, sell your aircraft |
+| Sample auctions | Done | Hidden until real lots exist (switch EXJET_SAMPLE_AUCTIONS) |
+| Hidden pages | Done | Group charter, cargo charter, management, dry lease, fractional kept, unlinked, not indexed |
+| Search box | Done | Jet charter box. Best fit by passengers, bags and distance |
 
 ## 3. Requests and inboxes
 
 | Item | Status | Note |
 |---|---|---|
-| Routing | Done | Charter and one ways to charter@exjet.com, group to group@exjet.com, cargo to cargo@exjet.com |
-| Inboxes exist | Yours | Create group@ and cargo@ before launch, and name who answers each |
+| Routing | Done | Charter, one ways and membership to charter@exjet.com; sales to sales@exjet.com |
+| Inboxes exist | Yours | Confirm charter@ and sales@ are live, and who answers each |
 | Production email | Yours | Resend key and verified sending domain in production settings |
 | Marketplace flag | Done | Off in production; requests go to the desk inboxes |
 
@@ -35,9 +38,9 @@ Status: **Done**, **Yours** (waiting on EXJET), **Counsel** (attorney review).
 
 | Item | Status | Note |
 |---|---|---|
-| Titles, descriptions, canonicals, JSON-LD | Done | Broker wording, three desk contact points |
+| Titles, descriptions, canonicals, JSON-LD | Done | Broker wording, two desk contact points |
 | Sitemap and robots | Done | Previews never indexed; hidden services left out |
-| llms.txt | Done | Four services, three inboxes |
+| llms.txt | Done | Four services, two inboxes |
 | Search Console and Bing | Yours | Verify exjet.com and submit the sitemap after launch |
 
 ## 5. Legal
@@ -46,7 +49,7 @@ Status: **Done**, **Yours** (waiting on EXJET), **Counsel** (attorney review).
 |---|---|---|
 | Broker disclosures (14 CFR 295) | Done | Footer, results, booking, checkout, service pages |
 | Terms, privacy, refunds, cookies, accessibility | Counsel | Drafted on the site |
-| Open points | Counsel | Broker role, broker insurance, cargo arranging authority, firm price and "Confirmed" claims, refund timing, privacy, arbitration |
+| Open points | Counsel | Broker role, broker insurance, membership terms, aircraft sales role, firm price and "Confirmed" claims, refund timing, privacy, arbitration |
 
 ## 6. Go live
 

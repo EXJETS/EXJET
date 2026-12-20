@@ -15,8 +15,6 @@ export const metadata: Metadata = {
   description: DESC,
   keywords: ["private jet membership", "jet membership", "private jet club", "jet card alternative", "Dallas private jet membership"],
   alternates: { canonical: "/membership" },
-  // Membership is hidden from the site for now (Dec 17 2026): kept, not indexed.
-  robots: { index: false, follow: true },
   openGraph: { title: `${TITLE} | EXJET`, description: DESC, url: "/membership", type: "website", siteName: "EXJET", images: ["/brand/exjet-og.jpg"] },
   twitter: { card: "summary_large_image", title: `${TITLE} | EXJET`, description: DESC },
 };

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const TABS = [
-  ["/jets-for-sale", "Auctions"],
+  ["/jets-for-sale", "Overview"],
   ["/jets-for-sale/private", "Private sales"],
   ["/jets-for-sale/results", "Results"],
   ["/jets-for-sale/acquisitions", "Acquisitions"],

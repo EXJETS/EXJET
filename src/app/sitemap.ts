@@ -25,7 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     jets = (await q<{ slug: string }>("select slug from aircraft where active")).map((r) => url(`/jets/${r.slug}`, 0.5));
   } catch {
-    // Aircraft sales is hidden for now, so its listings stay out. Database unavailable at build time: list the static pages only.
+    // Sale listings stay out until real listings are live. Database unavailable at build time: list the static pages only.
   }
   return [...statics, ...cats, ...svcs, ...arts, ...rts, ...jets];
 }

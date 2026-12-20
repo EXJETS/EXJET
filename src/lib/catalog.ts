@@ -144,9 +144,9 @@ export function deskFor(kind: string | null | undefined): { inbox: Inbox; name: 
 
 /** Shown wherever EXJET lists its request inboxes. */
 export const DESKS: { label: string; inbox: Inbox }[] = [
-  { label: "Charter and confirmed one ways", inbox: "charter" },
-  { label: "Group charter", inbox: "group" },
-  { label: "Cargo charter", inbox: "cargo" },
+  { label: "Jet charter and confirmed one ways", inbox: "charter" },
+  { label: "Membership", inbox: "charter" },
+  { label: "Aircraft sales and acquisitions", inbox: "sales" },
 ];
 
 export const TERMS_VERSION = "2026-12-10";

@@ -4,12 +4,12 @@ import { Lockup } from "./x/icons";
 
 // Footer from the EXJET booking design (Dec 17 2026): the lockup, four columns (Book, Manage,
 // Travel information, Flight desk) and the legal line. Services shown: Charter, Confirmed
-// one ways, Group charter and Cargo charter.
+// one ways, Membership and Aircraft sales & acquisitions.
 const COLS: { title: string; links: [string, string][] }[] = [
-  { title: "Charter", links: [["/", "Charter"], ["/empty-legs", "Confirmed one ways"], ["/group-charter", "Group charter"], ["/cargo-charter", "Cargo charter"], ["/fleet", "The fleet"], ["/routes", "Popular routes"]] },
+  { title: "Services", links: [["/private-jet-charter", "Jet charter"], ["/empty-legs", "Confirmed one ways"], ["/membership", "Membership"], ["/jets-for-sale", "Aircraft sales"], ["/fleet", "The fleet"], ["/routes", "Popular routes"]] },
   { title: "Manage", links: [["/trips", "My trips"], ["/check-in", "Passengers"], ["/flight-status", "Flight status"], ["/account", "Account"]] },
   { title: "Travel information", links: [["/help#bags", "Bags"], ["/help#pets", "Pets"], ["/help#id", "ID and safety"], ["/how-it-works", "How it works"]] },
-  { title: "Flight desk", links: [["mailto:charter@exjet.com", "charter@exjet.com"], ["mailto:group@exjet.com", "group@exjet.com"], ["mailto:cargo@exjet.com", "cargo@exjet.com"], ["/contact", "Contact"], ["/about", "About EXJET"], ["/insights", "Insights"]] },
+  { title: "Flight desk", links: [["mailto:charter@exjet.com", "charter@exjet.com"], ["mailto:sales@exjet.com", "sales@exjet.com"], ["/contact", "Contact"], ["/about", "About EXJET"], ["/insights", "Insights"]] },
 ];
 const LEGAL: [string, string][] = [["/legal/terms", "Terms"], ["/legal/privacy", "Privacy"], ["/legal/privacy#your-choices", "Do not sell or share my info"], ["/legal/cookies", "Cookies"], ["/legal/marketplace", "Broker disclosure"], ["/legal/refunds", "Refunds"], ["/legal/accessibility", "Accessibility"]];
 

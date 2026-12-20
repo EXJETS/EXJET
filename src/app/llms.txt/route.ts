@@ -34,9 +34,8 @@ export function GET() {
     `- [All Insights articles in full](${SITE}/llms-full.txt)`,
     "",
     "## Contact",
-    "- Charter and confirmed one ways: charter@exjet.com",
-    "- Group charter: group@exjet.com",
-    "- Cargo charter: cargo@exjet.com",
+    "- Jet charter, confirmed one ways and membership: charter@exjet.com",
+    "- Aircraft sales and acquisitions: sales@exjet.com",
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });

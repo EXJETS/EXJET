@@ -133,7 +133,7 @@ export function ServiceArt({ k, className = "", frame = 1.25 }: { k: SiteService
 export function ServiceTiles({ exclude, compact = false }: { exclude?: SiteServiceKey; compact?: boolean }) {
   const list = SITE_SERVICES.filter((s) => s.key !== exclude);
   return (
-    <div className={`snap-row lg:grid ${list.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} ${compact ? "lg:gap-4" : "lg:gap-5"}`}>
+    <div className={`snap-row lg:grid ${list.length >= 4 ? "lg:grid-cols-4" : list.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2"} ${compact ? "lg:gap-4" : "lg:gap-5"}`}>
       {list.map(({ key, label, href, line }, i) => (
         <Link key={key} href={href} className={`group flex flex-col bg-navy text-white ${compact ? "w-[72%] sm:w-[40%] lg:w-auto" : "w-[84%] sm:w-[46%] lg:w-auto"}`}>
           <div className="relative aspect-[16/10] overflow-hidden bg-night"><ServiceArt k={key} frame={1.6} /></div>

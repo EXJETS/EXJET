@@ -11,14 +11,15 @@ import { LotCard } from "@/components/sales/LotCard";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  // Not shown on the site for now (EXJET, Dec 17 2026: Jet charter, one ways, membership only).
-  robots: { index: false, follow: false },
   title: "Aircraft sales & acquisitions",
-  description: "Business aircraft auctions, private sales for qualified buyers, closed results and buyer acquisition searches through EXJET.",
+  description: "Private business aircraft sales for qualified buyers, closed results and buyer acquisition searches through EXJET.",
   alternates: { canonical: "/jets-for-sale" },
 };
 
 const FILTERS: [string, string][] = [["", "All"], ["ending", "Ending soon"], ["no-reserve", "No reserve"], ["light", "Light"], ["super-midsize", "Super midsize"], ["heavy", "Heavy"]];
+
+// Timed auctions are built but use sample lots, so they stay off until EXJET has real ones.
+const AUCTIONS_ON = process.env.EXJET_SAMPLE_AUCTIONS === "on";
 
 export default async function SalesHub({ searchParams }: { searchParams: Promise<{ f?: string }> }) {
   const { f = "" } = await searchParams;
@@ -32,10 +33,10 @@ export default async function SalesHub({ searchParams }: { searchParams: Promise
 
   return (
     <>
-      <PageHead eyebrow="Sales" title="Acquire. Sell. In confidence." intro="Private sales, acquisitions and timed auctions. Records reviewed before any aircraft is shown." />
+      <PageHead eyebrow="Sales" title="Acquire. Sell. In confidence." intro="Private sales and acquisition searches. Records reviewed before any aircraft is shown." />
       <SalesNav at="/jets-for-sale" />
 
-      <div className="wrap py-8 lg:py-12">
+      {AUCTIONS_ON && (<div className="wrap py-8 lg:py-12">
         <StagingNote>Sample lots, sellers and bids. No bid, deposit or payment is taken.</StagingNote>
 
         <div className="mt-6 flex items-end justify-between gap-4">
@@ -50,7 +51,7 @@ export default async function SalesHub({ searchParams }: { searchParams: Promise
           {lots.map((l) => <LotCard key={l.slug} lot={l} endsAt={ends(l.endsInHours)} />)}
         </div>
         {lots.length === 0 && <p className="muted mt-6">No lots match. <Link href="/jets-for-sale" className="underline">Show all</Link></p>}
-      </div>
+      </div>)}
 
       <section className="bg-night text-white">
         <div className="wrap grid gap-8 py-12 lg:grid-cols-[1fr_1.2fr] lg:py-20">

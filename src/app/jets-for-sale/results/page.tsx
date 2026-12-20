@@ -40,7 +40,7 @@ export default function ResultsPage() {
           </article>
         ))}
 
-        <section>
+        {process.env.EXJET_SAMPLE_AUCTIONS === "on" && <section>
           <div className="flex items-center gap-3"><h2 className="eyebrow">Auction results</h2><Flag tone="silver">Sample</Flag></div>
           <ul className="mt-3 divide-y divide-line border-y border-line">
             {CLOSED_SAMPLE.map((r) => (
@@ -55,7 +55,7 @@ export default function ResultsPage() {
             ))}
           </ul>
           <p className="mt-2 flex items-center gap-1.5 text-[12px] text-palladium"><CircleCheck size={13} /> Sample rows show the layout. Real results appear after each close.</p>
-        </section>
+        </section>}
       </div>
     </>
   );
