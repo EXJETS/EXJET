@@ -7,6 +7,7 @@ import { JetArt } from "@/components/JetArt";
 import { Flag } from "@/components/ListingCard";
 import { SalesNav } from "@/components/sales/SalesNav";
 import { InquiryForm } from "@/components/forms/InquiryForm";
+import { SALES_FEE } from "@/lib/sales-fee";
 
 export const metadata: Metadata = {
   title: "Private aircraft sales",
@@ -48,6 +49,7 @@ export default function PrivateSalesPage() {
         <div>
           <p className="eyebrow">Request details</p>
           <p className="muted mt-2 text-[14px]">Sales desk: {inboxAddress("sales")}</p>
+          <p className="mt-2 text-[14px] font-medium">{SALES_FEE.line}</p>
           <div className="mt-4">
             <InquiryForm service="jet-for-sale" submitLabel="Request details" inboxLabel={inboxAddress("sales")}
               hidden={{ aircraft: a ? `${a.year} ${a.type}` : "Private sale" }}

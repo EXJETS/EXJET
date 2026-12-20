@@ -7,8 +7,8 @@ import { XI } from "@/components/x/icons";
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Private Jet Membership, $55,000 a Year";
-const DESC = "EXJET Membership: $55,000 a year. Wholesale operator rates, confirmed one ways, and on and off market aircraft intelligence.";
+const TITLE = "Private Jet Membership, $35,000 for 3 Years";
+const DESC = "EXJET Membership: $35,000 for 3 years, paid up front. Wholesale operator rates, confirmed one ways, and on and off market aircraft intelligence.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | EXJET` },
@@ -26,7 +26,7 @@ const INCLUDED: [string, string, string][] = [
 ];
 
 const FAQ = [
-  { q: "What does membership cost?", a: "$55,000 a year. Flights are billed per trip at wholesale operator rates." },
+  { q: "What does membership cost?", a: "$35,000 for a 3 year term. All memberships are paid up front. Flights are billed per trip at wholesale operator rates." },
   { q: "Is there a cap on hours?", a: "No." },
   { q: "Who operates the flights?", a: "The Part 135 operator named on each quote. EXJET does not operate aircraft." },
   { q: "How do I join?", a: `Apply on this page. The trip desk replies from ${MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.` },
@@ -38,7 +38,7 @@ export default async function MembershipPage() {
     {
       "@context": "https://schema.org", "@type": "Product", name: MEMBERSHIP.name, description: DESC, brand: { "@type": "Brand", name: "EXJET" }, url: `${SITE_URL}/membership`,
       offers: { "@type": "Offer", price: MEMBERSHIP.feeUsd, priceCurrency: "USD", url: `${SITE_URL}/membership`, availability: "https://schema.org/InStock",
-        priceSpecification: { "@type": "UnitPriceSpecification", price: MEMBERSHIP.feeUsd, priceCurrency: "USD", billingDuration: "P1Y", unitText: "year" } },
+        priceSpecification: { "@type": "UnitPriceSpecification", price: MEMBERSHIP.feeUsd, priceCurrency: "USD", billingDuration: "P3Y", unitText: "3 years" } },
     },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
@@ -49,7 +49,7 @@ export default async function MembershipPage() {
           <div className="x-cap">Membership</div>
           <h1>The private travel desk.</h1>
           <p style={{ color: "#C7CCD2", maxWidth: 460 }}>Wholesale operator rates, confirmed one ways and on and off market aircraft intelligence.</p>
-          <div className="x-px x-num">{MEMBERSHIP.feeLabel}<small>a year</small></div>
+          <div className="x-px x-num">{MEMBERSHIP.feeLabel}<small>3 years, paid up front</small></div>
         </div>
         <div className="x-mcard" style={{ marginTop: 28 }} aria-hidden>
           <div className="x-top"><XI n="wm" className="x-wm" style={{ color: "#C7CCD2" }} /><span className="x-cap" style={{ fontSize: 7.5, color: "#9BA6B3" }}>Member</span></div>
@@ -70,10 +70,10 @@ export default async function MembershipPage() {
         <section id="apply" className="x-apply">
           <div className="x-cap">Apply</div>
           <h2>Apply for membership</h2>
-          <p className="x-note" style={{ marginTop: 6 }}>By application. Terms shown before you sign. Nothing is charged until you sign.</p>
+          <p className="x-note" style={{ marginTop: 6 }}>By application. Paid up front at signing. Nothing is charged before you sign.</p>
           <div style={{ marginTop: 16 }}>
             <InquiryForm service="membership" submitLabel="Apply for membership" inboxLabel={MEMBERSHIP.inbox}
-              hidden={{ plan: `${MEMBERSHIP.name}, ${MEMBERSHIP.feeLabel} a ${MEMBERSHIP.period}` }}
+              hidden={{ plan: `${MEMBERSHIP.name}, ${MEMBERSHIP.feeLabel} for ${MEMBERSHIP.period}, paid up front` }}
               fields={[
                 { name: "annual_hours", label: "Hours you fly a year", type: "select", options: ["Under 25", "25 to 50", "50 to 100", "Over 100"] },
                 { name: "aircraft_class", label: "Usual cabin", type: "select", options: ["Light", "Midsize", "Super midsize", "Heavy", "Ultra long range", "Not sure"] },

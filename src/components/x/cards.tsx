@@ -80,8 +80,8 @@ export function Services() {
     <div className="x-svc x-s4">
       <Link href="/search" className="x-sv"><span className="x-ic"><XI n="plane" /></span><h3>Jet charter</h3><p>The whole aircraft. Your schedule, any airport.</p></Link>
       <Link href="/empty-legs" className="x-sv"><span className="x-ic"><XI n="tko" /></span><h3>Confirmed one ways</h3><p>Set departures. Firm prices.</p></Link>
-      <Link href="/membership" className="x-sv"><span className="x-ic"><XI n="gem" /></span><h3>Membership</h3><p>$55,000 a year. Wholesale rates, one ways, aircraft intelligence.</p></Link>
-      <Link href="/jets-for-sale" className="x-sv"><span className="x-ic"><XI n="swap" /></span><h3>Aircraft sales &amp; acquisitions</h3><p>Private sales and searches, in confidence.</p></Link>
+      <Link href="/membership" className="x-sv"><span className="x-ic"><XI n="gem" /></span><h3>Membership</h3><p>$35,000 for 3 years, paid up front. Wholesale rates, one ways, aircraft intelligence.</p></Link>
+      <Link href="/jets-for-sale" className="x-sv"><span className="x-ic"><XI n="swap" /></span><h3>Aircraft sales &amp; acquisitions</h3><p>Private sales and searches. $150,000 or 2%, whichever is greater.</p></Link>
     </div>
   );
 }

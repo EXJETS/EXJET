@@ -5,6 +5,7 @@ import { inboxAddress } from "@/lib/catalog";
 import { PageHead } from "@/components/Section";
 import { SalesNav } from "@/components/sales/SalesNav";
 import { InquiryForm } from "@/components/forms/InquiryForm";
+import { SALES_FEE } from "@/lib/sales-fee";
 
 export const metadata: Metadata = {
   title: "Sell your aircraft",
@@ -41,7 +42,8 @@ export default function SellPage() {
           <div>
             <p className="eyebrow">Start here</p>
             <p className="muted mt-3 text-[14px]">Send the basics and the sales desk replies from {inboxAddress("sales")}. Verified owners can also <Link href="/jets-for-sale/list" className="underline">submit a full listing</Link>.</p>
-            <p className="muted mt-3 text-[13px]">Seller fees and auction terms are confirmed before launch.</p>
+            <p className="mt-3 text-[14px] font-medium">{SALES_FEE.line}</p>
+            <p className="muted mt-2 text-[13px]">Auction terms are confirmed before launch.</p>
           </div>
           <InquiryForm service="sell-aircraft" submitLabel="Submit aircraft" inboxLabel={inboxAddress("sales")}
             fields={[

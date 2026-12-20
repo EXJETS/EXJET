@@ -1155,7 +1155,7 @@ export const articles: Article[] = [
       { type: "h2", text: "EXJET Membership" },
       {
         type: "p",
-        text: "EXJET Membership is $55,000 a year: wholesale operator rates, confirmed one ways, and on and off market aircraft data for sales and acquisitions. No prepaid hours.",
+        text: "EXJET Membership is $35,000 for 3 years, paid up front: wholesale operator rates, confirmed one ways, and on and off market aircraft data for sales and acquisitions. No prepaid hours.",
       },
     ],
     faq: [
@@ -1169,7 +1169,7 @@ export const articles: Article[] = [
       },
       {
         q: "How much does an EXJET membership cost?",
-        a: "EXJET Membership is $55,000 a year. Members get wholesale operator rates, confirmed one ways, and on and off market aircraft data for sales and acquisitions.",
+        a: "EXJET Membership is $35,000 for 3 years, paid up front. Members get wholesale operator rates, confirmed one ways, and on and off market aircraft data for sales and acquisitions.",
       },
     ],
   },

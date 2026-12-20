@@ -4,6 +4,7 @@ import { inboxAddress } from "@/lib/catalog";
 import { PageHead } from "@/components/Section";
 import { SalesNav } from "@/components/sales/SalesNav";
 import { InquiryForm } from "@/components/forms/InquiryForm";
+import { SALES_FEE } from "@/lib/sales-fee";
 
 export const metadata: Metadata = {
   title: "Aircraft acquisitions",
@@ -24,7 +25,8 @@ export default function AcquisitionsPage() {
               <li key={t} className="flex gap-4"><span className="grid h-10 w-10 shrink-0 place-items-center border border-line"><I size={18} className="text-ink" /></span><div><p className="font-display text-[12px] uppercase tracking-[0.14em]">{t}</p><p className="muted mt-1 text-[14px]">{d}</p></div></li>
             ))}
           </ul>
-          <p className="muted mt-8 text-[13px]">Briefs go to the sales desk at {inboxAddress("sales")} and are kept private.</p>
+          <p className="mt-8 text-[14px] font-medium">{SALES_FEE.line}</p>
+          <p className="muted mt-3 text-[13px]">Briefs go to the sales desk at {inboxAddress("sales")} and are kept private.</p>
         </div>
         <InquiryForm service="sales-acquisition" submitLabel="Send buyer brief" inboxLabel={inboxAddress("sales")}
           fields={[

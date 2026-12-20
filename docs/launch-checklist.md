@@ -19,7 +19,8 @@ Status: **Done**, **Yours** (waiting on EXJET), **Counsel** (attorney review).
 |---|---|---|
 | Four services | Done | Jet charter, Confirmed one ways, Membership, Aircraft sales & acquisitions (Dec 20) |
 | Empty legs label | Yours | Site says "Confirmed one ways" (Dec 17). Dec 20 list said "Empty leg" |
-| Membership price | Settled | $55,000 a year (Dec 20). Replaces $75,000 (Dec 17) and $25,000 founding |
+| Membership price | Settled | $35,000 for 3 years, paid up front (Dec 20). Replaces $55,000 a year (Dec 20), $75,000 (Dec 17) and $25,000 founding. Whether a $55,000 tier stays is open |
+| Sales and acquisition fee | Settled | $150,000 flat or 2% of the price, whichever is greater (Dec 20) |
 | Aircraft sales | Done | 2014 Citation M2 sold (N74KM, $3.3M), off market 2010 G550 under NDA, buyer briefs, sell your aircraft |
 | Sample auctions | Done | Hidden until real lots exist (switch EXJET_SAMPLE_AUCTIONS) |
 | Hidden pages | Done | Group charter, cargo charter, management, dry lease, fractional kept, unlinked, not indexed |

@@ -5,6 +5,8 @@ import { LOTS } from "@/content/auctions";
 import { OFF_MARKET, SOLD } from "@/content/sales-record";
 import { categoryName, type CategorySlug } from "@/lib/catalog";
 import { PageHead } from "@/components/Section";
+import { Ledger } from "@/components/brand/Editorial";
+import { SALES_FEE } from "@/lib/sales-fee";
 import { StagingNote } from "@/components/mkt/Fictional";
 import { SalesNav } from "@/components/sales/SalesNav";
 import { LotCard } from "@/components/sales/LotCard";
@@ -33,7 +35,9 @@ export default async function SalesHub({ searchParams }: { searchParams: Promise
 
   return (
     <>
-      <PageHead eyebrow="Sales" title="Acquire. Sell. In confidence." intro="Private sales and acquisition searches. Records reviewed before any aircraft is shown." />
+      <PageHead eyebrow="Sales" title="Acquire. Sell. In confidence." intro="Private sales and acquisition searches. Records reviewed before any aircraft is shown.">
+        <Ledger tone="dark" items={[{ figure: SALES_FEE.flatLabel, label: "Flat fee" }, { figure: SALES_FEE.pctLabel, label: "Of the price, whichever is greater" }]} />
+      </PageHead>
       <SalesNav at="/jets-for-sale" />
 
       {AUCTIONS_ON && (<div className="x-wrap x-body">
@@ -86,14 +90,14 @@ export default async function SalesHub({ searchParams }: { searchParams: Promise
             <ClipboardList size={22} className="text-ink" />
             <p className="eyebrow mt-5">Acquisitions</p>
             <h3 className="mt-2 font-semibold text-[15px] tracking-[-0.01em]">Tell us what to find</h3>
-            <p className="muted mt-2 flex-1 text-[14px]">Type, budget and timeline. Searched on and off market, in confidence.</p>
+            <p className="muted mt-2 flex-1 text-[14px]">Type, budget and timeline. Searched on and off market, in confidence. {SALES_FEE.short}</p>
             <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium">Start a buyer brief <ArrowRight size={16} /></span>
           </Link>
           <Link href="/jets-for-sale/sell" className="x-card">
             <Upload size={22} className="text-ink" />
             <p className="eyebrow mt-5">Sell your aircraft</p>
             <h3 className="mt-2 font-semibold text-[15px] tracking-[-0.01em]">Auction or private sale</h3>
-            <p className="muted mt-2 flex-1 text-[14px]">Submit the aircraft. The desk reviews records before anything is shown.</p>
+            <p className="muted mt-2 flex-1 text-[14px]">Submit the aircraft. Records reviewed before anything is shown. {SALES_FEE.short}</p>
             <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium">Submit an aircraft <ArrowRight size={16} /></span>
           </Link>
         </div>

@@ -10,6 +10,7 @@ import { Photo } from "@/components/Photo";
 import { SampleBadge } from "@/components/Badges";
 import { Notice } from "@/components/Section";
 import { InquiryForm } from "@/components/forms/InquiryForm";
+import { SALES_FEE } from "@/lib/sales-fee";
 
 export const dynamic = "force-dynamic";
 
@@ -87,6 +88,7 @@ export default async function SaleDetail({ params }: { params: Promise<{ slug: s
             <p className="muted text-[13px]">Asking price</p>
             <p className="text-2xl font-semibold">{l.price_on_request || !l.price_cents ? "Price on request" : money(l.price_cents)}</p>
             <p className="muted mt-2 text-[13px]">Specification sheet, records and photos are shared after a request, subject to the seller&apos;s approval.</p>
+            <p className="muted mt-2 text-[13px]">Buyer fee: {SALES_FEE.short}</p>
           </div>
           <InquiryForm service="sales-acquisition" hidden={{ listing: l.slug, aircraft: title, intent: "Buy an aircraft" }} submitLabel="Request details" inboxLabel="sales@exjet.com"
             defaults={user ? { name: [user.first_name, user.last_name].filter(Boolean).join(" "), email: user.email, phone: user.phone ?? "", company: user.company_name ?? "" } : {}} />

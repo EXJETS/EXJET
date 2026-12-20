@@ -35,7 +35,7 @@ export function GET() {
     "",
     "## Contact",
     "- Jet charter, confirmed one ways and membership: charter@exjet.com",
-    "- Aircraft sales and acquisitions: sales@exjet.com",
+    "- Aircraft sales and acquisitions: sales@exjet.com. Fee $150,000 flat or 2% of the price, whichever is greater.",
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
