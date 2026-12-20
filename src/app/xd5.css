@@ -1,0 +1,56 @@
+/* Website wireframe, Dec 20 2026: website top bar with a phone menu (no app tab bar),
+   the four charter steps, Request a quote, and the RFQ submitted page. */
+.x-tb{display:none!important}
+.x-ft{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
+
+/* Top bar: Request a quote, desktop only; Menu on phones. */
+.x-hd .x-rq{display:none}
+.x-mm{position:static}
+.x-mm>summary{list-style:none;width:40px;height:40px;display:grid;place-items:center;border-radius:3px;color:#fff;cursor:pointer}
+.x-mm>summary::-webkit-details-marker{display:none}
+.x-mm>summary .x-i{width:22px;height:22px}
+.x-mm[open]>summary{background:rgba(255,255,255,.12)}
+.x-mmp{position:fixed;left:0;right:0;top:calc(52px + env(safe-area-inset-top));bottom:0;z-index:45;background:#fff;color:var(--ink);overflow:auto;padding:8px var(--pad) calc(24px + env(safe-area-inset-bottom));box-shadow:0 12px 32px rgba(6,33,62,.18)}
+.x-mmp nav{display:flex;flex-direction:column}
+.x-mmp nav a{display:flex;align-items:center;gap:14px;min-height:56px;border-bottom:1px solid var(--hair);font-size:16px;font-weight:500;color:var(--ink)}
+.x-mmp nav a .x-i{width:20px;height:20px;color:var(--ink2)}
+.x-mmp nav a .x-go{margin-left:auto;transform:rotate(-90deg);width:16px;height:16px}
+.x-mmp nav a.x-on{color:var(--navy);font-weight:600}
+.x-mmp nav a.x-on .x-i{color:var(--navy)}
+.x-mmp>.x-btn{margin-top:24px;height:52px;display:flex;align-items:center;justify-content:center}
+@media (min-width:960px){
+  .x-mm{display:none}
+  .x-hd span.x-dsk{display:contents}
+  .x-hd .x-rq{display:inline-flex;align-items:center;height:36px;padding:0 18px;margin-left:8px;border-radius:3px;background:#fff;color:var(--navy);font-size:13px;font-weight:600;white-space:nowrap}
+  .x-hd .x-rq:hover{background:var(--plat)}
+  .x-hd nav{gap:28px}
+}
+
+/* Search bar: From/To, Date, Wheels up, Travelers and bags, Choose a category. */
+@media (min-width:960px){
+  .x-bkg{grid-template-columns:2.2fr 1fr .9fr 1.4fr auto}
+  .x-bkg.x-g6{grid-template-columns:2.2fr 1fr .9fr 1fr 1.4fr auto}
+  .x-bkg .x-go .x-btn{padding:0 24px;white-space:nowrap}
+}
+.x-bkg input[type=time]{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:0;padding:0;min-width:0;width:100%}
+
+/* The four steps bar on the Category page: not sticky, it sits under the top bar. */
+.x-flowst{position:static}
+.x-flowst span b{font-size:10px}
+
+/* Step 4: RFQ submitted. */
+.x-rfqok{background:#fff;border:1px solid var(--hair);border-radius:6px;padding:24px}
+.x-flowl{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--hair);font-size:12px;font-weight:600;color:var(--ink2)}
+.x-flowl li{display:flex;align-items:center;gap:8px}
+.x-flowl b{width:20px;height:20px;border-radius:50%;background:var(--ok,#16794A);color:#fff;display:grid;place-items:center}
+.x-flowl b .x-i{width:12px;height:12px}
+.x-rfqok .x-cap{color:var(--ink2)}
+.x-rfqok h2{font-family:Michroma,"Inter Variable";font-size:22px;letter-spacing:.04em;color:var(--navy);margin-top:6px}
+.x-rfqok .x-lead{margin-top:6px;font-size:15px;color:var(--ink2)}
+.x-nx{display:grid;gap:12px;margin-top:20px}
+.x-nx li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;padding:14px;border:1px solid var(--hair);border-radius:6px}
+.x-nx li>span{width:40px;height:40px;border-radius:3px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.x-nx li>span .x-i{width:18px;height:18px}
+.x-nx b{font-size:15px;font-weight:600;color:var(--ink)}
+.x-nx p{font-size:14px;color:var(--ink2);line-height:1.45;margin-top:2px}
+@media (min-width:960px){.x-rfqok{padding:32px}.x-nx{grid-template-columns:repeat(2,1fr)}.x-rfqok h2{font-size:26px}}

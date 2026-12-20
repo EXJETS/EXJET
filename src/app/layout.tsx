@@ -6,10 +6,10 @@ import "./xd.css";
 import "./xd2.css";
 import "./xd3.css";
 import "./xd4.css";
+import "./xd5.css";
 import { GeistMono } from "geist/font/mono";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { TabBar } from "@/components/TabBar";
 import { ChromeShell } from "@/components/ChromeShell";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://exjet.com";
@@ -69,7 +69,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ChromeShell><Header /></ChromeShell>
         <main id="main">{children}</main>
         <ChromeShell part="footer"><Footer /></ChromeShell>
-        <TabBar />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([orgJsonLd, siteJsonLd]) }} />
       </body>
     </html>

@@ -1,4 +1,4 @@
-import { XBookBox, XFTabs } from "@/components/x/XBookBox";
+import { XBookBox } from "@/components/x/XBookBox";
 import { FleetRail, HowCharter, OneWayRail, RouteRows, SecHead, Services, TravelInfo } from "@/components/x/cards";
 import { XI } from "@/components/x/icons";
 
@@ -18,15 +18,14 @@ export default function Home() {
             <img src="/images/hero-g700-mobile.webp" alt="Gulfstream G700 in flight over open water" fetchPriority="high" />
           </picture>
           <div className="x-copy x-wrap">
-            <div className="x-cap">Private jet charter</div>
-            <h1>Global Access, <span style={{ whiteSpace: "nowrap" }}>On-Demand.</span></h1>
-            <p>Any jet. Any airport. One total price.</p>
+            <div className="x-cap">Global Access, On-Demand.</div>
+            <h1>Private jet charter, <span style={{ whiteSpace: "nowrap" }}>on your time.</span></h1>
+            <p>Search your route, choose a category, and Part 135 operators quote you.</p>
           </div>
         </div>
       </div>
 
       <div className="x-bk"><div className="x-wrap">
-        <XFTabs on="book" />
         <XBookBox />
         <div className="x-trust">
           <span><XI n="shield" />Part 135 operators only</span>
@@ -41,7 +40,7 @@ export default function Home() {
       </div></div>
 
       <div className="x-sec"><div className="x-wrap">
-        <SecHead cap="Jet charter" title="How it works" />
+        <SecHead cap="Jet charter" title="How charter works" />
         <HowCharter />
       </div></div>
 

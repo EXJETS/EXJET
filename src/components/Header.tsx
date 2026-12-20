@@ -4,9 +4,11 @@ import { UserMenu } from "./UserMenu";
 import { actorFor, isStaff, marketplaceEnabled } from "@/lib/mkt/core";
 import { ChevronLogo, XI } from "./x/icons";
 import { HeaderNav } from "./x/HeaderNav";
+import { XMenu } from "./x/XMenu";
 
-// Top bar from the EXJET booking design (Dec 17 2026): navy, the lockup, the six traveler
-// places (Jet charter, One ways, Membership, Aircraft sales, My trips) and the account.
+// Top bar from the EXJET website wireframe (Dec 20 2026): navy, the chevron alone, the four
+// services (Jet charter, Confirmed one ways, Membership, Aircraft sales), Sign in and
+// Request a quote. Phones: the chevron and one Menu button.
 export async function Header() {
   const user = await currentUser();
   let extra: [string, string][] = [];
@@ -23,12 +25,13 @@ export async function Header() {
         <div className="x-r">
           {user ? (
             <>
-              <Link href="/account" className="x-acct lg:hidden" aria-label="Account"><XI n="user" /></Link>
-              <span className="hidden lg:contents"><UserMenu name={displayName(user)} admin={user.role === "admin"} extra={extra} /></span>
+              <span className="x-dsk"><UserMenu name={displayName(user)} admin={user.role === "admin"} extra={extra} /></span>
             </>
           ) : (
-            <Link href="/login" className="x-acct" aria-label="Sign in"><XI n="user" /><span className="x-lbl">Sign in</span></Link>
+            <Link href="/login" className="x-acct x-dsk" aria-label="Sign in"><XI n="user" /><span className="x-lbl">Sign in</span></Link>
           )}
+          <Link href="/book" className="x-rq x-dsk">Request a quote</Link>
+          <XMenu signedIn={!!user} />
         </div>
       </div>
     </header>

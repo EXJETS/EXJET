@@ -1,3 +1,4 @@
+import { RfqSubmitted } from "@/components/x/RfqSubmitted";
 import type { Metadata } from "next";
 import { ADDON_LABEL, SERVICE_LABEL, cargoSummary, parseService, serviceClassName, type CargoDetails } from "@/lib/services";
 import Link from "next/link";
@@ -59,7 +60,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
       </div>
 
       <div className="mt-5 space-y-3">
-        {sp.new && <Notice tone="ok">Request sent to our {deskFor(svc).name} at {deskFor(svc).email}. We are sourcing aircraft now and you will get an email as each quote arrives.</Notice>}
+        {sp.new && (svc === "jet" ? <RfqSubmitted refCode={rfq.ref} desk={deskFor(svc)} /> : <Notice tone="ok">Request sent to our {deskFor(svc).name} at {deskFor(svc).email}. We are sourcing aircraft now and you will get an email as each quote arrives.</Notice>)}
         {sp.accepted && <Notice tone="ok">Quote accepted. The operator's charter contract in your name and the payment link come next, here and by email.</Notice>}
         {sp.err && ERRORS[sp.err] && <Notice tone="bad">{ERRORS[sp.err]}</Notice>}
       </div>

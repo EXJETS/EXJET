@@ -40,7 +40,7 @@ export function XBookBox({ initial }: { initial?: Partial<{ trip: Trip; legs: Le
   const [pax, setPaxRaw] = useState(initial?.pax ?? 2);
   const setPax = (n: number) => setPaxRaw(Math.min(19, Math.max(1, n)));
   const [bags, setBags] = useState<Bags | null>(() => parseBags(initial?.bags));
-  const [cat, setCat] = useState(initial?.category ?? "");
+  const [cat] = useState(initial?.category ?? "");
   const [pop, setPop] = useState(false);
   const [err, setErr] = useState("");
   const popRef = useRef<HTMLDivElement>(null);
@@ -99,6 +99,9 @@ export function XBookBox({ initial }: { initial?: Partial<{ trip: Trip; legs: Le
           <label className="x-fld x-in-f"><XI n="cal" /><span className="x-v"><small>{trip === "round_trip" ? "Depart" : "Date"}</small>
             <input type="date" min={i ? legs[i - 1].date || today : today} value={l.date} onChange={(e) => set(i, { date: e.target.value })} aria-label="Departure date" />
             {l.date && <em className="x-sub">{dayLabel(l.date)}</em>}</span></label>
+          <label className="x-fld x-in-f"><XI n="clock" /><span className="x-v"><small>Wheels up</small>
+            <input type="time" value={l.time} onChange={(e) => set(i, { time: e.target.value })} aria-label={`Wheels up time${shown.length > 1 ? `, flight ${i + 1}` : ""}`} />
+            <em className="x-sub">{l.time ? "Local time" : "Optional"}</em></span></label>
           {i === 0 && trip === "round_trip" && (
             <label className="x-fld x-in-f"><XI n="cal" /><span className="x-v"><small>Return</small>
               <input type="date" min={l.date || today} value={legs[1]?.date ?? ""} onChange={(e) => setLegs((ls) => [ls[0], { ...ls[1], date: e.target.value }])} aria-label="Return date" />
@@ -127,20 +130,13 @@ export function XBookBox({ initial }: { initial?: Partial<{ trip: Trip; legs: Le
               )}
             </div>
           )}
-          {i === 0 && (
-            <label className="x-fld x-in-f"><XI n="seat" /><span className="x-v"><small>Cabin</small>
-              <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Cabin">
-                <option value="">{fits.length ? `Best fit, ${fits[0].name}` : "Any cabin"}</option>
-                {fits.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
-              </select></span><XI n="cd" className="x-i x-cd" /></label>
-          )}
           {trip === "multi_leg" && i > 0 && legs.length > 2 && (
             <button type="button" className="x-fld x-rm" onClick={() => setLegs(legs.filter((_, j) => j !== i))}><XI n="x" /><span className="x-v"><b>Remove flight {i + 1}</b></span></button>
           )}
           {i === shown.length - 1 && (
             <div className="x-go">
               {trip === "multi_leg" && legs.length < 6 && <button type="button" className="x-ebtn x-add" onClick={() => setLegs([...legs, { ...blank(), from: legs[legs.length - 1].to }])}>Add a flight</button>}
-              <button type="submit" className="x-btn x-w">Find flights</button>
+              <button type="submit" className="x-btn x-w">Choose a category</button>
             </div>
           )}
         </div>

@@ -9,7 +9,7 @@ import { XBookBox } from "./XBookBox";
 import { XI } from "./icons";
 import { JET_CLASSES, fitClasses } from "@/lib/fit";
 
-// "Choose your aircraft": charter results. The client books the whole jet,
+// Step 2 of the website wireframe, "Choose a category": charter results. The client books the whole jet,
 // so results are aircraft classes, each with one total price, not seats or
 // fixed departure slots. Prices are EXJET's class rates, estimates until the
 // operator confirms.
@@ -65,7 +65,7 @@ export function Departures({ t, cab }: { t: TripParams; cab: string }) {
     : `Matched to ${who} and ${fit.longest.toLocaleString("en-US")} nm nonstop.`;
   return (
     <div className="x-wrap" id="flights">
-      <div className="x-rtop"><h1>Choose your aircraft</h1><p>The whole jet, one total price · {t.legs.length > 1 ? `${t.legs.length} flights · ` : ""}<span className="x-smp">Estimate</span></p><p className="x-match" data-x="match">{match}</p></div>
+      <div className="x-rtop"><h1>Choose a category</h1><p>The whole jet, one total price. Operators quote specific aircraft next · {t.legs.length > 1 ? `${t.legs.length} flights · ` : ""}<span className="x-smp">Estimate</span></p><p className="x-match" data-x="match">{match}</p></div>
       <div className="x-air">
         {FLEET.map((c) => {
           const cat = CATEGORIES.find((k) => k.slug === c)!;
@@ -85,7 +85,7 @@ export function Departures({ t, cab }: { t: TripParams; cab: string }) {
                 </ul>
                 <div className="x-airf">
                   <div><b>{total ? usd(total) : "On request"}</b><span>{total ? "Total, taxes included" : "Priced by the operator"}</span></div>
-                  <Link className="x-btn" href={book(c)}>Select</Link>
+                  <Link className="x-btn" href={book(c)}>Choose</Link>
                 </div>
               </div>
             </article>
@@ -96,7 +96,7 @@ export function Departures({ t, cab }: { t: TripParams; cab: string }) {
         <p><b>More than one business jet carries</b>The largest jets seat 16 with 18 bags. Request the trip and the desk plans it across more than one aircraft.</p>
         <div><Link className="x-btn" href={`/book?${tripQuery(t)}`}>Request this trip</Link></div>
       </div>
-      <p className="x-note" style={{ marginTop: 16 }}><XI n="info" />You set the departure time next. Your jet waits for you: times are local at {findAirport(t.legs[0].from)?.name ?? t.legs[0].from}, and the operator confirms aircraft, crew and price before you pay.</p>
+      <p className="x-note" style={{ marginTop: 16 }}><XI n="info" />Passenger details come next. Your jet waits for you: times are local at {findAirport(t.legs[0].from)?.name ?? t.legs[0].from}, and the operator confirms aircraft, crew and price before you pay.</p>
     </div>
   );
 }

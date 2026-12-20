@@ -1,4 +1,6 @@
 // One list of the EXJET traveler screens, shared by the header, tab bar and footer.
+// Website wireframe Dec 20 2026: the top bar is the chevron, four services, Sign in and
+// Request a quote. Phones get a menu, not an app tab bar.
 // Services set Dec 20 2026: Jet charter, One ways (empty legs), Membership, Aircraft sales,
 // then Trips. Group and Cargo charter are hidden. Fleet sits under Charter.
 // Passengers (check in) and Flight status live under Trips and in the footer.
@@ -7,7 +9,10 @@ export const XNAV: { href: string; label: string; tab: string; icon: string; mat
   { href: "/empty-legs", label: "Confirmed one ways", tab: "One ways", icon: "tko", match: (p) => p.startsWith("/empty-legs") },
   { href: "/membership", label: "Membership", tab: "Membership", icon: "gem", match: (p) => p.startsWith("/membership") },
   { href: "/jets-for-sale", label: "Aircraft sales", tab: "Sales", icon: "swap", match: (p) => p.startsWith("/jets-for-sale") },
+];
+/** Account places: in the phone menu, the account menu and the footer, not the top bar. */
+export const XMORE: { href: string; label: string; tab: string; icon: string; match: (p: string) => boolean }[] = [
   { href: "/trips", label: "My trips", tab: "Trips", icon: "tix", match: (p) => p.startsWith("/trips") || p.startsWith("/inbox") || p.startsWith("/check-in") || p.startsWith("/flight-status") },
 ];
-/** Tab bar on phones: the same five places. */
-export const XTABS = XNAV;
+/** Kept for older imports: the website has no app tab bar (Dec 20 2026). */
+export const XTABS = [...XNAV, ...XMORE];

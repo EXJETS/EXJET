@@ -1,6 +1,7 @@
 // Native EXJET trip page: one next step, the accepted jets while quotes come
 // in, then a single timeline of flights, cars and stays once booked.
 // Price review, signing and payment live in the checkout steps.
+import { RfqSubmitted } from "@/components/x/RfqSubmitted";
 import Link from "next/link";
 import { bagsLine } from "@/lib/bags";
 import { StatusPill } from "@/components/Badges";
@@ -50,7 +51,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
         </div>
       </div>
 
-      {sp.new && <div className="mt-4"><Notice tone="ok">Request sent. Quotes appear here as operators accept.</Notice></div>}
+      {sp.new && <div className="mt-4"><RfqSubmitted refCode={tripRef} /></div>}
       {sp.ok && <div className="mt-4" role="status"><Notice tone="ok">{sp.ok}</Notice></div>}
       {sp.err && <div className="mt-4" role="alert"><Notice tone="bad">{sp.err}</Notice></div>}
 

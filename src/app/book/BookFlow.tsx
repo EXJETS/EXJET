@@ -44,7 +44,9 @@ const ADDON_ICONS: Record<string, typeof Utensils> = {
   ground_transport: Bus, private_terminal: Building2, custom_branding: Paintbrush,
   pickup: Truck, delivery: Truck, customs: FileCheck2, onboard_courier: UserRound, insurance: ShieldCheck,
 };
-const STEPS_BY: Record<ServiceKind, string[]> = { jet: ["Trip", "Aircraft", "Travelers and bags", "Review"], airliner: ["Trip", "Airliner", "Group", "Review"], cargo: ["Route", "Freighter", "Shipment", "Review"] };
+// Jet charter follows the website wireframe (Dec 20 2026): Search, Category, Passengers, then the
+// RFQ submitted page. Passengers is the last screen here and sends the request.
+const STEPS_BY: Record<ServiceKind, string[]> = { jet: ["Search", "Category", "Passengers", "RFQ submitted"], airliner: ["Trip", "Airliner", "Group", "Review"], cargo: ["Route", "Freighter", "Shipment", "Review"] };
 // Where each screen of the request sits on the six step journey.
 const blank = (): Leg => ({ from: "", to: "", date: "", time: "" });
 const TRIP_LABEL: Record<TripType, string> = { one_way: "One way", round_trip: "Round trip", multi_leg: "Multi leg" };
@@ -84,11 +86,11 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
   // Bags picked in the search panel arrive ready; the step still lets them change.
   const [bagsChosen, setBagsChosen] = useState(() => parseBags(initial.bags) != null);
-  const [step, setStep] = useState(() => (initial.legs.length && !routeError ? (aircraft ? 2 : 1) : 0));
+  const [step, setStep] = useState(() => (initial.legs.length && !routeError ? (aircraft || (initial.service === "jet" && initial.category) ? 2 : 1) : 0));
 
   useEffect(() => {
     if (!resume) return;
-    try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved?.legs) { setD(saved); setBagsChosen(true); setStep(3); } } catch { /* ignore */ }
+    try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved?.legs) { setD(saved); setBagsChosen(true); setStep(saved.service === "jet" ? 2 : 3); } } catch { /* ignore */ }
   }, [resume]);
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* ignore */ } }, [d]);
   useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, [step]);
@@ -123,23 +125,33 @@ export function BookFlow({ initial, aircraft, account, resume }: {
   const totalNm = legEst.every((e) => e.nm !== null) ? legEst.reduce((s, e) => s + (e.nm ?? 0), 0) : null;
   const longest = Math.max(0, ...legEst.map((e) => (e.nm ?? 0) * 1.08));
 
-  function next() {
-    if (step === 0 && routeError) return setError(routeError);
-    if (step === 1 && !d.aircraft && !d.category) return setError("Choose an aircraft class, or let our desk recommend one.");
-    if (step === 2 && aircraft && d.aircraft && aircraft.seats > 0 && d.pax > aircraft.seats) return setError(`The ${aircraft.name} seats up to ${aircraft.seats}.`);
-    if (step === 2 && cls && d.pax > CLASS_SPECS[cls].maxSeats) return setError(`${CATEGORIES.find((c) => c.slug === cls)?.name} jets seat up to ${CLASS_SPECS[cls].maxSeats}. Pick a larger class.`);
-    if (step === 2 && svc === "airliner" && svcClass?.seats && d.pax > svcClass.seats) return setError(`A ${svcClass.name.toLowerCase()} seats up to about ${svcClass.seats}. Pick a larger class.`);
-    if (step === 2 && svc !== "cargo" && !bagsChosen) return setError("Choose your bags, or pick No bags.");
+  // The last screen sends the request: Passengers for jet charter, Review for the others.
+  const last = svc === "jet" ? 2 : 3;
+  function stepError(): string {
+    if (step === 0 && routeError) return routeError;
+    if (step === 1 && !d.aircraft && !d.category) return "Choose an aircraft class, or let our desk recommend one.";
+    if (step === 2 && aircraft && d.aircraft && aircraft.seats > 0 && d.pax > aircraft.seats) return `The ${aircraft.name} seats up to ${aircraft.seats}.`;
+    if (step === 2 && cls && d.pax > CLASS_SPECS[cls].maxSeats) return `${CATEGORIES.find((c) => c.slug === cls)?.name} jets seat up to ${CLASS_SPECS[cls].maxSeats}. Pick a larger class.`;
+    if (step === 2 && svc === "airliner" && svcClass?.seats && d.pax > svcClass.seats) return `A ${svcClass.name.toLowerCase()} seats up to about ${svcClass.seats}. Pick a larger class.`;
+    if (step === 2 && svc !== "cargo" && !bagsChosen) return "Choose your bags, or pick No bags.";
     if (step === 2 && svc === "cargo") {
-      if (!d.cargo.weightLb) return setError("Add the total weight of the shipment.");
-      if (!d.cargo.commodity.trim()) return setError("Say what the cargo is so operators can quote it.");
-      if (svcClass?.payloadLb && d.cargo.weightLb > svcClass.payloadLb) return setError(`A ${svcClass.name.toLowerCase()} carries up to about ${svcClass.payloadLb.toLocaleString()} lb. Pick a larger class.`);
+      if (!d.cargo.weightLb) return "Add the total weight of the shipment.";
+      if (!d.cargo.commodity.trim()) return "Say what the cargo is so operators can quote it.";
+      if (svcClass?.payloadLb && d.cargo.weightLb > svcClass.payloadLb) return `A ${svcClass.name.toLowerCase()} carries up to about ${svcClass.payloadLb.toLocaleString()} lb. Pick a larger class.`;
     }
+    return "";
+  }
+
+  function next() {
+    const e = stepError();
+    if (e) return setError(e);
     setError("");
-    setStep((s) => Math.min(3, s + 1));
+    setStep((s) => Math.min(last, s + 1));
   }
 
   function send() {
+    const e = stepError();
+    if (e) return setError(e);
     setError("");
     start(async () => {
       const res = await submitRfq({ ...d, category: d.category === "any" ? "" : d.category, pax: svc === "cargo" ? 0 : d.pax });
@@ -155,9 +167,33 @@ export function BookFlow({ initial, aircraft, account, resume }: {
   const className = d.aircraft && aircraft ? aircraft.name : d.category === "any" ? "Desk recommends" : (svc === "jet" ? CATEGORIES.find((c) => c.slug === d.category)?.short : svcClass?.name) ?? "Not chosen";
   const cargoLine = `${d.cargo.weightLb ? d.cargo.weightLb.toLocaleString() + " lb" : "Weight not set"} · ${d.cargo.pieces} ${d.cargo.pieces === 1 ? "piece" : "pieces"}`;
   const held = account.signedIn && !account.nextStep?.startsWith("/verify") && (account.approval === "pending" || account.approval === "declined");
-  const cta = step < 3 ? "Continue" : pending ? "Sending" : !account.signedIn ? "Sign in to send request" : held ? (account.approval === "declined" ? "Not approved for requests" : "Waiting for approval") : account.nextStep ? "Confirm codes to send" : "Send request";
+  const cta = step < last ? "Continue" : pending ? "Sending" : !account.signedIn ? (svc === "jet" ? "Sign in to submit RFQ" : "Sign in to send request") : held ? (account.approval === "declined" ? "Not approved for requests" : "Waiting for approval") : account.nextStep ? "Confirm codes to send" : svc === "jet" ? "Submit RFQ" : "Send request";
 
   const addonList = ADDONS_BY_SERVICE[svc];
+  const sendNotes = (
+    <>
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                {[
+                  [ShieldCheck, svc === "jet" ? "Part 135 operators only" : "Certificated operators only", "Each quote names the operator holding operational control."],
+                  [Info, "No charge to request", "You book only when you accept a quote and sign."],
+                  [ShieldCheck, "Verified accounts", "Email, phone and ID checks protect every trip."],
+                ].map(([Icon, t, s]) => {
+                  const I = Icon as typeof ShieldCheck;
+                  return <div key={t as string} className="rounded-lg border border-line p-3"><I size={16} /><p className="mt-2 text-[13px] font-medium">{t as string}</p><p className="muted text-[12px]">{s as string}</p></div>;
+                })}
+              </div>
+              <p className="muted mt-4 text-[12px] leading-relaxed">{BROKER_SHORT} {SINGLE_ENTITY} Cancellation follows the charter agreement shown before you accept.</p>
+              {!account.signedIn && <p className="mt-3 text-[14px]">You&apos;ll log in or create an account next. Your request is saved on this device.</p>}
+              {account.signedIn && account.nextStep?.startsWith("/verify") && <p className="mt-3 text-[14px]">One more step: confirm the codes sent to your email and phone. Your request is saved on this device.</p>}
+              {held && (
+                <div className="mt-4 rounded-lg border border-[#ecd9ad] bg-[#fbf3e3] p-4 text-[14px] text-charcoal" role="status">
+                  <p className="font-semibold text-warn">{account.approval === "declined" ? "This account was not approved for requests" : "Your account is under review"}</p>
+                  <p className="mt-1">{account.approval === "declined" ? "Message the EXJET desk if you think this is a mistake." : "EXJET approves every account before its first request. Your trip is saved on this device, so you can send it the moment you are approved."}</p>
+                  <Link href="/account/status" className="mt-2 inline-block font-medium underline underline-offset-4">See account status</Link>
+                </div>
+              )}
+    </>
+  );
   const AddOns = () => (
     <div className="card p-4">
       <p className="font-medium">Add ons</p>
@@ -483,10 +519,15 @@ export function BookFlow({ initial, aircraft, account, resume }: {
           {step === 2 && svc !== "cargo" && (
             <section className="space-y-4">
               <div>
-                <h1 className="h2">{svc === "airliner" ? "Group details" : "Passengers and bags"}</h1>
+                <h1 className="h2">{svc === "airliner" ? "Group details" : "Passenger details"}</h1>
                 <p className="muted mt-1 text-[15px]">Operators use these to confirm weight, cabin and baggage space.</p>
               </div>
               <div className="card divide-y divide-line">
+                {svc === "jet" && (
+                  <div className="flex items-center justify-between gap-4 p-4">
+                    <div><p className="font-medium">Lead passenger</p><p className="muted text-[13px]">{account.signedIn ? `You, from your account${account.email ? ` (${account.email})` : ""}.` : "You. Sign in when you submit, and your request stays saved on this device."}</p></div>
+                  </div>
+                )}
                 <div className="flex items-center justify-between gap-4 p-4">
                   <div><p className="font-medium">{d.pax} {d.pax === 1 ? "passenger" : "passengers"}</p><p className="muted text-[13px]">{svc === "jet" ? "Names and dates of birth, as on each ID, are taken at checkout, as on an airline booking." : "Names go on the manifest before departure."}</p></div>
                   <button type="button" onClick={() => setStep(0)} className="text-[13px] font-medium underline underline-offset-4">Change</button>
@@ -529,6 +570,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
               <label className="card block p-4"><span className="font-medium">Notes for the trip desk</span> <span className="muted text-[13px]">(optional)</span>
                 <textarea className="field mt-2" rows={3} maxLength={2000} placeholder={svc === "airliner" ? "Group name, special seating, equipment, ground handling" : "Dietary needs, FBO preference, special requests"} value={d.notes} onChange={(e) => up({ notes: e.target.value })} />
               </label>
+              {svc === "jet" && sendNotes}
             </section>
           )}
 
@@ -559,26 +601,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                 )}
                 {d.addons.length > 0 && <ReviewRow k="Add ons" v={d.addons.map((a) => addonList.find((x) => x.id === a)?.label ?? a).join(", ")} onEdit={() => setStep(2)} />}
               </div>
-              <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                {[
-                  [ShieldCheck, svc === "jet" ? "Part 135 operators only" : "Certificated operators only", "Each quote names the operator holding operational control."],
-                  [Info, "No charge to request", "You book only when you accept a quote and sign."],
-                  [ShieldCheck, "Verified accounts", "Email, phone and ID checks protect every trip."],
-                ].map(([Icon, t, s]) => {
-                  const I = Icon as typeof ShieldCheck;
-                  return <div key={t as string} className="rounded-lg border border-line p-3"><I size={16} /><p className="mt-2 text-[13px] font-medium">{t as string}</p><p className="muted text-[12px]">{s as string}</p></div>;
-                })}
-              </div>
-              <p className="muted mt-4 text-[12px] leading-relaxed">{BROKER_SHORT} {SINGLE_ENTITY} Cancellation follows the charter agreement shown before you accept.</p>
-              {!account.signedIn && <p className="mt-3 text-[14px]">You&apos;ll log in or create an account next. Your request is saved on this device.</p>}
-              {account.signedIn && account.nextStep?.startsWith("/verify") && <p className="mt-3 text-[14px]">One more step: confirm the codes sent to your email and phone. Your request is saved on this device.</p>}
-              {held && (
-                <div className="mt-4 rounded-lg border border-[#ecd9ad] bg-[#fbf3e3] p-4 text-[14px] text-charcoal" role="status">
-                  <p className="font-semibold text-warn">{account.approval === "declined" ? "This account was not approved for requests" : "Your account is under review"}</p>
-                  <p className="mt-1">{account.approval === "declined" ? "Message the EXJET desk if you think this is a mistake." : "EXJET approves every account before its first request. Your trip is saved on this device, so you can send it the moment you are approved."}</p>
-                  <Link href="/account/status" className="mt-2 inline-block font-medium underline underline-offset-4">See account status</Link>
-                </div>
-              )}
+              {sendNotes}
             </section>
           )}
 
@@ -586,7 +609,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
           <div className="mt-6 hidden items-center justify-between lg:flex">
             {step > 0 ? <button type="button" className="btn-ghost" onClick={() => { setError(""); setStep(step - 1); }}><ChevronLeft size={16} /> Back</button> : <span />}
-            <button type="button" className="btn-primary btn-lg" disabled={pending || (step === 3 && held)} onClick={step < 3 ? next : send}>{cta}</button>
+            <button type="button" className="btn-primary btn-lg" disabled={pending || (step === last && held)} onClick={step < last ? next : send}>{cta}</button>
           </div>
         </div>
 
@@ -600,7 +623,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
             <p className="text-[15px] font-semibold">{est.total ? usd(est.total) : "Free to request"}</p>
             <p className="muted text-[12px]">{est.total ? "Estimate. Operators quote the final price" : "Operators reply with jets and prices"}</p>
           </div>
-          <button type="button" className="btn-primary" disabled={pending || (step === 3 && held)} onClick={step < 3 ? next : send}>{cta}</button>
+          <button type="button" className="btn-primary" disabled={pending || (step === last && held)} onClick={step < last ? next : send}>{cta}</button>
         </div>
       </div>
     </div>

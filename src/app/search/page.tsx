@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Check, ChevronDown } from "@/components/icons";
 import { CabinSeat } from "@/components/icons";
 import { XBookBox } from "@/components/x/XBookBox";
+import { FlowSteps } from "@/components/x/FlowSteps";
 import { FilterSheet, type FilterGroup } from "@/components/FilterSheet";
 import { JetArt } from "@/components/JetArt";
 import { BookingSteps } from "@/components/BookingSteps";
@@ -105,6 +106,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     <>
       {hasTrip ? (
         <>
+          <FlowSteps at={1} />
           <ResultsHead t={t} cab={cab} />
           <Departures t={t} cab={cab} />
           <div className="x-wrap"><p className="x-note">{BROKER_SHORT} {SINGLE_ENTITY}</p></div>

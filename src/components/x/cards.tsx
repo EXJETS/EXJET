@@ -124,15 +124,17 @@ export function FleetRail() {
 }
 
 /** How a charter works, in three steps. */
+// The four charter steps of the website wireframe (Dec 20 2026).
 export const CHARTER_STEPS: [string, string, string][] = [
-  ["search", "Request", "Route, date and party. One total price per aircraft."],
-  ["shield", "Confirm", "Operator, tail and crew named before you pay."],
-  ["plane", "Fly", "Private terminal. Arrive minutes before wheels up."],
+  ["search", "Search", "Route, date, wheels up time and passengers."],
+  ["grid", "Category", "Pick the cabin size. One total price estimate each."],
+  ["users", "Passengers", "Lead passenger, bags, pets and notes."],
+  ["mail", "RFQ submitted", "Part 135 operators quote specific aircraft. You choose."],
 ];
 
 export function HowCharter() {
   return (
-    <ol className="x-how">
+    <ol className="x-how x-h4">
       {CHARTER_STEPS.map(([i, h, p], n) => <li key={h}><span className="x-ic"><XI n={i} /></span><small>{String(n + 1).padStart(2, "0")}</small><h3>{h}</h3><p>{p}</p></li>)}
     </ol>
   );
