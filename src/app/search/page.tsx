@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CalendarDays, Check, ChevronDown } from "@/components/icons";
+import { Check, ChevronDown } from "@/components/icons";
 import { CabinSeat } from "@/components/icons";
-import { BookingWidget } from "@/components/BookingWidget";
-import { MobileSearch } from "@/components/MobileSearch";
+import { XBookBox } from "@/components/x/XBookBox";
 import { FilterSheet, type FilterGroup } from "@/components/FilterSheet";
 import { JetArt } from "@/components/JetArt";
-import { dayLabel } from "@/components/mkt/ui";
 import { BookingSteps } from "@/components/BookingSteps";
 import { Runway, ShieldCheck } from "@/components/icons";
 import { byDeparture, span, NEARBY_NM, type TailOption } from "@/lib/tails";
@@ -17,9 +15,7 @@ import { Notice } from "@/components/Section";
 import { CATEGORIES, AMENITIES, categoryName } from "@/lib/catalog";
 import { listAircraft } from "@/lib/data";
 import { parseTrip, tripQuery } from "@/lib/trip";
-import { bagsText, parseBags } from "@/lib/bags";
-import { TRIP_TYPES } from "@/lib/format";
-import { RoutePair } from "@/components/Iata";
+import { parseBags } from "@/lib/bags";
 import { localArrival } from "@/lib/airports";
 import { Departures, ResultsHead } from "@/components/x/Departures";
 import { BROKER_SHORT, SINGLE_ENTITY } from "@/lib/legal";
@@ -91,8 +87,6 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     { title: "Sort by", items: SORTS.map(([v, l]) => ({ href: link({ sort: v }), label: l, on: sort === v })) },
   ];
   const widgetInitial = { trip: t.trip, pax: t.pax, bags: t.bags, legs: t.legs.map((l) => ({ ...l, time: l.time ?? "" })) };
-  const bagLine = t.bags ? bagsText(parseBags(t.bags)) : "";
-  const widgetExtra = t.category ? `category=${t.category}` : "";
 
   // Airline style date strip: the same trip a few days either side, every leg moved together.
   const first = t.legs[0]?.date;
@@ -120,29 +114,11 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         <div className="wrap py-4 lg:py-6"><BookingSteps at={hasTrip ? 2 : 1} /></div>
       </div>
 
-      {/* The trip, collapsed to one line as on an airline results page. Modify opens the search. */}
       <div className="border-b border-line bg-mist">
         <div className="wrap py-4 lg:py-5">
-          <div className="lg:hidden"><MobileSearch initial={widgetInitial} extra={widgetExtra} /></div>
-          {hasTrip ? (
-            <details className="group hidden lg:block">
-              <summary className="flex cursor-pointer list-none items-center gap-6 [&::-webkit-details-marker]:hidden">
-                <span className="inline-flex flex-wrap items-center gap-3 text-[15px] font-medium text-ink">{t.legs.map((l, i) => <RoutePair key={i} from={l.from} to={l.to} />)}</span>
-                <span className="h-5 w-px bg-rule" aria-hidden />
-                <span className="inline-flex items-center gap-2 text-[15px] text-charcoal"><CalendarDays size={16} /> {t.legs.map((l) => l.date ? dayLabel(l.date) : "Date needed").join(", ")}</span>
-                <span className="inline-flex items-center gap-2 text-[15px] text-charcoal"><CabinSeat size={16} /> {t.pax} {t.pax === 1 ? "passenger" : "passengers"}{bagLine ? ` · ${bagLine}` : ""} · {TRIP_TYPES[t.trip]}</span>
-                <span className="btn-secondary btn-sm ml-auto group-open:hidden">Modify search</span>
-                <span className="btn-ghost btn-sm ml-auto hidden group-open:inline-flex">Close</span>
-              </summary>
-              <div className="mt-5"><BookingWidget variant="bar" initial={widgetInitial} extra={widgetExtra} /></div>
-            </details>
-          ) : (
-            <div className="hidden lg:block">
-              <h1 className="text-[28px] leading-tight tracking-[-0.015em] text-ink">Browse the fleet</h1>
-              <p className="mt-2 max-w-xl text-[15px] text-graphite">Pick a specific jet, or enter your trip to compare every class with an estimate.</p>
-              <div className="mt-5"><BookingWidget variant="bar" initial={widgetInitial} extra={widgetExtra} /></div>
-            </div>
-          )}
+          <h1 className="text-[22px] leading-tight tracking-[-0.015em] text-ink lg:text-[28px]">Browse the fleet</h1>
+          <p className="mt-2 max-w-xl text-[15px] text-graphite">Pick a specific jet, or enter your trip to compare every class with an estimate.</p>
+          <div className="x-svw mt-5"><XBookBox initial={{ ...widgetInitial, category: t.category ?? "" }} /></div>
         </div>
         {strip.length > 1 && (
           <nav aria-label="Change date" className="wrap pb-4">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalDoc, type LegalSection } from "@/components/forms/LegalDoc";
 
-export const metadata: Metadata = { title: "Terms of service", description: "The terms that govern use of the EXJET booking platform: accounts, quotes, payments, passenger duties, operator safety ratings and aircraft listings.", alternates: { canonical: "/legal/terms" } };
+export const metadata: Metadata = { title: "Terms of service", description: "The terms for using exjet.com and EXJET, an air charter broker: accounts, quotes, payments, passenger duties and operator safety ratings.", alternates: { canonical: "/legal/terms" } };
 
 const SECTIONS: LegalSection[] = [
   { title: "Who we are and what we do", body: [

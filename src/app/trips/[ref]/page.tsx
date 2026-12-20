@@ -74,6 +74,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
           ))}
         </ol>
       )}
+      {rfq.status !== "cancelled" && step > 0 && <p className="mt-2 text-[12px] font-semibold text-ink lg:hidden">Step {step} of {TIMELINE.length}: {TIMELINE[step - 1]}</p>}
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-8">
