@@ -51,6 +51,8 @@ Inter (OFL) for everything read and every figure: Figure 52/300 tabular, Title 3
 Body 15/400, Small 13/400.
 
 ## 5. Icons and assets
+- Logo weight (Dec 20 2026, EXJET's request): the wordmark carries a same colour stroke of
+  2.6 percent of cap height, so stems are about 21 percent heavier. Letterforms and spacing unchanged.
 - Logo: the EXJET wordmark, Michroma outlines tracked 0.188 em, from the supplied files
   only (`public/brand/exjet-wordmark*.svg`, `BrandMark.tsx`). White on navy, navy on
   white, silver on the member card. Never retype, re-space, recolor, stretch or add effects.
