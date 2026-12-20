@@ -17,7 +17,7 @@ export default function SellPage() {
     <>
       <PageHead eyebrow="Sales" title="Sell your aircraft" intro="Timed auction or private sale. Records reviewed first." />
       <SalesNav at="/jets-for-sale/sell" />
-      <div className="wrap py-8 lg:py-12">
+      <div className="x-wrap x-body">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="border border-line p-6">
             <Timer size={22} className="text-ink" />

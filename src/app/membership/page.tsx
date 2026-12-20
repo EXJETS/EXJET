@@ -7,8 +7,8 @@ import { XI } from "@/components/x/icons";
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Private Jet Membership, $75,000 a Year";
-const DESC = "EXJET Membership: $75,000 a year. Priority aircraft, rates by cabin held for the year, first look at every confirmed one way.";
+const TITLE = "Private Jet Membership, $55,000 a Year";
+const DESC = "EXJET Membership: $55,000 a year. Priority aircraft, rates by cabin held for the year, first look at every confirmed one way.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | EXJET` },
@@ -27,7 +27,7 @@ const INCLUDED: [string, string, string][] = [
 ];
 
 const FAQ = [
-  { q: "What does membership cost?", a: "$75,000 a year. Flights are billed per trip at your member rates." },
+  { q: "What does membership cost?", a: "$55,000 a year. Flights are billed per trip at your member rates." },
   { q: "Is there a cap on hours?", a: "No." },
   { q: "Who operates the flights?", a: "The Part 135 operator named on each quote. EXJET does not operate aircraft." },
   { q: "How do I join?", a: `Apply on this page. The trip desk replies from ${MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.` },

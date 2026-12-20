@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "@/components/icons";
 import { routes } from "@/content/routes";
 import { PageHead } from "@/components/Section";
+import { CharterBand } from "@/components/x/page";
+import { XI } from "@/components/x/icons";
 
 export const metadata: Metadata = {
   title: "Popular private jet routes",
@@ -13,18 +14,19 @@ export const metadata: Metadata = {
 export default function RoutesPage() {
   return (
     <>
-      <PageHead eyebrow="Routes" title="Popular private jet routes" intro="Typical flight times and the categories that fit each trip. Pick a route to start a search." />
-      <div className="wrap grid gap-4 py-12 sm:grid-cols-2 lg:grid-cols-3">
-        {routes.map((r) => (
-          <Link key={r.slug} href={`/routes/${r.slug}`} className="card group p-5 transition hover:ring-ink">
-            <div className="flex items-center gap-3 text-2xl font-semibold tracking-[-0.04em]">
-              <span>{r.from.code}</span><ArrowRight size={16} className="text-palladium" /><span>{r.to.code}</span>
-            </div>
-            <p className="mt-1 text-[15px] font-medium">{r.from.city} to {r.to.city}</p>
-            <p className="muted mt-3 text-[13px]">{r.distanceNm.toLocaleString()} nm · {r.flightTime}</p>
-          </Link>
-        ))}
+      <PageHead eyebrow="Routes" title="Popular private jet routes." intro="Flight times and the aircraft that fit. Pick a route to price it." />
+      <div className="x-wrap x-body">
+        <div className="x-cards">
+          {routes.map((r) => (
+            <Link key={r.slug} href={`/routes/${r.slug}`} className="x-card">
+              <span className="x-p" style={{ display: "flex", alignItems: "center", gap: 8 }}><span className="x-pill">{r.from.code}</span><XI n="plane" style={{ width: 16, height: 16, color: "var(--ink2)" }} /><span className="x-pill">{r.to.code}</span></span>
+              <h3>{r.from.city} to {r.to.city}</h3>
+              <p className="x-num">{r.distanceNm.toLocaleString()} nm · {r.flightTime}</p>
+            </Link>
+          ))}
+        </div>
       </div>
+      <CharterBand />
     </>
   );
 }

@@ -23,18 +23,16 @@ export default async function ContactPage() {
   ];
   return (
     <>
-      <PageHead eyebrow="Contact" title="Talk to EXJET" intro="Routed to the right desk, with a reference." />
-      <div className="wrap grid gap-10 py-12 lg:grid-cols-[1fr_320px]">
+      <PageHead eyebrow="Contact" title="Talk to the flight desk." intro="Charter, one ways, membership or sales. Routed to the right desk, with a reference." />
+      <div className="x-wrap x-pg x-mgrid">
         <InquiryForm topics={topics} submitLabel="Send message"
           defaults={user ? { name: [user.first_name, user.last_name].filter(Boolean).join(" "), email: user.email, phone: user.phone ?? "", company: user.company_name ?? "" } : {}} />
-        <aside className="space-y-4">
-          {DESKS.map((d) => (
-            <div key={d.inbox} className="rounded-lg bg-mist p-5">
-              <p className="text-[13px] text-graphite">{d.label}</p>
-              <a href={`mailto:${inboxAddress(d.inbox)}`} className="font-semibold underline">{inboxAddress(d.inbox)}</a>
-            </div>
-          ))}
-          <p className="muted text-[13px]">Dallas Fort Worth, Texas</p>
+        <aside className="x-apply" style={{ position: "static" }}>
+          <div className="x-cap">Flight desk</div>
+          <dl className="x-kv" style={{ marginTop: 12 }}>
+            {DESKS.map((d) => <div key={d.inbox}><dt>{d.label}</dt><dd><a href={`mailto:${inboxAddress(d.inbox)}`}>{inboxAddress(d.inbox)}</a></dd></div>)}
+            <div><dt>Based in</dt><dd>Dallas Fort Worth, Texas</dd></div>
+          </dl>
         </aside>
       </div>
     </>

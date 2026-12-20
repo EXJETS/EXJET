@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { SITE_SERVICES } from "@/lib/site-services";
 import { PageHead } from "@/components/Section";
 import { ClosingCta, ServiceTiles } from "@/components/brand/Editorial";
+import { XSection } from "@/components/x/page";
+import { FleetRail, HowCharter } from "@/components/x/cards";
 import { JsonLd, absUrl, breadcrumbs } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
@@ -20,8 +22,10 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={[list, breadcrumbs([["Services", "/services"]])]} />
-      <PageHead eyebrow="Services" title="Charter. Membership. Sales." />
-      <div className="wrap py-10 lg:py-16"><ServiceTiles /></div>
+      <PageHead eyebrow="Services" title="Charter first. One desk." intro="Jet charter, confirmed one ways, membership and aircraft sales." />
+      <XSection cap="EXJET" title="Four services"><ServiceTiles /></XSection>
+      <XSection cap="Jet charter" title="How it works"><HowCharter /></XSection>
+      <XSection cap="The fleet" title="Choose your aircraft" href="/fleet"><FleetRail /></XSection>
       <ClosingCta />
     </>
   );

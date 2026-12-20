@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronLeft, Clock, Ruler } from "@/components/icons";
-import { JetProfile } from "@/components/icons";
+import { ArrowRight } from "@/components/icons";
+import { XHead, XSection } from "@/components/x/page";
 import { routes, getRoute } from "@/content/routes";
 import { bookHref } from "@/lib/content-helpers";
 import { RouteMap } from "@/components/RouteMap";
@@ -34,19 +34,17 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   if (!r) notFound();
   const others = routes.filter((x) => x.slug !== r.slug).slice(0, 6);
   return (
-    <div className="wrap py-10">
+    <>
       <JsonLd data={breadcrumbs([["Routes", "/routes"], [`${r.from.city} to ${r.to.city}`, `/routes/${r.slug}`]])} />
-      <Link href="/routes" className="inline-flex items-center gap-1 text-[14px] font-medium text-graphite hover:text-ink"><ChevronLeft size={16} /> Routes</Link>
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
+      <XHead crumbs={[["Routes", "/routes"], [`${r.from.code} to ${r.to.code}`]]} cap="Private jet charter" title={`${r.from.city} to ${r.to.city}`} intro={`${r.from.airport} (${r.from.code}) to ${r.to.airport} (${r.to.code})`} />
+    <div className="x-wrap x-body">
+      <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
         <div>
-          <p className="eyebrow">Private jet charter</p>
-          <h1 className="mt-2 text-[24px] leading-[1.2] lg:text-[28px] font-semibold tracking-[-0.01em]">{r.from.city} to {r.to.city}</h1>
-          <p className="muted mt-2 text-[15px]">{r.from.airport} ({r.from.code}) to {r.to.airport} ({r.to.code})</p>
-          <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-charcoal">{r.blurb}</p>
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-lg border border-line p-4"><Ruler size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.distanceNm.toLocaleString()} nm</p><p className="muted text-[13px]">Approximate distance</p></div>
-            <div className="rounded-lg border border-line p-4"><Clock size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.flightTime}</p><p className="muted text-[13px]">Typical in a super midsize</p></div>
-            <div className="rounded-lg border border-line p-4"><JetProfile size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.typicalCategories.length}</p><p className="muted text-[13px]">Categories that fit</p></div>
+          <p className="max-w-2xl text-[17px] leading-relaxed text-charcoal">{r.blurb}</p>
+          <div className="x-led" style={{ marginTop: 24 }}>
+            <div><b className="x-num">{r.distanceNm.toLocaleString()} nm</b><span>Approximate distance</span></div>
+            <div><b className="x-num">{r.flightTime}</b><span>Typical in a super midsize</span></div>
+            <div><b className="x-num">{r.typicalCategories.length}</b><span>Categories that fit</span></div>
           </div>
           <h2 className="h2 mt-12">Aircraft that fit this trip</h2>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -73,14 +71,17 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           </div>
         </aside>
       </div>
-      <h2 className="h3 mt-16">More routes</h2>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {others.map((o) => (
-          <Link key={o.slug} href={`/routes/${o.slug}`} className="flex items-center justify-between rounded-lg border border-line px-4 py-3 hover:border-ink">
-            <span className="font-medium">{o.from.city} to {o.to.city}</span><RoutePair from={o.from.code} to={o.to.code} />
-          </Link>
-        ))}
-      </div>
     </div>
+      <XSection cap="Routes" title="More routes" href="/routes">
+        <div className="x-cards">
+          {others.map((o) => (
+            <Link key={o.slug} href={`/routes/${o.slug}`} className="x-card">
+              <RoutePair from={o.from.code} to={o.to.code} />
+              <h3>{o.from.city} to {o.to.city}</h3>
+            </Link>
+          ))}
+        </div>
+      </XSection>
+    </>
   );
 }

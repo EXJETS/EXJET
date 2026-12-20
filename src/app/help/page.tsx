@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { XI } from "@/components/x/icons";
+import { CharterBand } from "@/components/x/page";
 
 export const metadata: Metadata = {
   title: "Help center",
@@ -84,6 +85,7 @@ export default function HelpPage() {
           <p className="x-note"><XI n="mail" />Still need help? <Link href="/contact" className="x-lnk">Contact the trip desk</Link></p>
         </div>
       </div>
+      <CharterBand />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

@@ -36,7 +36,7 @@ export default async function SalesHub({ searchParams }: { searchParams: Promise
       <PageHead eyebrow="Sales" title="Acquire. Sell. In confidence." intro="Private sales and acquisition searches. Records reviewed before any aircraft is shown." />
       <SalesNav at="/jets-for-sale" />
 
-      {AUCTIONS_ON && (<div className="wrap py-8 lg:py-12">
+      {AUCTIONS_ON && (<div className="x-wrap x-body">
         <StagingNote>Sample lots, sellers and bids. No bid, deposit or payment is taken.</StagingNote>
 
         <div className="mt-6 flex items-end justify-between gap-4">
@@ -73,23 +73,23 @@ export default async function SalesHub({ searchParams }: { searchParams: Promise
         </div>
       </section>
 
-      <div className="wrap py-12 lg:py-20">
+      <div className="x-wrap x-body">
         <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
-          <Link href="/jets-for-sale/results" className="group flex flex-col border border-line bg-white p-6 transition hover:border-ink/40">
+          <Link href="/jets-for-sale/results" className="x-card">
             <CircleCheck size={22} className="text-ink" />
             <p className="eyebrow mt-5">Results</p>
             <h3 className="mt-2 font-semibold text-[15px] tracking-[-0.01em]">{m2 ? `${m2.year} ${m2.type.replace(/^Cessna /, "")} sold` : "Closed sales"}</h3>
             <p className="muted mt-2 flex-1 text-[14px]">Closed sales with the record at the time of sale.</p>
             <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium">See results <ArrowRight size={16} /></span>
           </Link>
-          <Link href="/jets-for-sale/acquisitions" className="group flex flex-col border border-line bg-white p-6 transition hover:border-ink/40">
+          <Link href="/jets-for-sale/acquisitions" className="x-card">
             <ClipboardList size={22} className="text-ink" />
             <p className="eyebrow mt-5">Acquisitions</p>
             <h3 className="mt-2 font-semibold text-[15px] tracking-[-0.01em]">Tell us what to find</h3>
             <p className="muted mt-2 flex-1 text-[14px]">Type, budget and timeline. Searched on and off market, in confidence.</p>
             <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium">Start a buyer brief <ArrowRight size={16} /></span>
           </Link>
-          <Link href="/jets-for-sale/sell" className="group flex flex-col border border-line bg-white p-6 transition hover:border-ink/40">
+          <Link href="/jets-for-sale/sell" className="x-card">
             <Upload size={22} className="text-ink" />
             <p className="eyebrow mt-5">Sell your aircraft</p>
             <h3 className="mt-2 font-semibold text-[15px] tracking-[-0.01em]">Auction or private sale</h3>

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "@/components/icons";
-import { EditorialHero, ServiceTiles, ClosingCta } from "@/components/brand/Editorial";
+import { EditorialHero, ServiceTiles, ClosingCta, Ledger } from "@/components/brand/Editorial";
+import { XSection } from "@/components/x/page";
+import { XI } from "@/components/x/icons";
 import { SERVICE_VISUALS } from "@/lib/service-visuals";
 import { DESKS, inboxAddress } from "@/lib/catalog";
 
@@ -11,53 +12,47 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const PRINCIPLES = [
-  ["Book online", "Search, compare and book in one place."],
-  ["Clear roles", "The named operator holds operational control."],
-  ["One desk", "Charter, membership and sales, worked by the same team."],
-  ["Verified operators", "Every operator checked before it quotes."],
+const PRINCIPLES: [string, string, string][] = [
+  ["search", "Book online", "Search, compare and book in one place."],
+  ["shield", "Verified operators", "Every operator checked before it quotes."],
+  ["user", "Clear roles", "The named operator holds operational control."],
+  ["mail", "One desk", "Charter, membership and sales, worked by the same team."],
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <EditorialHero size="md" eyebrow="About EXJET" title="Business aviation for executives." intro="Jet charter, membership and aircraft sales, from Dallas Fort Worth." visual={SERVICE_VISUALS.charter} />
+      <EditorialHero eyebrow="About EXJET" title="Private jet charter for executives." intro="Any jet, any airport, one total price. From Dallas Fort Worth." visual={SERVICE_VISUALS.charter} />
 
-      <section className="wrap py-12 lg:py-20">
-        <ol className="grid border-t border-ink sm:grid-cols-2 lg:grid-cols-4">
-          {PRINCIPLES.map(([t, d], i) => (
-            <li key={t} className="border-b border-line py-6 sm:pr-6 lg:border-b-0 lg:py-10 lg:pr-8">
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-palladium">{String(i + 1).padStart(2, "0")}</p>
-              <h2 className="mt-4 font-semibold text-[15px] tracking-[-0.01em]">{t}</h2>
-              <p className="muted mt-2 text-[14px] leading-relaxed">{d}</p>
-            </li>
-          ))}
+      <XSection cap="How we work" title="Four principles">
+        <ol className="x-how x-h4">
+          {PRINCIPLES.map(([i, t, d], n) => <li key={t}><span className="x-ic"><XI n={i} /></span><small>{String(n + 1).padStart(2, "0")}</small><h3>{t}</h3><p>{d}</p></li>)}
         </ol>
-      </section>
+      </XSection>
 
-      <section className="bg-mist">
-        <div className="wrap grid gap-10 py-12 lg:grid-cols-[1fr_360px] lg:gap-16 lg:py-20">
+      <XSection cap="Jet charter" title="By the numbers">
+        <Ledger items={[
+          { figure: "5", label: "Aircraft classes, light to ultra long range" },
+          { figure: "4", label: "Services, one desk" },
+          { figure: "1", label: "Total price, taxes included" },
+          { figure: "$0", label: "To request a quote" },
+        ]} />
+      </XSection>
+
+      <XSection cap="Operational control" title="EXJET is not an air carrier" mist>
+        <div className="x-mgrid">
           <div>
-            <p className="eyebrow">Operational control</p>
-            <h2 className="h2 mt-4">EXJET is not an air carrier.</h2>
-            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-charcoal">The Part 135 operator named on your quote operates each flight and holds operational control. EXJET arranges the charter as broker and runs the desk.</p>
-            <Link href="/legal/marketplace" className="mt-6 inline-flex items-center gap-1.5 text-[14px] font-medium">Marketplace disclosure <ArrowRight size={15} /></Link>
+            <p style={{ fontSize: 15, lineHeight: 1.6, maxWidth: 560 }}>The Part 135 operator named on your quote operates each flight and holds operational control. EXJET arranges the charter as broker and runs the desk.</p>
+            <Link href="/legal/marketplace" className="x-lnk" style={{ marginTop: 16 }}>Broker disclosure<XI n="cr" style={{ width: 16, height: 16 }} /></Link>
           </div>
-          <dl className="border border-line bg-white p-6 text-[15px] lg:p-8">
-            <p className="eyebrow">Contact</p>
-            <div className="mt-6 space-y-5">
-              {DESKS.map((d) => <div key={d.inbox}><dt className="text-[12px] text-palladium">{d.label}</dt><dd className="mt-1"><a href={`mailto:${inboxAddress(d.inbox)}`} className="font-medium underline underline-offset-4">{inboxAddress(d.inbox)}</a></dd></div>)}
-              <div><dt className="text-[12px] text-palladium">Based in</dt><dd className="mt-1 font-medium">Dallas Fort Worth, Texas</dd></div>
-            </div>
+          <dl className="x-apply x-kv" style={{ position: "static" }}>
+            {DESKS.map((d) => <div key={d.inbox}><dt>{d.label}</dt><dd><a href={`mailto:${inboxAddress(d.inbox)}`}>{inboxAddress(d.inbox)}</a></dd></div>)}
+            <div><dt>Based in</dt><dd>Dallas Fort Worth, Texas</dd></div>
           </dl>
         </div>
-      </section>
+      </XSection>
 
-      <section className="wrap py-12 lg:py-20">
-        <p className="eyebrow">Services</p>
-        <h2 className="h2 mt-4">Four services. One desk.</h2>
-        <div className="mt-8"><ServiceTiles compact /></div>
-      </section>
+      <XSection cap="Services" title="Four services. One desk."><ServiceTiles /></XSection>
       <ClosingCta />
     </>
   );
