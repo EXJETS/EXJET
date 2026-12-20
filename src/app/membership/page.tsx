@@ -8,7 +8,7 @@ import { XI } from "@/components/x/icons";
 export const dynamic = "force-dynamic";
 
 const TITLE = "Private Jet Membership, $55,000 a Year";
-const DESC = "EXJET Membership: $55,000 a year. Priority aircraft, rates by cabin held for the year, first look at every confirmed one way.";
+const DESC = "EXJET Membership: $55,000 a year. Wholesale operator rates, confirmed one ways, and on and off market aircraft intelligence.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | EXJET` },
@@ -20,14 +20,13 @@ export const metadata: Metadata = {
 };
 
 const INCLUDED: [string, string, string][] = [
-  ["plane", "Jet charter.", "Priority hold on aircraft, peak days included."],
-  ["tix", "Rates by cabin.", "Set at signing, held for the year."],
-  ["tko", "Confirmed one ways.", "First look before release."],
-  ["user", "One trip desk.", "The same team on every flight."],
+  ["tix", "Wholesale operator rates.", "On every trip you book."],
+  ["tko", "Confirmed one ways.", "Member access to every one way."],
+  ["swap", "Aircraft intelligence.", "On and off market data for sales and acquisitions."],
 ];
 
 const FAQ = [
-  { q: "What does membership cost?", a: "$55,000 a year. Flights are billed per trip at your member rates." },
+  { q: "What does membership cost?", a: "$55,000 a year. Flights are billed per trip at wholesale operator rates." },
   { q: "Is there a cap on hours?", a: "No." },
   { q: "Who operates the flights?", a: "The Part 135 operator named on each quote. EXJET does not operate aircraft." },
   { q: "How do I join?", a: `Apply on this page. The trip desk replies from ${MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.` },
@@ -49,7 +48,7 @@ export default async function MembershipPage() {
         <div>
           <div className="x-cap">Membership</div>
           <h1>The private travel desk.</h1>
-          <p style={{ color: "#C7CCD2", maxWidth: 460 }}>Priority aircraft, rates held for the year and first look at every one way.</p>
+          <p style={{ color: "#C7CCD2", maxWidth: 460 }}>Wholesale operator rates, confirmed one ways and on and off market aircraft intelligence.</p>
           <div className="x-px x-num">{MEMBERSHIP.feeLabel}<small>a year</small></div>
         </div>
         <div className="x-mcard" style={{ marginTop: 28 }} aria-hidden>

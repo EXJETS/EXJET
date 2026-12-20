@@ -1152,10 +1152,10 @@ export const articles: Article[] = [
           "Above about 200 hours: whole ownership or a long term lease.",
         ],
       },
-      { type: "h2", text: "EXJET founding membership" },
+      { type: "h2", text: "EXJET Membership" },
       {
         type: "p",
-        text: "EXJET Membership is $55,000 a year. No prepaid hours.",
+        text: "EXJET Membership is $55,000 a year: wholesale operator rates, confirmed one ways, and on and off market aircraft data for sales and acquisitions. No prepaid hours.",
       },
     ],
     faq: [
@@ -1169,7 +1169,7 @@ export const articles: Article[] = [
       },
       {
         q: "How much does an EXJET membership cost?",
-        a: "EXJET Membership is $55,000 a year.",
+        a: "EXJET Membership is $55,000 a year. Members get wholesale operator rates, confirmed one ways, and on and off market aircraft data for sales and acquisitions.",
       },
     ],
   },
