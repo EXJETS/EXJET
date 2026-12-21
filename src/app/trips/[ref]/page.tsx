@@ -101,6 +101,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
                         <div className="text-right">
                           <p className="text-[22px] font-semibold">{money(total)}</p>
                           <p className="muted text-[12px]">{money(x.price_cents)} plus {money(x.taxes_cents)} taxes and fees</p>
+                          <p className="muted text-[12px]">Point to point, positioning included. Subject to FET on U.S. flights.</p>
                           {x.valid_until && <p className="muted text-[12px]">Valid until {dateTime(x.valid_until)}</p>}
                         </div>
                       </div>

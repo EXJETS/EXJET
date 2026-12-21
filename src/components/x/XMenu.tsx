@@ -21,7 +21,8 @@ export function XMenu({ signedIn }: { signedIn: boolean }) {
           ))}
           <Link href={signedIn ? "/account" : "/login"}><XI n="user" />{signedIn ? "Account" : "Sign in"}<XI n="cd" className="x-i x-go" /></Link>
         </nav>
-        <Link href="/#quote" className="x-btn x-w">Request a quote</Link>
+        <Link href="/membership#apply" className="x-btn x-w">Become a member</Link>
+        <Link href="/#quote" className="x-btn x-ghost x-w" style={{ marginTop: 10 }}>Request a quote</Link>
       </div>
     </details>
   );

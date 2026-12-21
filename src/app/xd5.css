@@ -83,3 +83,67 @@ label.x-lb i{color:var(--ink2)}
 .x-note{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.5}
 .x-chips{display:flex;flex-wrap:wrap;gap:8px}
 .x-prose{max-width:720px;font-size:17px;line-height:1.6;color:var(--ink)}
+/* EXJET Membership band (Dec 21 2026) */
+.x-mband{background:linear-gradient(150deg,#0b2c50 0%,var(--navy) 55%,var(--night) 100%);color:#fff;border-radius:8px;padding:28px 20px;display:grid;gap:28px;align-items:center}
+.x-mband .x-cap{color:#C7CCD2}
+.x-mband h2{font-family:Michroma,"Inter Variable";font-weight:400;font-size:var(--t-h2,22px);line-height:1.25;margin-top:10px}
+.x-mb-price{margin-top:10px;font-size:15px;color:#C7CCD2}
+.x-mb-price .x-num{font-family:Michroma,"Inter Variable";color:#fff;font-size:17px;letter-spacing:.02em}
+.x-mb-list{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:12px}
+.x-mb-list li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:#C7CCD2}
+.x-mb-list li b{color:#fff;font-weight:600}
+.x-mb-list .x-i{color:#D5D9DF;margin-top:1px}
+.x-mb-card .x-mcard{margin-left:auto;width:100%}
+.x-plan{border:1px solid var(--hair);border-radius:8px;background:#fff;padding:24px 20px;display:grid;gap:20px}
+.x-plan .x-pp{font-family:Michroma,"Inter Variable";font-size:34px;line-height:1.1;color:var(--ink);letter-spacing:.01em}
+.x-plan .x-pt{font-size:14px;color:var(--ink2);margin-top:6px}
+.x-plan ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.x-plan li{display:flex;gap:12px;font-size:15px;line-height:1.5;color:var(--ink)}
+.x-plan li .x-i{color:var(--ok);margin-top:2px}
+.x-cmp{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--hair);border-radius:8px;overflow:hidden}
+.x-cmp th,.x-cmp td{text-align:left;padding:14px 16px;border-top:1px solid var(--hair);vertical-align:top;line-height:1.45}
+.x-cmp thead th{border-top:0;background:var(--mist);font-family:Michroma,"Inter Variable";font-weight:400;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
+.x-cmp thead th.x-me{background:var(--navy);color:#fff}
+.x-cmp td.x-me{font-weight:600;color:var(--ink)}
+.x-cmp td:first-child{color:var(--ink2);width:34%}
+.x-hl-mb{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;background:rgba(4,26,49,.35)}
+.x-hl-mb .x-i{width:16px;height:16px}
+@media (min-width:960px){
+  .x-mband{grid-template-columns:minmax(0,1fr) 380px;padding:48px 52px;gap:48px}
+  .x-plan{grid-template-columns:300px minmax(0,1fr);padding:36px 40px;gap:48px;align-items:start}
+  .x-cmp{font-size:15px}
+  .x-cmp th,.x-cmp td{padding:16px 24px}
+}
+@media (min-width:960px){.x-hd .x-r .x-acct.x-qt{box-shadow:none;padding:0 6px}.x-hd .x-r .x-acct.x-qt:hover{text-decoration:underline}}
+.x-mlist{list-style:none;padding:12px 0 0;margin:4px 0 0;border-top:1px solid var(--hair);display:grid;gap:8px}
+.x-mlist li{font-size:14px;color:var(--ink2);line-height:1.45;padding-left:16px;position:relative}
+.x-mlist li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--silver)}
+/* Membership savings (Dec 21 2026) */
+.x-mb-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;padding:16px 0;border-top:1px solid rgba(199,204,210,.2);border-bottom:1px solid rgba(199,204,210,.2)}
+.x-mb-stats div{display:flex;flex-direction:column;gap:4px}
+.x-mb-stats .x-num{font-family:Michroma,"Inter Variable";font-size:16px;color:#fff;letter-spacing:.01em}
+.x-mb-stats span:last-child{font-size:12px;color:#C7CCD2;line-height:1.35}
+.x-savs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.x-savc{border:1px solid var(--hair);border-radius:8px;background:#fff;padding:18px 16px;display:flex;flex-direction:column;gap:6px}
+.x-savn{font-family:Michroma,"Inter Variable";font-size:22px;color:var(--ok);letter-spacing:.01em}
+.x-sav-k{font-size:13px;color:var(--ink2);line-height:1.4}
+.x-savt td.x-me{color:var(--ok)}
+.x-savbox{margin-top:20px;border:1px solid var(--hair);border-radius:8px;background:#fff;padding:24px 20px}
+.x-sav{display:grid;gap:24px;margin-top:14px}
+.x-sav-in{display:grid;gap:20px}
+.x-sav-in label{display:grid;gap:10px}
+.x-sav-l{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2)}
+.x-sav-l b{color:var(--ink);font-weight:600}
+.x-sav input[type=range]{width:100%;accent-color:var(--navy);height:28px}
+.x-sav-out{display:grid;gap:10px}
+.x-sav-out>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--hair);padding-bottom:10px}
+.x-sav-out .x-num{font-size:17px;color:var(--ink);font-weight:600}
+.x-sav-big .x-num{font-family:Michroma,"Inter Variable";font-size:24px;color:var(--ok);font-weight:400}
+.x-sav-be{font-size:14px;color:var(--ink2)}
+@media (min-width:960px){
+  .x-savs{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .x-savn{font-size:26px}
+  .x-savbox{padding:32px 36px}
+  .x-sav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+  .x-mb-stats .x-num{font-size:20px}
+}

@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Membership and advisory terms", desc
 
 // Draft for counsel. Refund windows below are proposed defaults pending EXJET's decision.
 const SECTIONS: LegalSection[] = [
-  { title: "Price and term", body: [`${MEMBERSHIP.name} costs ${MEMBERSHIP.feeLabel} for a ${MEMBERSHIP.period.replace("s", "")} term, paid in full when you sign the membership agreement. The price includes no flights. Flights are billed per trip, with all taxes and fees shown in each quote.`] },
+  { title: "Price and term", body: [`${MEMBERSHIP.name} costs ${MEMBERSHIP.feeLabel} for a ${MEMBERSHIP.period.replace("s", "")} term, paid in full when you sign the membership agreement. The price includes no flights. Members pay the Operator directly for each flight, at the rate on the Operator's quote and under the Operator's charter agreement, with all taxes and fees shown in each quote. EXJET collects only the membership fee.`] },
   { title: "No automatic renewal", body: ["Membership does not renew by itself and never charges you again without your signed agreement. We will remind you by email at least 30 days before your term ends."] },
   { title: "What members receive", body: [[
     "Wholesale operator rates on charter, quoted per trip.",

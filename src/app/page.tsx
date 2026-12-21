@@ -1,13 +1,17 @@
 import { XBookBox } from "@/components/x/XBookBox";
 import { FleetRail, HowCharter, OneWayRail, RouteRows, SecHead, Services, TravelInfo } from "@/components/x/cards";
 import { XI } from "@/components/x/icons";
+import Link from "next/link";
+import { POINT_TO_POINT_SHORT } from "@/lib/member-savings";
+import { MemberBand } from "@/components/x/page";
 
 export const dynamic = "force-dynamic";
 export const metadata = { alternates: { canonical: "/" } };
 
 // Home (EXJET, a jet charter company, Dec 17 2026): G700 hero, charter
 // search first, the fleet, how charter works, confirmed one ways, popular
-// routes, travel information, three services.
+// routes, travel information, three services. Dec 21 2026: the membership band
+// sits right under the search ("Focus heavily on Exjet membership").
 export default function Home() {
   return (
     <>
@@ -21,6 +25,7 @@ export default function Home() {
             <div className="x-cap">Global Access, On-Demand.</div>
             <h1>Private jet charter, <span style={{ whiteSpace: "nowrap" }}>on your time.</span></h1>
             <p>Search your route, choose a category, and Part 135 operators quote you.</p>
+            <Link href="/membership" className="x-hl-mb"><XI n="gem" />Members fly at wholesale operator rates</Link>
           </div>
         </div>
       </div>
@@ -29,10 +34,12 @@ export default function Home() {
         <XBookBox />
         <div className="x-trust">
           <span><XI n="shield" />Part 135 operators only</span>
-          <span><XI n="tix" />Total price, taxes included</span>
+          <span><XI n="tix" />{POINT_TO_POINT_SHORT}</span>
           <span className="x-dsk"><XI n="user" />Operator named before you pay</span>
         </div>
       </div></div>
+
+      <MemberBand />
 
       <div className="x-sec"><div className="x-wrap">
         <SecHead cap="The fleet" title="Aircraft categories" href="/fleet" />

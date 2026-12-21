@@ -1,38 +1,56 @@
 import type { Metadata } from "next";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { MEMBERSHIP } from "@/lib/membership";
+import { SAVINGS, breakEvenHours, saved, usd0 } from "@/lib/member-savings";
 import { SITE_URL } from "@/lib/content-helpers";
 import { currentUser } from "@/lib/session";
 import Link from "next/link";
 import { XI } from "@/components/x/icons";
-import { OneDesk, XFaq, XHead, XRequest, XSection } from "@/components/x/page";
+import { MemberCardArt, MemberSavings, OneDesk, XFaq, XHead, XRequest, XSection } from "@/components/x/page";
 import { Steps } from "@/components/brand/Editorial";
 
 export const dynamic = "force-dynamic";
 
-const TITLE = "Private Jet Membership, $35,000 for 3 Years";
+const TITLE = "Private Jet Membership, Wholesale Operator Rates";
 const DESC = "EXJET Membership: $35,000 for 3 years, paid up front. Wholesale operator rates, confirmed one ways, and on and off market aircraft intelligence.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | EXJET` },
   description: DESC,
-  keywords: ["private jet membership", "jet membership", "private jet club", "jet card alternative", "Dallas private jet membership"],
+  keywords: ["private jet membership", "jet membership", "private jet club", "jet card alternative", "wholesale private jet rates", "Dallas private jet membership"],
   alternates: { canonical: "/membership" },
   openGraph: { title: `${TITLE} | EXJET`, description: DESC, url: "/membership", type: "website", siteName: "EXJET", images: ["/brand/exjet-og.jpg"] },
   twitter: { card: "summary_large_image", title: `${TITLE} | EXJET`, description: DESC },
 };
 
-const INCLUDED: [string, string, string][] = [
-  ["tix", "Wholesale operator rates", "On every trip you book."],
-  ["tko", "Confirmed one ways", "Member access to every one way."],
-  ["swap", "Aircraft intelligence", "On and off market data for sales and acquisitions."],
+// Dec 21 2026, EXJET: "Focus heavily on Exjet membership". Benefits are the three he set
+// on Dec 20: wholesale operator rates, one ways, on and off market aircraft intelligence.
+const INCLUDED: [string, string, string, string[]][] = [
+  ["tix", "Wholesale operator rates", "Every trip priced at the operator rate.", ["Any category, light to ultra long range", "One total price, taxes included", "Paid to the operator directly"]],
+  ["tko", "Confirmed one ways", "Member access to every one way.", ["Point to point flights operators confirm", "Posted as operators release them", "Booked through the same desk"]],
+  ["swap", "Aircraft intelligence", "On and off market data for sales and acquisitions.", ["Off market aircraft the desk hears of", "Market data on the types you fly", "Support when you buy or sell"]],
+];
+
+const COMPARE: [string, string, string][] = [
+  ["Trip pricing", "Wholesale operator rate", "Charter quote"],
+  [`${SAVINGS.aircraft}, an hour`, `${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)}`, `${usd0(SAVINGS.jetCard)} on a jet card`],
+  ["Confirmed one ways", "Member access", "Listed one ways"],
+  ["Aircraft data", "On and off market", "Public market"],
+  ["Flight payment", "Direct to the operator", "Per quote"],
+  ["Hour cap", "None", "None"],
+  ["Fee", "$35,000 for 3 years, paid up front", "None"],
 ];
 
 const FAQ = [
   { q: "What does membership cost?", a: "$35,000 for a 3 year term. All memberships are paid up front. Flights are billed per trip at wholesale operator rates." },
-  { q: "Is there a cap on hours?", a: "No." },
+  { q: "How much do members save?", a: `On a ${SAVINGS.aircraft} at ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a ${usd0(SAVINGS.jetCard)} an hour jet card: ${usd0(saved(25, SAVINGS.wholesaleHigh))} to ${usd0(saved(25, SAVINGS.wholesaleLow))} at 25 hours and ${usd0(saved(100, SAVINGS.wholesaleHigh))} to ${usd0(saved(100, SAVINGS.wholesaleLow))} at 100 hours. Your quote names the actual rate.` },
+  { q: "What are wholesale operator rates?", a: "The rate the operator quotes for the aircraft, passed to members on every trip. Each quote shows one point to point total, taxes included: occupied and non occupied legs, positioning to your departure airport and on to your arrival airport. Subject to FET on U.S. flights." },
+  { q: "Who do members pay for flights?", a: "The operator, directly, at the wholesale rate on each quote. EXJET charges only the membership." },
+  { q: "Is there a cap on hours or a minimum?", a: "No cap and no minimum. Fly as often as you like and pay per trip." },
+  { q: "Does it renew automatically?", a: "No. The term ends after 3 years unless you choose to renew." },
   { q: "Who operates the flights?", a: "The Part 135 operator named on each quote. EXJET does not operate aircraft." },
-  { q: "How do I join?", a: `Apply on this page. The trip desk replies from ${MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.` },
+  { q: "Can I book without membership?", a: "Yes. Anyone can request a charter quote. Members get operator rates, every one way and aircraft intelligence." },
+  { q: "How do I join?", a: `Apply on this page. The desk replies from ${MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.` },
 ];
 
 export default async function MembershipPage() {
@@ -47,29 +65,54 @@ export default async function MembershipPage() {
   ];
   return (
     <>
-      <XHead cap="Membership" title="The private travel desk." intro="Wholesale operator rates, confirmed one ways and on and off market aircraft intelligence."
-        actions={<><a href="#apply" className="x-btn x-lt">Apply for membership</a><Link href="/private-jet-charter" className="x-btn x-ol">Jet charter</Link></>}
-        facts={[{ k: MEMBERSHIP.feeLabel, v: "3 year term" }, { k: "Up front", v: "Paid at signing" }, { k: "No hour cap", v: "Billed per trip" }]}
-        aside={
-          <div className="x-mcard" aria-hidden>
-            <div className="x-top"><XI n="wm" className="x-wm" style={{ color: "#C7CCD2" }} /><span className="x-cap" style={{ fontSize: 7.5, color: "#9BA6B3" }}>Member</span></div>
-            <div className="x-chip" />
-            <div className="x-bt"><span className="x-nm">EXJET MEMBER</span><span className="x-cap" style={{ fontSize: 7.5, color: "#9BA6B3" }}>Since 2026</span></div>
-          </div>
-        } />
+      <XHead cap="EXJET Membership" title="Fly at wholesale operator rates." intro="One membership. Operator rates on every trip, every confirmed one way, and on and off market aircraft intelligence."
+        actions={<><a href="#apply" className="x-btn x-lt">Apply for membership</a><a href="#savings" className="x-btn x-ol">See your savings</a></>}
+        facts={[{ k: `Up to ${usd0(saved(100, SAVINGS.wholesaleLow))}`, v: "Saved on 100 hours" }, { k: `${Math.ceil(breakEvenHours(SAVINGS.wholesaleLow)!)} to ${Math.ceil(breakEvenHours(SAVINGS.wholesaleHigh)!)} hours`, v: "To pay back the fee" }, { k: "No hour cap", v: "Billed per trip" }]}
+        aside={<MemberCardArt />} />
 
-      <XSection cap="Membership" title="Included">
+      <MemberSavings />
+
+      <XSection id="plan" cap="The plan" title="One membership. Three years.">
+        <div className="x-plan">
+          <div>
+            <div className="x-cap" style={{ color: "var(--ink2)" }}>{MEMBERSHIP.name}</div>
+            <p className="x-pp x-num" style={{ marginTop: 12 }}>{MEMBERSHIP.feeLabel}</p>
+            <p className="x-pt">For 3 years, paid up front at signing. No automatic renewal.</p>
+            <a href="#apply" className="x-btn x-w" style={{ marginTop: 24 }}>Apply for membership</a>
+          </div>
+          <ul>
+            {INCLUDED.map(([, t, d]) => <li key={t}><XI n="check" /><span><b>{t}.</b> {d}</span></li>)}
+            <li><XI n="check" /><span><b>No hour cap.</b> Fly as often as you like, billed per trip.</span></li>
+            <li><XI n="check" /><span><b>One desk.</b> Charter, one ways and aircraft sales from {MEMBERSHIP.inbox}.</span></li>
+          </ul>
+        </div>
+      </XSection>
+
+      <XSection cap="Included" title="What members get" mist>
         <div className="x-cards x-c3">
-          {INCLUDED.map(([i, t, d]) => <div key={t} className="x-card"><span className="x-ic"><XI n={i} /></span><h3>{t}</h3><p>{d}</p></div>)}
+          {INCLUDED.map(([i, t, d, pts]) => (
+            <div key={t} className="x-card"><span className="x-ic"><XI n={i} /></span><h3>{t}</h3><p>{d}</p>
+              <ul className="x-mlist">{pts.map((x) => <li key={x}>{x}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </XSection>
+
+      <XSection cap="Compare" title="Member, jet card and on demand">
+        <div style={{ overflowX: "auto" }}>
+          <table className="x-cmp">
+            <thead><tr><th scope="col"><span className="sr-only">Feature</span></th><th scope="col" className="x-me">Member</th><th scope="col">On demand</th></tr></thead>
+            <tbody>{COMPARE.map(([k, a, b]) => <tr key={k}><td>{k}</td><td className="x-me">{a}</td><td>{b}</td></tr>)}</tbody>
+          </table>
         </div>
       </XSection>
 
       <XSection cap="Membership" title="How it works">
         <Steps steps={[
           { icon: "user", title: "Apply", body: "A short application on this page." },
-          { icon: "mail", title: "Agreement", body: `The trip desk replies from ${MEMBERSHIP.inbox} with the terms.` },
+          { icon: "mail", title: "Agreement", body: `The desk replies from ${MEMBERSHIP.inbox} with the terms.` },
           { icon: "tix", title: "Sign and pay", body: `${MEMBERSHIP.feeLabel} for 3 years, paid up front. No automatic renewal.` },
-          { icon: "plane", title: "Fly", body: "Book any trip at wholesale operator rates." },
+          { icon: "plane", title: "Fly", body: "Book at wholesale operator rates and pay the operator directly." },
         ]} />
       </XSection>
 

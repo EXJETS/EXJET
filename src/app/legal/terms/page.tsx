@@ -25,6 +25,7 @@ const SECTIONS: LegalSection[] = [
   ] },
   { title: "Payments", body: [
     "Where payment is collected through the platform, EXJET or its payment processor collects it as limited payment collection agent for the Operator, and payment to EXJET satisfies your obligation to the Operator for that amount. Applicable federal excise tax, segment fees and international fees are shown in the quote. The test version of this site does not collect payments.",
+    "EXJET members pay the Operator directly for each flight. For member flights EXJET collects only the membership fee, not the flight price.",
   ] },
   { title: "Prices, taxes and fees", body: [
     "Prices shown on exjet.com before a quote are estimates for the aircraft category and route. The quote shows the total price, including the 7.5% federal excise tax, segment and international fees and any EXJET fee. Fees you pay others directly, such as de icing or hangar fees, are listed or estimated in the quote. Nothing is charged until you sign.",

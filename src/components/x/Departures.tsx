@@ -71,7 +71,7 @@ export function Departures({ t, cab }: { t: TripParams; cab: string }) {
     : `Matched to ${who} and ${fit.longest.toLocaleString("en-US")} nm nonstop.`;
   return (
     <div className="x-wrap" id="flights">
-      <div className="x-rtop"><h1>Choose a category</h1><p>The whole jet, one total price. Operators quote specific aircraft next · {t.legs.length > 1 ? `${t.legs.length} flights · ` : ""}<span className="x-smp">Estimate</span></p><p className="x-match" data-x="match">{match}</p></div>
+      <div className="x-rtop"><h1>Choose a category</h1><p>The whole jet, one point to point total, positioning included, subject to FET on U.S. flights. Operators quote specific aircraft next · {t.legs.length > 1 ? `${t.legs.length} flights · ` : ""}<span className="x-smp">Estimate</span></p><p className="x-match" data-x="match">{match}</p></div>
       <div className="x-air">
         {FLEET.map((c) => {
           const cat = CATEGORIES.find((k) => k.slug === c)!;
@@ -90,7 +90,7 @@ export function Departures({ t, cab }: { t: TripParams; cab: string }) {
                   <li><XI n="clock" />{dur(mins(c))}</li>
                 </ul>
                 <div className="x-airf">
-                  <div><b>{total ? usd(total) : "On request"}</b><span>{total ? "Total, taxes included" : "Priced by the operator"}</span></div>
+                  <div><b>{total ? usd(total) : "On request"}</b><span>{total ? "Point to point total, taxes included" : "Priced by the operator"}</span></div>
                   <Link className="x-btn" href={book(c)}>Choose</Link>
                 </div>
               </div>

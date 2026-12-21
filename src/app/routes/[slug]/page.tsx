@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "@/components/icons";
-import { XHead, XSection } from "@/components/x/page";
+import { XHead, XSection, MemberBand } from "@/components/x/page";
 import { routes, getRoute } from "@/content/routes";
 import { bookHref } from "@/lib/content-helpers";
 import { RouteMap } from "@/components/RouteMap";
@@ -111,6 +111,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           ))}
         </div>
       </XSection>
+      <MemberBand />
     </>
   );
 }

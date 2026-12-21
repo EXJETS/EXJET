@@ -2,6 +2,8 @@ import Link from "next/link";
 import { XBookBox, XFTabs } from "@/components/x/XBookBox";
 import { XI } from "@/components/x/icons";
 import { SITE_SERVICES, type SiteServiceKey } from "@/lib/site-services";
+import { MEMBERS_PAY_DIRECT, POINT_TO_POINT, POINT_TO_POINT_SHORT, SAVINGS, breakEvenHours, jetCardCost, memberCost, saved, usd0 } from "@/lib/member-savings";
+import { SavingsCalc } from "@/components/x/SavingsCalc";
 
 // Charter first page system (EXJET, Dec 20 2026: "Modernize the whole website
 // pages based on private jet charter"). Every inner page builds from these so
@@ -74,14 +76,93 @@ export function XRequest({ id = "request", cap, title, lead, points, fine, child
   );
 }
 
+
+/** EXJET Membership (Dec 21 2026: "Focus heavily on Exjet membership"). The navy member
+ *  band that sits on every page: home, service pages and content pages. */
+export const MEMBER_BENEFITS: [string, string, string][] = [
+  ["tix", "Wholesale operator rates", "Every trip priced at the operator rate."],
+  ["tko", "Confirmed one ways", "Member access to every one way."],
+  ["swap", "Aircraft intelligence", "On and off market data for sales and acquisitions."],
+];
+export function MemberCardArt({ since = "2027" }: { since?: string }) {
+  return (
+    <div className="x-mcard" aria-hidden>
+      <div className="x-top"><XI n="wm" className="x-wm" style={{ color: "#C7CCD2" }} /><span className="x-cap" style={{ fontSize: 7.5, color: "#9BA6B3" }}>Member</span></div>
+      <div className="x-chip" />
+      <div className="x-bt"><span className="x-nm">EXJET MEMBER</span><span className="x-cap" style={{ fontSize: 7.5, color: "#9BA6B3" }}>Since {since}</span></div>
+    </div>
+  );
+}
+export function MemberBand({ title = `Save up to ${usd0(saved(100, SAVINGS.wholesaleLow))} on 100 hours.`, cap = "EXJET Membership" }: { title?: string; cap?: string }) {
+  return (
+    <section className="x-sec" aria-label="EXJET Membership"><div className="x-wrap">
+      <div className="x-mband">
+        <div className="x-mb-copy">
+          <div className="x-cap">{cap}</div>
+          <h2>{title}</h2>
+          <p className="x-mb-price">{SAVINGS.aircraft} at wholesale operator rates plus the <span className="x-num">{usd0(SAVINGS.fee)}</span> membership, against a {usd0(SAVINGS.jetCard)} an hour jet card.</p>
+          <div className="x-mb-stats">
+            {[50, 100].map((h) => <div key={h}><span className="x-num">{usd0(saved(h, SAVINGS.wholesaleLow))}</span><span>saved over {h} hours</span></div>)}
+            <div><span className="x-num">{Math.ceil(breakEvenHours(SAVINGS.wholesaleLow)!)} to {Math.ceil(breakEvenHours(SAVINGS.wholesaleHigh)!)} h</span><span>to pay back the fee</span></div>
+          </div>
+          <ul className="x-mb-list">
+            {MEMBER_BENEFITS.map(([i, t, d]) => <li key={t}><XI n={i} /><span><b>{t}.</b> {d}</span></li>)}
+          </ul>
+          <div className="x-actb">
+            <Link href="/membership#apply" className="x-btn x-lt">Apply for membership</Link>
+            <Link href="/membership#savings" className="x-btn x-ol">See your savings</Link>
+          </div>
+        </div>
+        <div className="x-mb-card x-dsk"><MemberCardArt /></div>
+      </div>
+    </div></section>
+  );
+}
+
+
+/** Membership savings against a jet card (Dec 21 2026: "Focus heavily on savings with the membership"). */
+export function SavingsTable() {
+  return (
+    <div style={{ overflowX: "auto" }}>
+      <table className="x-cmp x-savt">
+        <thead><tr><th scope="col">Hours</th><th scope="col">Jet card</th><th scope="col">Member at {usd0(SAVINGS.wholesaleLow)}</th><th scope="col">Member at {usd0(SAVINGS.wholesaleHigh)}</th><th scope="col" className="x-me">You save</th></tr></thead>
+        <tbody>{SAVINGS.hours.map((h) => (
+          <tr key={h}><td className="x-num">{h}</td><td className="x-num">{usd0(jetCardCost(h))}</td><td className="x-num">{usd0(memberCost(h, SAVINGS.wholesaleLow))}</td><td className="x-num">{usd0(memberCost(h, SAVINGS.wholesaleHigh))}</td>
+            <td className="x-me x-num">{usd0(saved(h, SAVINGS.wholesaleHigh))} to {usd0(saved(h, SAVINGS.wholesaleLow))}</td></tr>
+        ))}</tbody>
+      </table>
+    </div>
+  );
+}
+export const SAVINGS_FINE = `Example: ${SAVINGS.aircraft}, wholesale operator rates of ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a jet card at ${usd0(SAVINGS.jetCard)} an hour. Rates vary by aircraft, route and date; your quote names the actual rate. Hourly rates are subject to the 7.5% federal excise tax (FET) on U.S. flights. Compare like for like: both sides should include FET, fuel and positioning. ${POINT_TO_POINT} ${MEMBERS_PAY_DIRECT}`;
+export function MemberSavings({ id = "savings", mist = false }: { id?: string; mist?: boolean }) {
+  const lo = Math.ceil(breakEvenHours(SAVINGS.wholesaleLow)!), hi = Math.ceil(breakEvenHours(SAVINGS.wholesaleHigh)!);
+  return (
+    <XSection id={id} mist={mist} cap="Savings" title={`Save up to ${usd0(saved(100, SAVINGS.wholesaleLow))} on 100 hours.`}
+      intro={`${SAVINGS.aircraft}, member against a ${usd0(SAVINGS.jetCard)} an hour jet card. The membership pays for itself after ${lo} to ${hi} flight hours.`}>
+      <div className="x-savs">
+        {SAVINGS.hours.map((h) => (
+          <div key={h} className="x-savc"><span className="x-sav-k">{h} hours</span><span className="x-num x-savn">{usd0(saved(h, SAVINGS.wholesaleLow))}</span><span className="x-sav-k">saved, from {usd0(saved(h, SAVINGS.wholesaleHigh))}</span></div>
+        ))}
+      </div>
+      <SavingsTable />
+      <div className="x-savbox"><div className="x-cap" style={{ color: "var(--ink2)" }}>Your savings</div><SavingsCalc /></div>
+      <p className="x-note">{SAVINGS_FINE}</p>
+    </XSection>
+  );
+}
+
 /** One desk: the other services, closing every service page. */
 export function OneDesk({ exclude, fine }: { exclude: SiteServiceKey | string; fine?: React.ReactNode }) {
   return (
+    <>
+    {exclude !== "membership" && <MemberBand />}
     <section className="x-sec x-mist"><div className="x-wrap">
       <div className="x-sh"><div><div className="x-cap">EXJET</div><h2>One desk for all of it</h2></div></div>
       <ServiceCards exclude={exclude} />
       {fine && <p className="x-fine">{fine}</p>}
     </div></section>
+    </>
   );
 }
 
@@ -119,6 +200,8 @@ export function ServiceCards({ exclude }: { exclude?: SiteServiceKey | string })
 /** The charter search before the footer on every content page. */
 export function CharterBand({ title = "Where are you flying next?", line = "Any jet. Any airport. One total price." }: { title?: string; line?: string }) {
   return (
+    <>
+    <MemberBand />
     <section className="x-bk x-band" aria-label="Charter a jet">
       <div className="x-wrap">
         <div className="x-cap">Jet charter</div>
@@ -128,11 +211,12 @@ export function CharterBand({ title = "Where are you flying next?", line = "Any 
         <XBookBox />
         <div className="x-trust">
           <span><XI n="shield" />Part 135 operators only</span>
-          <span><XI n="tix" />Total price, taxes included</span>
+          <span><XI n="tix" />{POINT_TO_POINT_SHORT}</span>
           <span className="x-dsk"><XI n="user" />Operator named before you pay</span>
         </div>
       </div>
     </section>
+    </>
   );
 }
 

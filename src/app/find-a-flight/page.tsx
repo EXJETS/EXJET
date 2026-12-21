@@ -1,3 +1,5 @@
+import { POINT_TO_POINT_SHORT } from "@/lib/member-savings";
+import { MemberBand } from "@/components/x/page";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { XBookBox, XFTabs } from "@/components/x/XBookBox";
@@ -25,7 +27,7 @@ export default function FindAFlightPage() {
         <XBookBox />
         <div className="x-trust">
           <span><XI n="shield" />Part 135 operators only</span>
-          <span><XI n="tix" />Total price, taxes included</span>
+          <span><XI n="tix" />{POINT_TO_POINT_SHORT}</span>
           <span className="x-dsk"><XI n="user" />Operator named before you pay</span>
         </div>
       </div></div>
@@ -36,6 +38,7 @@ export default function FindAFlightPage() {
         </ol>
         <p className="x-note"><XI n="info" />Flexible on dates? <Link href="/empty-legs" className="x-lnk">See confirmed one ways</Link>.</p>
       </div></div>
+      <MemberBand />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { MemberBand } from "@/components/x/page";
 import type { Metadata } from "next";
 import { currentUser } from "@/lib/session";
 import { PageHead } from "@/components/Section";
@@ -35,6 +36,7 @@ export default async function ContactPage() {
           </dl>
         </aside>
       </div>
+      <MemberBand />
     </>
   );
 }

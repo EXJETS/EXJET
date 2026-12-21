@@ -1,3 +1,4 @@
+import { MemberBand } from "@/components/x/page";
 import { typeByName } from "@/content/aircraft-types";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -70,6 +71,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           ))}
         </div>
       </div>
+      <MemberBand />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { MemberBand } from "@/components/x/page";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FLEET, FleetCard, HowCharter, SecHead } from "@/components/x/cards";
@@ -26,6 +27,7 @@ export default function FleetPage() {
         <HowCharter />
         <div style={{ marginTop: 24 }}><Link href="/" className="x-btn">Start a charter</Link></div>
       </div></div>
+      <MemberBand />
     </>
   );
 }

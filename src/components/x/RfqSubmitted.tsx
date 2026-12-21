@@ -4,7 +4,7 @@ import { XI } from "./icons";
 // Step 4 of the website wireframe (Dec 20 2026): RFQ submitted, with what happens next.
 export function RfqSubmitted({ refCode, desk }: { refCode: string; desk?: { name: string; email: string } }) {
   const next: [string, string, string][] = [
-    ["mail", "Quotes arrive here", `Each quote names the aircraft, the Part 135 operator and one total price. We email you as each one comes in${desk ? `, from our ${desk.name} at ${desk.email}` : ""}.`],
+    ["mail", "Quotes arrive here", `Each quote names the aircraft, the Part 135 operator and one point to point total: occupied and non occupied legs, positioning to your departure airport and on to your arrival airport, subject to FET on U.S. flights. We email you as each one comes in${desk ? `, from our ${desk.name} at ${desk.email}` : ""}.`],
     ["check", "You choose a quote", "Accept the one that suits you and sign the operator's charter agreement."],
     ["wal", "Pay before the hold time", "Wire, up to 5% off, or card, before the hold time on your quote."],
     ["plane", "Fly on your time", "The operator confirms crew and aircraft and holds operational control of the flight."],
