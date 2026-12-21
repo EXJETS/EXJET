@@ -1,6 +1,7 @@
 import type { CategorySlug } from "@/lib/catalog";
 
-// Aircraft guide: /aircraft/[slug]. Figures are manufacturer published values,
+// Aircraft guide: /aircraft/[slug]. Figures are manufacturer published values
+// (checked Dec 21 2026 against maker spec sheets, or aviation press for out of production types),
 // rounded, for the current or most common variant. Seats are typical charter
 // layouts, not the certified maximum. Real range depends on passengers, bags,
 // winds and airports; the operator confirms on the quote. Photos only where
@@ -13,6 +14,8 @@ export type AircraftType = {
   category: CategorySlug;
   /** Also covers these variants. */
   variants?: string;
+  /** Range or other difference that matters for a variant. */
+  variantNote?: string;
   seats: string;
   rangeNm: number;
   cruiseKts: number;
@@ -34,7 +37,7 @@ export const aircraftTypes: AircraftType[] = [
   },
   {
     slug: "citation-cj3", name: "Citation CJ3", maker: "Cessna", category: "light", variants: "Citation CJ3+",
-    seats: "6 to 7", rangeNm: 2000, cruiseKts: 415, cabinHeightFt: 4.8, standUp: false,
+    seats: "6 to 7", rangeNm: 1900, cruiseKts: 415, cabinHeightFt: 4.8, standUp: false,
     blurb: "A proven light jet that uses short runways other jets cannot, which opens up smaller airports close to home or resort.",
     bestFor: "Short regional trips and small airports",
     keywords: ["Citation CJ3 charter", "CJ3 private jet", "Citation CJ3 plus charter"],
@@ -47,7 +50,7 @@ export const aircraftTypes: AircraftType[] = [
     keywords: ["Citation CJ4 charter", "CJ4 private jet", "Citation CJ4 cost per hour"],
   },
   {
-    slug: "citation-xls", name: "Citation XLS", maker: "Cessna", category: "midsize", variants: "Citation XLS+, XL and Excel",
+    slug: "citation-xls", name: "Citation XLS", maker: "Cessna", category: "midsize", variants: "Citation XLS+, XL and Excel", variantNote: "The earlier Excel and XL fly less, about 1,600 to 1,900 nm.",
     seats: "7 to 9", rangeNm: 2100, cruiseKts: 440, cabinHeightFt: 5.7, standUp: true,
     blurb: "The most common midsize charter jet in the United States. A stand up cabin, a full lavatory and reliable short field performance.",
     bestFor: "Two to three hour business trips with a full team", photo: "/images/cessna-citation-xls-mountains.webp",
@@ -117,14 +120,14 @@ export const aircraftTypes: AircraftType[] = [
     keywords: ["Challenger 650 charter", "Challenger 605 charter", "Challenger 604 charter", "heavy jet charter"],
   },
   {
-    slug: "falcon-2000", name: "Falcon 2000", maker: "Dassault", category: "heavy", variants: "Falcon 2000EX, LX, LXS and S",
+    slug: "falcon-2000", name: "Falcon 2000", maker: "Dassault", category: "heavy", variants: "Falcon 2000EX, LX, LXS and S", variantNote: "The 2000S flies about 3,350 nm.",
     seats: "8 to 10", rangeNm: 4000, cruiseKts: 460, cabinHeightFt: 6.2, standUp: true,
     blurb: "A large cabin twin known for short field performance and efficiency, popular for mountain airports and long domestic days.",
     bestFor: "Large cabin comfort into demanding airports", photo: "/images/dassault-falcon-2000-mountains.webp",
     keywords: ["Falcon 2000 charter", "Falcon 2000LXS charter", "Falcon 2000 private jet"],
   },
   {
-    slug: "gulfstream-g450", name: "Gulfstream G450", maker: "Gulfstream", category: "heavy", variants: "Gulfstream GIV, GIV-SP, G400 and G350",
+    slug: "gulfstream-g450", name: "Gulfstream G450", maker: "Gulfstream", category: "heavy", variants: "Gulfstream GIV, GIV-SP, G400 and G350", variantNote: "The GIV, GIV-SP and G400 (the GIV-SP based jet, not the new Gulfstream G400) fly about 4,000 nm.",
     seats: "12 to 14", rangeNm: 4300, cruiseKts: 470, cabinHeightFt: 6.2, standUp: true,
     blurb: "A classic large cabin Gulfstream with transatlantic range from the East Coast and a separate aft lounge.",
     bestFor: "Transatlantic from the East Coast and large groups", photo: "/images/gulfstream-g450-coast.webp",
@@ -138,8 +141,8 @@ export const aircraftTypes: AircraftType[] = [
     keywords: ["Gulfstream G550 charter", "G550 private jet", "G550 cost per hour", "Gulfstream V charter"],
   },
   {
-    slug: "gulfstream-g650", name: "Gulfstream G650", maker: "Gulfstream", category: "ultra-long-range", variants: "Gulfstream G650ER",
-    seats: "12 to 16", rangeNm: 7000, cruiseKts: 490, cabinHeightFt: 6.4, standUp: true,
+    slug: "gulfstream-g650", name: "Gulfstream G650", maker: "Gulfstream", category: "ultra-long-range", variants: "Gulfstream G650ER", variantNote: "The G650ER flies about 7,500 nm.",
+    seats: "12 to 16", rangeNm: 7000, cruiseKts: 490, cabinHeightFt: 6.3, standUp: true,
     blurb: "A fast, wide cabin ultra long range jet. The ER version reaches about 7,500 nm, enough for New York to Hong Kong nonstop.",
     bestFor: "The longest nonstop trips in a wide cabin",
     keywords: ["Gulfstream G650 charter", "G650ER charter", "G650 cost per hour", "G650 private jet"],
@@ -152,7 +155,7 @@ export const aircraftTypes: AircraftType[] = [
     keywords: ["Gulfstream G700 charter", "G700 private jet", "G700 cost per hour"],
   },
   {
-    slug: "global-6000", name: "Global 6000", maker: "Bombardier", category: "ultra-long-range", variants: "Global 6500, Global Express and XRS",
+    slug: "global-6000", name: "Global 6000", maker: "Bombardier", category: "ultra-long-range", variants: "Global 6500, Global Express and XRS", variantNote: "The Global 6500 flies about 6,600 nm.",
     seats: "12 to 16", rangeNm: 6000, cruiseKts: 480, cabinHeightFt: 6.2, standUp: true,
     blurb: "A wide three zone cabin with intercontinental range, a favorite for long overnight flights with a crew rest area.",
     bestFor: "Intercontinental trips with room to sleep",
@@ -166,7 +169,7 @@ export const aircraftTypes: AircraftType[] = [
     keywords: ["Global 7500 charter", "Global 8000 charter", "Global 7500 private jet"],
   },
   {
-    slug: "falcon-7x", name: "Falcon 7X", maker: "Dassault", category: "ultra-long-range", variants: "Falcon 8X",
+    slug: "falcon-7x", name: "Falcon 7X", maker: "Dassault", category: "ultra-long-range", variants: "Falcon 8X", variantNote: "The 8X flies about 6,450 nm.",
     seats: "12 to 14", rangeNm: 5900, cruiseKts: 470, cabinHeightFt: 6.2, standUp: true,
     blurb: "A three engine long range jet that reaches short and high airports other long range jets avoid.",
     bestFor: "Long range trips into demanding airports",
@@ -181,7 +184,7 @@ export const aircraftTypes: AircraftType[] = [
   },
   {
     slug: "boeing-business-jet", name: "Boeing Business Jet", maker: "Boeing", category: "vip",
-    seats: "19 to 50", rangeNm: 6000, cruiseKts: 450, cabinHeightFt: 7.0, standUp: true,
+    seats: "13 to 36", rangeNm: 6000, cruiseKts: 450, cabinHeightFt: 7.0, standUp: true,
     blurb: "A 737 with a private cabin, often fitted with a bedroom, a conference room and a shower. Layouts vary by aircraft.",
     bestFor: "Delegations, teams and long trips with a large party", photo: "/images/boeing-bbj-clouds.webp",
     keywords: ["Boeing Business Jet charter", "BBJ charter", "VIP airliner charter"],
@@ -189,7 +192,7 @@ export const aircraftTypes: AircraftType[] = [
   // Dec 21 2026: approved types added. Figures are rounded manufacturer values for the variant named.
   {
     slug: "citation-cj2", name: "Citation CJ2", maker: "Cessna", category: "light", variants: "Citation CJ2+",
-    seats: "6", rangeNm: 1600, cruiseKts: 410, cabinHeightFt: 4.8, standUp: false,
+    seats: "6", rangeNm: 1500, cruiseKts: 410, cabinHeightFt: 4.8, standUp: false,
     blurb: "A light twin with a quiet cabin and short field reach, well suited to quick regional hops.",
     bestFor: "Short regional trips for up to six",
     keywords: ["Citation CJ2 charter", "CJ2 plus charter", "Citation CJ2 private jet"],
@@ -202,7 +205,7 @@ export const aircraftTypes: AircraftType[] = [
     keywords: ["Pilatus PC-24 charter", "PC-24 private jet", "PC-24 charter cost"],
   },
   {
-    slug: "learjet-40", name: "Learjet 40", maker: "Learjet", category: "light", variants: "Learjet 40XR, 45 and 45XR",
+    slug: "learjet-40", name: "Learjet 40", maker: "Learjet", category: "light", variants: "Learjet 40XR, 45 and 45XR", variantNote: "The 45 and 45XR fly about 2,100 nm.",
     seats: "6", rangeNm: 1700, cruiseKts: 460, cabinHeightFt: 4.9, standUp: false,
     blurb: "A fast light jet with a quick climb, built for short regional trips at airliner speed.",
     bestFor: "Fast regional trips for up to six",
@@ -217,21 +220,21 @@ export const aircraftTypes: AircraftType[] = [
   },
   {
     slug: "learjet-60", name: "Learjet 60", maker: "Learjet", category: "midsize", variants: "Learjet 60XR",
-    seats: "7 to 8", rangeNm: 2300, cruiseKts: 460, cabinHeightFt: 5.7, standUp: false,
+    seats: "7 to 8", rangeNm: 2400, cruiseKts: 460, cabinHeightFt: 5.7, standUp: false,
     blurb: "A fast midsize jet with transcontinental range on one stop, known for strong climb and cruise speed.",
     bestFor: "Fast midsize trips of two to four hours",
     keywords: ["Learjet 60 charter", "Learjet 60XR charter", "Learjet 60 private jet"],
   },
   {
-    slug: "hawker-800xp", name: "Hawker 800XP", maker: "Hawker", category: "midsize", variants: "Hawker 750, 850XP, 900XP and 1000",
+    slug: "hawker-800xp", name: "Hawker 800XP", maker: "Hawker", category: "midsize", variants: "Hawker 750, 850XP, 900XP and 1000", variantNote: "The 900XP and 1000 fly about 2,900 nm.",
     seats: "7 to 8", rangeNm: 2500, cruiseKts: 440, cabinHeightFt: 5.8, standUp: true,
     blurb: "A roomy midsize cabin with a full galley and good baggage space, long a charter favorite for two to four hour trips.",
     bestFor: "Midsize comfort on two to four hour trips",
     keywords: ["Hawker 800XP charter", "Hawker 900XP charter", "Hawker 850XP charter", "Hawker 750 charter", "Hawker 1000 charter"],
   },
   {
-    slug: "citation-sovereign", name: "Citation Sovereign", maker: "Cessna", category: "super-midsize", variants: "Citation Sovereign+",
-    seats: "8 to 9", rangeNm: 3100, cruiseKts: 450, cabinHeightFt: 5.7, standUp: true,
+    slug: "citation-sovereign", name: "Citation Sovereign", maker: "Cessna", category: "super-midsize", variants: "Citation Sovereign+", variantNote: "The Sovereign+ flies about 3,200 nm.",
+    seats: "8 to 9", rangeNm: 2700, cruiseKts: 450, cabinHeightFt: 5.7, standUp: true,
     blurb: "A stand up cabin with coast to coast reach on one stop or less and strong short runway performance.",
     bestFor: "Long domestic days from shorter runways",
     keywords: ["Citation Sovereign charter", "Sovereign plus charter", "Citation Sovereign private jet"],
@@ -273,13 +276,13 @@ export const aircraftTypes: AircraftType[] = [
   },
   {
     slug: "gulfstream-g800", name: "Gulfstream G800", maker: "Gulfstream", category: "ultra-long-range",
-    seats: "13 to 19", rangeNm: 8000, cruiseKts: 490, cabinHeightFt: 6.2, standUp: true,
+    seats: "13 to 19", rangeNm: 8200, cruiseKts: 490, cabinHeightFt: 6.2, standUp: true,
     blurb: "Gulfstream's longest range jet, with the reach to join almost any two cities nonstop.",
     bestFor: "The longest nonstop routes",
     keywords: ["Gulfstream G800 charter", "G800 private jet", "G800 cost per hour"],
   },
   {
-    slug: "global-5500", name: "Global 5500", maker: "Bombardier", category: "ultra-long-range", variants: "Global 5000",
+    slug: "global-5500", name: "Global 5500", maker: "Bombardier", category: "ultra-long-range", variants: "Global 5000", variantNote: "The Global 5000 flies about 5,200 nm.",
     seats: "12 to 14", rangeNm: 5900, cruiseKts: 480, cabinHeightFt: 6.2, standUp: true,
     blurb: "A wide Global cabin with intercontinental range, a step below the Global 6500 in length.",
     bestFor: "Intercontinental trips for mid size groups",
@@ -300,7 +303,7 @@ export const aircraftTypes: AircraftType[] = [
     keywords: ["Lineage 1000 charter", "Embraer Lineage charter", "VIP jet charter"],
   },
   {
-    slug: "airbus-acj", name: "Airbus ACJ", maker: "Airbus", category: "vip", variants: "ACJ318, ACJ319 and ACJ320",
+    slug: "airbus-acj", name: "Airbus ACJ", maker: "Airbus", category: "vip", variants: "ACJ319neo, ACJ320neo and earlier ACJ318, ACJ319 and ACJ320", variantNote: "Range shown is the ACJ320neo; earlier models fly less.",
     seats: "19 to 50", rangeNm: 6000, cruiseKts: 450, cabinHeightFt: 7.4, standUp: true,
     blurb: "An Airbus single aisle airliner with a private cabin, the widest in its class. Layouts vary by aircraft.",
     bestFor: "Delegations, teams and long trips with a large party",

@@ -5,6 +5,7 @@ import { CharterBand, XFaq, XHead, XSection } from "@/components/x/page";
 import { articles, getArticle } from "@/content/articles";
 import { dateShort } from "@/lib/format";
 import { SITE_URL } from "@/lib/content-helpers";
+import { Rich } from "@/lib/rich-text";
 
 export function generateStaticParams() {
   return articles.map((a) => ({ slug: a.slug }));
@@ -33,6 +34,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       author: { "@type": "Organization", name: "EXJET" },
       publisher: { "@type": "Organization", name: "EXJET", logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/exjet-wordmark.svg` } },
       mainEntityOfPage: `${SITE_URL}/insights/${a.slug}`,
+      ...(a.sources?.length ? { citation: a.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })) } : {}),
     },
     {
       "@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -63,15 +65,29 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
           <div className="prose-exjet mt-8 border-t border-line pt-4">
             {a.body.map((b, i) =>
-              b.type === "p" ? <p key={i}>{b.text}</p> :
+              b.type === "p" ? <p key={i}><Rich text={b.text} /></p> :
               b.type === "h2" ? <h2 key={i}>{b.text}</h2> :
-              b.type === "ul" ? <ul key={i}>{b.items.map((x) => <li key={x}>{x}</li>)}</ul> :
-              <blockquote key={i}>{b.text}</blockquote>,
+              b.type === "h3" ? <h3 key={i}>{b.text}</h3> :
+              b.type === "ul" ? <ul key={i}>{b.items.map((x, j) => <li key={j}><Rich text={x} /></li>)}</ul> :
+              b.type === "table" ? (
+                <div key={i} className="x-tw"><table className="x-dt">
+                  <thead><tr>{b.head.map((h, j) => <th key={j} scope="col"><Rich text={h} /></th>)}</tr></thead>
+                  <tbody>{b.rows.map((r, j) => <tr key={j}>{r.map((c, n) => <td key={n} data-label={b.head[n]?.replace(/\*\*/g, "")}><Rich text={c} /></td>)}</tr>)}</tbody>
+                </table></div>
+              ) :
+              <blockquote key={i}><Rich text={b.text} /></blockquote>,
             )}
           </div>
 
           {a.faq.length > 0 && (
             <div className="x-blk" style={{ marginTop: 40 }}><h2>Questions</h2><XFaq items={a.faq} /></div>
+          )}
+          {a.sources && a.sources.length > 0 && (
+            <div className="x-blk x-src" style={{ marginTop: 32 }}>
+              <h2>Sources</h2>
+              <ol>{a.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener">{s.title}</a></li>)}</ol>
+              <p className="x-note">Rules and prices change. Confirm each item with the source and the operator named on your quote before you fly.</p>
+            </div>
           )}
         </div>
       </article>

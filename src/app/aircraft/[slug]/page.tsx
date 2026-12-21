@@ -60,7 +60,7 @@ export default async function TypePage({ params }: { params: Promise<{ slug: str
 
       <XSection cap="Overview" title={`Why charter the ${t.name}`}>
         <div className="x-prose">
-          <p>Best for: {t.bestFor.toLowerCase()}.{t.variants ? ` This page also covers the ${t.variants}.` : ""}</p>
+          <p>Best for: {t.bestFor.toLowerCase()}.{t.variants ? ` This page also covers the ${t.variants}.` : ""}{t.variantNote ? ` ${t.variantNote}` : ""}</p>
           <p style={{ marginTop: 12 }}>{rate ? `${cat.name} jets on EXJET start at ${usd(rate)} per flight hour before tax.` : `${cat.name} aircraft are quoted on request.`} Every quote names the operator, its FAA certificate and the total with tax before you sign.</p>
         </div>
         <p className="x-note">Manufacturer published figures, rounded. Seats are typical charter layouts. Real range depends on passengers, bags, winds and airports.</p>

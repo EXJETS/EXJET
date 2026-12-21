@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
       { source: "/air-cargo-charter", destination: "/cargo-charter", permanent: false },
       { source: "/services/air-cargo-charter", destination: "/cargo-charter", permanent: false },
       ...["private-jet-charter", "dry-lease", "fractional"].map((s) => ({ source: `/services/${s}`, destination: `/${s}`, permanent: true })),
+      { source: "/blog", destination: "/insights", permanent: true },
+      { source: "/blog/:slug", destination: "/insights/:slug", permanent: true },
+      { source: "/articles", destination: "/insights", permanent: true },
       ...old.map((s) => ({ source: `/services/${s}`, destination: "/services", permanent: true })),
     ];
   },

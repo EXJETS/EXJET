@@ -63,3 +63,17 @@ h1,h2,h3,p,li,dd,dt,td,th,label,a,span,b{overflow-wrap:break-word}
   .x-btn{max-width:100%}
   .x-mband .x-btn,.x-plan .x-btn{width:100%}
 }
+
+/* Article body (Insights): subheads, inline links, tables and sources. */
+.prose-exjet h3{margin:28px 0 8px;font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
+.prose-exjet a,.x-src a{color:var(--navy);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.prose-exjet a:hover,.x-src a:hover{text-decoration-thickness:2px}
+.prose-exjet strong{font-weight:600;color:var(--ink)}
+.prose-exjet .x-tw{margin:20px 0;border:1px solid var(--hair);border-radius:var(--r)}
+.prose-exjet .x-dt td{vertical-align:top;font-size:14px;line-height:1.5}
+.x-src ol{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.5;color:var(--ink2);list-style:decimal}
+@media (max-width:639px){.prose-exjet .x-tw{border:0}}
+/* Insights topic chips (links) */
+.x-chips a.x-chip{flex:none;height:36px;padding:0 16px;border-radius:3px;border:1px solid var(--plat);font-size:13px;font-weight:500;color:var(--ink);display:flex;align-items:center;gap:8px;text-decoration:none;width:auto;background:none;opacity:1}
+.x-chips a.x-chip span{color:var(--ink2);font-weight:400}
+.x-chips a.x-chip:hover{border-color:var(--navy)}

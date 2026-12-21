@@ -1,15 +1,23 @@
 import { moreArticles } from "./articles-more";
+import { importedArticles } from "./articles-imported";
+/** Text may hold [label](url) links and **bold**; the article page renders them. */
 export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
+  | { type: "h3"; text: string }
   | { type: "ul"; items: string[] }
+  | { type: "table"; head: string[]; rows: string[][] }
   | { type: "quote"; text: string };
 
 export type Article = {
   slug: string;
   title: string;
   description: string; // 140 to 160 chars, for meta description
-  category: "Guides" | "Aircraft" | "Ownership" | "Industry" | "Destinations";
+  category: "Guides" | "Aircraft" | "Ownership" | "Industry" | "Destinations" | "Membership" | "Safety" | "Costs";
+  /** Topic cluster for internal linking, e.g. "Cost" or "Passenger experience". */
+  cluster?: string;
+  /** Sources the article's facts rest on, shown under the article and cited in structured data. */
+  sources?: { title: string; url: string }[];
   readMinutes: number;
   publishedAt: string; // YYYY-MM-DD
   /** Last substantive review, YYYY-MM-DD. Shown on the page and in structured data. */
@@ -1177,6 +1185,8 @@ export const articles: Article[] = [
 ];
 
 articles.push(...moreArticles);
+// Articles written to the EXJET articles folder, imported by scripts/import-articles.py. Slugs already used above are skipped there.
+articles.push(...importedArticles.filter((a) => !articles.some((x) => x.slug === a.slug)));
 
 export function getArticle(slug: string) {
   return articles.find((a) => a.slug === slug);
