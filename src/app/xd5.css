@@ -71,3 +71,15 @@
 label.x-lb i{color:var(--ink2)}
 #quote{scroll-margin-top:calc(52px + env(safe-area-inset-top))}
 @media (min-width:960px){#quote{scroll-margin-top:calc(64px + env(safe-area-inset-top))}}
+/* SEO data tables: destinations, routes, aircraft (Dec 21 2026). Scroll sideways on phones. */
+.x-dtw{overflow-x:auto;border:1px solid var(--hair);border-radius:6px;background:#fff}
+.x-dt{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+.x-dt th{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:12px 16px;border-bottom:1px solid var(--hair);background:#fafbfc}
+.x-dt td{padding:12px 16px;border-bottom:1px solid var(--hair);color:var(--ink)}
+.x-dt tr:last-child td{border-bottom:0}
+.x-dt td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.x-dt a{color:var(--navy);font-weight:600}
+.x-dt a:hover{text-decoration:underline}
+.x-note{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.5}
+.x-chips{display:flex;flex-wrap:wrap;gap:8px}
+.x-prose{max-width:720px;font-size:17px;line-height:1.6;color:var(--ink)}

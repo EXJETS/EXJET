@@ -1,3 +1,4 @@
+import { typeByName } from "@/content/aircraft-types";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -41,7 +42,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href={`/search?category=${c.slug}`} className="btn-primary">Search {c.name.toLowerCase()} jets <ArrowRight size={16} /></Link>
-            <Link href={`/book?category=${c.slug}`} className="btn-primary">Book this class</Link>
+            <Link href={`/book?category=${c.slug}`} className="btn-secondary">Book this class</Link>
           </div>
         </div>
       </div>
@@ -49,7 +50,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
       <div className="wrap py-12">
         <h2 className="h2">Types in this category</h2>
         <div className="mt-4 flex flex-wrap gap-2">
-          {c.types.map((t) => <span key={t} className="chip">{t}</span>)}
+          {c.types.map((t) => { const ty = typeByName(t); return ty ? <Link key={t} href={`/aircraft/${ty.slug}`} className="chip">{t}</Link> : <span key={t} className="chip">{t}</span>; })}
         </div>
 
         <h2 className="h2 mt-12">Available in the marketplace</h2>

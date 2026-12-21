@@ -337,7 +337,7 @@ label.x-lb{display:block;font-family:Michroma,"Inter Variable";font-size:10px;le
 .x-sv{padding:24px}
 .x-sv.x-lead{grid-column:1/-1;padding:24px 28px}
 .x-memb{grid-template-columns:1fr 1fr;align-items:center;gap:64px}
-.x-ft .x-cols{grid-template-columns:repeat(4,1fr)}
+.x-ft .x-cols{grid-template-columns:repeat(5,1fr)}
 .x-ft .x-lk{margin:0 0 36px}
 .x-rhead{top:120px}
 .x-rbody{display:grid;grid-template-columns:260px 1fr;gap:40px;padding-top:24px}

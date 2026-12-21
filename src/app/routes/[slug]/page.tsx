@@ -10,6 +10,11 @@ import { hoursLabel, tripEstimate, usd } from "@/lib/pricing";
 import { CATEGORIES } from "@/lib/catalog";
 import { RoutePair } from "@/components/Iata";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
+import { XFaq } from "@/components/x/page";
+import { cityForAirport } from "@/content/cities";
+import { aircraftTypes } from "@/content/aircraft-types";
+import { fromPrice, className } from "@/lib/destinations";
+import { pageMeta, faqLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return routes.map((r) => ({ slug: r.slug }));
@@ -18,11 +23,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const r = getRoute((await params).slug);
   if (!r) return {};
-  return {
-    title: `Private jet ${r.from.city} to ${r.to.city}`,
-    description: `Charter a private jet from ${r.from.city} (${r.from.code}) to ${r.to.city} (${r.to.code}). About ${r.flightTime}, ${r.distanceNm.toLocaleString()} nm. Compare aircraft on EXJET.`,
-    alternates: { canonical: `/routes/${r.slug}` },
-  };
+  const p = fromPrice(r.from.code, r.to.code);
+  return pageMeta({
+    title: `Private Jet ${r.from.city} to ${r.to.city} | ${r.from.code} to ${r.to.code}`,
+    description: `Private jet charter from ${r.from.city} to ${r.to.city}: ${r.flightTime}, ${r.distanceNm.toLocaleString()} nm.${p.total ? ` One way estimates from ${usd(p.total)} with tax.` : ""} Compare aircraft and request quotes on EXJET.`,
+    path: `/routes/${r.slug}`,
+    keywords: [`private jet ${r.from.city} to ${r.to.city}`, `private jet charter ${r.from.city} to ${r.to.city}`, `${r.from.city} to ${r.to.city} private jet cost`, `${r.from.code} to ${r.to.code} private jet`].map((k) => k.toLowerCase()),
+  });
 }
 
 function categorySlug(label: string) {
@@ -32,10 +39,19 @@ function categorySlug(label: string) {
 export default async function RoutePage({ params }: { params: Promise<{ slug: string }> }) {
   const r = getRoute((await params).slug);
   if (!r) notFound();
-  const others = routes.filter((x) => x.slug !== r.slug).slice(0, 6);
+  const others = [...routes.filter((x) => x.slug !== r.slug && (x.from.code === r.from.code || x.to.code === r.to.code)), ...routes.filter((x) => x.slug !== r.slug && x.from.code !== r.from.code && x.to.code !== r.to.code)].slice(0, 6);
+  const fromCity = cityForAirport(r.from.code), toCity = cityForAirport(r.to.code);
+  const p = fromPrice(r.from.code, r.to.code);
+  const fitTypes = aircraftTypes.filter((t) => r.typicalCategories.some((c) => categorySlug(c) === t.category)).slice(0, 6);
+  const faq = [
+    { q: `How long is a private jet flight from ${r.from.city} to ${r.to.city}?`, a: `${r.flightTime[0].toUpperCase()}${r.flightTime.slice(1)} in a super midsize jet over about ${r.distanceNm.toLocaleString()} nm. Winds and routing change it on the day.` },
+    { q: `How much does a private jet from ${r.from.city} to ${r.to.city} cost?`, a: p.total ? `EXJET's one way estimate starts at about ${usd(p.total)} in a ${className(p.cls).toLowerCase()}, including the 7.5% federal excise tax. The operator's quote is final and lists every fee before you sign.` : `This route is quoted on request. The operator's quote lists the total with tax before you sign.` },
+    { q: `Which private jets fly ${r.from.city} to ${r.to.city} nonstop?`, a: `${r.typicalCategories.join(", ")} jets fly it nonstop with normal loads.${fitTypes.length ? ` Common choices include the ${fitTypes.slice(0, 3).map((t) => t.name).join(", ")}.` : ""}` },
+    { q: `Which airports does this route use?`, a: `${r.from.airport} (${r.from.code}) to ${r.to.airport} (${r.to.code}). Other airports in either city can be quoted on request.` },
+  ];
   return (
     <>
-      <JsonLd data={breadcrumbs([["Routes", "/routes"], [`${r.from.city} to ${r.to.city}`, `/routes/${r.slug}`]])} />
+      <JsonLd data={[breadcrumbs([["Routes", "/routes"], [`${r.from.city} to ${r.to.city}`, `/routes/${r.slug}`]]), faqLd(faq)]} />
       <XHead crumbs={[["Routes", "/routes"], [`${r.from.code} to ${r.to.code}`]]} cap="Private jet charter" title={`${r.from.city} to ${r.to.city}`} intro={`${r.from.airport} (${r.from.code}) to ${r.to.airport} (${r.to.code})`} />
     <div className="x-wrap x-body">
       <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
@@ -54,6 +70,19 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
             })}
           </div>
           <p className="muted mt-6 text-[13px]">Typical times. The operator confirms the schedule.</p>
+          {fitTypes.length > 0 && (<>
+            <h2 className="h2 mt-12">Jets often flown on this route</h2>
+            <div className="mt-4 flex flex-wrap gap-2">{fitTypes.map((t) => <Link key={t.slug} href={`/aircraft/${t.slug}`} className="chip">{t.name}</Link>)}</div>
+          </>)}
+          {(fromCity || toCity) && (<>
+            <h2 className="h2 mt-12">Airports and destinations</h2>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {fromCity && <Link href={`/private-jet-charter/${fromCity.slug}`} className="chip">Private jet charter {fromCity.name}</Link>}
+              {toCity && toCity.slug !== fromCity?.slug && <Link href={`/private-jet-charter/${toCity.slug}`} className="chip">Private jet charter {toCity.name}</Link>}
+            </div>
+          </>)}
+          <h2 className="h2 mt-12">Questions</h2>
+          <div className="mt-2"><XFaq items={faq} /></div>
         </div>
         <aside className="card self-start overflow-hidden lg:sticky lg:top-24">
           <RouteMap legs={[{ from: r.from.code, to: r.to.code }]} className="h-40 w-full border-b border-line" />

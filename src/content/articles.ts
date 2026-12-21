@@ -1,3 +1,4 @@
+import { moreArticles } from "./articles-more";
 export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
@@ -1174,6 +1175,8 @@ export const articles: Article[] = [
     ],
   },
 ];
+
+articles.push(...moreArticles);
 
 export function getArticle(slug: string) {
   return articles.find((a) => a.slug === slug);

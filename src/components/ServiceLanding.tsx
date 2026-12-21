@@ -12,6 +12,7 @@ import { FleetRail, HowCharter, OneWayRail, RouteRows } from "./x/cards";
 import { XI } from "./x/icons";
 import { G700_SRCSET } from "@/lib/service-visuals";
 import { BROKER_SHORT, SINGLE_ENTITY } from "@/lib/legal";
+import { cities } from "@/content/cities";
 
 // Builds each landing page's metadata from its service line, so every page
 // has its own title, description, canonical URL and social card.
@@ -97,6 +98,15 @@ export function ServiceLanding({ s }: { s: ServiceLine }) {
 
       {s.kind === "jet" && (
         <XSection cap="From Dallas" title="Popular routes" href="/routes"><RouteRows /></XSection>
+      )}
+
+      {s.kind === "jet" && (
+        <XSection cap="Destinations" title="Private jet charter by city" href="/destinations" label="All destinations">
+          <div className="x-chips">
+            {cities.map((c) => <Link key={c.slug} href={`/private-jet-charter/${c.slug}`}>{c.name}</Link>)}
+          </div>
+          <p className="x-note"><Link href="/aircraft">Aircraft guide</Link>: 23 jet types, seats, range and cabin.</p>
+        </XSection>
       )}
 
       {s.kind !== "jet" && (
