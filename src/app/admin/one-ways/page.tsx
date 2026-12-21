@@ -19,7 +19,6 @@ const PHOTOS: [string, string][] = [
   ["/images/gulfstream-g450-coast.webp", "Gulfstream G450"],
   ["/images/bombardier-global-8000-coast.webp", "Bombardier Global 8000"],
   ["/images/bombardier-challenger-3500-water.webp", "Bombardier Challenger 3500"],
-  ["/images/embraer-phenom-300-water.webp", "Embraer Phenom 300"],
 ];
 
 export default async function AdminOneWays({ searchParams }: { searchParams: Promise<{ ok?: string; err?: string }> }) {

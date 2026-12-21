@@ -17,7 +17,7 @@ export const SERVICE_VISUALS: Record<SiteServiceKey, ServiceVisual> = {
   membership: { kind: "card" },
   sale: { kind: "photo", src: "/images/bombardier-global-8000-coast.webp", alt: "Bombardier Global 8000 over the coast" },
   management: { kind: "photo", src: "/images/gulfstream-g550-hills.webp", alt: "Gulfstream G550 in flight over hills" },
-  group: { kind: "photo", src: "/images/boeing-bbj-clouds.webp", alt: "Boeing Business Jet above the clouds" },
+  group: { kind: "card" },
   cargo: { kind: "art", category: "heavy" },
 };
 
@@ -34,12 +34,10 @@ export const PHOTO_META: Record<string, PhotoMeta> = {
   "/images/gulfstream-g700-water.webp": { ...G700, w: 1800, h: 1080 },
   "/images/hero-g700-mobile.webp": { w: 900, h: 871, box: [0.03, 0.09, 0.94, 0.48] },
   "/images/bombardier-challenger-3500-water.webp": { w: 1440, h: 1080, box: [0.18, 0.28, 0.82, 0.66] },
-  "/images/embraer-phenom-300-water.webp": { w: 1440, h: 960, box: [0.12, 0.19, 0.81, 0.75] },
   "/images/cessna-citation-xls-mountains.webp": { w: 1440, h: 1125, box: [0.09, 0.26, 0.93, 0.8] },
   "/images/gulfstream-g550-hills.webp": { w: 1920, h: 1080, box: [0.19, 0.27, 0.84, 0.7] },
   "/images/gulfstream-g450-coast.webp": { w: 1600, h: 1066, box: [0.2, 0.32, 0.93, 0.78] },
   "/images/dassault-falcon-2000-mountains.webp": { w: 900, h: 616, box: [0.03, 0.08, 0.97, 0.8] },
-  "/images/boeing-bbj-clouds.webp": { w: 780, h: 438, box: [0.12, 0.08, 0.95, 0.92] },
   "/images/bombardier-global-8000-coast.webp": { w: 1800, h: 804, box: [0.05, 0.25, 0.73, 0.7] },
 };
 

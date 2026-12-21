@@ -17,12 +17,12 @@ export type ClassSpec = {
 };
 
 export const CLASS_SPECS: Record<CategorySlug, ClassSpec> = {
-  light: { slug: "light", maxSeats: 7, bags: 6, rangeNm: 1900, cruiseKts: 420, ratePerHour: null, photo: "/images/embraer-phenom-300-water.webp" },
+  light: { slug: "light", maxSeats: 7, bags: 6, rangeNm: 1900, cruiseKts: 420, ratePerHour: null, photo: null },
   midsize: { slug: "midsize", maxSeats: 9, bags: 8, rangeNm: 2500, cruiseKts: 440, ratePerHour: 6500, photo: "/images/cessna-citation-xls-mountains.webp" },
   "super-midsize": { slug: "super-midsize", maxSeats: 10, bags: 10, rangeNm: 3200, cruiseKts: 465, ratePerHour: 6500, photo: "/images/bombardier-challenger-3500-water.webp" },
   heavy: { slug: "heavy", maxSeats: 14, bags: 14, rangeNm: 4000, cruiseKts: 470, ratePerHour: 7500, photo: "/images/gulfstream-g450-coast.webp" },
   "ultra-long-range": { slug: "ultra-long-range", maxSeats: 16, bags: 18, rangeNm: 6500, cruiseKts: 488, ratePerHour: 10000, photo: "/images/gulfstream-g550-hills.webp" },
-  vip: { slug: "vip", maxSeats: 50, bags: 30, rangeNm: 5500, cruiseKts: 460, ratePerHour: null, photo: "/images/boeing-bbj-clouds.webp" },
+  vip: { slug: "vip", maxSeats: 50, bags: 30, rangeNm: 5500, cruiseKts: 460, ratePerHour: null, photo: null },
 };
 
 export const FET_RATE = 0.075;

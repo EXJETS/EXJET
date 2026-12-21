@@ -126,7 +126,7 @@ const ORGS: Org[] = [
 
 type Model = [manufacturer: string, model: string, category: string, seats: number, luggage: number, range: number, cruise: number, images: { url: string; kind: string; representative: boolean; alt: string }[]];
 const MODELS: Model[] = [
-  ["Embraer", "Phenom 300", "light", 7, 74, 1970, 450, [{ url: "/images/embraer-phenom-300-water.webp", kind: "exterior", representative: true, alt: "Phenom 300 exterior, representative image" }]],
+  ["Embraer", "Phenom 300", "light", 7, 74, 1970, 450, []],
   ["Cessna", "Citation XLS+", "midsize", 8, 90, 2100, 441, [{ url: "/images/cessna-citation-xls-mountains.webp", kind: "exterior", representative: true, alt: "Citation XLS+ exterior, representative image" }]],
   ["Cessna", "Citation X", "super-midsize", 8, 82, 3070, 527, []],
   ["Bombardier", "Challenger 350", "super-midsize", 9, 106, 3200, 470, []],

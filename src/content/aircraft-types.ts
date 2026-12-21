@@ -32,7 +32,7 @@ export const aircraftTypes: AircraftType[] = [
     slug: "phenom-300", name: "Phenom 300", maker: "Embraer", category: "light", variants: "Phenom 300E",
     seats: "6 to 7", rangeNm: 2000, cruiseKts: 450, cabinHeightFt: 4.9, standUp: false,
     blurb: "The best selling light jet of the past decade, with a quick climb, a private lavatory and real baggage space for its class.",
-    bestFor: "Regional trips of up to three hours for small groups", photo: "/images/embraer-phenom-300-water.webp",
+    bestFor: "Regional trips of up to three hours for small groups",
     keywords: ["Phenom 300 charter", "Phenom 300 private jet", "Phenom 300E charter cost"],
   },
   {
@@ -186,7 +186,7 @@ export const aircraftTypes: AircraftType[] = [
     slug: "boeing-business-jet", name: "Boeing Business Jet", maker: "Boeing", category: "vip",
     seats: "13 to 36", rangeNm: 6000, cruiseKts: 450, cabinHeightFt: 7.0, standUp: true,
     blurb: "A 737 with a private cabin, often fitted with a bedroom, a conference room and a shower. Layouts vary by aircraft.",
-    bestFor: "Delegations, teams and long trips with a large party", photo: "/images/boeing-bbj-clouds.webp",
+    bestFor: "Delegations, teams and long trips with a large party",
     keywords: ["Boeing Business Jet charter", "BBJ charter", "VIP airliner charter"],
   },
   // Dec 21 2026: approved types added. Figures are rounded manufacturer values for the variant named.
