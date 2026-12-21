@@ -53,14 +53,12 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           {c.types.map((t) => { const ty = typeByName(t); return ty ? <Link key={t} href={`/aircraft/${ty.slug}`} className="chip">{t}</Link> : <span key={t} className="chip">{t}</span>; })}
         </div>
 
-        <h2 className="h2 mt-12">Available in the marketplace</h2>
-        {aircraft.length === 0 ? (
-          <p className="muted mt-3">No aircraft listed in this category yet. <Link href={`/book?category=${c.slug}`} className="underline">Request a quote</Link> and we will source one.</p>
-        ) : (
+        {aircraft.length > 0 && <>
+          <h2 className="h2 mt-12">Listed aircraft</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {aircraft.map((a) => <AircraftCard key={a.id} a={a} />)}
           </div>
-        )}
+        </>}
 
         <h2 className="h2 mt-16">Other categories</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">

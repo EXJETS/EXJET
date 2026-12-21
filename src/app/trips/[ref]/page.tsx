@@ -158,7 +158,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
             </ol>
             <div className="mt-4 space-y-1 border-t border-line pt-4 text-[14px]">
               {svc === "cargo" ? <p>{cargoSummary(rfq.cargo)}</p> : <p className="flex items-center gap-2"><CabinSeat size={16} /> {rfq.passengers} passengers</p>}
-              {Object.keys(rfq.bags).length > 0 && <p className="muted">Bags: {Object.entries(rfq.bags).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ")}</p>}
+              {Object.keys(rfq.bags).length > 0 && <p className="muted">Bags: {Object.entries(rfq.bags).map(([k, n]) => `${n} ${n === 1 ? k.toLowerCase().replace(/ bags$/, " bag") : k.toLowerCase()}`).join(", ")}</p>}
               {rfq.pets && <p className="muted">Traveling with a pet</p>}
               {rfq.types?.length ? <p className="muted">Preferred types: {rfq.types.join(", ")}</p> : null}
               {rfq.addons?.length ? <p className="muted">Add ons: {rfq.addons.map((x) => ADDON_LABEL[x] ?? x).join(", ")}</p> : null}

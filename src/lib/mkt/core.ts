@@ -11,12 +11,9 @@ import { marketplaceDbAllowed } from "./dbguard";
 // EXJET_MARKETPLACE=on there on purpose, after EXJET approves deployment.
 export function marketplaceEnabled() {
   if (!marketplaceDbAllowed()) return false;
-  const v = process.env.EXJET_MARKETPLACE;
-  if (v === "on") return true;
-  if (v === "off") return false;
-  return process.env.VERCEL_ENV !== "production" && process.env.NODE_ENV !== "production"
-    ? true
-    : process.env.VERCEL_ENV === "preview";
+  // The website runs without the marketplace (Dec 16 2026: "forget the marketplace for now").
+  // It is on only when EXJET_MARKETPLACE=on is set on purpose, never by default.
+  return process.env.EXJET_MARKETPLACE === "on";
 }
 
 export function isStaging() {

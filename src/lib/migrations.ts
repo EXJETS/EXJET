@@ -10,6 +10,7 @@ import { MANIFEST_SQL } from "./mkt/schema3";
 import { SCHEMA5_SQL } from "./schema5";
 import { SCHEMA6_SQL } from "./schema6";
 import { SCHEMA7_SQL } from "./schema7";
+import { SCHEMA8_SQL } from "./schema8";
 import { marketplaceDbAllowed } from "./mkt/dbguard";
 
 export type Migration = { id: string; name: string; sql: string; marketplace?: boolean };
@@ -22,6 +23,7 @@ export const MIGRATIONS: Migration[] = [
   { id: "0005", marketplace: true, name: "account_approval", sql: SCHEMA5_SQL },
   { id: "0006", marketplace: true, name: "departure_search_fields", sql: SCHEMA6_SQL },
   { id: "0007", marketplace: true, name: "request_preferences", sql: SCHEMA7_SQL },
+  { id: "0008", name: "one_ways", sql: SCHEMA8_SQL },
 ];
 
 function checksum(sql: string) {

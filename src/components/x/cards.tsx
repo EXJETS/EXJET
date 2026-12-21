@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SAMPLE_LEGS, type SampleLeg } from "@/content/empty-legs";
+import { liveOneWays, oneWayWindow, type OneWay } from "@/lib/one-ways";
 import { routes } from "@/content/routes";
 import { CLASS_SPECS, tripEstimate, usd } from "@/lib/pricing";
 import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
@@ -9,38 +9,33 @@ import { usToday } from "@/lib/today";
 
 const short = (c: string) => (c.length === 4 && c.startsWith("K") ? c.slice(1) : c);
 const plusDays = (n: number) => { const d = new Date(`${usToday()}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-const dayShort = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
-/** Sample whole aircraft fare for a one way, from EXJET's published class rates. */
-export function oneWayFare(l: SampleLeg) {
-  const t = tripEstimate([{ from: l.from, to: l.to }], l.category).total;
-  return t ? Math.round((t * 0.7) / 100) * 100 : null;
-}
-
-/** Confirmed one way as a boarding pass card. */
-export function OneWayPost({ l, cta = false }: { l: SampleLeg; cta?: boolean }) {
-  const date = plusDays(l.inDays);
-  const fare = oneWayFare(l);
+/** Confirmed one way as a boarding pass card, as the EXJET desk posted it. */
+export function OneWayPost({ l, cta = false }: { l: OneWay; cta?: boolean }) {
+  const price = l.price_cents ? Math.round(Number(l.price_cents) / 100) : null;
   return (
     <div className="x-post">
-      <div className="x-cap"><span>Confirmed one way</span><span>{dayShort(date)}</span></div>
+      <div className="x-cap"><span>Confirmed one way</span><span>{oneWayWindow(l)}</span></div>
       <div>
-        <div className="x-rt"><span className="x-c">{short(l.from)}</span><span className="x-ln"><XI n="plane" /></span><span className="x-c">{short(l.to)}</span></div>
-        <div className="x-rtc"><span>{l.fromCity}</span><span>{l.toCity}</span></div>
+        <div className="x-rt"><span className="x-c">{short(l.from_icao)}</span><span className="x-ln"><XI n="plane" /></span><span className="x-c">{short(l.to_icao)}</span></div>
+        <div className="x-rtc"><span>{l.from_city}</span><span>{l.to_city}</span></div>
       </div>
       <div className="x-ledger">
-        <div><small>Date</small><b>{dayShort(date)}</b></div>
+        <div><small>Date</small><b>{oneWayWindow(l)}</b></div>
         <div><small>Aircraft</small><b>{l.type}</b></div>
         <div><small>Seats</small><b>{l.seats}</b></div>
-        <div><small>Price</small><b>{fare ? usd(fare) : "Request"}</b></div>
+        <div><small>Price</small><b>{price ? usd(price) : "On request"}</b></div>
       </div>
       {cta && <Link href={`/empty-legs?leg=${l.ref}#request`} className="x-btn x-lt">Request this flight</Link>}
     </div>
   );
 }
 
-export function OneWayRail({ n = 3 }: { n?: number }) {
-  return <div className="x-rail">{SAMPLE_LEGS.slice(0, n).map((l) => <OneWayPost key={l.ref} l={l} />)}</div>;
+/** The next live one ways. With none posted, one line that sends people to route alerts. */
+export async function OneWayRail({ n = 3 }: { n?: number }) {
+  const legs = (await liveOneWays(n));
+  if (!legs.length) return <p className="x-note"><XI n="info" />No one ways are listed right now. <Link href="/empty-legs#request">Register your routes</Link> and new flights come to you first.</p>;
+  return <div className="x-rail">{legs.map((l) => <OneWayPost key={l.ref} l={l} cta />)}</div>;
 }
 
 /** Popular routes from Dallas, each opening search for that route a week out. */

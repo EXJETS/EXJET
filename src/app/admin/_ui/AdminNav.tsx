@@ -7,6 +7,7 @@ import { JetDeparture, JetProfile } from "@/components/icons";
 const LINKS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/rfqs", label: "Charter requests", icon: JetDeparture },
+  { href: "/admin/one-ways", label: "One ways", icon: Send },
   { href: "/admin/inquiries", label: "Inquiries", icon: Inbox },
   { href: "/admin/kyc", label: "Identity review", icon: IdCard },
   { href: "/admin/listings", label: "Sale listings", icon: Tag },

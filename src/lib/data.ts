@@ -9,12 +9,16 @@ export type Aircraft = {
   safety_audit?: string | null; fleet_rule?: string | null;
 };
 
+/** Sample (placeholder) rows never reach public pages unless EXJET_SAMPLE_TAILS=on. */
+export const showSamples = () => process.env.EXJET_SAMPLE_TAILS === "on";
+const REAL = () => (showSamples() ? "true" : "not a.sample");
+
 const AIRCRAFT_SELECT = `select a.*, o.name as operator_name, o.safety_tier, o.floating_fleet,
     to_jsonb(o)->>'safety_audit' as safety_audit, to_jsonb(o)->>'fleet_rule' as fleet_rule
   from aircraft a left join operators o on o.id = a.operator_id`;
 
 export async function listAircraft(f: { category?: string; minSeats?: number; amenity?: string; base?: string; sort?: string; type?: string; audit?: string; minYear?: number; calendar?: string } = {}) {
-  const where = ["a.active"];
+  const where = ["a.active", REAL()];
   const params: unknown[] = [];
   if (f.category) { params.push(f.category); where.push(`a.category = $${params.length}`); }
   // Unknown seat counts stay in the results, marked "Seats to confirm" on the card.
@@ -34,11 +38,11 @@ export async function listAircraft(f: { category?: string; minSeats?: number; am
 }
 
 export async function featuredAircraft() {
-  return q<Aircraft>(`${AIRCRAFT_SELECT} where a.active and a.featured order by a.range_nm desc limit 8`);
+  return q<Aircraft>(`${AIRCRAFT_SELECT} where a.active and ${REAL()} and a.featured order by a.range_nm desc limit 8`);
 }
 
 export async function getAircraft(slug: string) {
-  return one<Aircraft>(`${AIRCRAFT_SELECT} where a.slug = $1`, [slug]);
+  return one<Aircraft>(`${AIRCRAFT_SELECT} where a.slug = $1 and ${REAL()}`, [slug]);
 }
 
 export async function getAircraftById(id: string) {
@@ -46,7 +50,7 @@ export async function getAircraftById(id: string) {
 }
 
 export async function categoryCounts() {
-  const rows = await q<{ category: string; n: number }>("select category, count(*)::int as n from aircraft where active group by category");
+  const rows = await q<{ category: string; n: number }>(`select category, count(*)::int as n from aircraft a where active and ${REAL()} group by category`);
   return Object.fromEntries(rows.map((r) => [r.category, r.n])) as Record<string, number>;
 }
 
@@ -59,8 +63,8 @@ export type SaleListing = {
 };
 
 export async function listSales(status = "live") {
-  return q<SaleListing>("select * from sale_listings where status = $1 order by created_at desc", [status]);
+  return q<SaleListing>(`select * from sale_listings where status = $1${showSamples() ? "" : " and not sample"} order by created_at desc`, [status]);
 }
 export async function getSale(slug: string) {
-  return one<SaleListing>("select * from sale_listings where slug = $1", [slug]);
+  return one<SaleListing>(`select * from sale_listings where slug = $1${showSamples() ? "" : " and not sample"}`, [slug]);
 }

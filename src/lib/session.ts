@@ -75,7 +75,10 @@ export function verificationState(u: User) {
   const codes = !email ? "/verify?channel=email" : !phone ? "/verify?channel=phone" : null;
   // Every account is reviewed by EXJET operations before it can send requests.
   // Staff accounts are never held for review.
-  const approval: "pending" | "approved" | "declined" = u.role !== "client" ? "approved" : (u.approval_status ?? "approved");
+  // Account review lives in the marketplace operations desk, so it applies only while
+  // the marketplace is on. The website sends requests once both codes are confirmed.
+  const reviewed = process.env.EXJET_MARKETPLACE === "on";
+  const approval: "pending" | "approved" | "declined" = u.role !== "client" || !reviewed ? "approved" : (u.approval_status ?? "approved");
   const approved = approval === "approved";
   return {
     email, phone, kyc, approval, approved,

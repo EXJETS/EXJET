@@ -483,7 +483,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                       </div>
                     </div>
                   )}
-                  <p className="muted mt-4 text-[13px]">Prefer a specific jet? <Link href="/search" className="font-medium text-ink underline underline-offset-4">Browse the fleet</Link>.</p>
+                  <p className="muted mt-4 text-[13px]">Prefer a specific type? Compare them in the <Link href="/aircraft" className="font-medium text-ink underline underline-offset-4">aircraft guide</Link> and name it in your notes.</p>
                 </>
               )}
             </section>

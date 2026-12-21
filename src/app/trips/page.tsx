@@ -89,7 +89,7 @@ export default async function Trips() {
           <JetProfile size={22} className="mx-auto" aria-hidden />
           <p className="mt-3 text-[18px] font-semibold">No trips yet</p>
           <p className="mt-1 text-[14px] text-graphite">Enter your route and choose an aircraft class. Quotes appear here.</p>
-          <div className="mt-5 grid gap-2 sm:flex sm:justify-center"><Link href="/book" className="btn-primary h-12! rounded-lg!">Book a jet</Link><Link href="/search" className="btn-secondary h-12! rounded-lg!">View the fleet</Link></div>
+          <div className="mt-5 grid gap-2 sm:flex sm:justify-center"><Link href="/book" className="btn-primary h-12! rounded-lg!">Book a jet</Link><Link href="/aircraft" className="btn-secondary h-12! rounded-lg!">Aircraft guide</Link></div>
         </div>
       ) : rows.length === 0 ? null : (
         <>

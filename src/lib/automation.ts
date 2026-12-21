@@ -24,7 +24,7 @@ export async function onRfqCreated(rfqId: string, user: User) {
   // 1. Match aircraft in the requested category (or the chosen tail's category). The fleet table holds
   // private jets only, so airliner and cargo requests are sourced by the desk directly.
   const matched = svc === "jet" ? await one<{ n: number }>(
-    "select count(*)::int as n from aircraft where active and ($1::text is null or category = $1) and seats >= $2",
+    `select count(*)::int as n from aircraft where active${process.env.EXJET_SAMPLE_TAILS === "on" ? "" : " and not sample"} and ($1::text is null or category = $1) and seats >= $2`,
     [rfq.category, rfq.passengers]) : { n: 0 };
   const sla = new Date(Date.now() + QUOTE_SLA_HOURS * 3600_000);
   await q("update rfqs set status = 'sourcing', matched_aircraft = $2, sla_due_at = $3, updated_at = now() where id = $1",
@@ -45,7 +45,7 @@ export async function onRfqCreated(rfqId: string, user: User) {
     `Your request ${rfq.ref} is with our ${deskFor(svc).name} at ${deskFor(svc).email}.\n\n${summary}\n\nQuotes appear in your trip as operators respond. Track it at ${SITE}/trips/${rfq.ref}`, rfq.ref);
   await q("insert into messages (rfq_id, sender, body) values ($1,'system',$2)", [rfqId,
     svc === "jet"
-    ? `Request received. We are sourcing ${categoryName(rfq.category).toLowerCase()} aircraft from certificated operators. ${matched?.n ?? 0} aircraft in our network match your trip so far.`
+    ? `Request received. We are sourcing ${categoryName(rfq.category).toLowerCase()} aircraft from certificated operators.${(matched?.n ?? 0) > 0 ? ` ${matched?.n} aircraft in our network match your trip so far.` : " Quotes appear here as operators respond."}`
     : `Request received. We are sourcing ${cls.toLowerCase()} ${svc === "cargo" ? "freighters" : "airliners"} from certificated operators and will send quotes here.`]);
   await logEvent("rfq.created", rfq.ref, user.email, { matched: matched?.n ?? 0, sla: sla.toISOString() });
 }

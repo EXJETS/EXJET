@@ -41,7 +41,7 @@ export function MobileMenu({ items, signedIn = false }: { items: { href: string;
               {more.map(([href, label]) => <li key={href}><Link href={href}>{label}</Link></li>)}
             </ul>
           </nav>
-          <Link href="/search" className="xmenu-cta">Search aircraft</Link>
+          <Link href="/book" className="xmenu-cta">Book a jet</Link>
           <p className="xmenu-foot">EXJET · Private aviation, made to measure</p>
         </div>
       )}

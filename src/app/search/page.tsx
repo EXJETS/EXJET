@@ -14,7 +14,8 @@ import { CLASS_SPECS, flightHoursAt, hoursLabel, tripEstimate, usd } from "@/lib
 import type { CategorySlug } from "@/lib/catalog";
 import { Notice } from "@/components/Section";
 import { CATEGORIES, AMENITIES, categoryName } from "@/lib/catalog";
-import { listAircraft } from "@/lib/data";
+import { listAircraft, showSamples } from "@/lib/data";
+import { one as dbOne } from "@/lib/db";
 import { parseTrip, tripQuery } from "@/lib/trip";
 import { parseBags } from "@/lib/bags";
 import { localArrival } from "@/lib/airports";
@@ -46,6 +47,10 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const cal = ["synced", "24h"].includes(one("cal")) ? one("cal") : "";
   const within = ["at", "30", "60"].includes(one("within")) ? one("within") : "";
   const results = await listAircraft({ category: t.category || undefined, minSeats: t.pax, amenity: amenity || undefined, sort, audit: audit || undefined, minYear: year ? Number(year) : undefined, calendar: cal || undefined });
+  // Specific tails show only once EXJET has loaded real ones. Until then the page is the
+  // class step of the booking flow, with no placeholder aircraft.
+  const fleet = await dbOne<{ n: number }>(`select count(*)::int as n from aircraft where active${showSamples() ? "" : " and not sample"}`);
+  const fleetLive = (fleet?.n ?? 0) > 0;
   const base = tripQuery(t);
   const link = (over: Record<string, string>) => {
     const p = new URLSearchParams(base);
@@ -119,8 +124,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
       <div className="border-b border-line bg-mist">
         <div className="wrap py-4 lg:py-5">
-          <h1 className="text-[22px] leading-tight tracking-[-0.015em] text-ink lg:text-[28px]">Browse the fleet</h1>
-          <p className="mt-2 max-w-xl text-[15px] text-graphite">Pick a specific jet, or enter your trip to compare every class with an estimate.</p>
+          <h1 className="text-[22px] leading-tight tracking-[-0.015em] text-ink lg:text-[28px]">{fleetLive ? "Browse the fleet" : "Book a private jet"}</h1>
+          <p className="mt-2 max-w-xl text-[15px] text-graphite">{fleetLive ? "Pick a specific jet, or enter your trip to compare every class with an estimate." : "Enter your trip to compare every class with an estimate."}</p>
           <div className="x-svw mt-5"><XBookBox initial={{ ...widgetInitial, category: t.category ?? "" }} /></div>
         </div>
         {strip.length > 1 && (
@@ -141,6 +146,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       </div>
       </>)}
       <div className="wrap py-6 lg:py-8">
+        {fleetLive && <>
         {hasTrip && <div className="x-jets"><h2>Or choose a specific jet</h2><p>Aircraft available from {t.legs[0].from}, each confirmed by its operator with your quote.</p></div>}
         {/* One row: class chips, one Filters sheet for everything else, and sort. */}
         <div className="flex items-center gap-2">
@@ -177,14 +183,15 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <Link href={bookAny} className="btn-primary mt-6">Request this trip</Link>
           </div>
         )}
+        </>}
 
-        <div className="mt-10 flex flex-col items-stretch justify-between gap-4 rounded-xl bg-mist p-6 lg:mt-12 lg:flex-row lg:items-center">
+        {(fleetLive || !hasTrip) && <div className="mt-10 flex flex-col items-stretch justify-between gap-4 rounded-xl bg-mist p-6 lg:mt-12 lg:flex-row lg:items-center">
           <div>
             <p className="text-[17px] font-medium">Not sure which jet fits?</p>
             <p className="mt-1 text-[15px] text-graphite">Request by class and we quote the best available aircraft from certificated operators.</p>
           </div>
           <Link href={bookAny} className="btn-primary">Request by class</Link>
-        </div>
+        </div>}
       </div>
     </>
   );

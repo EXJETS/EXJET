@@ -33,7 +33,7 @@ describe("shared database guard", () => {
     process.env.EXJET_MARKETPLACE = "on";
     const { db, ran } = recorder();
     await runMigrations(db);
-    expect(ran).toEqual(["0001"]);
+    expect(ran).toEqual(["0001", "0008"]);
     expect(marketplaceEnabled()).toBe(false);
     expect(marketplaceSeedAllowed()).toBe(false);
   });
@@ -44,7 +44,7 @@ describe("shared database guard", () => {
     process.env.EXJET_MARKETPLACE = "on";
     const { db, ran } = recorder();
     await runMigrations(db);
-    expect(ran).toEqual(["0001", "0002", "0003", "0004", "0005", "0006", "0007"]);
+    expect(ran).toEqual(["0001", "0002", "0003", "0004", "0005", "0006", "0007", "0008"]);
     expect(marketplaceEnabled()).toBe(true);
   });
 });

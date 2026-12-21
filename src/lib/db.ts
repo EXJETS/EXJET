@@ -40,6 +40,11 @@ async function connect(): Promise<Db> {
       },
     };
   }
+  // Production keeps client requests, so it never runs on the in-memory test database.
+  // (The build step may, since it only renders public pages.)
+  if (process.env.VERCEL_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") {
+    throw new Error("DATABASE_URL is not set. Production needs a Postgres database so requests are kept.");
+  }
   const { PGlite } = await import("@electric-sql/pglite");
   // Serverless test mode: in memory, resets on cold start. Local: kept on disk.
   // PGLITE_DIR=memory gives a fresh in memory database (tests, CI).
