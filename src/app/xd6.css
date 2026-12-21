@@ -98,3 +98,18 @@ h1,h2,h3,p,li,dd,dt,td,th,label,a,span,b{overflow-wrap:break-word}
   .x-hero .x-copy>*{max-width:560px}
   .x-hero .x-copy h1{max-width:620px}
 }
+
+/* Dec 21 polish: "Remember the page need to look professional".
+   Every section title on one scale, balanced headline breaks, even paragraph measure,
+   aligned figures, and buttons that never run off a narrow phone. */
+.x-sh h2,.x-airh h2,.x-rfqok h2{font-size:var(--t-h2);line-height:1.25;letter-spacing:.01em}
+.x-bh h1,.x-rtop h1{font-size:var(--t-h1);line-height:1.2}
+h1,h2,h3,.x-h2,.x-cap{text-wrap:balance}
+p,li,dd,blockquote{text-wrap:pretty}
+.x-head .x-lede,.x-sec .x-shp,.x-prose p{max-width:68ch}
+.x-px,.x-pp,.x-num,.x-savn,.x-led b,.x-fx dd,td,th{font-variant-numeric:tabular-nums lining-nums}
+.x-btn{text-align:center}
+@media (max-width:479.98px){
+  .x-btn{white-space:normal;height:auto;min-height:48px;padding-block:12px;line-height:1.25}
+}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #8FA6BF;outline-offset:2px}
