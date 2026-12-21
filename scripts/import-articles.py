@@ -118,12 +118,23 @@ def as_list(v):
     if isinstance(v, str): return [x.strip() for x in v.split(",") if x.strip()]
     return [str(x) for x in v]
 
+# Private operator list (never committed). Articles naming any of these are held back, except
+# flyExclusive, whose public rates page is cited as a source.
+PRIVATE_NAMES = "/mnt/project-files/exjet/data/kdal-tails.tsv"
+
+def private_hits(text):
+    if not os.path.exists(PRIVATE_NAMES): return []
+    names = {l.split("\t")[0].strip() for l in open(PRIVATE_NAMES) if l.strip() and not l.startswith("#")}
+    low = text.lower()
+    return sorted(x for x in names if len(x) > 3 and x.lower() != "flyexclusive" and x.lower() in low)
+
 def main():
     files = sorted(f for f in os.listdir(SRC) if f.endswith(".md") and f[0].islower()) if os.path.isdir(SRC) else []
     if not files: print("no articles in", SRC)
     out, seen, skipped = [], existing_slugs(), []
     for f in files:
-        meta, md = front(open(os.path.join(SRC, f), encoding="utf-8").read())
+        raw = open(os.path.join(SRC, f), encoding="utf-8").read()
+        meta, md = front(raw)
         if meta is None: skipped.append((f, "no front matter")); continue
         if "_error" in meta: skipped.append((f, "front matter error: " + meta["_error"][:80])); continue
         title = plain(str(meta.get("title") or ""))
@@ -132,6 +143,7 @@ def main():
         if slug in seen: skipped.append((f, "slug already used: " + slug)); continue
         blocks, body_faq = body_blocks(md)
         if len(blocks) < 3: skipped.append((f, "body too short")); continue
+        if private_hits(raw): skipped.append((f, "names a private operator")); continue
         faq = [{"q": plain(str(x.get("q", ""))), "a": plain(str(x.get("a", "")))} for x in (meta.get("faq") or []) if isinstance(x, dict) and x.get("q") and x.get("a")] or body_faq
         words = len(re.sub(r"[^\w\s]", " ", md).split())
         desc = plain(str(meta.get("description") or next((plain(b["text"]) for b in blocks if b["type"] == "p"), "")))

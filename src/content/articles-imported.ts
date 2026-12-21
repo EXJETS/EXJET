@@ -23,7 +23,7 @@ export const importedArticles: Article[] = [
         "text": "A pre buy inspection is the buyer's technical check of one specific jet before closing. It pairs a forensic review of the aircraft's records with a hands on inspection at a facility that knows the model, and the findings decide whether the deal closes, at what price, and with which repairs done first."
       },
       {
-        "type": "h2",
+        "type": "h3",
         "text": "Key points"
       },
       {
@@ -249,6 +249,260 @@ export const importedArticles: Article[] = [
       {
         "title": "EBAA, Sales and acquisitions guide",
         "url": "https://www.ebaa.org/app/uploads/2023/03/EBAA-Sales-and-aquisitions-guide.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "challenger-350-vs-gulfstream-g280",
+    "title": "Challenger 350 vs Gulfstream G280: Which Super Midsize Fits?",
+    "description": "Challenger 350 vs Gulfstream G280 compared on cabin size, range, speed, seats, baggage and runway needs, with notes on the Challenger 3500 and who each jet...",
+    "category": "Aircraft",
+    "readMinutes": 6,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "challenger 350 vs g280",
+      "Challenger 350 vs Gulfstream G280",
+      "G280 vs Challenger 350 range",
+      "Challenger 350 cabin",
+      "Gulfstream G280 cabin",
+      "Challenger 3500 vs G280",
+      "super midsize jet comparison"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "The Challenger 350 and Gulfstream G280 are the two most direct rivals in the super midsize class. The Challenger 350 has the wider cabin and a published 3,200 nautical mile range with 8 passengers, while the G280 has slightly more headroom, a longer cabin and a published 3,600 nm range with 4 passengers. For most U.S. coast to coast trips, either jet does the job; the choice comes down to cabin feel, the length of your longest leg and the specific aircraft on offer."
+      },
+      {
+        "type": "h3",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Challenger 350: 7 ft 2 in wide, 6 ft 0 in tall, up to 10 passengers, 3,200 nm with 8 passengers (Bombardier).",
+          "G280: 6 ft 11 in wide, 6 ft 1 in tall finished, 25 ft 10 in long, 3,600 nm with 4 passengers (Aviation Week, AOPA).",
+          "The range figures use different passenger loads, so the gap is smaller than it looks.",
+          "Bombardier's newest version is the Challenger 3500, with the same cabin and a published 3,400 nm with 4 passengers.",
+          "Gulfstream announced a G280 replacement in September 2025; existing G280s continue to fly."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Side by side specifications"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Spec",
+          "Challenger 350",
+          "Gulfstream G280"
+        ],
+        "rows": [
+          [
+            "Passengers",
+            "Up to 10",
+            "Typically 8 to 10"
+          ],
+          [
+            "Max range",
+            "3,200 nm (8 pax, 2 crew, M0.80, NBAA IFR, ISA)",
+            "3,600 nm (4 pax, M0.80, ISA)"
+          ],
+          [
+            "Fast cruise",
+            "M0.82 high speed cruise",
+            "M0.84 (482 kts), about 3,000 nm with 4 pax"
+          ],
+          [
+            "Cabin height",
+            "6 ft 0 in",
+            "6 ft 1 in (finished)"
+          ],
+          [
+            "Cabin width",
+            "7 ft 2 in",
+            "6 ft 11 in (finished)"
+          ],
+          [
+            "Cabin length",
+            "25 ft 2 in (excluding baggage)",
+            "25 ft 10 in (excluding baggage)"
+          ],
+          [
+            "Baggage",
+            "106 cu ft, accessible in flight",
+            "120 cu ft"
+          ],
+          [
+            "Takeoff distance",
+            "4,835 ft (sea level, ISA, max weight)",
+            "4,750 ft (spec sheet)"
+          ],
+          [
+            "Landing distance",
+            "2,364 ft (typical)",
+            "3,050 ft (spec sheet)"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Sources: Bombardier factsheet and brochure for the Challenger 350. For the G280: Aviation Week (cabin), AOPA (range, speed, field lengths) and Jet Aviation (baggage). Gulfstream no longer lists the G280 on its website."
+      },
+      {
+        "type": "h2",
+        "text": "Cabin: width vs headroom and length"
+      },
+      {
+        "type": "p",
+        "text": "The cabins are close, but they feel different. The Challenger 350 is 3 inches wider, which shows up in aisle space and seat width. The G280 is about an inch taller and roughly 8 inches longer, which helps when a galley, a forward club and an aft divan all share the cabin."
+      },
+      {
+        "type": "p",
+        "text": "Bombardier says the Challenger 350's baggage compartment is accessible at all times, so bags can be reached in flight, and describes a flat floor through the cabin. If your group is tall or likes to move around, walk through the specific aircraft or ask for recent cabin photos, because layouts vary by operator."
+      },
+      {
+        "type": "h2",
+        "text": "Range and speed"
+      },
+      {
+        "type": "p",
+        "text": "Headline numbers favor the G280: 3,600 nm against 3,200 nm. But Bombardier's figure assumes 8 passengers and AOPA's G280 figure assumes 4. With a full cabin, the G280's range falls, so on many real trips the two jets end up closer than the 400 nm headline gap."
+      },
+      {
+        "type": "p",
+        "text": "On speed, AOPA lists a G280 normal cruise of Mach 0.84, or 482 knots, with about 3,000 nm of range at that speed. Bombardier lists the Challenger 350's high speed cruise at Mach 0.82 and its typical cruise at Mach 0.80. Over a coast to coast flight, the time difference is small compared with winds on the day."
+      },
+      {
+        "type": "p",
+        "text": "Using SkyVector coordinates, we calculate Teterboro to London Luton at about 2,989 nm on a great circle. Bombardier markets the Challenger 350 for New York to London, and the G280's published range covers it too. Westbound headwinds can still require a fuel stop, which the operator decides when planning the flight. More in our [transatlantic guide](/insights/best-private-jets-for-transatlantic-flights)."
+      },
+      {
+        "type": "h2",
+        "text": "Runways and airports"
+      },
+      {
+        "type": "p",
+        "text": "Both jets have similar takeoff distances at maximum weight: 4,835 ft for the Challenger 350 per Bombardier, and 4,750 ft for the G280 per the spec sheet AOPA published. Landing figures differ more on paper, 2,364 ft against 3,050 ft, but the two sources may use different landing weights, so treat the comparison with care."
+      },
+      {
+        "type": "p",
+        "text": "In practice, both use the same business aviation airports. Hot days, high elevation and short runways reduce the weight either jet can lift, which can mean fewer passengers or a fuel stop. The operator checks this for each trip."
+      },
+      {
+        "type": "h2",
+        "text": "The Challenger 3500 and what comes after the G280"
+      },
+      {
+        "type": "p",
+        "text": "Bombardier calls the Challenger 3500 the latest addition to the Challenger platform. Aviation Week lists the Challenger 300, 350 and 3500 as versions of one type, with the 3500 entering service in September 2022. The 3500 keeps the 350's published cabin dimensions and runway figures, and Bombardier publishes 3,400 nm with 4 passengers at Mach 0.77. See the [Challenger 3500 page](/aircraft/challenger-3500)."
+      },
+      {
+        "type": "p",
+        "text": "On the Gulfstream side, FlightGlobal and AOPA reported that Gulfstream unveiled a new super midsize model on 30 September 2025 to replace the G280. AOPA noted the 300th G280 delivery in June 2025, so there is a deep pool of G280s in service."
+      },
+      {
+        "type": "h2",
+        "text": "Which one suits you?"
+      },
+      {
+        "type": "p",
+        "text": "**Choose the Challenger 350 (or 3500)** if cabin width matters most, if you often fly with 7 to 10 passengers, or if you want the newest cabin by choosing a 3500. See the [Challenger 350 page](/aircraft/challenger-350)."
+      },
+      {
+        "type": "p",
+        "text": "**Choose the G280** if your longest legs push past 3,000 nm with a light load, or if you prefer a slightly taller and longer cabin. See the [G280 page](/aircraft/gulfstream-g280)."
+      },
+      {
+        "type": "p",
+        "text": "For many charter trips, the better choice is simply the better aircraft available on your date: a newer interior, the connectivity you need, and an operator with the safety ratings you expect. Our guide on [how to verify a charter operator](/insights/how-to-verify-a-charter-operator) covers what to check."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET quotes both types from Part 135 operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare a Challenger 350 and a G280 side by side for the same trip. We show the full point to point price, including any positioning legs. Members of [EXJET Membership](/membership) get wholesale operator rates. [Request a quote](/find-a-flight) or email charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which has more range, the Challenger 350 or the G280?",
+        "a": "The G280's published range is 3,600 nm with 4 passengers at Mach 0.80, and the Challenger 350's is 3,200 nm with 8 passengers at Mach 0.80. Because the passenger loads differ, the real gap on your trip is smaller than the headline numbers suggest."
+      },
+      {
+        "q": "Which has the bigger cabin?",
+        "a": "The Challenger 350 is wider at 7 ft 2 in, against 6 ft 11 in finished for the G280. The G280 is slightly taller at 6 ft 1 in and longer at 25 ft 10 in excluding baggage, against 6 ft 0 in and 25 ft 2 in for the Challenger 350."
+      },
+      {
+        "q": "How many passengers do they seat?",
+        "a": "Bombardier lists up to 10 passengers for the Challenger 350. Aviation Week says G280 layouts are typically advertised at 8 to 10 seats."
+      },
+      {
+        "q": "Is the Challenger 3500 the replacement for the Challenger 350?",
+        "a": "Bombardier calls the 3500 the latest addition to the Challenger platform, and Aviation Week lists the 300, 350 and 3500 as versions of the same type. The 3500 keeps the same published cabin dimensions."
+      },
+      {
+        "q": "Is the Gulfstream G280 still in production?",
+        "a": "Gulfstream announced a replacement for the G280 on 30 September 2025, according to FlightGlobal and AOPA. Existing G280s continue to fly."
+      },
+      {
+        "q": "Can either jet fly New York to London nonstop?",
+        "a": "Teterboro to London Luton is about 2,989 nm on a great circle, inside both published ranges on paper. Westbound headwinds can still force a fuel stop, and the operator decides when planning the flight."
+      }
+    ],
+    "summary": "The Challenger 350 has the wider cabin and a published 3,200 nm range with 8 passengers; the G280 has slightly more headroom, a longer cabin and a published 3,600 nm range with 4 passengers. For most coast to coast trips either works.",
+    "cluster": "Aircraft",
+    "sources": [
+      {
+        "title": "Bombardier Challenger 350 factsheet",
+        "url": "https://businessaircraft.bombardier.com/sites/default/files/2024-04/Challenger350-factsheet.pdf"
+      },
+      {
+        "title": "Bombardier Challenger 350 brochure",
+        "url": "https://bombardier.com/sites/default/files/2024-04/Challenger350-Brochure_0.pdf"
+      },
+      {
+        "title": "Bombardier Challenger 3500 factsheet",
+        "url": "https://bombardier.com/sites/default/files/2024-04/Challenger3500-factsheet.pdf"
+      },
+      {
+        "title": "Bombardier Challenger 3500 brochure",
+        "url": "https://businessaircraft.bombardier.com/sites/default/files/2024-04/Challenger3500-Brochure.pdf"
+      },
+      {
+        "title": "Aviation Week: Aircraft Overview, Bombardier Challenger 300 / 350 / 3500",
+        "url": "https://aviationweek.com/business-aviation/aircraft-overview/aircraft-overview-bombardier-challenger-300-350-3500"
+      },
+      {
+        "title": "Aviation Week: Aircraft Overview, Gulfstream G280",
+        "url": "https://aviationweek.com/business-aviation/aircraft-overview/aircraft-overview-gulfstream-g280"
+      },
+      {
+        "title": "AOPA Pilot: Gulfstream's latest super mid (G280)",
+        "url": "https://www.aopa.org/news-and-media/all-news/2013/april/pilot/gulfstreams-latest-super-mid"
+      },
+      {
+        "title": "Jet Aviation G280 aircraft sheet (General Dynamics company)",
+        "url": "https://www.jetaviation.com/wp-content/uploads/2024/02/JA_G280_0222_1.pdf"
+      },
+      {
+        "title": "FlightGlobal: Gulfstream reveals new super midsize jet to replace G280",
+        "url": "https://www.flightglobal.com/airframers/gulfstream-reveals-g300-super-midsize-jet-to-replace-g280/164726.article"
+      },
+      {
+        "title": "AOPA: Gulfstream debuts super midsize successor",
+        "url": "https://aopa.org/news-and-media/all-news/2025/september/30/gulfstream-debuts-super-midsize-g300"
+      },
+      {
+        "title": "SkyVector airport data: KTEB and EGGW",
+        "url": "https://skyvector.com/airport/EGGW"
       }
     ]
   },
@@ -532,6 +786,412 @@ export const importedArticles: Article[] = [
     ]
   },
   {
+    "slug": "heavy-and-ultra-long-range-jets-explained",
+    "title": "Heavy vs Ultra Long Range Private Jets Explained",
+    "description": "How heavy and ultra long range private jets differ, published range for Gulfstream, Global, Falcon and Challenger models, and which city pairs each can reach.",
+    "category": "Aircraft",
+    "readMinutes": 8,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "ultra long range private jet",
+      "heavy private jet",
+      "large cabin private jet",
+      "longest range private jet",
+      "Gulfstream G700 range",
+      "Global 7500 range",
+      "private jet New York to Tokyo"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Heavy jets and ultra long range jets both have large, stand up cabins. The difference is how far they fly: the heavy jets in this guide publish about 4,000 to 4,750 nautical miles of range, while ultra long range jets publish about 5,500 to 8,200 nm, enough to link the United States with Asia, the Middle East or Australia nonstop on a good day."
+      },
+      {
+        "type": "h3",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "\"Heavy\" and \"ultra long range\" are industry labels, not legal categories, and brokers draw the line in slightly different places.",
+          "Among approved types, Gulfstream publishes the longest range for the G800: 8,200 nm with 8 passengers.",
+          "New York (Teterboro) to Tokyo Haneda is about 5,855 nm on a great circle; Teterboro to Hong Kong is about 6,989 nm.",
+          "Published range is theoretical. Winds, payload, temperature and reserves decide each flight.",
+          "Some approved types, including the G450 and the G650 family, are out of production but still fly in charter fleets."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Heavy vs ultra long range: what is the difference?"
+      },
+      {
+        "type": "p",
+        "text": "Both classes give you a cabin you can walk through standing, a full galley and room for separate seating areas. A heavy jet, sometimes called a large cabin jet, covers long domestic days and many East Coast to Europe trips. An ultra long range jet adds the fuel and cabin systems for 12 to 16 hour flights, usually with more space for beds and a crew rest area."
+      },
+      {
+        "type": "p",
+        "text": "The practical test is simple: if your longest leg is under about 4,000 nm, a heavy jet often does the job. If you need to cross the Pacific or fly the U.S. to the Gulf nonstop, you need ultra long range."
+      },
+      {
+        "type": "h2",
+        "text": "Published specs for approved types"
+      },
+      {
+        "type": "p",
+        "text": "All figures are the manufacturer's published numbers unless the source column says otherwise. Ranges assume the stated passengers, speed and NBAA IFR reserves."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Aircraft",
+          "Class",
+          "Seats (published)",
+          "Max range",
+          "Range basis",
+          "Fast cruise or MMO",
+          "Cabin height"
+        ],
+        "rows": [
+          [
+            "Challenger 650",
+            "Heavy",
+            "Up to 12",
+            "4,000 nm",
+            "6 pax, LRC",
+            "M0.82 cruise",
+            "6 ft 0 in"
+          ],
+          [
+            "Gulfstream G450",
+            "Heavy",
+            "14 typical",
+            "4,328 nm",
+            "8 pax, available fuel (Jetcraft)",
+            "476 kts max cruise",
+            "n/a"
+          ],
+          [
+            "Falcon 900LX",
+            "Heavy",
+            "Up to 14",
+            "4,750 nm",
+            "6 pax, LRC",
+            "M0.87 MMO",
+            "6 ft 2 in"
+          ],
+          [
+            "Falcon 6X",
+            "Ultra long range",
+            "12 to 16",
+            "5,500 nm",
+            "8 pax",
+            "M0.90 MMO",
+            "6 ft 6 in"
+          ],
+          [
+            "Falcon 7X",
+            "Ultra long range",
+            "8 to 19",
+            "5,950 nm",
+            "8 pax, M0.80",
+            "M0.90 MMO",
+            "6 ft 2 in"
+          ],
+          [
+            "Global 6000",
+            "Ultra long range",
+            "n/a",
+            "6,124 nm",
+            "8 pax, available fuel (Jetcraft)",
+            "499 kts max cruise",
+            "n/a"
+          ],
+          [
+            "Falcon 8X",
+            "Ultra long range",
+            "12 to 16",
+            "6,450 nm",
+            "8 pax",
+            "M0.90 MMO",
+            "6 ft 2 in"
+          ],
+          [
+            "Global 6500",
+            "Ultra long range",
+            "Up to 17",
+            "6,600 nm",
+            "8 pax, M0.85",
+            "M0.88 cruise",
+            "6 ft 2 in"
+          ],
+          [
+            "Gulfstream G550",
+            "Ultra long range",
+            "Up to 19",
+            "6,700 nm",
+            "Not stated (Aviation Week)",
+            "M0.85 cruise",
+            "6 ft 0 in"
+          ],
+          [
+            "Gulfstream G650",
+            "Ultra long range",
+            "Up to 19",
+            "7,000 nm",
+            "8 pax, M0.85 (Aviation Week)",
+            "M0.90 cruise",
+            "6 ft 3 in"
+          ],
+          [
+            "Gulfstream G650ER",
+            "Ultra long range",
+            "Up to 19",
+            "7,500 nm",
+            "8 pax, M0.85 (Aviation Week)",
+            "M0.90 cruise",
+            "6 ft 3 in"
+          ],
+          [
+            "Global 7500",
+            "Ultra long range",
+            "Up to 19",
+            "7,700 nm",
+            "8 pax, M0.85",
+            "M0.90 cruise",
+            "6 ft 2 in"
+          ],
+          [
+            "Gulfstream G700",
+            "Ultra long range",
+            "Up to 19",
+            "7,750 nm",
+            "8 pax, M0.85",
+            "M0.90 cruise",
+            "6 ft 3 in"
+          ],
+          [
+            "Global 8000",
+            "Ultra long range",
+            "Up to 19",
+            "8,000 nm",
+            "8 pax, M0.85",
+            "M0.90 cruise",
+            "6 ft 2 in"
+          ],
+          [
+            "Gulfstream G800",
+            "Ultra long range",
+            "Up to 19",
+            "8,200 nm",
+            "8 pax, M0.85",
+            "M0.90 cruise",
+            "6 ft 3 in"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Sources: Bombardier, Gulfstream and Dassault published specifications; Aviation Week and Jetcraft for out of production models. \"MMO\" is the maximum operating Mach number, a limit rather than a cruise speed."
+      },
+      {
+        "type": "h2",
+        "text": "What city pairs do these ranges allow?"
+      },
+      {
+        "type": "p",
+        "text": "We calculated great circle distances with the haversine formula, using airport reference coordinates published by SkyVector. As a rough first screen, the last column lists types whose published maximum range is at least 10 percent longer than the distance. That margin is our own rule of thumb, not a guarantee."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Route",
+          "Great circle",
+          "Types clearing a 10 percent margin"
+        ],
+        "rows": [
+          [
+            "Teterboro (KTEB) to London Luton (EGGW)",
+            "2,989 nm",
+            "Every heavy and ultra long range type above"
+          ],
+          [
+            "Dallas Love (KDAL) to London Luton (EGGW)",
+            "4,107 nm",
+            "Falcon 900LX and every ultra long range type above"
+          ],
+          [
+            "Van Nuys (KVNY) to Tokyo Haneda (RJTT)",
+            "4,746 nm",
+            "Falcon 6X, 7X, 8X; Global 6000, 6500, 7500, 8000; G550, G650, G650ER, G700, G800"
+          ],
+          [
+            "Dallas Love (KDAL) to Tokyo Haneda (RJTT)",
+            "5,612 nm",
+            "Falcon 8X; Global 6500, 7500, 8000; G550, G650, G650ER, G700, G800"
+          ],
+          [
+            "Teterboro (KTEB) to Tokyo Haneda (RJTT)",
+            "5,855 nm",
+            "Falcon 8X; Global 6500, 7500, 8000; G550, G650, G650ER, G700, G800"
+          ],
+          [
+            "Teterboro (KTEB) to Dubai (OMDB)",
+            "5,941 nm",
+            "Global 6500, 7500, 8000; G550, G650, G650ER, G700, G800"
+          ],
+          [
+            "Van Nuys (KVNY) to Sydney (YSSY)",
+            "6,517 nm",
+            "G650ER, Global 7500, G700, Global 8000, G800"
+          ],
+          [
+            "Teterboro (KTEB) to Hong Kong (VHHH)",
+            "6,989 nm",
+            "Global 7500, G700, Global 8000, G800"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Three cautions. The G550 figure comes without stated conditions, so treat its rows with extra care. Published ranges assume a set number of passengers, often 8, and standard temperatures. And these are great circle distances; real routes follow airways and avoid restricted airspace, which adds miles."
+      },
+      {
+        "type": "h2",
+        "text": "Why real world range is shorter"
+      },
+      {
+        "type": "p",
+        "text": "Every manufacturer in this guide says actual range depends on speed, routing, weather and options. Flying faster burns more fuel: Gulfstream publishes 7,000 nm for the G800 at Mach 0.90, against 8,200 nm at Mach 0.85. Headwinds matter most on westbound and transpacific legs, and a full cabin with heavy bags reduces the fuel that fits under maximum takeoff weight."
+      },
+      {
+        "type": "p",
+        "text": "Airports matter too. Hot weather, high elevation and shorter runways can limit takeoff weight. Dassault, for example, publishes a 5,880 ft takeoff distance for the Falcon 8X at sea level, standard temperature and maximum weight; real numbers change with conditions. The Part 135 operator's dispatch team checks all of this for your date before a quote is final."
+      },
+      {
+        "type": "h2",
+        "text": "Which should you choose?"
+      },
+      {
+        "type": "p",
+        "text": "Choose a heavy jet such as the [Challenger 650](/aircraft/challenger-650), [Falcon 900](/aircraft/falcon-900) or [G450](/aircraft/gulfstream-g450) for long domestic days, groups of 8 to 12 and most northern Atlantic crossings. Choose ultra long range for nonstop Asia, the Gulf or Australia, or when you want beds on an overnight flight. Gulfstream says the G700 sleeps up to 13 and the G800 up to 10."
+      },
+      {
+        "type": "p",
+        "text": "Between ultra long range types, compare cabin length, the number of living areas and the year and interior of the specific aircraft. The Global 7500 and Global 8000 share a published 54 ft 5 in cabin length, per Bombardier. Earlier generation and out of production models, such as the [G550](/aircraft/gulfstream-g550) and the [G650](/aircraft/gulfstream-g650), are still worth comparing on charter, especially when a quote shows a recent interior refurbishment. Our [category guide](/insights/choosing-the-right-private-jet-category) covers the smaller classes."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET sources heavy and ultra long range aircraft from Part 135 operators across a network of 285 ARGUS rated operators and 2,600+ jets. We check the mission against your passengers, bags, season and airports, and quote the full point to point price, including positioning legs. [EXJET Membership](/membership) gives members wholesale operator rates and on and off market aircraft data. [Request a quote](/find-a-flight) or email charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the difference between a heavy jet and an ultra long range jet?",
+        "a": "Both have large, stand up cabins. The difference is range: the heavy jets in this guide publish about 4,000 to 4,750 nm, while ultra long range models publish about 5,500 to 8,200 nm under each manufacturer's conditions."
+      },
+      {
+        "q": "Which private jet has the longest range?",
+        "a": "Among EXJET approved types, Gulfstream publishes the longest range for the G800: 8,200 nm at Mach 0.85 with 8 passengers, 4 crew and NBAA IFR reserves. Bombardier publishes 8,000 nm for the Global 8000 under similar conditions."
+      },
+      {
+        "q": "Can a private jet fly New York to Tokyo nonstop?",
+        "a": "Teterboro to Tokyo Haneda is about 5,855 nm on a great circle by our calculation. Several ultra long range types publish ranges well above that, but winds, payload and reserves on the day decide whether a specific flight goes nonstop."
+      },
+      {
+        "q": "How many passengers does a heavy jet seat?",
+        "a": "Bombardier publishes up to 12 seats for the Challenger 650 and Dassault up to 14 for the Falcon 900LX. Ultra long range Gulfstreams and Globals list up to 19 seats, though sleeping layouts carry fewer people."
+      },
+      {
+        "q": "Do ultra long range jets have beds?",
+        "a": "Many do. Gulfstream, for example, says the G700 sleeps up to 13 and the G800 up to 10, depending on the cabin layout."
+      },
+      {
+        "q": "Is a heavy jet enough to fly from the East Coast to Europe?",
+        "a": "Often, yes. Teterboro to London Luton is about 2,989 nm, within the published range of the Challenger 650, Falcon 900LX and G450, though westbound winter winds can still call for a fuel stop."
+      }
+    ],
+    "summary": "Heavy jets are large cabin aircraft with roughly 4,000 to 4,750 nm of published range, while ultra long range jets publish about 5,500 to 8,200 nm, enough to link the U.S. with Asia or the Middle East nonstop.",
+    "cluster": "Aircraft",
+    "sources": [
+      {
+        "title": "Bombardier Challenger 650 factsheet",
+        "url": "https://bombardier.com/sites/default/files/2024-04/Challenger650-factsheet.pdf"
+      },
+      {
+        "title": "Bombardier Global 6500 factsheet",
+        "url": "https://bombardier.com/sites/default/files/2021-07/Global_6500_factsheet_EN.pdf"
+      },
+      {
+        "title": "Bombardier Global 7500 factsheet",
+        "url": "https://bombardier.com/sites/default/files/2024-04/Global7500-factsheet.pdf"
+      },
+      {
+        "title": "Bombardier Global 8000 factsheet",
+        "url": "https://businessaircraft.bombardier.com/sites/default/files/2024-04/Global8000-factsheet.pdf"
+      },
+      {
+        "title": "Jetcraft: Global 6000 overview",
+        "url": "https://www.jetcraft.com/jetstream/2017/11/global-6000-overview-2012-present-2/"
+      },
+      {
+        "title": "Gulfstream G700 product page",
+        "url": "https://www.gulfstream.com/en/aircraft/gulfstream-g700/"
+      },
+      {
+        "title": "Gulfstream G800 product page",
+        "url": "https://www.gulfstream.com/en/aircraft/gulfstream-g800/"
+      },
+      {
+        "title": "Aviation Week: Aircraft Overview, Gulfstream G650 / G650ER",
+        "url": "https://aviationweek.com/business-aviation/aircraft-overview/aircraft-overview-gulfstream-g650-g650er"
+      },
+      {
+        "title": "AIN: End of an era as the last G650 rolls off production line",
+        "url": "https://ainonline.com/aviation-news/business-aviation/2025-02-12/end-era-last-g650-rolls-production-line"
+      },
+      {
+        "title": "Aviation Week: Aircraft Overview, Gulfstream G550",
+        "url": "https://aviationweek.com/business-aviation/aircraft-overview/aircraft-overview-gulfstream-g550"
+      },
+      {
+        "title": "Jetcraft: Gulfstream G450 overview",
+        "url": "https://www.jetcraft.com/jetstream/2017/03/gulfstream-g450-overview-2005-present/"
+      },
+      {
+        "title": "AVweb: End of the line for Gulfstream G450",
+        "url": "https://avweb.com/news/end-of-the-line-for-gulfstream-g450/"
+      },
+      {
+        "title": "Dassault Falcon: Falcon 8X specifications",
+        "url": "https://www.dassaultfalcon.com/businessjets/falcon-8x/"
+      },
+      {
+        "title": "Dassault Falcon: Compare aircraft",
+        "url": "https://www.dassaultfalcon.com/aircraft/compare-aircraft/"
+      },
+      {
+        "title": "Dassault Aviation: Falcon family at a glance (2013)",
+        "url": "https://www.dassault-aviation.com/wp-content/blogs.dir/2/files/2013/05/Falcon_Family_of_Business_Jets_-_at_a_glance.pdf"
+      },
+      {
+        "title": "Dassault Falcon 900LX backgrounder",
+        "url": "https://www.dassaultfalcon.com/app/uploads/2023/01/Falcon-900LX-Backgrounder.pdf"
+      },
+      {
+        "title": "SkyVector airport data (reference point coordinates)",
+        "url": "https://skyvector.com/airport/KTEB"
+      }
+    ]
+  },
+  {
     "slug": "how-business-jet-acquisition-works",
     "title": "How Business Jet Acquisition Works, Step by Step",
     "description": "The business jet buying process end to end: mission, on and off market search, LOI, purchase agreement, pre buy, escrow, FAA registration and closing.",
@@ -552,7 +1212,7 @@ export const importedArticles: Article[] = [
         "text": "Buying a business jet follows a predictable order: define the mission, search on and off market, sign a letter of intent with a deposit held in escrow, negotiate the purchase agreement, complete the pre buy inspection, then close through escrow with filings at the FAA Aircraft Registry and, for most jets, the International Registry. Each step protects the next one, so skipping or rushing any of them is where deals go wrong."
       },
       {
-        "type": "h2",
+        "type": "h3",
         "text": "Key points"
       },
       {
@@ -631,7 +1291,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "h2",
-        "text": "Step 1 and 2: Mission definition and market search"
+        "text": "Mission definition and market search"
       },
       {
         "type": "p",
@@ -643,7 +1303,11 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "h2",
-        "text": "Step 3: Letter of intent and deposit"
+        "text": "Letter of intent, deposit and purchase agreement"
+      },
+      {
+        "type": "h3",
+        "text": "The letter of intent"
       },
       {
         "type": "p",
@@ -654,8 +1318,8 @@ export const importedArticles: Article[] = [
         "text": "Duncan Aviation adds that the LOI should set timeframes for the visual inspection, the pre buy, acceptance afterward and delivery. The deposit normally goes to an independent escrow agent, not directly to the seller."
       },
       {
-        "type": "h2",
-        "text": "Step 4: The aircraft purchase agreement"
+        "type": "h3",
+        "text": "The aircraft purchase agreement"
       },
       {
         "type": "p",
@@ -663,7 +1327,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "h2",
-        "text": "Step 5 and 6: Pre buy inspection and technical acceptance"
+        "text": "Pre buy inspection and technical acceptance"
       },
       {
         "type": "p",
@@ -671,7 +1335,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "h2",
-        "text": "Step 7 and 8: Escrow, title and FAA registration"
+        "text": "Escrow, title and FAA registration"
       },
       {
         "type": "p",
@@ -713,7 +1377,7 @@ export const importedArticles: Article[] = [
         "text": "Under 14 CFR 47.31(c), the second copy of the registration application can serve as temporary authority to operate within the United States while the FAA processes it, with limits set out in the rule. Once issued, a registration certificate is valid for seven years under 14 CFR 47.40. After closing, verify the new registration on faa.gov."
       },
       {
-        "type": "h2",
+        "type": "h3",
         "text": "The International Registry and the Cape Town Convention"
       },
       {
@@ -726,7 +1390,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "h2",
-        "text": "Step 9: Delivery, and the tax question"
+        "text": "Delivery and the tax question"
       },
       {
         "type": "p",
@@ -839,9 +1503,9 @@ export const importedArticles: Article[] = [
   {
     "slug": "how-far-in-advance-to-book-a-private-jet",
     "title": "How Far in Advance Should You Book a Private Jet?",
-    "description": "How far ahead to book a private jet: same day can work when a jet and rested crew are nearby, peak dates need weeks, and international trips need time for...",
+    "description": "How far ahead to book a private jet: same day can work when a jet and rested crew are nearby, peak dates need weeks, and international trips need extra time.",
     "category": "Guides",
-    "readMinutes": 6,
+    "readMinutes": 5,
     "publishedAt": "2026-12-21",
     "keywords": [
       "how far in advance to book a private jet",
@@ -933,7 +1597,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Short notice also affects price. If the nearest available aircraft is several hundred miles away, you pay for the positioning legs to bring it to you and send it home. Being flexible on the departure airport or time is the simplest way to widen your options. Our guide on [how private jet charter pricing works](/insights/how-private-jet-charter-pricing-works) explains positioning in more detail."
+        "text": "Short notice also affects price. If the nearest available aircraft is several hundred miles away, you pay for the positioning legs to bring it to you and send it home. Being flexible on the departure airport or time is the simplest way to widen your options. Our guide to [Part 135 pilot duty limits](/insights/part-135-pilot-duty-limits-charter) explains the crew rules."
       },
       {
         "type": "h2",
@@ -973,7 +1637,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "**Permission to land.** For returns to the United States, CBP says the pilot must get permission to land from the arrival port before leaving the foreign airport. Our guide to [flying private internationally](/insights/flying-private-internationally) covers customs on arrival."
+        "text": "**Permission to land.** For returns to the United States, CBP says the pilot must get permission to land from the arrival port before leaving the foreign airport. Each port sets its own notice. CBP's fact sheets ask for at least one business day at Austin Bergstrom, at least 4 hours before leaving the foreign airport at Palm Beach International, and at least one hour at Fort Worth Meacham, where a business day ahead is preferred. Our guide to [flying private internationally](/insights/flying-private-internationally) covers customs on arrival."
       },
       {
         "type": "p",
@@ -1059,6 +1723,18 @@ export const importedArticles: Article[] = [
       {
         "title": "CBP, General Aviation Processing",
         "url": "https://www.cbp.gov/travel/general-aviation-processing"
+      },
+      {
+        "title": "CBP General Aviation Airport Fact Sheet, Austin Bergstrom International (KAUS)",
+        "url": "https://cbp.gov/sites/default/files/2024-05/kaus_ga_airport_fact_sheet_20240506_1.pdf"
+      },
+      {
+        "title": "CBP General Aviation Airport Fact Sheet, Palm Beach International (KPBI)",
+        "url": "https://cbp.gov/sites/default/files/assets/documents/2024-Mar/KPBI%20GA%20Airport%20Fact%20Sheet%2020240307.pdf"
+      },
+      {
+        "title": "CBP General Aviation Airport Fact Sheet, Fort Worth Meacham International (KFTW)",
+        "url": "https://cbp.gov/sites/default/files/2024-10/kftw_ga_airport_fact_sheet_20241023.pdf"
       },
       {
         "title": "GOV.UK, UK enforces digital permission to travel (Feb 24, 2026)",
@@ -1406,9 +2082,9 @@ export const importedArticles: Article[] = [
   {
     "slug": "how-to-charter-a-private-jet",
     "title": "How to Charter a Private Jet: A Step by Step Guide",
-    "description": "How to charter a private jet for the first time: define the trip, pick a category, compare quotes line by line, sign, send passenger details and fly from...",
+    "description": "How to charter a private jet for the first time: define the trip, pick a category, compare quotes line by line, sign, send passenger details and board.",
     "category": "Guides",
-    "readMinutes": 7,
+    "readMinutes": 6,
     "publishedAt": "2026-12-21",
     "keywords": [
       "how to charter a private jet",
@@ -1448,11 +2124,11 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Be specific about bags. Skis, golf clubs, large hard sided cases and pets all change which aircraft fit. Our [private jet baggage guide](/insights/private-jet-baggage-allowance) shows what typically fits by cabin size."
+        "text": "Be specific about bags. Skis, golf clubs, large hard sided cases and pets all change which aircraft fit. Bag space varies widely by cabin size, so list every item up front."
       },
       {
         "type": "p",
-        "text": "Decide whether you need the aircraft to wait for you. A same day return, a multi leg itinerary and a one way trip are priced differently, as our guide to [one way, round trip and multi leg charter](/insights/one-way-round-trip-and-multi-leg-charter-explained) explains."
+        "text": "Decide whether you need the aircraft to wait for you. A same day return, a multi leg itinerary and a one way trip are priced differently, so say which you need."
       },
       {
         "type": "h2",
@@ -1464,7 +2140,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "If you are unsure, our guide on [choosing the right private jet category](/insights/choosing-the-right-private-jet-category) walks through the tradeoffs, and the [categories page](/categories) lists the types in each group."
+        "text": "If you are unsure, our guide on [choosing the right private jet category](/insights/choosing-the-right-private-jet-category) walks through the tradeoffs."
       },
       {
         "type": "h2",
@@ -1537,7 +2213,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "The FAA advises asking to see the operator's Air Carrier or Operating Certificate before you pay and walking away if a company will not show it. The agency also lists warning signs: no federal excise tax on the bill, no safety briefing cards, evasive answers, or any document that tries to hand operational control to you. You can check a company against the FAA's list of certificated charter operators. Our guide on [how to verify a charter operator](/insights/how-to-verify-a-charter-operator) covers safety ratings as well."
+        "text": "The FAA advises asking to see the operator's Air Carrier or Operating Certificate before you pay and walking away if a company will not show it. The agency also lists warning signs: no federal excise tax on the bill, no safety briefing cards, evasive answers, or any document that tries to hand operational control to you. You can check a company against the FAA's list of certificated charter operators."
       },
       {
         "type": "h2",
@@ -1693,6 +2369,267 @@ export const importedArticles: Article[] = [
       {
         "title": "FAA Domestic Notice, 2026 Super Bowl LX special traffic management procedures",
         "url": "https://www.faa.gov/air_traffic/publications/domesticnotices/dom26007_sp.html"
+      }
+    ]
+  },
+  {
+    "slug": "illegal-charter-flights",
+    "title": "Illegal Charter Flights: Warning Signs and How to Check",
+    "description": "How to spot an illegal private jet charter: FAA warning signs, the safety and insurance risks, how to check an operator's certificate, and where to report it.",
+    "category": "Guides",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "illegal charter flights",
+      "illegal charter warning signs",
+      "how to check a part 135 certificate",
+      "faa part 135 operator list",
+      "report illegal charter",
+      "sham dry lease",
+      "is my private jet charter legal"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "An illegal charter flight is one where a person or company carries you for pay without the FAA certificate required to do it, usually a Part 135 certificate issued under Part 119. The FAA calls illegal charter a serious safety hazard. The fix is simple: ask for the operator's certificate, confirm the operator and aircraft on the FAA's Part 135 list, and report anything that does not add up."
+      },
+      {
+        "type": "h3",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Carrying passengers for compensation requires an FAA certificate and operations specifications; a pilot license alone is not enough.",
+          "Illegal charter often hides behind words like flight sharing, time sharing, leasing or pool.",
+          "FAA red flags include no federal excise tax, a document shifting operational control to you, no safety briefing and crew coaching you on what to say.",
+          "The FAA publishes a weekly updated list of Part 135 operators and their authorized aircraft.",
+          "Report suspected illegal charter through the FAA Hotline, safeaircharter@faa.gov or your local Flight Standards District Office."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What is an illegal charter flight?"
+      },
+      {
+        "type": "p",
+        "text": "Under Part 119, no one may operate as a direct air carrier or commercial operator without the right certificate and operations specifications (14 CFR 119.5(g)). Legitimate on demand charter runs under Part 135, which the FAA describes as requiring higher pilot training and certification, stricter maintenance and more safety rules than private flying, with more frequent FAA inspection. For the full comparison, see [Part 135 vs Part 91](/insights/part-135-vs-part-91)."
+      },
+      {
+        "type": "p",
+        "text": "An illegal charter is paid air transportation that skips that framework. The FAA reads compensation broadly: it includes indirect benefits, and the FAA notes that even earning flight time counts. Private pilots may not fly passengers for hire, and a commercial pilot certificate alone does not authorize it either."
+      },
+      {
+        "type": "h2",
+        "text": "How illegal charter is disguised"
+      },
+      {
+        "type": "p",
+        "text": "The FAA's own flyer warns that illegal charters are often labeled \"flight sharing,\" \"air sharing,\" \"time sharing,\" \"leasing\" or \"pool.\" Three patterns come up most:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**The sham dry lease.** You are handed a lease for the aircraft, and the same company, or a partner it coordinates with, supplies the pilot. The FAA calls this a wet lease in disguise. If the lessor still schedules the aircraft and picks the pilot, the lease does not make the flight private.",
+          "**Cost sharing stretched too far.** Under 14 CFR 61.113(c), a private pilot may share only fuel, oil, airport expenses or rental fees with passengers, the trip needs a genuine common purpose, and the pilot may not hold out to the public.",
+          "**The \"private\" flight you pay for.** A trip described as a Part 91 private flight, sold to you as transportation, is a warning sign on its face."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Warning signs to watch for"
+      },
+      {
+        "type": "p",
+        "text": "The FAA lists these red flags for travelers:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The company provides the aircraft and at least one crewmember but uses a document to transfer operational control to you.",
+          "No federal excise tax appears on your bill. Legitimate charter collects the 7.5 percent tax on U.S. flights; see our guide to [federal excise tax on charter](/insights/federal-excise-tax-private-jet-charter).",
+          "There is no safety briefing and no passenger briefing card.",
+          "The company is evasive when you ask questions.",
+          "The pilot or staff coach you on what to tell an FAA inspector at your destination.",
+          "The operator will not show its Air Carrier or Operating Certificate.",
+          "The price is far below every other quote. The FAA notes that legitimate operators carry heavy costs for maintenance, crew training and compliance, so a deal that looks too good to be true probably is."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What are the risks?"
+      },
+      {
+        "type": "p",
+        "text": "The FAA says illegal operators typically avoid its oversight and inspections, stricter maintenance and parts replacement rules, rigorous crew training, testing and rest schedules, FAA approved drug and alcohol testing, adequate insurance for passengers, the federal excise tax and proper economic authority."
+      },
+      {
+        "type": "p",
+        "text": "There is a legal risk too. The FAA's leasing guidance, AC 91-37B, warns that a person who unknowingly takes on operational control may be held accountable for regulatory violations, may face legal liabilities and may lose the protection of FAA safety standards. Our guide to [operational control](/insights/operational-control-private-jet-charter) explains who should hold it. This is general information, not legal advice; for questions about a specific arrangement, ask an aviation attorney."
+      },
+      {
+        "type": "h2",
+        "text": "How to verify an operator"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Check",
+          "Where",
+          "What to look for"
+        ],
+        "rows": [
+          [
+            "Certificate",
+            "Ask the operator",
+            "Its Air Carrier or Operating Certificate; the FAA says to find another operator if it refuses"
+          ],
+          [
+            "Aircraft authorization",
+            "Operator's operations specifications (D085)",
+            "The quoted aircraft listed by registration"
+          ],
+          [
+            "FAA operator list",
+            "FAA list of certificated Part 135 operators and aircraft, updated weekly",
+            "Search by operator name or N number"
+          ],
+          [
+            "Operator details",
+            "FAA AVInfo Air Operator Search",
+            "Legal name and any trade name"
+          ],
+          [
+            "Aircraft registration",
+            "FAA N Number Inquiry",
+            "Registration matches the aircraft quoted"
+          ],
+          [
+            "Pilots",
+            "FAA Airmen Inquiry",
+            "Pilot certificates and ratings"
+          ],
+          [
+            "Broker disclosure",
+            "Your quote or contract",
+            "Corporate name of the direct air carrier in operational control (14 CFR 295.24)"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If the operator or aircraft does not appear on the FAA list, the FAA says to contact your local Flight Standards District Office to confirm its charter status before you fly. Our checklist on [how to verify a charter operator](/insights/how-to-verify-a-charter-operator) walks through the same steps in order, and independent audits from ARGUS, Wyvern and IS-BAO add another layer; see [private jet safety ratings](/insights/private-jet-safety-ratings-argus-wyvern-is-bao)."
+      },
+      {
+        "type": "h2",
+        "text": "How to report illegal charter"
+      },
+      {
+        "type": "p",
+        "text": "The FAA lists several routes:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**FAA Hotline:** hotline.faa.gov",
+          "**Email:** safeaircharter@faa.gov",
+          "**Phone:** 1-888-759-3581 (1-888-SKY-FLT1), listed on the FAA's Safe Air Charter contact page",
+          "**Your local Flight Standards District Office**"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The FAA says all reports are forwarded to it for review, and its Special Emphasis Investigations Team looks at how a flight was advertised, whether it happened, whether the operator was authorized and what was paid. The Air Charter Safety Foundation administers an illegal charter hotline for employees and agents of Part 135 certificate holders, which accepts anonymous reports and passes the details to the FAA. When the FAA finds an operator at fault, it can impose a potentially significant fine and may revoke a pilot's certificate."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET arranges every flight with an FAA certificated Part 135 operator, and the operator is named on your quote so you can check it against the FAA's list before you book. Quotes for U.S. flights are subject to the 7.5 percent federal excise tax. You can request a quote at [find a flight](/find-a-flight) or write to charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is an illegal charter flight?",
+        "a": "It is a flight where a person or company carries passengers for compensation without the FAA certificate and operations specifications required for that operation, usually a Part 135 certificate issued under Part 119. The FAA calls illegal charter a serious safety hazard."
+      },
+      {
+        "q": "How can I tell if a private jet charter is legal?",
+        "a": "Ask for the operator's Air Carrier or Operating Certificate and its operations specifications, then confirm the operator and the aircraft registration on the FAA's list of Part 135 operators and aircraft. If either is missing, ask the local Flight Standards District Office."
+      },
+      {
+        "q": "What are the warning signs of an illegal charter?",
+        "a": "FAA red flags include a document that tries to transfer operational control to you, no federal excise tax on the bill, no safety briefing, evasive answers, and crew coaching you on what to tell an FAA inspector. A price far below other quotes is another."
+      },
+      {
+        "q": "Is a flight sharing or cost sharing arrangement legal?",
+        "a": "Only within narrow limits. Under 14 CFR 61.113(c), a private pilot may share only certain costs with passengers who have a common purpose, and may not hold out to the public. The FAA warns that illegal charter is often disguised as flight sharing, time sharing, leasing or a pool."
+      },
+      {
+        "q": "How do I report an illegal charter flight?",
+        "a": "Use the FAA Hotline at hotline.faa.gov, email safeaircharter@faa.gov, call 1-888-759-3581, or contact your local Flight Standards District Office. The FAA says all reports are forwarded to it for review."
+      },
+      {
+        "q": "What are the risks of flying on an illegal charter?",
+        "a": "The FAA says illegal operators typically avoid its oversight, stricter maintenance and crew training rules, drug and alcohol testing, and adequate passenger insurance. A passenger handed operational control may also take on legal responsibility for the flight."
+      }
+    ],
+    "summary": "An illegal charter is a flight where someone carries you for pay without the FAA certificate required to do so. Ask for the operator's certificate, check the aircraft on the FAA's Part 135 list, and report suspected illegal charter to the FAA Hotline.",
+    "cluster": "Safety and rules",
+    "sources": [
+      {
+        "title": "FAA, Safe Air Charter",
+        "url": "https://www.faa.gov/charter"
+      },
+      {
+        "title": "FAA, Thinking of Chartering an Aircraft?",
+        "url": "https://www.faa.gov/initiatives/safecharteroperations/thinking-chartering-aircraft"
+      },
+      {
+        "title": "FAA, Best Super Bowl Play: Avoid Illegal Air Charters",
+        "url": "https://www.faa.gov/blog/clearedfortakeoff/best-super-bowl-play-avoid-illegal-air-charters"
+      },
+      {
+        "title": "FAA, Safe Charter flyer",
+        "url": "https://www.faa.gov/sites/faa.gov/files/2021-11/Safe_Charter_Flyer.pdf"
+      },
+      {
+        "title": "FAA, Pilots, Owners, and Operators (Safe Charter Operations)",
+        "url": "https://www.faa.gov/about/initiatives/safecharteroperations/pilots-owners-and-operators"
+      },
+      {
+        "title": "FAA, Common Scenarios with Guidance",
+        "url": "https://www.faa.gov/sites/faa.gov/files/2021-11/University_Handout.pdf"
+      },
+      {
+        "title": "FAA, FAA certificated aircraft operators (legal Part 135 holders)",
+        "url": "https://www.faa.gov/about/officeorg/headquartersoffices/avs/faa-certificated-aircraft-operators-legal-and-licensed-part"
+      },
+      {
+        "title": "FAA, If You Suspect Illegal Air Charter Operations, Report It",
+        "url": "https://www.faa.gov/initiatives/safecharteroperations/contact-us"
+      },
+      {
+        "title": "Air Charter Safety Foundation, Illegal Charter Hotline",
+        "url": "https://acsf.aero/?p=429"
+      },
+      {
+        "title": "FAA, AC 91-37B Truth in Leasing",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-37B.pdf"
+      },
+      {
+        "title": "eCFR 14 CFR Part 119",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-119"
+      },
+      {
+        "title": "eCFR 14 CFR Part 295, Air Charter Brokers",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-295"
       }
     ]
   },
@@ -1936,7 +2873,7 @@ export const importedArticles: Article[] = [
   {
     "slug": "operational-control-private-jet-charter",
     "title": "Operational Control in Private Jet Charter, Explained",
-    "description": "What operational control means under 14 CFR 1.1, why the Part 135 operator must hold it, what Part 295 requires brokers to disclose, and what to check on a...",
+    "description": "What operational control means under 14 CFR 1.1, why the Part 135 operator must hold it, what Part 295 makes brokers disclose, and what to check on a quote.",
     "category": "Guides",
     "readMinutes": 7,
     "publishedAt": "2026-12-21",
@@ -2181,6 +3118,303 @@ export const importedArticles: Article[] = [
       {
         "title": "FAA, Best Super Bowl Play: Avoid Illegal Air Charters",
         "url": "https://www.faa.gov/blog/clearedfortakeoff/best-super-bowl-play-avoid-illegal-air-charters"
+      }
+    ]
+  },
+  {
+    "slug": "part-135-pilot-duty-limits-charter",
+    "title": "Part 135 Pilot Duty Limits: How Crew Rest Shapes Charter",
+    "description": "Part 135 crew duty and rest rules in plain words: the 14 hour duty day, 10 hours of rest, flight time caps, extra crews and how they affect charter quotes.",
+    "category": "Guides",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "crew duty time charter",
+      "part 135 duty limits",
+      "14 CFR 135.267",
+      "pilot rest requirements charter",
+      "crew overnight fee private jet",
+      "augmented crew private jet"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "For on demand charter, federal rules cap how long a crew can fly and stay on duty. Under 14 CFR 135.267, a one or two pilot crew may log no more than 8 or 10 hours of flight time in 24 hours and work a duty day of no more than 14 hours, with at least 10 hours of rest before and after. That is why a long day, a long wait at the destination or a late return can require a second crew, an extra pilot or an overnight, and why those items appear on your quote."
+      },
+      {
+        "type": "h3",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Unscheduled charter flights with one or two pilots follow 14 CFR 135.267; three and four pilot crews follow 135.269.",
+          "Flight time is capped at 8 hours (one pilot) or 10 hours (two pilots) in 24 consecutive hours.",
+          "A regularly assigned duty period can run up to 14 hours, with at least 10 consecutive hours of rest on each side.",
+          "A wait at your destination does not reset the crew's clock unless it is a full rest of at least 10 consecutive hours.",
+          "Very long flights need an augmented crew of three or four pilots and a bunk for the relief pilot.",
+          "The rules bind the operator and its crews, and the operator's decision on crew legality is final."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Which rules apply to charter flights?"
+      },
+      {
+        "type": "p",
+        "text": "Part 135 Subpart F holds the flight time, duty and rest rules. Under 14 CFR 135.261, operations that are not scheduled passenger service, which covers on demand private jet charter, follow 135.267 for one and two pilot crews and 135.269 for three and four pilot crews. An operator can instead elect the scheduled rules in 135.265 through an operations specifications amendment. Flight attendants have their own section, 135.273."
+      },
+      {
+        "type": "p",
+        "text": "Two general rules in 135.263 matter too. An operator may not assign a crewmember any duty during required rest. And time spent traveling to or from an assignment, when the operator requires and provides it, is not rest."
+      },
+      {
+        "type": "p",
+        "text": "\"Flight time\" has a specific meaning. Under 14 CFR 1.1 it starts when the aircraft moves under its own power for the purpose of flight and ends when it comes to rest after landing, so taxi time counts."
+      },
+      {
+        "type": "h2",
+        "text": "The key limits in one table"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Rule",
+          "One or two pilots (135.267)",
+          "Three pilots (135.269)",
+          "Four pilots (135.269)"
+        ],
+        "rows": [
+          [
+            "Flight time in 24 hours",
+            "8 hr (one pilot), 10 hr (two pilots)",
+            "12 hr aloft",
+            "16 hr aloft"
+          ],
+          [
+            "Duty in 24 hours",
+            "Up to 14 hr regularly assigned duty",
+            "18 hr",
+            "20 hr"
+          ],
+          [
+            "Rest before",
+            "10 consecutive hr",
+            "10 consecutive hr",
+            "10 consecutive hr"
+          ],
+          [
+            "Rest after",
+            "10 consecutive hr",
+            "12 hr",
+            "12 hr"
+          ],
+          [
+            "Flight deck duty per pilot",
+            "n/a",
+            "8 hr in 24",
+            "8 hr in 24"
+          ],
+          [
+            "Sleeping facilities",
+            "Not required",
+            "Required for relief pilot",
+            "Required for relief pilot"
+          ],
+          [
+            "Quarterly and annual caps",
+            "500 hr per quarter, 800 per two quarters, 1,400 per year",
+            "Same",
+            "Same"
+          ],
+          [
+            "Days off",
+            "13 rest periods of 24 hr per quarter",
+            "Same",
+            "Same"
+          ]
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How the 14 hour duty day works"
+      },
+      {
+        "type": "p",
+        "text": "Paragraph (c) of 135.267 is the one that shapes most charter itineraries. It allows flight time inside a regularly assigned duty period of no more than 14 hours, as long as that period is immediately preceded and followed by at least 10 consecutive hours of rest, the duty and rest add up to 24 hours, and flight time stays within 8 hours for one pilot or 10 hours for two."
+      },
+      {
+        "type": "p",
+        "text": "Paragraph (d) adds a look back test: every assignment must include at least 10 consecutive hours of rest during the 24 hours before its planned completion time."
+      },
+      {
+        "type": "p",
+        "text": "The practical point: a wait at the FBO does not reset the clock. Unless the crew gets a full rest of at least 10 consecutive hours, the day from first report to final release is one duty period, and the time spent waiting for your meeting to end sits inside it."
+      },
+      {
+        "type": "p",
+        "text": "**Illustrative example.** Assume a two pilot crew starts duty at 6:00 AM in Dallas, flies you two and a half hours to a meeting, waits nine hours, and flies you home. Total flight time is about five hours, well inside the 10 hour limit. But the return must be complete, including the time the operator's procedures require after landing, before 8:00 PM, 14 hours after the crew started. If your meeting runs late, the crew may not be legal to fly you back that night. The fixes are a crew that rests at the destination and flies the next day, or a fresh crew positioned to meet you."
+      },
+      {
+        "type": "h2",
+        "text": "What if weather or delays push the crew over?"
+      },
+      {
+        "type": "p",
+        "text": "Delays happen. Under 135.267(e), if a crew exceeds the limits because of circumstances beyond the operator's or crew's control, such as adverse weather, the crew needs a longer rest before the next assignment:"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Amount over the limit",
+          "Rest required before next assignment"
+        ],
+        "rows": [
+          [
+            "30 minutes or less",
+            "11 hours"
+          ],
+          [
+            "More than 30 and up to 60 minutes",
+            "12 hours"
+          ],
+          [
+            "More than 60 minutes",
+            "16 hours"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "This matters when a delay on one day affects the first departure on the next. A crew that ran late into the evening may not be legal for your 7:00 AM wheels up."
+      },
+      {
+        "type": "h2",
+        "text": "When do you need three or four pilots?"
+      },
+      {
+        "type": "p",
+        "text": "Two pilots can log no more than 10 hours of flight time in 24 hours. Flights longer than that, typical of nonstop trips on ultra long range jets such as the [Global 7500](/aircraft/global-7500) or [Gulfstream G700](/aircraft/gulfstream-g700), need an augmented crew under 14 CFR 135.269. A three pilot crew may be aloft up to 12 hours within an 18 hour duty period, and a four pilot crew up to 16 hours within 20. Each pilot is limited to 8 hours of flight deck duty in 24 hours, the aircraft must have adequate sleeping facilities for the relief pilot, and the crew needs at least 12 hours of rest afterward."
+      },
+      {
+        "type": "p",
+        "text": "If the cabin has a flight attendant, 135.273 sets separate limits: a scheduled duty period of up to 14 hours with the minimum complement, followed by at least 9 consecutive hours of rest, with longer duty days allowed only by adding attendants."
+      },
+      {
+        "type": "h2",
+        "text": "How duty limits show up on your quote"
+      },
+      {
+        "type": "p",
+        "text": "Duty rules are a big reason two trips of similar distance can price differently. The NATA consumer guide to chartering lists crew overnight charges, pilot waiting fees and positioning flights among the costs that can sit on top of the base rate. FLYING Magazine notes that crews are paid for time away from home, not only for time in the air. Typical line items:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Crew overnight.** Lodging and related costs when the crew stays at your destination, either because you are staying or because the return would break the duty day.",
+          "**Extra or relief crew.** A second crew positioned to fly the return, or an augmented crew for a long nonstop.",
+          "**Positioning legs.** Flying the aircraft home and back instead of waiting, which can be cheaper than overnights on a long stay. Our guide to [what is included in a charter quote](/insights/what-is-included-in-a-private-jet-charter-quote) covers how these legs are priced.",
+          "**Daily minimums or waiting time.** Charged by some operators when the aircraft and crew are held for you."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Amounts vary by operator and aircraft, so compare them on the written quote rather than assuming."
+      },
+      {
+        "type": "h2",
+        "text": "Planning tips that save money"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Give the full itinerary, including meeting end times, when you request the quote. Crew legality depends on the whole day.",
+          "Build in slack on same day returns. A 14 hour duty day sounds long until a meeting runs over.",
+          "For multi day trips, ask the operator to compare overnight costs with positioning home and back.",
+          "Treat the operator's call on crew rest as final. It is a legal limit, and it exists for safety."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET builds every itinerary around the operator's duty and rest limits before you see a price, so the quote you approve is one the crew can legally fly. When a day runs long, we price the options side by side: overnight, a second crew, or positioning. Members get wholesale operator rates on those same options through [EXJET Membership](/membership). To plan a trip, request a quote at [Find a Flight](/find-a-flight)."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long can charter pilots be on duty in a day?",
+        "a": "For unscheduled Part 135 flights with one or two pilots, 14 CFR 135.267(c) allows a regularly assigned duty period of up to 14 hours, preceded and followed by at least 10 consecutive hours of rest."
+      },
+      {
+        "q": "How many hours can a Part 135 charter crew fly in a day?",
+        "a": "No more than 8 hours of flight time in 24 consecutive hours for a one pilot crew and 10 hours for a two pilot crew, counting other commercial flying, under 14 CFR 135.267."
+      },
+      {
+        "q": "Why does my charter quote include a crew overnight?",
+        "a": "When the trip can't be completed inside the crew's legal duty day, or you want the aircraft to wait, the crew stays at the destination and the operator charges for lodging and related costs. The alternative is often positioning the aircraft home and back, which adds flight time."
+      },
+      {
+        "q": "When does a charter flight need three or four pilots?",
+        "a": "When the flight time exceeds what a two pilot crew can fly. Under 14 CFR 135.269, a three pilot crew can be aloft up to 12 hours and a four pilot crew up to 16 hours, with on board sleeping facilities for the relief pilot."
+      },
+      {
+        "q": "What happens if weather pushes a crew past its limits?",
+        "a": "If a delay beyond the operator's control causes the limits to be exceeded, 14 CFR 135.267(e) requires a longer rest before the next assignment: 11, 12 or 16 hours depending on the overage."
+      },
+      {
+        "q": "Do these rules apply to the operator or to EXJET?",
+        "a": "They apply to the Part 135 certificate holder that operates the flight and to its crewmembers. EXJET plans trips around them but does not crew or operate aircraft."
+      }
+    ],
+    "summary": "For on demand charter, 14 CFR 135.267 caps a one or two pilot crew at 8 or 10 hours of flight time and a 14 hour duty day, with at least 10 hours of rest before and after. Long days, long waits and quick turnarounds can therefore require a second crew, an augmented crew or an overnight, which is why those items appear on quotes.",
+    "cluster": "Safety and rules",
+    "sources": [
+      {
+        "title": "eCFR, 14 CFR 135.267, Flight time limitations and rest requirements: Unscheduled one and two pilot crews",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-135/subpart-F/section-135.267"
+      },
+      {
+        "title": "14 CFR 135.267 (Cornell LII), text of paragraphs (b) to (d)",
+        "url": "https://www.law.cornell.edu/cfr/text/14/135.267"
+      },
+      {
+        "title": "eCFR, 14 CFR 135.269, Unscheduled three and four pilot crews",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-135/subpart-F/section-135.269"
+      },
+      {
+        "title": "14 CFR 135.269 (Cornell LII)",
+        "url": "https://www.law.cornell.edu/cfr/text/14/135.269"
+      },
+      {
+        "title": "14 CFR 135.261, Applicability (Cornell LII)",
+        "url": "https://www.law.cornell.edu/cfr/text/14/135.261"
+      },
+      {
+        "title": "14 CFR 135.263, Flight time limitations and rest requirements: All certificate holders (Cornell LII)",
+        "url": "https://www.law.cornell.edu/cfr/text/14/135.263"
+      },
+      {
+        "title": "eCFR, 14 CFR 135.273, Flight attendant duty period limitations and rest requirements",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-135/subpart-F/section-135.273"
+      },
+      {
+        "title": "14 CFR 1.1, Definitions: flight time (Cornell LII)",
+        "url": "https://www.law.cornell.edu/cfr/text/14/1.1"
+      },
+      {
+        "title": "NATA, Chartering an aircraft (consumer guide)",
+        "url": "https://nata.aero/wp-content/uploads/2024/10/2012-chartering-an-aircraft.pdf"
+      },
+      {
+        "title": "FLYING Magazine, Carly Chamerlik, What are the hidden costs of private jet charters, July 2024",
+        "url": "https://www.flyingmag.com/guides/hidden-costs-of-private-jet-charters"
       }
     ]
   },
@@ -3299,6 +4533,271 @@ export const importedArticles: Article[] = [
     ]
   },
   {
+    "slug": "private-jet-de-icing-and-winter-flying",
+    "title": "Private Jet De Icing: Costs, Fluids and Winter Flying",
+    "description": "How private jet de icing works: Type I vs Type IV fluid, why it is billed at cost, why large jets cost more, hangars to avoid frost, and ski trip planning.",
+    "category": "Guides",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "private jet de icing cost",
+      "aircraft deicing Type I Type IV",
+      "holdover time",
+      "anti icing private jet",
+      "hangar overnight frost",
+      "ski trip private jet winter"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "De icing removes frost, ice or snow from a jet before takeoff, and anti icing keeps new contamination off until the jet is airborne. It is required whenever contamination is on the aircraft, it is billed at the FBO's actual charge because nobody knows the amount until departure, and it costs more on larger jets because they need more fluid and time. A heated hangar the night before is often the simplest way to reduce it."
+      },
+      {
+        "type": "h3",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Charter operators may not take off with frost, ice or snow adhering to critical surfaces, under 14 CFR 135.227.",
+          "Type I fluid is sprayed hot to clean the aircraft; Type IV is a thick fluid that protects it for longer.",
+          "Holdover time is how long the protection lasts; when it runs out before takeoff, the crew checks or re treats.",
+          "The charge depends on weather, aircraft size and how many applications are needed, so it is a pass through cost.",
+          "A heated hangar overnight helps prevent frost, but space is limited at busy winter airports.",
+          "Ski destinations add ramp limits and holiday traffic programs, so plan early and leave slack."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Why de icing is not optional"
+      },
+      {
+        "type": "p",
+        "text": "The rule is simple. Under 14 CFR 135.227(a), a pilot may not take off with frost, ice or snow adhering to the wings, control surfaces, propellers, windshield, engine installations or certain instruments, with only narrow exceptions the FAA authorizes. When conditions make contamination likely, the operator must also run a pretakeoff contamination check within five minutes of takeoff, use another approved method, or follow an approved de icing and anti icing program."
+      },
+      {
+        "type": "p",
+        "text": "The reason is aerodynamic. The FAA's pilot guide on large aircraft ground deicing, Advisory Circular 120-58, says ice, snow or frost with roughness similar to medium or coarse sandpaper on a wing's leading edge and upper surface can reduce lift by as much as 30 percent and increase drag by 40 percent. The FAA summarizes the principle as the clean aircraft concept: get it clean and keep it clean. FLYING Magazine puts the consumer version plainly: these fees are not negotiable."
+      },
+      {
+        "type": "h2",
+        "text": "De icing vs anti icing"
+      },
+      {
+        "type": "p",
+        "text": "They are two different jobs, often done back to back."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**De icing** removes what is already there, usually with heated fluid.",
+          "**Anti icing** coats clean surfaces with fluid that stops new frost, ice or snow from sticking."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The FAA's 2026 to 2027 general information document describes a one step process, where a single heated fluid does both, and a two step process, where hot fluid cleans the aircraft first and a protective fluid follows. Holdover time applies only to anti icing, and in the two step process the clock starts at the beginning of the final step."
+      },
+      {
+        "type": "h2",
+        "text": "Type I vs Type IV fluid"
+      },
+      {
+        "type": "table",
+        "head": [
+          "",
+          "Type I",
+          "Type IV"
+        ],
+        "rows": [
+          [
+            "Consistency",
+            "Thin, drains quickly",
+            "Thickened, clings to surfaces"
+          ],
+          [
+            "Main job",
+            "De icing, limited anti icing",
+            "Anti icing"
+          ],
+          [
+            "Applied",
+            "Heated, at least 60 C (140 F) at the nozzle; dyed versions are orange",
+            "Often the second step of a two step process"
+          ],
+          [
+            "Protection",
+            "Short",
+            "Much longer"
+          ],
+          [
+            "How it leaves",
+            "Runs off",
+            "Shears off under airflow during takeoff"
+          ],
+          [
+            "Active frost holdover, minus 3 C and above",
+            "45 min (aluminum surfaces)",
+            "12 hr (100/0 mix)"
+          ],
+          [
+            "Light snow holdover, minus 3 C and above",
+            "11 to 18 min (aluminum)",
+            "55 min to 1 hr 50 min (100/0)"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Holdover figures are from the FAA Holdover Time Guidelines for Winter 2026 to 2027, which the FAA says are for departure planning only and must be used with pretakeoff check procedures. Heavier precipitation, wind and a cold soaked wing shorten them. Crews use the full tables, not these examples."
+      },
+      {
+        "type": "h2",
+        "text": "Why it is billed at cost"
+      },
+      {
+        "type": "p",
+        "text": "Your quote is priced days before departure, but the need for de icing is decided on the morning of the flight. Whether the aircraft needs treatment, how much fluid it takes, whether one or two steps are needed and whether a delay forces a second spray all depend on conditions at the ramp. The NATA consumer guide to chartering lists de icing among the charges that sit outside the base rate for this reason. Most operators pass the FBO's invoice through at actual cost after the trip, and we show it that way on the quote so the base price stays comparable across aircraft."
+      },
+      {
+        "type": "h2",
+        "text": "Why large jets cost more to de ice"
+      },
+      {
+        "type": "p",
+        "text": "Fluid volume tracks surface area. The FAA's guidance says fluid should cover every treated surface, with enough applied that it just begins to run off the leading and trailing edges. NASA's pilot guide to ground icing ties its sample holdover times to a minimum of about 2 gallons per 100 square feet, heated to 140 F. A large cabin jet such as a [Gulfstream G650](/aircraft/gulfstream-g650) has far more wing, tail and fuselage to cover than a light jet, so it takes more fluid, more truck time and often both fluid types."
+      },
+      {
+        "type": "p",
+        "text": "Delays multiply the cost. If the holdover time runs out while you wait in a departure line, the crew may need to return for another application. We do not publish fee figures because they vary widely by airport, FBO and day, so ask for the FBO's current rate when it matters."
+      },
+      {
+        "type": "h2",
+        "text": "Can a hangar overnight avoid it?"
+      },
+      {
+        "type": "p",
+        "text": "Often it reduces or removes the need. According to the FAA, frost tends to form on below freezing surfaces on clear, calm nights. Keeping the aircraft inside overnight avoids that, and FAA Advisory Circular 135-17 notes that frozen contamination can be removed by placing the aircraft in a heated hangar."
+      },
+      {
+        "type": "p",
+        "text": "Two cautions from the same advisory circular. Moisture left on the aircraft can refreeze once it is pulled into below freezing air, so it must be removed or the aircraft treated with fluid. And many airports have limited hangar space. If it is snowing at departure, the aircraft will likely need treatment regardless. Hangar fees, where charged, are another pass through cost, and NATA lists hangar storage among extra charges."
+      },
+      {
+        "type": "h2",
+        "text": "Winter delays and ski destinations"
+      },
+      {
+        "type": "p",
+        "text": "Mountain airports see their heaviest traffic exactly when weather is least predictable. At Aspen, Atlantic Aviation's FBO page warns of extra ramp compression across holiday and spring break periods, including December 24, 2026 to January 3, 2027, and lists heated hangar space for aircraft up to the size of a [Gulfstream G450](/aircraft/gulfstream-g450). NBAA's guidance for Colorado ski country holidays, last updated in 2018, notes that even without slot requirements, the FAA can use ground delay programs and ground stops when demand exceeds capacity, and advises operators to plan for diversions."
+      },
+      {
+        "type": "p",
+        "text": "Practical planning for a ski trip:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Book early for holiday weeks and ask the operator whether the aircraft will stay or drop and go. Ramp space can decide it.",
+          "Ask about hangar availability for the night before departure, and its cost.",
+          "Pick an alternate airport you could live with, and keep ground transport flexible.",
+          "Allow extra time on departure day for de icing lines and traffic programs.",
+          "Budget for de icing on both ends, since the trip home is often colder than the trip out."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Our guides to [Aspen](/private-jet-charter/aspen) and [booking a private jet for the holidays](/insights/booking-a-private-jet-for-the-holidays) cover timing and airports in more detail."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET plans winter trips with the operator's de icing, hangar and alternate airport options laid out before you book, so the variable costs are visible rather than a surprise. We confirm hangar requests and ramp plans at busy ski airports during holiday peaks. Members fly at wholesale operator rates through [EXJET Membership](/membership), and anyone can request a quote at [Find a Flight](/find-a-flight)."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why does my private jet need de icing?",
+        "a": "Federal rules for charter operators, including 14 CFR 135.227, prohibit takeoff with frost, ice or snow adhering to the wings, control surfaces and other critical parts. FAA guidance says even rough frost or ice similar to coarse sandpaper can cut wing lift by as much as 30 percent."
+      },
+      {
+        "q": "What is the difference between Type I and Type IV de icing fluid?",
+        "a": "Type I is a thin glycol fluid sprayed hot, mainly to remove contamination, and it protects only briefly. Type IV is a thickened fluid that clings to the surfaces and gives much longer protection, then shears off during the takeoff roll."
+      },
+      {
+        "q": "Why is de icing billed separately on a charter quote?",
+        "a": "Whether it is needed, how much fluid is used and how many times the aircraft is sprayed depend on the weather at departure, so the amount is not known when the trip is quoted. It is normally passed through at the FBO's actual charge."
+      },
+      {
+        "q": "Why does de icing cost more on a large jet?",
+        "a": "A larger jet has more wing, tail and fuselage surface to cover, and fluid is applied until it runs off the edges, so it takes more fluid and more time. A delay that outlasts the fluid's holdover time can mean a second application."
+      },
+      {
+        "q": "Can a hangar avoid de icing?",
+        "a": "Often it helps. A heated hangar overnight keeps frost from forming and can melt existing contamination, though the aircraft may still need treatment if it is snowing at departure or meltwater could refreeze."
+      },
+      {
+        "q": "What is holdover time?",
+        "a": "It is the estimated time anti icing fluid protects the aircraft under specific weather conditions. The FAA publishes holdover time guidelines each winter, and if the time runs out before takeoff the crew must check or re treat the aircraft."
+      }
+    ],
+    "summary": "De icing removes frost, ice or snow from a jet before takeoff, and anti icing keeps it off until the jet is airborne. It is required whenever contamination is present, billed at the FBO's actual charge because nobody knows the amount until departure, and it costs more on larger aircraft because they need more fluid.",
+    "cluster": "Seasonal",
+    "sources": [
+      {
+        "title": "eCFR, 14 CFR 135.227, Icing conditions: Operating limitations",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-135/subpart-D/section-135.227"
+      },
+      {
+        "title": "FAA, Ground Deicing Program General Information, Winter 2026 to 2027 (Issue 4, Aug 11 2026)",
+        "url": "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing/26-27_FAA_General_Information_Document.pdf"
+      },
+      {
+        "title": "FAA, Holdover Time Guidelines Winter 2026 to 2027 (Aug 11 2026)",
+        "url": "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing/FAA-2026-27_Holdover_Tables.pdf"
+      },
+      {
+        "title": "FAA, AC 120-58, Pilot Guide: Large Aircraft Ground Deicing",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-58.pdf"
+      },
+      {
+        "title": "FAA, AC 120-60B, Ground Deicing and Anti icing Program",
+        "url": "https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentID/23199"
+      },
+      {
+        "title": "FAA, AC 135-17, Pilot Guide: Small Aircraft Ground Deicing",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_135-17.pdf"
+      },
+      {
+        "title": "NASA Glenn, A Pilot's Guide to Ground Icing: holdover times",
+        "url": "https://aircrafticing.grc.nasa.gov/2_5_2_1.html"
+      },
+      {
+        "title": "NATA, Chartering an aircraft (consumer guide)",
+        "url": "https://nata.aero/wp-content/uploads/2024/10/2012-chartering-an-aircraft.pdf"
+      },
+      {
+        "title": "FLYING Magazine, Carly Chamerlik, What are the hidden costs of private jet charters, July 2024",
+        "url": "https://www.flyingmag.com/guides/hidden-costs-of-private-jet-charters"
+      },
+      {
+        "title": "Atlantic Aviation, Aspen (ASE) location page",
+        "url": "https://www.atlanticaviation.com/location/ase"
+      },
+      {
+        "title": "NBAA, Ski Country STMP (updated Dec 2018)",
+        "url": "https://nbaa.org/?p=18605"
+      }
+    ]
+  },
+  {
     "slug": "private-jet-membership-cost",
     "title": "Private Jet Membership Cost: Fees, Cards and Shares",
     "description": "How private jet memberships, jet cards and fractional shares are priced in 2026: fees, deposits, acquisition costs, monthly fees and hourly rates, side by side.",
@@ -3838,6 +5337,298 @@ export const importedArticles: Article[] = [
     ]
   },
   {
+    "slug": "private-jet-security-and-id-requirements",
+    "title": "Do You Need ID to Fly Private? Charter Security Explained",
+    "description": "Do you need ID on a private jet charter? How TSA's Twelve-Five and private charter programs work, REAL ID rules, operator ID checks, passports and eAPIS.",
+    "category": "Guides",
+    "readMinutes": 5,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "do you need ID to fly private",
+      "private jet ID requirements",
+      "REAL ID private jet",
+      "TSA private charter",
+      "Twelve-Five Standard Security Program",
+      "private jet security screening",
+      "passport private jet"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Yes, in most cases you need ID to fly private. Adults on Part 135 charter flights covered by TSA's Twelve-Five Standard Security Program have needed a REAL ID compliant license or another accepted document, such as a passport, since May 7, 2025, and the operator checks it before you board. International trips require a passport book for everyone aboard, and the operator files each traveler's details with U.S. Customs and Border Protection before departure."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "TSA security programs cover charter operators by aircraft weight: the Twelve-Five program above 12,500 pounds, and the private charter program for the largest aircraft.",
+          "Passengers on Twelve-Five charter flights must show REAL ID compliant ID or an accepted alternative; minors do not need ID under the rule.",
+          "Most charter passengers do not pass through an airline style checkpoint, but passengers on the largest charter aircraft are screened.",
+          "REAL ID does not apply to Part 91 private flights, such as an owner flying their own aircraft.",
+          "International charters need a passport book, and some destinations need an advance travel authorization.",
+          "Exact ID checks and timing vary by operator, so follow the instructions on your trip confirmation."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Which TSA security program covers your charter?"
+      },
+      {
+        "type": "p",
+        "text": "TSA regulates charter operators under 49 CFR Part 1544, and which program applies depends mostly on the aircraft's certificated maximum takeoff weight."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Program",
+          "Applies to",
+          "What is publicly known"
+        ],
+        "rows": [
+          [
+            "Twelve-Five Standard Security Program (TFSSP)",
+            "Part 135 charter with aircraft of more than 12,500 pounds and up to 100,309.3 pounds maximum takeoff weight",
+            "Crew criminal history records checks and restricted flight deck access; passengers show REAL ID compliant or accepted ID"
+          ],
+          [
+            "Private Charter Standard Security Program (PCSSP)",
+            "Part 121, 125 or 135 private charter with aircraft above 100,309.3 pounds or 61 or more seats, or boarding from a sterile area",
+            "Passengers and their accessible bags are screened before boarding"
+          ],
+          [
+            "Twelve-Five program does not apply",
+            "Charter aircraft of 12,500 pounds or less",
+            "Ask the operator what ID it requires"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The full text of these programs is not public. NBAA notes that TSA provides the Twelve-Five program to operators only under a non disclosure agreement, so outside summaries describe only the main requirements. Whether your flight falls under the Twelve-Five program depends on the specific aircraft, so ask the operator if you want to know."
+      },
+      {
+        "type": "h2",
+        "text": "Do private jet passengers go through TSA screening?"
+      },
+      {
+        "type": "p",
+        "text": "On most charters, no airline style checkpoint is involved. You arrive at the FBO, the operator's staff check your ID before boarding, and you walk to the aircraft. The screening requirement in TSA's private charter program applies to aircraft above 100,309.3 pounds or with 61 or more seats, or to flights that board from a sterile area of an airport, where operators must screen passengers and their accessible bags."
+      },
+      {
+        "type": "p",
+        "text": "If you plan to bring anything unusual, such as a firearm, ask the operator well before the day of travel. Our guide to [what an FBO is](/insights/what-is-an-fbo) explains what happens at the private terminal."
+      },
+      {
+        "type": "h2",
+        "text": "REAL ID on charter flights"
+      },
+      {
+        "type": "p",
+        "text": "Federal REAL ID rules apply to boarding commercial aircraft regulated by TSA. NBAA, the business aviation trade group, says this covers passengers of commercial flights subject to TSA security programs, including the Twelve-Five program, from May 7, 2025. A REAL ID compliant license carries a star at the top, according to TSA."
+      },
+      {
+        "type": "p",
+        "text": "Accepted alternatives listed by NBAA include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "U.S. passport book or passport card",
+          "DHS trusted traveler cards, such as Global Entry or NEXUS",
+          "U.S. military ID",
+          "Permanent resident card",
+          "Foreign government passport",
+          "Federally recognized tribal photo ID"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Two details matter for charter passengers. First, minors are not required to present ID under the rule. Second, TSA's ConfirmID option, which lets a traveler without accepted ID pay a $45 fee to have their identity verified, was not available for passengers on Twelve-Five flights as of NBAA's February 2026 update. If someone in your group forgets their license, a passport is the simplest backup."
+      },
+      {
+        "type": "p",
+        "text": "REAL ID does not apply to Part 91 flights, which are private, non commercial operations such as an owner flying their own aircraft. A paid charter on a Part 135 certificate is a commercial flight. Our guide to [Part 135 vs Part 91](/insights/part-135-vs-part-91) explains the difference."
+      },
+      {
+        "type": "h2",
+        "text": "How operators check ID"
+      },
+      {
+        "type": "p",
+        "text": "NBAA advises charter operators to train the staff who verify ID before boarding to recognize compliant documents. Each operator sets its own procedure and deadline for passenger details, so send them when asked and follow what your trip confirmation says. Use each passenger's name exactly as it appears on the ID they will carry."
+      },
+      {
+        "type": "h2",
+        "text": "ID and documents for international charters"
+      },
+      {
+        "type": "p",
+        "text": "Every traveler needs a passport book for an international private flight. The State Department says the passport card is not valid for international air travel."
+      },
+      {
+        "type": "p",
+        "text": "The operator files a passenger manifest with CBP for every international departure and arrival. For a paid charter, which CBP rules treat as a commercial aircraft, batch filings are due no later than 30 minutes before the aircraft is secured; privately operated aircraft follow a 60 minute rule. The manifest includes, for each passenger:"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Detail",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Full name",
+            "Last, first and middle if available, as on the passport"
+          ],
+          [
+            "Date of birth",
+            ""
+          ],
+          [
+            "Gender",
+            ""
+          ],
+          [
+            "Citizenship and country of residence",
+            ""
+          ],
+          [
+            "Travel document type",
+            "Passport for international air travel"
+          ],
+          [
+            "Passport number, country of issue, expiration",
+            ""
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If a traveler changes, the operator must update the filing, so tell them right away. Your destination may also have entry requirements of its own. The United Kingdom, for example, requires U.S. visitors to hold an Electronic Travel Authorisation linked to their passport and advises allowing up to 3 working days for a decision. Our guides on [flying private internationally](/insights/flying-private-internationally) and [how far in advance to book a private jet](/insights/how-far-in-advance-to-book-a-private-jet) cover timing."
+      },
+      {
+        "type": "h2",
+        "text": "A pre flight ID checklist"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Every adult has a REAL ID compliant license or an accepted alternative.",
+          "Names on the manifest match each ID exactly.",
+          "For international trips, every traveler, children included, has a passport book valid for the trip.",
+          "Any required destination authorization, such as a UK ETA, is approved.",
+          "Passport details went to the operator as early as possible.",
+          "You know the FBO address and the time the crew wants you there."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET collects passenger details as part of each trip request and passes them to the certificated operator that flies you, which carries out the ID check and the customs filing. Quotes name the operator and aircraft, so you can ask which security program applies before you sign. You can request a quote at [Find a flight](/find-a-flight) or email charter@exjet.com, and frequent travelers can look at [EXJET Membership](/membership)."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do you need ID to fly on a private jet charter?",
+        "a": "On most charter flights, yes. Adults on Part 135 flights under TSA's Twelve-Five program must show REAL ID compliant identification or another accepted document, and the operator checks it before boarding."
+      },
+      {
+        "q": "Does REAL ID apply to private jets?",
+        "a": "It applies to commercial charter flights subject to TSA security programs, including the Twelve-Five program, according to NBAA. It does not apply to Part 91 private flights, such as an owner flying their own aircraft."
+      },
+      {
+        "q": "Do private jet passengers go through TSA screening?",
+        "a": "Usually not at an airline style checkpoint. TSA's private charter program requires passenger and carry on screening for aircraft above 100,309.3 pounds or with 61 or more seats, or when passengers board from a sterile area."
+      },
+      {
+        "q": "Do children need ID on a private charter?",
+        "a": "Under the REAL ID rule, minors are not required to present identification on domestic charter flights. Every traveler, including children, needs a passport for international flights."
+      },
+      {
+        "q": "Can I use TSA ConfirmID if I forget my REAL ID on a charter?",
+        "a": "Not as of NBAA's February 2026 update. TSA's $45 ConfirmID option was not available for passengers on flights under the Twelve-Five program, so bring a passport or another accepted ID."
+      },
+      {
+        "q": "Is a passport card enough for an international private flight?",
+        "a": "No. The State Department says the passport card is not valid for international travel by air. Bring a passport book."
+      },
+      {
+        "q": "What passenger details does an operator need for an international charter?",
+        "a": "Full name, date of birth, gender, citizenship and travel document details for every passenger, which the operator sends to CBP in the passenger manifest before departure."
+      }
+    ],
+    "summary": "Yes, in most cases. Adults on Part 135 charter flights covered by TSA's Twelve-Five program have needed a REAL ID compliant ID or another accepted document such as a passport since May 7, 2025, and the operator checks it before boarding. International trips require a passport book for everyone aboard.",
+    "cluster": "First time flyers",
+    "sources": [
+      {
+        "title": "TSA, Aviation programs for industry",
+        "url": "https://tsa.gov/for-industry/aviation-programs"
+      },
+      {
+        "title": "49 CFR 1544.101, Adoption and implementation (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-XII/subchapter-C/part-1544/subpart-B/section-1544.101"
+      },
+      {
+        "title": "NBAA, Twelve-Five Standard Security Program (TFSSP)",
+        "url": "https://nbaa.org/aircraft-operations/security/programs/twelve-five-standard-security-program-tfssp/"
+      },
+      {
+        "title": "NBAA, Private Charter Standard Security Program (PCSSP)",
+        "url": "https://nbaa.org/aircraft-operations/security/programs/private-charter-standard-security-program-pcssp/"
+      },
+      {
+        "title": "NBAA, REAL ID Deadline Approaching: Charter Operators Should Update Policies, Procedures and Training",
+        "url": "https://nbaa.org/aircraft-operations/part-135/real-id-deadline-approaching-charter-operators-should-update-policies-procedures-and-training/"
+      },
+      {
+        "title": "NBAA, TSA Increases REAL ID Enforcement, Releases Tool for Alternate Compliance Options (Feb 2, 2026)",
+        "url": "https://nbaa.org/aircraft-operations/security/tsa-increases-real-id-enforcement-releases-tool-for-alternate-compliance-options/"
+      },
+      {
+        "title": "TSA, REAL ID",
+        "url": "https://www.tsa.gov/real-id"
+      },
+      {
+        "title": "6 CFR 37.3, REAL ID definitions (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-6/chapter-I/part-37/subpart-A/section-37.3"
+      },
+      {
+        "title": "U.S. Department of State, Compare a Passport Card and Book",
+        "url": "https://travel.state.gov/en/passports/apply/help/passport-card-vs-book.html"
+      },
+      {
+        "title": "19 CFR 122.49a, Electronic manifest requirement for passengers onboard commercial aircraft arriving in the United States (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-19/chapter-I/part-122/subpart-E/section-122.49a"
+      },
+      {
+        "title": "19 CFR 122.1, Definitions (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-19/chapter-I/part-122/subpart-A/section-122.1"
+      },
+      {
+        "title": "19 CFR 122.22, Electronic information for private aircraft arrivals and departures (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-19/chapter-I/part-122/subpart-C/section-122.22"
+      },
+      {
+        "title": "CBP, General Aviation Processing",
+        "url": "https://www.cbp.gov/travel/general-aviation-processing"
+      },
+      {
+        "title": "GOV.UK, UK enforces digital permission to travel (Feb 24, 2026)",
+        "url": "https://www.gov.uk/government/news/uk-enforces-digital-permission-to-travel"
+      }
+    ]
+  },
+  {
     "slug": "private-jet-vs-first-class",
     "title": "Private Jet vs First Class: An Honest Comparison",
     "description": "Private jet vs first class compared on door to door time, airport access, privacy and cost per seat, with worked math and the cases where first class wins.",
@@ -4109,11 +5900,311 @@ export const importedArticles: Article[] = [
     ]
   },
   {
+    "slug": "super-midsize-jets-explained",
+    "title": "Super Midsize Jets Explained: Cabin, Range and Top Models",
+    "description": "What a super midsize jet is, how far it flies and how the Challenger 350, 3500, G280, Longitude, Praetor 600 and Citation X compare on published specs.",
+    "category": "Aircraft",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "super midsize jet",
+      "super midsize private jet",
+      "super midsize jet range",
+      "super midsize jet charter",
+      "Challenger 350 range",
+      "Praetor 600 range",
+      "coast to coast private jet"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "A super midsize jet is a business jet that seats about 8 to 10 passengers in a cabin roughly six feet tall, with published ranges of about 3,100 to 4,000 nautical miles. That is enough to fly most U.S. coast to coast trips nonstop, which is why this class is the default choice for many executives flying long domestic days."
+      },
+      {
+        "type": "h3",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Super midsize jets offer a stand up cabin, and most current models have a flat floor from front to back.",
+          "Published ranges in this guide run from 3,065 nm (Challenger 300) to 4,018 nm (Praetor 600), each under the manufacturer's own conditions.",
+          "Teterboro to Van Nuys is about 2,129 nm on a great circle, comfortably inside every type here.",
+          "Range figures assume different passenger loads and speeds, so compare them carefully.",
+          "Real world range depends on winds, payload, temperature and reserves, and the operator's flight plan decides."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What makes a jet \"super midsize\"?"
+      },
+      {
+        "type": "p",
+        "text": "There is no regulatory definition. The label is an industry shorthand for jets that are larger and longer legged than midsize jets but smaller and less expensive to operate than large cabin jets. Three features usually define the class."
+      },
+      {
+        "type": "p",
+        "text": "First, a stand up cabin. Bombardier, Cessna and Embraer each publish a cabin height of 6 ft 0 in for the Challenger 350, Citation Longitude and Praetor 600. Second, a flat floor. Bombardier, Cessna and Embraer all describe flat floor cabins for those same models, which means no dropped aisle to step down into. Third, transcontinental range, typically 3,000 nm or more with a few passengers aboard."
+      },
+      {
+        "type": "p",
+        "text": "Most super midsize jets also have a private lavatory at the back, a galley up front and a baggage hold you can reach in flight. Bombardier, for example, publishes a 106 cubic foot baggage compartment with access at all times on the Challenger 350."
+      },
+      {
+        "type": "h2",
+        "text": "Published specs for the main approved types"
+      },
+      {
+        "type": "p",
+        "text": "The table uses each manufacturer's published figures where available. Range conditions differ, so read the conditions column before comparing."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Aircraft",
+          "Seats (published)",
+          "Max range",
+          "Range conditions",
+          "Fast cruise",
+          "Cabin height"
+        ],
+        "rows": [
+          [
+            "Challenger 350",
+            "Up to 10",
+            "3,200 nm",
+            "8 pax, 2 crew, M0.80, NBAA IFR reserves, ISA",
+            "M0.82",
+            "6 ft 0 in"
+          ],
+          [
+            "Challenger 3500",
+            "Up to 10",
+            "3,400 nm",
+            "4 pax, 2 crew, M0.77, NBAA IFR reserves, ISA",
+            "M0.82",
+            "6 ft 0 in"
+          ],
+          [
+            "Challenger 300",
+            "8 typical",
+            "3,065 nm",
+            "8 pax, M0.80 (as marketed)",
+            "470 kts max cruise",
+            "n/a"
+          ],
+          [
+            "Gulfstream G280",
+            "8 to 10 typical",
+            "3,600 nm",
+            "4 pax, M0.80, ISA",
+            "M0.84 (482 kts)",
+            "6 ft 1 in"
+          ],
+          [
+            "Citation Longitude",
+            "Up to 12",
+            "3,500 nm",
+            "4 pax, M0.80, NBAA IFR reserves",
+            "483 ktas max cruise",
+            "6 ft 0 in"
+          ],
+          [
+            "Praetor 600",
+            "8 standard, up to 12",
+            "4,018 nm",
+            "4 pax, long range cruise, NBAA IFR reserves, 200 nm alternate",
+            "466 ktas",
+            "6 ft 0 in"
+          ],
+          [
+            "Citation X",
+            "8 typical",
+            "3,111 nm",
+            "4 pax, NBAA IFR, available fuel",
+            "514 kts max cruise",
+            "5 ft 7 in"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Sources: Bombardier, Cessna and Embraer published specifications; Aviation Week, AOPA and Jetcraft for the Challenger 300, G280 and Citation X, which are out of production or no longer listed by the manufacturer. Full list in the sources section."
+      },
+      {
+        "type": "h2",
+        "text": "How the main models differ"
+      },
+      {
+        "type": "p",
+        "text": "**Challenger 350 and 3500.** Aviation Week lists the Challenger 300, 350 and 3500 as versions of the same type, and Bombardier calls the 3500 the latest addition to the Challenger platform. The 350 and 3500 publish identical cabin dimensions: 6 ft 0 in high, 7 ft 2 in wide and 25 ft 2 in long. Note that the 3500's 3,400 nm assumes 4 passengers at Mach 0.77, while the 350's 3,200 nm assumes 8 passengers at Mach 0.80. See the [Challenger 350](/aircraft/challenger-350) and [Challenger 3500](/aircraft/challenger-3500) pages."
+      },
+      {
+        "type": "p",
+        "text": "**Challenger 300.** The original version entered service in January 2004, according to Jetcraft. Bombardier marketed it at 3,065 nm with 8 passengers, according to Aviation Week. Charter fleets still include it, and it shares the type certificate with its successors."
+      },
+      {
+        "type": "p",
+        "text": "**Gulfstream G280.** Aviation Week lists a finished cabin 6 ft 1 in high, 6 ft 11 in wide and 25 ft 10 in long, excluding baggage. AOPA reported a 3,600 nm range with 4 passengers at Mach 0.80. Gulfstream announced a replacement model in September 2025, and the G280s already built continue to fly in charter and private fleets. See the [G280 page](/aircraft/gulfstream-g280)."
+      },
+      {
+        "type": "p",
+        "text": "**Citation Longitude.** Cessna describes a flat floor, six foot stand up cabin and publishes a 3,500 nm range with 4 passengers at Mach 0.80, plus 112 cubic feet of baggage space. See the [Citation Longitude page](/aircraft/citation-longitude)."
+      },
+      {
+        "type": "p",
+        "text": "**Praetor 600.** Embraer publishes the longest range of this group, 4,018 nm with 4 passengers, and 155 cubic feet of baggage and stowage. Embraer also markets its newest version as able to fly London to New York nonstop."
+      },
+      {
+        "type": "p",
+        "text": "**Citation X.** The speed specialist of the group. Jetcraft lists a maximum cruise of 514 knots. The trade off is a narrower, lower cabin: GlobalAir lists 5 ft 7 in of height. AOPA reported in 2018 that production was ending. Other approved types in or near this class, such as the Citation Sovereign and Gulfstream G200, are covered on their own aircraft pages."
+      },
+      {
+        "type": "h2",
+        "text": "What trips suit a super midsize jet?"
+      },
+      {
+        "type": "p",
+        "text": "The classic mission is coast to coast. Using SkyVector airport coordinates, we calculate the great circle distance from Teterboro (KTEB) to Van Nuys (KVNY) at about 2,129 nm. Every type above publishes a maximum range well beyond that, which leaves margin for winds, routing and a fuller cabin."
+      },
+      {
+        "type": "p",
+        "text": "Other good fits include Dallas to either coast and northern routes to Europe for the longest legged types, covered in our guide to [transatlantic private jets](/insights/best-private-jets-for-transatlantic-flights). Super midsize jets also suit groups of four to eight who want to stand, work and move around on flights of four hours or more."
+      },
+      {
+        "type": "h2",
+        "text": "Why published range is not your trip's range"
+      },
+      {
+        "type": "p",
+        "text": "Manufacturers publish theoretical range under set conditions, often 4 passengers and standard temperatures, with reserve fuel rules such as NBAA IFR reserves. Bombardier, Gulfstream and Cessna each note that actual range depends on speed, weather, options and other factors."
+      },
+      {
+        "type": "p",
+        "text": "Westbound flights in winter can face strong headwinds, and a full cabin with heavy bags reduces fuel you can carry at a given takeoff weight. Hot days and short or high elevation runways can also limit takeoff weight. The Part 135 operator's dispatch team runs the real flight plan for your date, passengers and bags."
+      },
+      {
+        "type": "h2",
+        "text": "Super midsize or something else?"
+      },
+      {
+        "type": "p",
+        "text": "If your group is four or fewer and trips are under about three hours, a midsize jet may do the job for less. If you need beds for an overnight crossing or more than 10 seats, a large cabin jet is the better fit; see [heavy and ultra long range jets explained](/insights/heavy-and-ultra-long-range-jets-explained). Our [category guide](/insights/choosing-the-right-private-jet-category) walks through each class."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET sources super midsize aircraft from Part 135 operators across a network of 285 ARGUS rated operators and 2,600+ jets. We match the aircraft to your real mission, including passengers, bags and season, and show the full point to point price with any positioning legs. Members of [EXJET Membership](/membership) get wholesale operator rates and access to confirmed one ways. To start, [request a quote](/find-a-flight) or email charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a super midsize jet?",
+        "a": "It is a business jet that sits between midsize and large cabin jets. Typical models seat about 8 to 10 passengers in a cabin around six feet tall and publish ranges of roughly 3,100 to 4,000 nm."
+      },
+      {
+        "q": "Can a super midsize jet fly coast to coast nonstop?",
+        "a": "Usually, yes. Teterboro to Van Nuys is about 2,129 nm on a great circle, well inside every published range in this class, although strong westbound winter headwinds and a full cabin can still call for a stop."
+      },
+      {
+        "q": "Which super midsize jet has the longest range?",
+        "a": "Of the approved types in this guide, Embraer publishes the longest range for the Praetor 600: 4,018 nm with 4 passengers at long range cruise and NBAA IFR reserves with a 200 nm alternate."
+      },
+      {
+        "q": "Is the Challenger 3500 different from the Challenger 350?",
+        "a": "They share one type certificate and the same published cabin dimensions. The 3500 is Bombardier's latest version, with a published range of 3,400 nm against the 350's 3,200 nm, though the two figures assume different passenger loads."
+      },
+      {
+        "q": "Can I stand up in a super midsize jet?",
+        "a": "Most adults can. Bombardier, Cessna and Embraer publish a cabin height of 6 ft 0 in for the Challenger 350, Citation Longitude and Praetor 600, and Aviation Week lists 6 ft 1 in finished for the G280."
+      },
+      {
+        "q": "How many passengers fit in a super midsize jet?",
+        "a": "Manufacturers list up to 10 seats for the Challenger 350 and 3500 and up to 12 for the Longitude and Praetor 600. On longer flights, 6 to 8 passengers is usually more comfortable."
+      }
+    ],
+    "summary": "A super midsize jet seats about 8 to 10 passengers in a six foot, stand up cabin and has a published range of roughly 3,100 to 4,000 nm, enough for most U.S. coast to coast trips nonstop.",
+    "cluster": "Aircraft",
+    "sources": [
+      {
+        "title": "Bombardier Challenger 350 factsheet",
+        "url": "https://businessaircraft.bombardier.com/sites/default/files/2024-04/Challenger350-factsheet.pdf"
+      },
+      {
+        "title": "Bombardier Challenger 350 brochure",
+        "url": "https://bombardier.com/sites/default/files/2024-04/Challenger350-Brochure_0.pdf"
+      },
+      {
+        "title": "Bombardier Challenger 3500 factsheet",
+        "url": "https://bombardier.com/sites/default/files/2024-04/Challenger3500-factsheet.pdf"
+      },
+      {
+        "title": "Bombardier Challenger 3500 brochure",
+        "url": "https://businessaircraft.bombardier.com/sites/default/files/2024-04/Challenger3500-Brochure.pdf"
+      },
+      {
+        "title": "Aviation Week: Aircraft Overview, Bombardier Challenger 300 / 350 / 3500",
+        "url": "https://aviationweek.com/business-aviation/aircraft-overview/aircraft-overview-bombardier-challenger-300-350-3500"
+      },
+      {
+        "title": "Jetcraft: Challenger 300 overview",
+        "url": "https://www.jetcraft.com/jetstream/2018/10/challenger-300-overview-2004-2014/"
+      },
+      {
+        "title": "Cessna Citation Longitude product page",
+        "url": "https://cessna.txtav.com/en/citation/longitude"
+      },
+      {
+        "title": "Cessna Citation Longitude product card (PDF)",
+        "url": "https://cessna.txtav.com/-/media/cessna/files/product-cards/citation/citation_longitude_product_card.pdf"
+      },
+      {
+        "title": "Embraer Praetor 600 brochure (PDF)",
+        "url": "https://www.embraer.com/media/gjunfh2i/praetor-600-eletronic.pdf"
+      },
+      {
+        "title": "Aviation Week: Aircraft Overview, Gulfstream G280",
+        "url": "https://aviationweek.com/business-aviation/aircraft-overview/aircraft-overview-gulfstream-g280"
+      },
+      {
+        "title": "AOPA Pilot: Gulfstream's latest super mid (G280)",
+        "url": "https://www.aopa.org/news-and-media/all-news/2013/april/pilot/gulfstreams-latest-super-mid"
+      },
+      {
+        "title": "FlightGlobal: Gulfstream reveals new super midsize jet to replace G280",
+        "url": "https://www.flightglobal.com/airframers/gulfstream-reveals-g300-super-midsize-jet-to-replace-g280/164726.article"
+      },
+      {
+        "title": "Jetcraft: Cessna Citation X overview",
+        "url": "https://www.jetcraft.com/jetstream/2018/04/cessna-citation-x-overview-1995-2012/"
+      },
+      {
+        "title": "AOPA: Production ceases for Cessna's speed demon",
+        "url": "https://www.aopa.org/news-and-media/all-news/2018/june/26/production-ceases-for-cessnas-speed-demon"
+      },
+      {
+        "title": "GlobalAir.com: Citation X specifications",
+        "url": "https://www.globalair.com/aircraft-specifications/cessna/citation-x-specifications/191"
+      },
+      {
+        "title": "SkyVector airport data: KTEB and KVNY",
+        "url": "https://skyvector.com/airport/KTEB"
+      }
+    ]
+  },
+  {
     "slug": "what-is-an-fbo",
     "title": "What Is an FBO? Private Jet Terminals Explained",
     "description": "What an FBO is, what it does for private jet passengers and crews, where customs fits in, and which FBO fees can show up on a private jet charter quote.",
     "category": "Guides",
-    "readMinutes": 6,
+    "readMinutes": 5,
     "publishedAt": "2026-12-21",
     "keywords": [
       "what is an FBO",
@@ -4137,8 +6228,8 @@ export const importedArticles: Article[] = [
         "type": "ul",
         "items": [
           "The FAA describes an FBO as a commercial business the airport sponsor allows to provide aeronautical services such as fueling, hangaring, parking and maintenance.",
-          "Most public use airports have one FBO, according to a 2026 GAO report; busy business aviation airports often have several.",
-          "For passengers, the FBO is the private terminal: lounge, restrooms, help with bags and access to the aircraft.",
+          "Most public use airports have one FBO, according to a 2026 GAO report.",
+          "For passengers, the FBO is the private terminal: a customer area, help with bags, and arrangements for cars and catering.",
           "At some airports CBP clears international arrivals at the FBO; at others it uses a separate facility.",
           "FBO charges can include ramp or facility fees, parking, overnight and hangar fees, and landing fees collected for the airport."
         ]
@@ -4206,48 +6297,43 @@ export const importedArticles: Article[] = [
         "head": [
           "Fee",
           "What it covers",
-          "How it shows up"
+          "What to know"
         ],
         "rows": [
           [
             "Ramp or facility fee",
-            "Use of the ramp and terminal; some FBOs also list security fees",
-            "Often on the quote; may be reduced or waived with fuel purchase"
+            "Use of the ramp and FBO facilities; some FBOs also list a security fee",
+            "May be reduced or waived when the aircraft buys fuel"
           ],
           [
             "Parking and overnight",
             "Aircraft parking while it waits for you",
-            "Added for multi day trips"
+            "Grows with the number of nights away"
           ],
           [
             "Hangar",
-            "Indoor storage, often in winter or bad weather",
-            "Usually billed when used"
+            "Indoor storage for the aircraft",
+            "Can be priced by aircraft size"
           ],
           [
             "Landing fee",
-            "Set by the airport; FBOs often collect it on the airport's behalf",
-            "Line item on the quote"
+            "Set by the airport",
+            "FBOs often collect it for the airport and keep none of it"
           ],
           [
             "De icing",
             "Fluid and service in winter conditions",
-            "Usually billed after the flight"
+            "Depends on the weather on the day"
           ],
           [
             "Lavatory and water service",
-            "Servicing the aircraft cabin",
-            "Usually included in handling or billed after"
+            "Servicing the cabin",
+            "An optional service, billed when used"
           ],
           [
             "Special event fee",
             "Charged by some FBOs during high demand events",
-            "Added for event dates"
-          ],
-          [
-            "Catering",
-            "Food ordered for the flight",
-            "On the quote or billed after"
+            "Ask about it when booking event dates"
           ]
         ]
       },
@@ -4277,7 +6363,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Where an airport has more than one FBO, the operator usually picks one based on its fuel arrangements, the aircraft and the services needed. You can ask for a specific FBO if location, customs or a waiting car matters to you. During big events, FBO parking can run out: for Super Bowl LX, the FAA told operators to contact their FBO in advance for parking and passenger drop off. Our [Dallas private jet guide](/insights/flying-private-out-of-dallas) covers local airports."
+        "text": "Where an airport has more than one FBO, the operator picks one, and fuel discounts or loyalty programs can make one FBO cheaper for a given operator. You can ask for a specific FBO if location, customs or a waiting car matters to you. During big events, FBO parking can run out: for Super Bowl LX, the FAA told operators to contact their FBO in advance for parking and passenger drop off. Our [Dallas private jet guide](/insights/flying-private-out-of-dallas) covers local airports."
       },
       {
         "type": "h2",
@@ -4285,7 +6371,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET requests quotes from certificated operators and shows occupied and non occupied legs, federal excise tax on U.S. flights, and fee lines so you can see what each operator is charging. We confirm the FBO, arrival time and ground plan with the operator before your trip. You can request a quote at [Find a flight](/find-a-flight), and members of [EXJET Membership](/membership) pay operators directly at wholesale rates."
+        "text": "EXJET requests quotes from certificated operators and shows occupied and non occupied legs and federal excise tax on U.S. flights, so you can compare what each operator is charging. If a fee line is unclear, ask about it before you sign. You can request a quote at [Find a flight](/find-a-flight), and members of [EXJET Membership](/membership) pay operators directly at wholesale rates."
       },
       {
         "type": "p",
@@ -4322,7 +6408,7 @@ export const importedArticles: Article[] = [
     "cluster": "First time flyers",
     "sources": [
       {
-        "title": "FAA Order 5190.6B Airport Compliance Manual, Chapter 11",
+        "title": "FAA Order 5190.6, Airport Compliance Manual, Chapter 11",
         "url": "https://www.faa.gov/airports/resources/publications/orders/compliance_5190_6/order-5190-6c-compliance-chapter-11"
       },
       {
@@ -4364,6 +6450,10 @@ export const importedArticles: Article[] = [
       {
         "title": "TSA, Aviation programs for industry",
         "url": "https://tsa.gov/for-industry/aviation-programs"
+      },
+      {
+        "title": "49 CFR 1544.101, Adoption and implementation (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-XII/subchapter-C/part-1544/subpart-B/section-1544.101"
       },
       {
         "title": "14 CFR Part 295, Public Charters and Air Charter Brokers (eCFR)",
