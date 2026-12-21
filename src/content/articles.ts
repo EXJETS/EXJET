@@ -1188,6 +1188,25 @@ articles.push(...moreArticles);
 // Articles written to the EXJET articles folder, imported by scripts/import-articles.py. Slugs already used above are skipped there.
 articles.push(...importedArticles.filter((a) => !articles.some((x) => x.slug === a.slug)));
 
+/** Hidden, not deleted (Dec 21 2026): outside Charter, Empty legs and Membership. */
+export const HIDDEN_ARTICLE_SLUGS = [
+  "buying-a-pre-owned-business-jet",
+  "how-fractional-jet-ownership-works",
+  "what-is-a-dry-lease",
+  "what-is-acmi-wet-lease",
+  "charter-vs-fractional-vs-dry-lease-vs-ownership",
+];
+for (let i = articles.length - 1; i >= 0; i--) if (HIDDEN_ARTICLE_SLUGS.includes(articles[i].slug)) articles.splice(i, 1);
+// Links to an article that is not shown keep their words and lose the link.
+const unlink = (t: string) => t.replace(/\[([^\]]+)\]\(\/insights\/([a-z0-9-]+)\)/g, (m, label: string, slug: string) => (articles.some((a) => a.slug === slug) ? m : label));
+for (const a of articles) {
+  a.summary = a.summary && unlink(a.summary);
+  a.faq = a.faq.map((f) => ({ q: f.q, a: unlink(f.a) }));
+  a.body = a.body.map((b) =>
+    b.type === "ul" ? { ...b, items: b.items.map(unlink) } : b.type === "table" ? { ...b, rows: b.rows.map((r) => r.map(unlink)) } : { ...b, text: unlink(b.text) },
+  );
+}
+
 export function getArticle(slug: string) {
   return articles.find((a) => a.slug === slug);
 }

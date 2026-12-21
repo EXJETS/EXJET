@@ -12,7 +12,7 @@ import { Steps } from "@/components/brand/Editorial";
 export const dynamic = "force-dynamic";
 
 const TITLE = "Private Jet Membership, Wholesale Operator Rates";
-const DESC = "EXJET Membership: $65,000 a year or $35,000 for 3 years, paid up front. Wholesale operator rates, confirmed one ways, and on and off market aircraft intelligence.";
+const DESC = "EXJET Membership: $65,000 a year or $35,000 for 3 years, paid up front. Wholesale operator rates and every confirmed one way, from ARGUS rated operators.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | EXJET` },
@@ -24,18 +24,18 @@ export const metadata: Metadata = {
 };
 
 // Dec 21 2026, EXJET: "Focus heavily on Exjet membership". Benefits are the three he set
-// on Dec 20: wholesale operator rates, one ways, on and off market aircraft intelligence.
+// on Dec 20: wholesale operator rates, one ways, on and off market aircraft intelligence. The
+// aircraft intelligence perk is hidden with aircraft sales (Dec 21 2026); rated operators shown instead.
 const INCLUDED: [string, string, string, string[]][] = [
   ["tix", "Wholesale operator rates", "Every trip priced at the operator rate.", ["Any category, light to ultra long range", "One total price, taxes included", "Paid to the operator directly"]],
   ["tko", "Confirmed one ways", "Member access to every one way.", ["Point to point flights operators confirm", "Posted as operators release them", "Booked through the same desk"]],
-  ["swap", "Aircraft intelligence", "On and off market data for sales and acquisitions.", ["Off market aircraft the desk hears of", "Market data on the types you fly", "Support when you buy or sell"]],
+  ["shield", "Rated operators", "285 ARGUS rated operators, 2,600+ jets.", ["ARGUS rated operators only", "Approved aircraft types only", "Light to ultra long range"]],
 ];
 
 const COMPARE: [string, string, string][] = [
   ["Trip pricing", "Wholesale operator rate", "Charter quote"],
   [`${SAVINGS.aircraft}, an hour`, `${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)}`, `${usd0(SAVINGS.jetCard)} on a jet card`],
   ["Confirmed one ways", "Member access", "Listed one ways"],
-  ["Aircraft data", "On and off market", "Public market"],
   ["Flight payment", "Direct to the operator", "Per quote"],
   ["Hour cap", "None", "None"],
   ["Fee", PLANS_LINE, "None"],
@@ -49,7 +49,7 @@ const FAQ = [
   { q: "Is there a cap on hours or a minimum?", a: "No cap and no minimum. Fly as often as you like and pay per trip." },
   { q: "Does it renew automatically?", a: "No. Your term ends after 1 year or 3 years, by plan, unless you choose to renew." },
   { q: "Who operates the flights?", a: "The Part 135 operator named on each quote. EXJET does not operate aircraft." },
-  { q: "Can I book without membership?", a: "Yes. Anyone can request a charter quote. Members get operator rates, every one way and aircraft intelligence." },
+  { q: "Can I book without membership?", a: "Yes. Anyone can request a charter quote. Members get operator rates and every one way." },
   { q: "How do I join?", a: `Apply on this page. The desk replies from ${MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.` },
 ];
 
@@ -65,7 +65,7 @@ export default async function MembershipPage() {
   ];
   return (
     <>
-      <XHead cap="EXJET Membership" title="Fly at wholesale operator rates." intro="Two plans, the same benefits. Operator rates on every trip, every confirmed one way, and on and off market aircraft intelligence."
+      <XHead cap="EXJET Membership" title="Fly at wholesale operator rates." intro="Two plans, the same benefits. Operator rates on every trip, and every confirmed one way, from ARGUS rated operators."
         actions={<><a href="#apply" className="x-btn x-lt">Apply for membership</a><a href="#savings" className="x-btn x-ol">See your savings</a></>}
         facts={[{ k: `Up to ${usd0(saved(100, SAVINGS.wholesaleLow))}`, v: "Saved on 100 hours" }, { k: `${Math.ceil(breakEvenHours(SAVINGS.wholesaleLow)!)} to ${Math.ceil(breakEvenHours(SAVINGS.wholesaleHigh)!)} hours`, v: "To pay back the fee" }, { k: "No hour cap", v: "Billed per trip" }]}
         aside={<MemberCardArt />} />
@@ -90,7 +90,7 @@ export default async function MembershipPage() {
           <ul>
             {INCLUDED.map(([, t, d]) => <li key={t}><XI n="check" /><span><b>{t}.</b> {d}</span></li>)}
             <li><XI n="check" /><span><b>No hour cap.</b> Fly as often as you like, billed per trip.</span></li>
-            <li><XI n="check" /><span><b>One desk.</b> Charter, one ways and aircraft sales from {MEMBERSHIP.inbox}.</span></li>
+            <li><XI n="check" /><span><b>One desk.</b> Charter, one ways and membership from {MEMBERSHIP.inbox}.</span></li>
           </ul>
         </div>
       </XSection>

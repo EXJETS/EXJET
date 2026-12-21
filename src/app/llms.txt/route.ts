@@ -18,7 +18,7 @@ export function GET() {
     "> EXJET is a private jet charter company based in Dallas Fort Worth, Texas. Travelers search aircraft, request quotes from FAA certificated Part 135 operators, and book and track trips online. EXJET is an air charter broker. It does not operate aircraft and does not hold operational control; the operator named in each quote and contract does.",
     "",
     "## Membership",
-    `- [${MEMBERSHIP.name}](${SITE}/membership): wholesale operator rates, confirmed one ways, and on and off market aircraft intelligence. All memberships are paid up front. Members pay operators directly.`,
+    `- [${MEMBERSHIP.name}](${SITE}/membership): wholesale operator rates and every confirmed one way, from ARGUS rated operators. All memberships are paid up front. Members pay operators directly.`,
     `- Savings example: ${SAVINGS.aircraft} at ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a ${usd0(SAVINGS.jetCard)} an hour jet card, saves ${usd0(saved(100, SAVINGS.wholesaleHigh))} to ${usd0(saved(100, SAVINGS.wholesaleLow))} over 100 flight hours.`,
     `- ${POINT_TO_POINT}`,
     `- ${NETWORK_LINE}`,
@@ -52,7 +52,6 @@ export function GET() {
     "",
     "## Contact",
     "- Jet charter, confirmed one ways and membership: charter@exjet.com",
-    "- Aircraft sales and acquisitions: sales@exjet.com. Fee $150,000 flat or 2% of the price, whichever is greater.",
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });

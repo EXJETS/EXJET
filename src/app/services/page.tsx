@@ -8,7 +8,7 @@ import { JsonLd, absUrl, breadcrumbs } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "EXJET services: jet charter, confirmed one ways, membership and aircraft sales and acquisitions.",
+  description: "EXJET services: jet charter, confirmed one ways and membership.",
   alternates: { canonical: "/services" },
 };
 
@@ -22,7 +22,7 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd data={[list, breadcrumbs([["Services", "/services"]])]} />
-      <PageHead eyebrow="Services" title="Charter first. One desk." intro="Jet charter, confirmed one ways, membership and aircraft sales." />
+      <PageHead eyebrow="Services" title="Charter first. One desk." intro="Jet charter, confirmed one ways and membership." />
       <XSection cap="EXJET" title="Four services"><ServiceTiles /></XSection>
       <XSection cap="Jet charter" title="How it works"><HowCharter /></XSection>
       <XSection cap="The fleet" title="Aircraft categories" href="/fleet"><FleetRail /></XSection>

@@ -83,7 +83,7 @@ export function XRequest({ id = "request", cap, title, lead, points, fine, child
 export const MEMBER_BENEFITS: [string, string, string][] = [
   ["tix", "Wholesale operator rates", "Every trip priced at the operator rate."],
   ["tko", "Confirmed one ways", "Member access to every one way."],
-  ["swap", "Aircraft intelligence", "On and off market data for sales and acquisitions."],
+  ["shield", "Rated operators", "285 ARGUS rated operators, 2,600+ jets."],
 ];
 export function MemberCardArt({ since = "2027" }: { since?: string }) {
   return (

@@ -151,7 +151,7 @@ export function deskFor(kind: string | null | undefined): { inbox: Inbox; name: 
 export const DESKS: { label: string; inbox: Inbox }[] = [
   { label: "Jet charter and confirmed one ways", inbox: "charter" },
   { label: "Membership", inbox: "charter" },
-  { label: "Aircraft sales and acquisitions", inbox: "sales" },
+  // Aircraft sales and acquisitions (sales@exjet.com) hidden Dec 21 2026, not deleted.
 ];
 
 export const TERMS_VERSION = "2026-12-20";

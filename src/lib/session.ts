@@ -68,7 +68,11 @@ export async function requireAdmin() {
 
 export function verificationState(u: User) {
   const email = !!u.email_verified_at;
-  const phone = !!u.phone_verified_at;
+  // The phone code is required once text messages can be sent (Twilio set, or
+  // EXJET_REQUIRE_PHONE_CODE=on). Until then the email code alone opens requests,
+  // so the charter form works on launch day. Dec 21 2026.
+  const phoneRequired = process.env.EXJET_REQUIRE_PHONE_CODE === "on" || !!(process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_FROM);
+  const phone = !!u.phone_verified_at || !phoneRequired;
   const kyc = u.kyc_status === "submitted" || u.kyc_status === "approved";
   // Trip requests (RFQs) need a confirmed email code and phone code. The driver's license
   // check is only required to list an aircraft for sale.

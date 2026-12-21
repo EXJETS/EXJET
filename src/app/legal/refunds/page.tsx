@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SALES_SHOWN } from "@/lib/site-services";
 import { LegalDoc, type LegalSection } from "@/components/forms/LegalDoc";
 
 export const metadata: Metadata = { title: "Refund policy", description: "Cancellations and refunds for charters arranged by EXJET, an air charter broker.", alternates: { canonical: "/legal/refunds" } };
@@ -11,7 +12,7 @@ const SECTIONS: LegalSection[] = [
   { title: "If required disclosures are late", body: ["If information EXJET must disclose before your flight changes, or reaches EXJET after you contract, and EXJET does not give it to you within a reasonable time, you may cancel and receive a full refund of what you paid for the charter and related services. If it changes after the trip starts, you may cancel the rest of the trip and receive a refund for services not yet provided."] },
   { title: "Confirmed one ways", body: ["A one way follows the operator's schedule. If the operator cancels or moves it before departure, you receive a full refund."] },
   { title: "Membership", body: ["Membership can be cancelled for a full refund within 14 days of signing if you have not booked a flight or used member rates. After that the fee is earned, except as the Membership and advisory terms provide."] },
-  { title: "Aircraft sales and acquisition", body: ["The sales and acquisition fee is due only if the transaction closes. Nothing is refundable once a closing has occurred, unless the engagement agreement says otherwise."] },
+  ...(SALES_SHOWN ? [{ title: "Aircraft sales and acquisition", body: ["The sales and acquisition fee is due only if the transaction closes. Nothing is refundable once a closing has occurred, unless the engagement agreement says otherwise."] }] : []),
   { title: "How to ask", body: ["Email charter@exjet.com with your trip reference and the subject Refund request. You may also contact the U.S. Department of Transportation Office of Aviation Consumer Protection."] },
 ];
 

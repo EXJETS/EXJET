@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SALES_SHOWN } from "@/lib/site-services";
 import { LegalDoc, type LegalSection } from "@/components/forms/LegalDoc";
 
 export const metadata: Metadata = { title: "Terms of service", description: "The terms for using exjet.com and EXJET, an air charter broker: accounts, quotes, payments, passenger duties and operator safety ratings.", alternates: { canonical: "/legal/terms" } };
@@ -30,8 +31,8 @@ const SECTIONS: LegalSection[] = [
   { title: "Prices, taxes and fees", body: [
     "Prices shown on exjet.com before a quote are estimates for the aircraft category and route. The quote shows the total price, including the 7.5% federal excise tax, segment and international fees and any EXJET fee. Fees you pay others directly, such as de icing or hangar fees, are listed or estimated in the quote. Nothing is charged until you sign.",
   ] },
-  { title: "Membership and aircraft sales", body: [
-    "EXJET Membership and aircraft sales and acquisition engagements are governed by the Membership and advisory terms, which form part of these terms, and by the agreement you sign.",
+  { title: SALES_SHOWN ? "Membership and aircraft sales" : "Membership", body: [
+    SALES_SHOWN ? "EXJET Membership and aircraft sales and acquisition engagements are governed by the Membership and advisory terms, which form part of these terms, and by the agreement you sign." : "EXJET Membership is governed by the Membership and advisory terms, which form part of these terms, and by the agreement you sign.",
   ] },
   { title: "Electronic records and signatures", body: [
     "You agree that EXJET may give you notices, quotes, agreements and records electronically, and that your electronic signature is binding. You may ask for a paper copy at charter@exjet.com. Keep your email address current so you receive them.",
@@ -48,9 +49,9 @@ const SECTIONS: LegalSection[] = [
   { title: "Text messages", body: [
     "If you give us your mobile number and agree, EXJET will send you account and trip text messages, such as verification codes, quote alerts and schedule updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out and HELP for help. Consent to marketing texts is optional and is never a condition of using the platform. Carriers are not liable for delayed or undelivered messages.",
   ] },
-  { title: "Aircraft listings for sale", body: [
+  ...(SALES_SHOWN ? [{ title: "Aircraft listings for sale", body: [
     "Sellers may list approved aircraft types only. Each listing requires proof of ownership, a signed mandate from the registered owner if the seller is not the owner, and maintenance records. EXJET may refuse or remove any listing. EXJET does not take title to listed aircraft and does not warrant their condition. Buyers must arrange their own pre purchase inspection, title search and escrow.",
-  ] },
+  ] }] : []),
   { title: "Acceptable use", body: ["You agree to follow the Acceptable use policy, which forms part of these terms."] },
   { title: "Intellectual property", body: ["The platform, its design, text and software belong to EXJET or its licensors. You may use the platform only for its intended purpose. Aircraft photos may belong to Operators or manufacturers."] },
   { title: "Disclaimers", body: [

@@ -139,6 +139,7 @@ def main():
         if "_error" in meta: skipped.append((f, "front matter error: " + meta["_error"][:80])); continue
         title = plain(str(meta.get("title") or ""))
         if not title: skipped.append((f, "no title")); continue
+        if meta.get("hidden") is True: skipped.append((f, "hidden")); continue
         slug = slugify(str(meta.get("slug") or title))
         if slug in seen: skipped.append((f, "slug already used: " + slug)); continue
         blocks, body_faq = body_blocks(md)
