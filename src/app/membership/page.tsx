@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { InquiryForm } from "@/components/forms/InquiryForm";
-import { MEMBERSHIP } from "@/lib/membership";
+import { MEMBERSHIP, PLANS, PLANS_LINE } from "@/lib/membership";
 import { SAVINGS, breakEvenHours, saved, usd0 } from "@/lib/member-savings";
 import { SITE_URL } from "@/lib/content-helpers";
 import { currentUser } from "@/lib/session";
@@ -12,7 +12,7 @@ import { Steps } from "@/components/brand/Editorial";
 export const dynamic = "force-dynamic";
 
 const TITLE = "Private Jet Membership, Wholesale Operator Rates";
-const DESC = "EXJET Membership: $35,000 for 3 years, paid up front. Wholesale operator rates, confirmed one ways, and on and off market aircraft intelligence.";
+const DESC = "EXJET Membership: $65,000 a year or $35,000 for 3 years, paid up front. Wholesale operator rates, confirmed one ways, and on and off market aircraft intelligence.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | EXJET` },
@@ -38,16 +38,16 @@ const COMPARE: [string, string, string][] = [
   ["Aircraft data", "On and off market", "Public market"],
   ["Flight payment", "Direct to the operator", "Per quote"],
   ["Hour cap", "None", "None"],
-  ["Fee", "$35,000 for 3 years, paid up front", "None"],
+  ["Fee", PLANS_LINE, "None"],
 ];
 
 const FAQ = [
-  { q: "What does membership cost?", a: "$35,000 for a 3 year term. All memberships are paid up front. Flights are billed per trip at wholesale operator rates." },
+  { q: "What does membership cost?", a: "Two plans: $65,000 a year, or $35,000 for a 3 year term. All memberships are paid up front. Flights are billed per trip at wholesale operator rates." },
   { q: "How much do members save?", a: `On a ${SAVINGS.aircraft} at ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a ${usd0(SAVINGS.jetCard)} an hour jet card: ${usd0(saved(25, SAVINGS.wholesaleHigh))} to ${usd0(saved(25, SAVINGS.wholesaleLow))} at 25 hours and ${usd0(saved(100, SAVINGS.wholesaleHigh))} to ${usd0(saved(100, SAVINGS.wholesaleLow))} at 100 hours. Your quote names the actual rate.` },
   { q: "What are wholesale operator rates?", a: "The rate the operator quotes for the aircraft, passed to members on every trip. Each quote shows one point to point total, taxes included: occupied and non occupied legs, positioning to your departure airport and on to your arrival airport. Subject to FET on U.S. flights." },
   { q: "Who do members pay for flights?", a: "The operator, directly, at the wholesale rate on each quote. EXJET charges only the membership." },
   { q: "Is there a cap on hours or a minimum?", a: "No cap and no minimum. Fly as often as you like and pay per trip." },
-  { q: "Does it renew automatically?", a: "No. The term ends after 3 years unless you choose to renew." },
+  { q: "Does it renew automatically?", a: "No. Your term ends after 1 year or 3 years, by plan, unless you choose to renew." },
   { q: "Who operates the flights?", a: "The Part 135 operator named on each quote. EXJET does not operate aircraft." },
   { q: "Can I book without membership?", a: "Yes. Anyone can request a charter quote. Members get operator rates, every one way and aircraft intelligence." },
   { q: "How do I join?", a: `Apply on this page. The desk replies from ${MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.` },
@@ -58,14 +58,14 @@ export default async function MembershipPage() {
   const jsonLd = [
     {
       "@context": "https://schema.org", "@type": "Product", name: MEMBERSHIP.name, description: DESC, brand: { "@type": "Brand", name: "EXJET" }, url: `${SITE_URL}/membership`,
-      offers: { "@type": "Offer", price: MEMBERSHIP.feeUsd, priceCurrency: "USD", url: `${SITE_URL}/membership`, availability: "https://schema.org/InStock",
-        priceSpecification: { "@type": "UnitPriceSpecification", price: MEMBERSHIP.feeUsd, priceCurrency: "USD", billingDuration: "P3Y", unitText: "3 years" } },
+      offers: PLANS.map((p) => ({ "@type": "Offer", name: p.name, price: p.feeUsd, priceCurrency: "USD", url: `${SITE_URL}/membership`, availability: "https://schema.org/InStock",
+        priceSpecification: { "@type": "UnitPriceSpecification", price: p.feeUsd, priceCurrency: "USD", billingDuration: p.isoDuration, unitText: p.period } })),
     },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
   return (
     <>
-      <XHead cap="EXJET Membership" title="Fly at wholesale operator rates." intro="One membership. Operator rates on every trip, every confirmed one way, and on and off market aircraft intelligence."
+      <XHead cap="EXJET Membership" title="Fly at wholesale operator rates." intro="Two plans, the same benefits. Operator rates on every trip, every confirmed one way, and on and off market aircraft intelligence."
         actions={<><a href="#apply" className="x-btn x-lt">Apply for membership</a><a href="#savings" className="x-btn x-ol">See your savings</a></>}
         facts={[{ k: `Up to ${usd0(saved(100, SAVINGS.wholesaleLow))}`, v: "Saved on 100 hours" }, { k: `${Math.ceil(breakEvenHours(SAVINGS.wholesaleLow)!)} to ${Math.ceil(breakEvenHours(SAVINGS.wholesaleHigh)!)} hours`, v: "To pay back the fee" }, { k: "No hour cap", v: "Billed per trip" }]}
         aside={<MemberCardArt />} />
@@ -74,12 +74,16 @@ export default async function MembershipPage() {
 
       <OperatorProof mist />
 
-      <XSection id="plan" cap="The plan" title="One membership. Three years.">
+      <XSection id="plan" cap="The plans" title="Two plans. Same benefits.">
         <div className="x-plan">
           <div>
-            <div className="x-cap" style={{ color: "var(--ink2)" }}>{MEMBERSHIP.name}</div>
-            <p className="x-pp x-num" style={{ marginTop: 12 }}>{MEMBERSHIP.feeLabel}</p>
-            <p className="x-pt">For 3 years, paid up front at signing. No automatic renewal.</p>
+            {PLANS.map((p, i) => (
+              <div key={p.key} className="x-pl" style={i ? { marginTop: 24, paddingTop: 24, borderTop: "1px solid var(--hair)" } : undefined}>
+                <div className="x-cap" style={{ color: "var(--ink2)" }}>{p.period === "1 year" ? "Annual" : "3 year term"}</div>
+                <p className="x-pp x-num" style={{ marginTop: 12 }}>{p.feeLabel}</p>
+                <p className="x-pt">{p.termLine} No automatic renewal.</p>
+              </div>
+            ))}
             <a href="#apply" className="x-btn x-w" style={{ marginTop: 24 }}>Apply for membership</a>
             <p className="x-pt" style={{ marginTop: 14 }}>Prefer to fly on demand? <Link href="/#quote">Request a quote</Link>, no membership needed.</p>
           </div>
@@ -114,19 +118,19 @@ export default async function MembershipPage() {
         <Steps steps={[
           { icon: "user", title: "Apply", body: "A short application on this page." },
           { icon: "mail", title: "Agreement", body: `The desk replies from ${MEMBERSHIP.inbox} with the terms.` },
-          { icon: "tix", title: "Sign and pay", body: `${MEMBERSHIP.feeLabel} for 3 years, paid up front. No automatic renewal.` },
+          { icon: "tix", title: "Sign and pay", body: `${PLANS_LINE}. No automatic renewal.` },
           { icon: "plane", title: "Fly", body: "Book at wholesale operator rates and pay the operator directly." },
         ]} />
       </XSection>
 
       <XRequest id="apply" cap="Apply" title="Apply for membership" lead={<>By application. Nothing is charged before you sign. No automatic renewal. See the <Link href="/legal/membership" className="underline">Membership terms</Link>.</>}
-        points={[["mail", "Applications go to charter@exjet.com.", "Answered by the trip desk."], ["shield", "Paid up front at signing.", `${MEMBERSHIP.feeLabel} for the 3 year term.`]]}>
+        points={[["mail", "Applications go to charter@exjet.com.", "Answered by the trip desk."], ["shield", "Paid up front at signing.", `${PLANS_LINE}.`]]}>
         <div className="x-cap">Application</div>
         <h2>Your details</h2>
         <div style={{ marginTop: 16 }}>
           <InquiryForm service="membership" submitLabel="Apply for membership" inboxLabel={MEMBERSHIP.inbox}
-            hidden={{ plan: `${MEMBERSHIP.name}, ${MEMBERSHIP.feeLabel} for ${MEMBERSHIP.period}, paid up front` }}
             fields={[
+              { name: "plan", label: "Plan", type: "select", options: PLANS.map((p) => p.priceLabel) },
               { name: "annual_hours", label: "Hours you fly a year", type: "select", options: ["Under 25", "25 to 50", "50 to 100", "Over 100"] },
               { name: "aircraft_class", label: "Usual cabin", type: "select", options: ["Light", "Midsize", "Super midsize", "Heavy", "Ultra long range", "Not sure"] },
               { name: "home_airport", label: "Home airport" },

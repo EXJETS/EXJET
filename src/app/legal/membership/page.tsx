@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { LegalDoc, type LegalSection } from "@/components/forms/LegalDoc";
-import { MEMBERSHIP } from "@/lib/membership";
+import { MEMBERSHIP, PLANS_LINE } from "@/lib/membership";
 import { SALES_FEE } from "@/lib/sales-fee";
 
-export const metadata: Metadata = { title: "Membership and advisory terms", description: "EXJET Membership: price, 3 year term paid up front, no automatic renewal, cancellation and refunds. Aircraft sales and acquisition fee terms.", alternates: { canonical: "/legal/membership" } };
+export const metadata: Metadata = { title: "Membership and advisory terms", description: "EXJET Membership: two plans paid up front ($65,000 a year or $35,000 for 3 years), no automatic renewal, cancellation and refunds. Aircraft sales and acquisition fee terms.", alternates: { canonical: "/legal/membership" } };
 
 // Draft for counsel. Refund windows below are proposed defaults pending EXJET's decision.
 const SECTIONS: LegalSection[] = [
-  { title: "Price and term", body: [`${MEMBERSHIP.name} costs ${MEMBERSHIP.feeLabel} for a ${MEMBERSHIP.period.replace("s", "")} term, paid in full when you sign the membership agreement. The price includes no flights. Members pay the Operator directly for each flight, at the rate on the Operator's quote and under the Operator's charter agreement, with all taxes and fees shown in each quote. EXJET collects only the membership fee.`] },
+  { title: "Price and term", body: [`${MEMBERSHIP.name} has two plans: ${PLANS_LINE}. Each is paid in full when you sign the membership agreement. The price includes no flights. Members pay the Operator directly for each flight, at the rate on the Operator's quote and under the Operator's charter agreement, with all taxes and fees shown in each quote. EXJET collects only the membership fee.`] },
   { title: "No automatic renewal", body: ["Membership does not renew by itself and never charges you again without your signed agreement. We will remind you by email at least 30 days before your term ends."] },
   { title: "What members receive", body: [[
     "Wholesale operator rates on charter, quoted per trip.",
