@@ -4,6 +4,7 @@ import { XI } from "@/components/x/icons";
 import { SITE_SERVICES, type SiteServiceKey } from "@/lib/site-services";
 import { MEMBERS_PAY_DIRECT, POINT_TO_POINT, POINT_TO_POINT_SHORT, SAVINGS, breakEvenHours, jetCardCost, memberCost, saved, usd0 } from "@/lib/member-savings";
 import { SavingsCalc } from "@/components/x/SavingsCalc";
+import { NETWORK_FINE, NETWORK_LINE, OPERATOR_NETWORK } from "@/lib/operator-network";
 
 // Charter first page system (EXJET, Dec 20 2026: "Modernize the whole website
 // pages based on private jet charter"). Every inner page builds from these so
@@ -125,12 +126,12 @@ export function MemberBand({ title = `Save up to ${usd0(saved(100, SAVINGS.whole
 /** Membership savings against a jet card (Dec 21 2026: "Focus heavily on savings with the membership"). */
 export function SavingsTable() {
   return (
-    <div style={{ overflowX: "auto" }}>
+    <div className="x-tw">
       <table className="x-cmp x-savt">
         <thead><tr><th scope="col">Hours</th><th scope="col">Jet card</th><th scope="col">Member at {usd0(SAVINGS.wholesaleLow)}</th><th scope="col">Member at {usd0(SAVINGS.wholesaleHigh)}</th><th scope="col" className="x-me">You save</th></tr></thead>
         <tbody>{SAVINGS.hours.map((h) => (
-          <tr key={h}><td className="x-num">{h}</td><td className="x-num">{usd0(jetCardCost(h))}</td><td className="x-num">{usd0(memberCost(h, SAVINGS.wholesaleLow))}</td><td className="x-num">{usd0(memberCost(h, SAVINGS.wholesaleHigh))}</td>
-            <td className="x-me x-num">{usd0(saved(h, SAVINGS.wholesaleHigh))} to {usd0(saved(h, SAVINGS.wholesaleLow))}</td></tr>
+          <tr key={h}><td className="x-num" data-label="Hours">{h} hours</td><td className="x-num" data-label="Jet card">{usd0(jetCardCost(h))}</td><td className="x-num" data-label={`Member at ${usd0(SAVINGS.wholesaleLow)}`}>{usd0(memberCost(h, SAVINGS.wholesaleLow))}</td><td className="x-num" data-label={`Member at ${usd0(SAVINGS.wholesaleHigh)}`}>{usd0(memberCost(h, SAVINGS.wholesaleHigh))}</td>
+            <td className="x-me x-num" data-label="You save">{usd0(saved(h, SAVINGS.wholesaleHigh))} to {usd0(saved(h, SAVINGS.wholesaleLow))}</td></tr>
         ))}</tbody>
       </table>
     </div>
@@ -150,6 +151,22 @@ export function MemberSavings({ id = "savings", mist = false }: { id?: string; m
       <SavingsTable />
       <div className="x-savbox"><div className="x-cap" style={{ color: "var(--ink2)" }}>Your savings</div><SavingsCalc /></div>
       <p className="x-note">{SAVINGS_FINE}</p>
+    </XSection>
+  );
+}
+
+/** Operator network proof (Dec 21 2026). Rated figures only; EXJET does not own or operate the jets. */
+export function OperatorProof({ id = "operators", mist = false }: { id?: string; mist?: boolean }) {
+  const items = [
+    { figure: OPERATOR_NETWORK.ratedLabel, label: "ARGUS rated operators worldwide" },
+    { figure: OPERATOR_NETWORK.usJetsLabel, label: "Jets in the U.S. alone" },
+    { figure: "Gold+", label: "ARGUS rating of every operator counted" },
+    { figure: "Part 135", label: "Every U.S. charter flight" },
+  ];
+  return (
+    <XSection id={id} mist={mist} cap="Operator network" title={`${OPERATOR_NETWORK.ratedLabel} rated operators. ${OPERATOR_NETWORK.usJetsLabel} jets.`} intro={NETWORK_LINE}>
+      <div className="x-led">{items.map((x) => <div key={x.label}><b className="x-num">{x.figure}</b><span>{x.label}</span></div>)}</div>
+      <p className="x-note">{NETWORK_FINE}</p>
     </XSection>
   );
 }

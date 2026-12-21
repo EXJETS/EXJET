@@ -30,10 +30,10 @@ export default function AircraftIndex() {
                   {list.map((t) => (
                     <tr key={t.slug}>
                       <td><Link href={`/aircraft/${t.slug}`}>{t.name}</Link> <span className="muted">{t.maker}</span></td>
-                      <td className="n">{t.seats}</td>
-                      <td className="n">{t.rangeNm.toLocaleString()} nm</td>
-                      <td className="n">{t.cruiseKts} kt</td>
-                      <td className="n">{t.cabinHeightFt} ft{t.standUp ? ", stand up" : ""}</td>
+                      <td className="n" data-label="Seats">{t.seats}</td>
+                      <td className="n" data-label="Range">{t.rangeNm.toLocaleString()} nm</td>
+                      <td className="n" data-label="Cruise">{t.cruiseKts} kt</td>
+                      <td className="n" data-label="Cabin">{t.cabinHeightFt} ft{t.standUp ? ", stand up" : ""}</td>
                     </tr>
                   ))}
                 </tbody>

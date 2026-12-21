@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/content-helpers";
 import { currentUser } from "@/lib/session";
 import Link from "next/link";
 import { XI } from "@/components/x/icons";
-import { MemberCardArt, MemberSavings, OneDesk, XFaq, XHead, XRequest, XSection } from "@/components/x/page";
+import { MemberCardArt, MemberSavings, OneDesk, OperatorProof, XFaq, XHead, XRequest, XSection } from "@/components/x/page";
 import { Steps } from "@/components/brand/Editorial";
 
 export const dynamic = "force-dynamic";
@@ -72,6 +72,8 @@ export default async function MembershipPage() {
 
       <MemberSavings />
 
+      <OperatorProof mist />
+
       <XSection id="plan" cap="The plan" title="One membership. Three years.">
         <div className="x-plan">
           <div>
@@ -100,10 +102,10 @@ export default async function MembershipPage() {
       </XSection>
 
       <XSection cap="Compare" title="Member, jet card and on demand">
-        <div style={{ overflowX: "auto" }}>
+        <div className="x-tw">
           <table className="x-cmp">
             <thead><tr><th scope="col"><span className="sr-only">Feature</span></th><th scope="col" className="x-me">Member</th><th scope="col">On demand</th></tr></thead>
-            <tbody>{COMPARE.map(([k, a, b]) => <tr key={k}><td>{k}</td><td className="x-me">{a}</td><td>{b}</td></tr>)}</tbody>
+            <tbody>{COMPARE.map(([k, a, b]) => <tr key={k}><td>{k}</td><td className="x-me" data-label="Member">{a}</td><td data-label="On demand">{b}</td></tr>)}</tbody>
           </table>
         </div>
       </XSection>

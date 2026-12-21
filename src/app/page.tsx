@@ -3,7 +3,7 @@ import { FleetRail, HowCharter, OneWayRail, RouteRows, SecHead, Services, Travel
 import { XI } from "@/components/x/icons";
 import Link from "next/link";
 import { POINT_TO_POINT_SHORT } from "@/lib/member-savings";
-import { MemberBand } from "@/components/x/page";
+import { MemberBand, OperatorProof } from "@/components/x/page";
 
 export const dynamic = "force-dynamic";
 export const metadata = { alternates: { canonical: "/" } };
@@ -40,6 +40,8 @@ export default function Home() {
       </div></div>
 
       <MemberBand />
+
+      <OperatorProof />
 
       <div className="x-sec"><div className="x-wrap">
         <SecHead cap="The fleet" title="Aircraft categories" href="/fleet" />

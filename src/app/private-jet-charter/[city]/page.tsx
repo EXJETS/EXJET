@@ -97,9 +97,9 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                 {flights.map((f) => (
                   <tr key={f.to}>
                     <td><Link href={f.href}>{f.toCity}</Link> <span className="code">{f.to}</span></td>
-                    <td className="n">{Math.round(f.nm).toLocaleString()} nm</td>
-                    <td className="n">{f.time.replace("about ", "")}</td>
-                    <td className="n">{f.total ? `${usd(f.total)} · ${className(f.cls)}` : "Quote"}</td>
+                    <td className="n" data-label="Distance">{Math.round(f.nm).toLocaleString()} nm</td>
+                    <td className="n" data-label="Flight time">{f.time.replace("about ", "")}</td>
+                    <td className="n" data-label="Estimate from">{f.total ? `${usd(f.total)} · ${className(f.cls)}` : "Quote"}</td>
                   </tr>
                 ))}
               </tbody>
