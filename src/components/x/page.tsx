@@ -137,7 +137,7 @@ export function SavingsTable() {
     </div>
   );
 }
-export const SAVINGS_FINE = `Example: ${SAVINGS.aircraft}, wholesale operator rates of ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a jet card at ${usd0(SAVINGS.jetCard)} an hour. Rates vary by aircraft, route and date; your quote names the actual rate. Hourly rates are subject to the 7.5% federal excise tax (FET) on U.S. flights. Compare like for like: both sides should include FET, fuel and positioning. ${POINT_TO_POINT} ${MEMBERS_PAY_DIRECT}`;
+export const SAVINGS_FINE = `What EXJET saw on the charter market over the past year, not a quote: ${SAVINGS.aircraft}, wholesale operator rates of ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a jet card at ${usd0(SAVINGS.jetCard)} an hour. Rates vary by aircraft, route and date; your quote names the actual rate. Hourly rates are subject to the 7.5% federal excise tax (FET) on U.S. flights. Compare like for like: both sides should include FET, fuel and positioning. ${POINT_TO_POINT} ${MEMBERS_PAY_DIRECT}`;
 export function MemberSavings({ id = "savings", mist = false }: { id?: string; mist?: boolean }) {
   const lo = Math.ceil(breakEvenHours(SAVINGS.wholesaleLow)!), hi = Math.ceil(breakEvenHours(SAVINGS.wholesaleHigh)!);
   return (

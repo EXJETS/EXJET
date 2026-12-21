@@ -2,6 +2,8 @@
 // Whole sale charter rate 7000-9200/hour + membership vs 13,000/hour jet card. Compare 25 50 75
 // 100 hours", then "+ membership 55k" and "Focus heavily on savings with the membership".
 // Then "Change membership to 65k" (Dec 21 2026, 12:07 AM CT): fee now $65,000.
+/** Dec 21 2026, EXJET: these are the rates he saw on the charter market over the past year. */
+export const SAVINGS_BASIS = "Rates EXJET saw on the charter market over the past year. Not a quote.";
 export const SAVINGS = {
   aircraft: "Challenger 300",
   wholesaleLow: 7000,

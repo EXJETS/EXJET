@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { MEMBERSHIP, PLANS, PLANS_LINE } from "@/lib/membership";
-import { SAVINGS, breakEvenHours, saved, usd0 } from "@/lib/member-savings";
+import { SAVINGS, SAVINGS_BASIS, breakEvenHours, saved, usd0 } from "@/lib/member-savings";
 import { SITE_URL } from "@/lib/content-helpers";
 import { currentUser } from "@/lib/session";
 import Link from "next/link";
@@ -43,7 +43,7 @@ const COMPARE: [string, string, string][] = [
 
 const FAQ = [
   { q: "What does membership cost?", a: "Two plans: $65,000 a year, or $35,000 for a 3 year term. All memberships are paid up front. Flights are billed per trip at wholesale operator rates." },
-  { q: "How much do members save?", a: `On a ${SAVINGS.aircraft} at ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a ${usd0(SAVINGS.jetCard)} an hour jet card: ${usd0(saved(25, SAVINGS.wholesaleHigh))} to ${usd0(saved(25, SAVINGS.wholesaleLow))} at 25 hours and ${usd0(saved(100, SAVINGS.wholesaleHigh))} to ${usd0(saved(100, SAVINGS.wholesaleLow))} at 100 hours. Your quote names the actual rate.` },
+  { q: "How much do members save?", a: `On a ${SAVINGS.aircraft} at ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a ${usd0(SAVINGS.jetCard)} an hour jet card: ${usd0(saved(25, SAVINGS.wholesaleHigh))} to ${usd0(saved(25, SAVINGS.wholesaleLow))} at 25 hours and ${usd0(saved(100, SAVINGS.wholesaleHigh))} to ${usd0(saved(100, SAVINGS.wholesaleLow))} at 100 hours. ${SAVINGS_BASIS} Your quote names the actual rate.` },
   { q: "What are wholesale operator rates?", a: "The rate the operator quotes for the aircraft, passed to members on every trip. Each quote shows one point to point total, taxes included: occupied and non occupied legs, positioning to your departure airport and on to your arrival airport. Subject to FET on U.S. flights." },
   { q: "Who do members pay for flights?", a: "The operator, directly, at the wholesale rate on each quote. EXJET charges only the membership." },
   { q: "Is there a cap on hours or a minimum?", a: "No cap and no minimum. Fly as often as you like and pay per trip." },
@@ -111,6 +111,7 @@ export default async function MembershipPage() {
             <thead><tr><th scope="col"><span className="sr-only">Feature</span></th><th scope="col" className="x-me">Member</th><th scope="col">On demand</th></tr></thead>
             <tbody>{COMPARE.map(([k, a, b]) => <tr key={k}><td>{k}</td><td className="x-me" data-label="Member">{a}</td><td data-label="On demand">{b}</td></tr>)}</tbody>
           </table>
+          <p className="x-note">{SAVINGS_BASIS}</p>
         </div>
       </XSection>
 

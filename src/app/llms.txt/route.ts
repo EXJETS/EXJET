@@ -19,7 +19,7 @@ export function GET() {
     "",
     "## Membership",
     `- [${MEMBERSHIP.name}](${SITE}/membership): wholesale operator rates and every confirmed one way, from ARGUS rated operators. All memberships are paid up front. Members pay operators directly.`,
-    `- Savings example: ${SAVINGS.aircraft} at ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a ${usd0(SAVINGS.jetCard)} an hour jet card, saves ${usd0(saved(100, SAVINGS.wholesaleHigh))} to ${usd0(saved(100, SAVINGS.wholesaleLow))} over 100 flight hours.`,
+    `- Savings, from rates EXJET saw on the charter market over the past year (not a quote): ${SAVINGS.aircraft} at ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a ${usd0(SAVINGS.jetCard)} an hour jet card, saves ${usd0(saved(100, SAVINGS.wholesaleHigh))} to ${usd0(saved(100, SAVINGS.wholesaleLow))} over 100 flight hours.`,
     `- ${POINT_TO_POINT}`,
     `- ${NETWORK_LINE}`,
     "",
