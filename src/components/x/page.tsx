@@ -112,6 +112,8 @@ export function MemberBand({ title = `Save up to ${usd0(saved(100, SAVINGS.whole
             <Link href="/membership#apply" className="x-btn x-lt">Apply for membership</Link>
             <Link href="/membership#savings" className="x-btn x-ol">See your savings</Link>
           </div>
+          {/* Dec 21 2026: "Need Exjet heavily focused on the membership but we do offer on demand charters". */}
+          <p className="x-mb-od">Not a member? <Link href="/#quote">Book on demand</Link>. Any jet, quoted per trip by Part 135 operators.</p>
         </div>
         <div className="x-mb-card x-dsk"><MemberCardArt /></div>
       </div>

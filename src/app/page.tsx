@@ -24,8 +24,8 @@ export default function Home() {
           <div className="x-copy x-wrap">
             <div className="x-cap">Global Access, On-Demand.</div>
             <h1>Private jet charter, <span style={{ whiteSpace: "nowrap" }}>on your time.</span></h1>
-            <p>Search your route, choose a category, and Part 135 operators quote you.</p>
-            <Link href="/membership" className="x-hl-mb"><XI n="gem" />Members fly at wholesale operator rates</Link>
+            <p>Book on demand: search your route, choose a category, and Part 135 operators quote you.</p>
+            <Link href="/membership" className="x-hl-mb"><XI n="gem" />Or join: members fly at wholesale operator rates</Link>
           </div>
         </div>
       </div>

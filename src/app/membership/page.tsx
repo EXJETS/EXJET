@@ -79,6 +79,7 @@ export default async function MembershipPage() {
             <p className="x-pp x-num" style={{ marginTop: 12 }}>{MEMBERSHIP.feeLabel}</p>
             <p className="x-pt">For 3 years, paid up front at signing. No automatic renewal.</p>
             <a href="#apply" className="x-btn x-w" style={{ marginTop: 24 }}>Apply for membership</a>
+            <p className="x-pt" style={{ marginTop: 14 }}>Prefer to fly on demand? <Link href="/#quote">Request a quote</Link>, no membership needed.</p>
           </div>
           <ul>
             {INCLUDED.map(([, t, d]) => <li key={t}><XI n="check" /><span><b>{t}.</b> {d}</span></li>)}

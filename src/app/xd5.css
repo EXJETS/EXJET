@@ -147,3 +147,8 @@ label.x-lb i{color:var(--ink2)}
   .x-sav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
   .x-mb-stats .x-num{font-size:20px}
 }
+/* Dec 21 2026: on demand charter stays a clear second path beside membership. */
+.x-mb-od { margin-top: 18px; font-size: 14px; color: rgba(255,255,255,.72); }
+.x-mb-od a { color: #fff; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.x-plan .x-pt a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.x-hd .x-r .x-acct.x-qt { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }
