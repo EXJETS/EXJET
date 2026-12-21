@@ -40,6 +40,7 @@ describe("KDAL sample departure data", () => {
   });
   it("applies the age rule with its exception families", () => {
     const ok = (raw: string, y: number | null) => departureEligibility(typeInfo(raw), y).eligible;
+    expect(ok("Gulfstream G-IVSP", 1992)).toBe(true);
     expect(ok("Gulfstream G-IV", 1987)).toBe(true);
     expect(ok("Falcon 900B", 1988)).toBe(true);
     expect(ok("Global 6000", 2000)).toBe(true);

@@ -158,13 +158,13 @@ export function MemberSavings({ id = "savings", mist = false }: { id?: string; m
 /** Operator network proof (Dec 21 2026). Rated figures only; EXJET does not own or operate the jets. */
 export function OperatorProof({ id = "operators", mist = false }: { id?: string; mist?: boolean }) {
   const items = [
-    { figure: OPERATOR_NETWORK.ratedLabel, label: "ARGUS rated operators worldwide" },
-    { figure: OPERATOR_NETWORK.usJetsLabel, label: "Jets in the U.S. alone" },
+    { figure: OPERATOR_NETWORK.ratedLabel, label: "ARGUS rated U.S. operators" },
+    { figure: OPERATOR_NETWORK.usJetsLabel, label: "Approved type jets" },
     { figure: "Gold+", label: "ARGUS rating of every operator counted" },
     { figure: "Part 135", label: "Every U.S. charter flight" },
   ];
   return (
-    <XSection id={id} mist={mist} cap="Operator network" title={`${OPERATOR_NETWORK.ratedLabel} rated operators. ${OPERATOR_NETWORK.usJetsLabel} jets.`} intro={NETWORK_LINE}>
+    <XSection id={id} mist={mist} cap="Operator network" title={`${OPERATOR_NETWORK.ratedLabel} ARGUS rated operators. ${OPERATOR_NETWORK.usJetsLabel} jets.`} intro={NETWORK_LINE}>
       <div className="x-led">{items.map((x) => <div key={x.label}><b className="x-num">{x.figure}</b><span>{x.label}</span></div>)}</div>
       <p className="x-note">{NETWORK_FINE}</p>
     </XSection>

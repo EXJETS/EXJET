@@ -21,7 +21,9 @@ export const CATEGORIES: Category[] = [
     seats: "5 to 7 seats",
     range: "Up to about 2,000 nm",
     bestFor: "Regional trips of up to three hours",
-    types: ["Phenom 300", "Citation CJ3", "Citation CJ4"],
+    types: ["Phenom 300", "Phenom 300E", "Citation CJ2", "Citation CJ2+", "Citation CJ3", "Citation CJ3+", "Citation CJ4",
+      "Learjet 40", "Learjet 40XR", "Learjet 45", "Learjet 45XR", "Learjet 70", "Learjet 75", "Pilatus PC-24",
+    ],
   },
   {
     slug: "midsize",
@@ -30,7 +32,10 @@ export const CATEGORIES: Category[] = [
     seats: "7 to 9 seats",
     range: "About 2,000 to 3,000 nm",
     bestFor: "Two to four hour trips with a stand up cabin",
-    types: ["Citation XLS+", "Citation XLS", "Citation Excel", "Citation XL", "Citation Latitude", "Legacy 450", "Praetor 500"],
+    types: [
+      "Citation XLS+", "Citation XLS", "Citation Excel", "Citation XL", "Citation Latitude", "Legacy 450", "Praetor 500",
+      "Hawker 750", "Hawker 800XP", "Hawker 850XP", "Hawker 900XP", "Learjet 60", "Learjet 60XR",
+    ],
   },
   {
     slug: "super-midsize",
@@ -40,9 +45,9 @@ export const CATEGORIES: Category[] = [
     range: "About 3,000 to 3,500 nm",
     bestFor: "Coast to coast nonstop",
     types: [
-      "Challenger 300", "Challenger 350", "Challenger 3500", "Citation X", "Citation X+",
-      "Citation Sovereign", "Citation Sovereign+", "Citation Longitude", "Gulfstream G280",
-      "Legacy 500", "Praetor 600",
+      "Challenger 300", "Challenger 350", "Challenger 3500", "Citation X",
+      "Citation Sovereign", "Citation Sovereign+", "Citation Longitude", "Gulfstream G200", "Gulfstream G280",
+      "Legacy 500", "Praetor 600", "Hawker 1000",
     ],
   },
   {
@@ -54,7 +59,7 @@ export const CATEGORIES: Category[] = [
     bestFor: "Transatlantic with one stop, large groups",
     types: [
       "Gulfstream G450", "Falcon 2000", "Challenger 605", "Challenger 604", "Challenger 650",
-      "Gulfstream GIV-SP", "Gulfstream G350", "Falcon 900", "Legacy 600", "Legacy 650",
+      "Gulfstream GIV-SP", "Gulfstream GIV", "Gulfstream G400", "Gulfstream G350", "Falcon 2000LXS", "Falcon 900", "Falcon 900LX", "Legacy 600", "Legacy 650",
     ],
   },
   {
@@ -65,8 +70,8 @@ export const CATEGORIES: Category[] = [
     range: "5,500 nm and beyond",
     bestFor: "Intercontinental nonstop",
     types: [
-      "Gulfstream G550", "Gulfstream G650", "Gulfstream GV", "Gulfstream G500", "Gulfstream G700",
-      "Gulfstream G800", "Global Express", "Global 5000", "Global 6000", "Global 6500", "Global 7500",
+      "Gulfstream G550", "Gulfstream G650", "Gulfstream G650ER", "Gulfstream GV", "Gulfstream G500", "Gulfstream G600",
+      "Gulfstream G700", "Gulfstream G800", "Global Express", "Global XRS", "Global 5000", "Global 5500", "Global 6000", "Global 6500", "Global 7500",
       "Global 8000", "Falcon 6X", "Falcon 7X", "Falcon 8X",
     ],
   },
@@ -77,7 +82,7 @@ export const CATEGORIES: Category[] = [
     seats: "16 to 50+ seats",
     range: "Varies by configuration",
     bestFor: "Delegations, teams and executive groups",
-    types: ["Boeing Business Jet", "Airbus ACJ", "Lineage 1000", "Challenger 850", "Challenger 800"],
+    types: ["Boeing Business Jet", "Airbus ACJ", "Lineage 1000", "Challenger 850"],
   },
 ];
 

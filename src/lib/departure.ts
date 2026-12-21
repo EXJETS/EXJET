@@ -1,6 +1,7 @@
 import type { Db } from "./db";
 import { findAirport } from "./airports";
 import { evaluate, type ModelInfo } from "./mkt/eligibility";
+import { isApprovedType } from "./approved-types";
 import { DEPARTURE_OPERATORS, DEPARTURE_TAILS } from "../content/departure-tails";
 
 // Marketing names as charter marketplaces list them, mapped to the maker, the
@@ -16,6 +17,10 @@ const TABLE: [RegExp, TypeInfo][] = [
   [/^learjet 45$/i, T("Learjet", "Learjet 45", "light")],
   [/^learjet 60$/i, T("Learjet", "Learjet 60", "midsize")],
   [/^learjet 75$/i, T("Learjet", "Learjet 75", "light")],
+  [/^learjet 40(xr)?$/i, T("Learjet", "", "light")],
+  [/^learjet 70$/i, T("Learjet", "Learjet 70", "light")],
+  [/^learjet 60xr$/i, T("Learjet", "Learjet 60XR", "midsize")],
+  [/^(pilatus )?pc-?24$/i, T("Pilatus", "Pilatus PC-24", "light")],
   [/^phenom 300$/i, T("Embraer", "Phenom 300", "light")],
   [/^praetor 500$/i, T("Embraer", "Praetor 500", "midsize")],
   [/^praetor 600$/i, T("Embraer", "Praetor 600", "super-midsize")],
@@ -42,12 +47,14 @@ const TABLE: [RegExp, TypeInfo][] = [
   [/^gulfstream g-?200$/i, T("Gulfstream", "Gulfstream G200", "super-midsize")],
   [/^gulfstream g-?iv$/i, T("Gulfstream", "Gulfstream GIV", "heavy", GIV)],
   [/^gulfstream g-?ivsp$/i, T("Gulfstream", "Gulfstream GIV-SP", "heavy", GIV)],
+  [/^gulfstream g-?400$/i, T("Gulfstream", "Gulfstream G400", "heavy", GIV)],
   [/^gulfstream g-?450$/i, T("Gulfstream", "Gulfstream G450", "heavy", GIV)],
   [/^gulfstream g-?v$/i, T("Gulfstream", "Gulfstream GV", "ultra-long-range", GIV)],
   [/^gulfstream g-?550$/i, T("Gulfstream", "Gulfstream G550", "ultra-long-range", GIV)],
   [/^gulfstream g-?650er$/i, T("Gulfstream", "Gulfstream G650ER", "ultra-long-range", GIV)],
   [/^gulfstream g-?650$/i, T("Gulfstream", "Gulfstream G650", "ultra-long-range", GIV)],
-  [/^hawker 800(xp|a)$/i, T("Hawker", "", "midsize")],
+  [/^hawker (750|800(xp|a)?|850xp|900xp)$/i, T("Hawker", "", "midsize")],
+  [/^hawker 1000$/i, T("Hawker", "", "super-midsize")],
   [/^beechjet 400a$/i, T("Beechcraft", "Beechjet 400A", "light")],
   [/^(iai )?astra spx$/i, T("IAI", "Astra SPX", "midsize")],
   [/^westwind/i, T("IAI", "", "midsize")],
@@ -67,6 +74,7 @@ export function typeInfo(raw: string): TypeInfo | null {
 /** Same eligibility rule as the operator database: no jets older than 2000, except the listed families. */
 export function departureEligibility(info: TypeInfo | null, year: number | null) {
   if (!info) return { eligible: false, reason: "Type not in the EXJET table" };
+  if (!isApprovedType(info.type)) return { eligible: false, reason: "Not an EXJET approved type" };
   const model: ModelInfo = {
     kind: info.jet === false ? "turboprop_or_piston" : "jet", manufacturer: info.manufacturer, model: info.type,
     category: info.category as ModelInfo["category"], launchYear: null, family: info.family ?? null,
