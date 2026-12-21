@@ -77,3 +77,24 @@ h1,h2,h3,p,li,dd,dt,td,th,label,a,span,b{overflow-wrap:break-word}
 .x-chips a.x-chip{flex:none;height:36px;padding:0 16px;border-radius:3px;border:1px solid var(--plat);font-size:13px;font-weight:500;color:var(--ink);display:flex;align-items:center;gap:8px;text-decoration:none;width:auto;background:none;opacity:1}
 .x-chips a.x-chip span{color:var(--ink2);font-weight:400}
 .x-chips a.x-chip:hover{border-color:var(--navy)}
+
+/* Dec 21: "the text is blocking the g700 hero image". The whole G700 stays clear of the copy.
+   Phones: the photo shows the full aircraft and the copy sits under it on navy.
+   Desktop: the photo is anchored to the top so the tail is never cut, and the copy keeps
+   to the lower left, below the aircraft. */
+.x-hero .x-ph picture{display:block;height:100%}
+.x-hero .x-ph img{object-position:50% 0}
+@media (max-width:959.98px){
+  .x-hero .x-ph{height:auto;overflow:visible}
+  .x-hero .x-ph picture{position:relative;height:clamp(240px,70vw,560px);overflow:hidden}
+  .x-hero .x-ph picture:after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(180deg,rgba(6,33,62,0),#06213E)}
+  .x-hero .x-ph:after{display:none}
+  .x-hero .x-copy{position:static;padding-top:14px;padding-bottom:8px}
+}
+@media (min-width:960px){
+  .x-hero .x-ph{height:clamp(540px,58vw,820px)}
+  .x-hero .x-ph:after{background:linear-gradient(180deg,rgba(6,33,62,0) 52%,rgba(6,33,62,.7) 80%,#06213E 100%)}
+  .x-hero .x-copy{bottom:32px}
+  .x-hero .x-copy>*{max-width:560px}
+  .x-hero .x-copy h1{max-width:620px}
+}

@@ -1199,6 +1199,27 @@ export const HIDDEN_ARTICLE_SLUGS = [
 for (let i = articles.length - 1; i >= 0; i--) if (HIDDEN_ARTICLE_SLUGS.includes(articles[i].slug)) articles.splice(i, 1);
 // Links to an article that is not shown keep their words and lose the link.
 const unlink = (t: string) => t.replace(/\[([^\]]+)\]\(\/insights\/([a-z0-9-]+)\)/g, (m, label: string, slug: string) => (articles.some((a) => a.slug === slug) ? m : label));
+// Dec 21: "Yes, 1 year" ($65,000 term) and "The numbers I gave you is what I experienced on the charter market for the past year".
+const TERMS: [string, string][] = [
+  ["a $65,000 membership or a $35,000 plan", "a $65,000 membership for 1 year or a $35,000 plan"],
+  ["a $65,000 membership, the figure used", "a $65,000 membership for 1 year, the figure used"],
+  ["a $65,000 membership with wholesale", "a $65,000 a year membership with wholesale"],
+  ["a $65,000 fee with wholesale", "a $65,000 a year fee with wholesale"],
+  ["either $65,000 for the membership or", "either $65,000 for a 1 year membership or"],
+  ["In EXJET's illustrative Challenger 300 comparison,", "In EXJET's Challenger 300 comparison, using rates EXJET saw on the charter market over the past year,"],
+  ["In EXJET's illustrative Challenger 300 example,", "In EXJET's Challenger 300 example, using rates EXJET saw on the charter market over the past year,"],
+  ["EXJET's illustrative comparison uses a Challenger 300, a super midsize jet.", "EXJET's comparison uses a Challenger 300, a super midsize jet, at rates EXJET saw on the charter market over the past year."],
+  ["All figures are illustrative.", "Rates are what EXJET saw on the charter market over the past year, not a quote."],
+];
+const terms = (t: string) => TERMS.reduce((x, [a, b]) => x.split(a).join(b), t);
+for (const a of articles) {
+  a.description = terms(a.description);
+  a.summary = a.summary && terms(a.summary);
+  a.faq = a.faq.map((f) => ({ q: f.q, a: terms(f.a) }));
+  a.body = a.body.map((b) =>
+    b.type === "ul" ? { ...b, items: b.items.map(terms) } : b.type === "table" ? { ...b, rows: b.rows.map((r) => r.map(terms)) } : { ...b, text: terms(b.text) },
+  );
+}
 for (const a of articles) {
   a.summary = a.summary && unlink(a.summary);
   a.faq = a.faq.map((f) => ({ q: f.q, a: unlink(f.a) }));
