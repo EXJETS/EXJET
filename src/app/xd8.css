@@ -1,0 +1,51 @@
+/* Range map (Dec 22 2026). Phone: controls, map, key, picker. Desktop: controls and
+   picker on the left, map and key on the right. */
+.x-rm{display:grid;gap:20px;grid-template-areas:"ctl" "map" "pick" "note"}
+.x-rm-ctl{grid-area:ctl;display:grid;gap:16px}
+.x-rm-map{grid-area:map;min-width:0}
+.x-rm-pick{grid-area:pick;min-width:0}
+.x-rm-n{grid-area:note;margin:0}
+.x-rm-f{display:grid;gap:6px}
+.x-rm-f .x-cap{color:var(--ink2)}
+.x-rm-f select{height:44px;border:1px solid var(--plat);border-radius:6px;background:#fff;padding:0 12px;font-size:15px;width:100%;min-width:0}
+.x-rm-load{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;background:#fff;border:1px solid var(--hair);border-radius:8px;padding:14px 16px}
+.x-rm-st{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--ink);min-height:40px}
+.x-rm-st .x-stp{gap:8px}
+.x-rm-st .x-stp button{width:30px;height:30px}
+.x-rm-w{grid-column:1/-1;font-size:12.5px;line-height:1.5;color:var(--ink2);border-top:1px solid var(--hair);padding-top:10px;margin-top:2px}
+.x-rm-w b{color:var(--navy);font-weight:600}
+.x-rm-map svg{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.x-rm-sea{fill:#EEF2F6;stroke:var(--plat);stroke-width:1}
+.x-rm-grat{fill:none;stroke:#D9DFE6;stroke-width:.5}
+.x-rm-land{fill:#CBD3DC;stroke:#fff;stroke-width:.5}
+.x-rm-in{fill:var(--navy);stroke:#fff;stroke-width:1}
+.x-rm-out{fill:#fff;stroke:var(--silver);stroke-width:1}
+.x-rm-o{fill:var(--gold);stroke:var(--navy);stroke-width:2}
+.x-rm-ol{font:600 12px "Inter Variable",Inter,sans-serif;fill:var(--navy);paint-order:stroke;stroke:#fff;stroke-width:3px}
+.x-rm-key{display:grid;gap:10px;margin-top:16px}
+.x-rm-key li{display:grid;grid-template-columns:22px minmax(0,1fr) 32px;gap:10px;align-items:start;padding:12px 14px;background:#fff;border:1px solid var(--hair);border-radius:8px}
+.x-rm-key i{display:block;width:18px;height:0;border-top-width:3px;margin-top:9px}
+.x-rm-key div{display:grid;gap:3px;min-width:0}
+.x-rm-key b{font-size:15px;font-weight:600;color:var(--navy)}
+.x-rm-key span{font-size:14px;color:var(--ink)}
+.x-rm-key small{font-size:12px;line-height:1.45;color:var(--ink2)}
+.x-rm-key button{width:32px;height:32px;display:grid;place-items:center;color:var(--ink2);border-radius:50%}
+.x-rm-key button .x-i{width:16px;height:16px}
+.x-rm-key .x-rm-none{display:block;font-size:14px;color:var(--ink2)}
+.x-rm-no{color:var(--ink2)!important}
+.x-rm-ph{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--ink2);padding-bottom:10px;border-bottom:1px solid var(--hair)}
+.x-rm-pick details{border-bottom:1px solid var(--hair)}
+.x-rm-pick summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;padding:14px 0;font-size:15px;font-weight:600;color:var(--navy)}
+.x-rm-pick summary::-webkit-details-marker{display:none}
+.x-rm-pick summary span{font-size:13px;font-weight:400;color:var(--ink2)}
+.x-rm-rows{display:grid;gap:2px;padding-bottom:10px}
+.x-rm-rows button{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:40px;padding:6px 8px;border-radius:6px;text-align:left;font-size:14px;color:var(--ink)}
+.x-rm-rows button:hover{background:var(--mist)}
+.x-rm-rows button.x-on{background:var(--mist);font-weight:600;color:var(--navy)}
+.x-rm-rows i{width:14px;height:14px;border-radius:3px;border:1.5px solid var(--plat);background:#fff}
+.x-rm-rows b{font-size:13px;font-weight:500;color:var(--ink2)}
+.x-rm-link{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:20px;font-size:14px;color:var(--ink2)}
+@media (min-width:960px){
+  .x-rm{grid-template-columns:340px minmax(0,1fr);grid-template-areas:"ctl map" "pick map" "note note";column-gap:48px;row-gap:24px;align-items:start}
+  .x-rm-pick{align-self:start}
+}

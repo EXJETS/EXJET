@@ -6,7 +6,7 @@ import { Lockup } from "./x/icons";
 // Travel information, Flight desk) and the legal line. Services shown: Charter, Confirmed
 // one ways and Membership (Aircraft sales hidden Dec 21 2026).
 const COLS: { title: string; links: [string, string][] }[] = [
-  { title: "Services", links: [["/private-jet-charter", "Jet charter"], ["/empty-legs", "Confirmed one ways"], ["/membership", "Membership"], ["/fleet", "The fleet"], ["/aircraft", "Aircraft guide"]] },
+  { title: "Services", links: [["/private-jet-charter", "Jet charter"], ["/empty-legs", "Confirmed one ways"], ["/membership", "Membership"], ["/fleet", "The fleet"], ["/aircraft", "Aircraft guide"], ["/range-map", "Range map"]] },
   { title: "Destinations", links: [["/private-jet-charter/dallas", "Dallas"], ["/private-jet-charter/new-york", "New York"], ["/private-jet-charter/los-angeles", "Los Angeles"], ["/private-jet-charter/miami", "Miami"], ["/private-jet-charter/aspen", "Aspen"], ["/private-jet-charter/palm-beach", "Palm Beach"], ["/routes", "Popular routes"], ["/destinations", "All destinations"]] },
   { title: "Manage", links: [["/trips", "My trips"], ["/check-in", "Passengers"], ["/flight-status", "Flight status"], ["/account", "Account"]] },
   { title: "Travel information", links: [["/help#bags", "Bags"], ["/help#pets", "Pets"], ["/help#id", "ID and safety"], ["/how-it-works", "How it works"]] },

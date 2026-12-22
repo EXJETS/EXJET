@@ -17,7 +17,7 @@ export default function AircraftIndex() {
   return (
     <>
       <JsonLd data={breadcrumbs([["Aircraft", "/aircraft"]])} />
-      <XHead crumbs={[["Aircraft"]]} cap="Aircraft guide" title="Private jets for charter" intro="Seats, range and speed for the jets EXJET charters most, by class. Every quote names the exact aircraft and its operator." />
+      <XHead crumbs={[["Aircraft"]]} cap="Aircraft guide" title="Private jets for charter" intro="Seats, range and speed for the jets EXJET charters most, by class. Every quote names the exact aircraft and its operator." actions={<Link href="/range-map" className="x-btn x-lt">Open the range map</Link>} />
       {CATEGORIES.map((c) => {
         const list = aircraftTypes.filter((t) => t.category === c.slug);
         if (!list.length) return null;

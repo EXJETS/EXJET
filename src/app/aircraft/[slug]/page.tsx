@@ -8,6 +8,8 @@ import { CATEGORIES } from "@/lib/catalog";
 import { CLASS_SPECS, rateLabel, usd } from "@/lib/pricing";
 import { reachFrom } from "@/lib/destinations";
 import { pageMeta, faqLd } from "@/lib/seo";
+import { RangeMap } from "@/components/x/RangeMap";
+import { rangeForPage } from "@/lib/range-load";
 
 export function generateStaticParams() {
   return aircraftTypes.map((t) => ({ slug: t.slug }));
@@ -32,11 +34,15 @@ export default async function TypePage({ params }: { params: Promise<{ slug: str
   const cat = CATEGORIES.find((c) => c.slug === t.category)!;
   const rate = CLASS_SPECS[t.category].ratePerHour;
   const reach = reachFrom("KDAL", t.rangeNm);
+  const rng = rangeForPage(t.slug).slice(0, 6);
+  const nb = rng.filter((r) => r.nbaa);
   const same = aircraftTypes.filter((x) => x.category === t.category && x.slug !== t.slug);
   const path = `/aircraft/${t.slug}`;
   const faq = [
     { q: `How many passengers does the ${t.name} seat?`, a: `${t.seats} in a typical charter layout. Each aircraft's exact layout is on the operator's quote.` },
-    { q: `How far can the ${t.name} fly nonstop?`, a: `About ${t.rangeNm.toLocaleString()} nm with light loads, by the manufacturer's published figure. Passengers, bags, winds and the airports reduce it; the operator plans any fuel stop.` },
+    { q: `How far can the ${t.name} fly nonstop?`, a: nb[0]
+      ? `${nb.length > 1 ? `From ${Math.min(...nb.map((r) => r.rangeNm)).toLocaleString()} to ${Math.max(...nb.map((r) => r.rangeNm)).toLocaleString()} nm across its variants` : `About ${nb[0].rangeNm.toLocaleString()} nm`} at NBAA IFR reserves, by the published figure. Passengers, bags, winds and the airports reduce it; the operator confirms final range and any fuel stop.`
+      : `About ${t.rangeNm.toLocaleString()} nm with light loads, by the manufacturer's published figure. Passengers, bags, winds and the airports reduce it; the operator plans any fuel stop.` },
     { q: `How much does it cost to charter a ${t.name}?`, a: rate ? `EXJET's published ${cat.short.toLowerCase()} rate starts at ${usd(rate)} per flight hour before the 7.5% federal excise tax. Your quote adds positioning, overnight and airport fees where they apply.` : `${cat.short} pricing depends on the aircraft and the trip, so EXJET quotes it on request.` },
     { q: `Does the ${t.name} have a stand up cabin?`, a: t.standUp ? `Yes. The cabin is about ${t.cabinHeightFt} ft tall.` : `No. The cabin is about ${t.cabinHeightFt} ft tall, typical for a light jet.` },
   ];
@@ -55,7 +61,7 @@ export default async function TypePage({ params }: { params: Promise<{ slug: str
           { k: "Cruise", v: `${t.cruiseKts} kt` },
           { k: "Cabin height", v: `${t.cabinHeightFt} ft` },
         ]}
-        actions={<><Link href={`/book?category=${t.category}&aircraft=${encodeURIComponent(t.name)}`} className="x-btn x-lt">Request a {t.name}</Link><Link href={`/categories/${cat.slug}`} className="x-btn x-ol">{cat.name} jets</Link></>}
+        actions={<><Link href={`/book?category=${t.category}&aircraft=${encodeURIComponent(t.name)}`} className="x-btn x-lt">Request a {t.name}</Link><Link href="#range" className="x-btn x-ol">Range map</Link></>}
       />
 
       <XSection cap="Overview" title={`Why charter the ${t.name}`}>
@@ -66,13 +72,17 @@ export default async function TypePage({ params }: { params: Promise<{ slug: str
         <p className="x-note">Manufacturer published figures, rounded. Seats are typical charter layouts. Real range depends on passengers, bags, winds and airports.</p>
       </XSection>
 
-      {reach.length > 0 && (
-        <XSection cap="Range" title={`Nonstop from Dallas in a ${t.name}`} intro="Destinations within range with a margin for winds and reserves.">
-          <div className="x-chips">
-            {reach.slice(0, 18).map(({ c, nm }) => <Link key={c.slug} href={`/private-jet-charter/${c.slug}`} className="chip">{c.name} · {Math.round(nm).toLocaleString()} nm</Link>)}
+      <XSection cap="Range" title={`How far the ${t.name} flies`} intro="Pick the airport, passengers and bags. Rings use the maker's published NBAA IFR range." id="range">
+        <RangeMap pool={rng.map((r) => r.id)} initial={rng.map((r) => r.id)} />
+        {reach.length > 0 && (
+          <div className="x-rm-link">
+            <span>Nonstop from Dallas with light loads:</span>
+            <div className="x-chips x-rchips" style={{ padding: 0 }}>
+              {reach.slice(0, 12).map(({ c, nm }) => <Link key={c.slug} href={`/private-jet-charter/${c.slug}`} className="chip">{c.name} · {Math.round(nm).toLocaleString()} nm</Link>)}
+            </div>
           </div>
-        </XSection>
-      )}
+        )}
+      </XSection>
 
       <XSection cap="Questions" title={`${t.name} charter questions`}>
         <XFaq items={faq} />

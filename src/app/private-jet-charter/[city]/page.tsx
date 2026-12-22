@@ -138,6 +138,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             </Link>
           ))}
         </div>
+        <p className="x-rm-link"><Link href={`/range-map?from=${c.airports[0].code}`} className="x-lnk">See how far each jet flies from {findAirport(c.airports[0].code)?.name ?? c.name}</Link></p>
       </XSection>
 
       {near.length > 0 && (

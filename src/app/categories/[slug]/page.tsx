@@ -7,6 +7,8 @@ import { CATEGORIES, getCategory } from "@/lib/catalog";
 import { listAircraft } from "@/lib/data";
 import { AircraftCard } from "@/components/AircraftCard";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
+import { RangeMap } from "@/components/x/RangeMap";
+import { rangeForCategory } from "@/lib/range-load";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +27,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   if (!c) notFound();
   const aircraft = await listAircraft({ category: c.slug });
   const others = CATEGORIES.filter((x) => x.slug !== c.slug);
+  const pool = rangeForCategory(c.slug).sort((a, b) => a.rangeNm - b.rangeNm);
+  // Four rings spread across the class, shortest to longest.
+  const pick = pool.length <= 4 ? pool.map((r) => r.id) : [0, 1, 2, 3].map((k) => pool[Math.round((k * (pool.length - 1)) / 3)].id);
 
   return (
     <>
@@ -43,6 +48,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
         <div className="x-chips">
           {c.types.map((t) => { const ty = typeByName(t); return ty ? <Link key={t} href={`/aircraft/${ty.slug}`} className="chip">{t}</Link> : <span key={t} className="chip">{t}</span>; })}
         </div>
+      </XSection>
+
+      <XSection cap="Range" title={`How far ${c.name.toLowerCase()} jets fly`} intro="Pick the airport, passengers and bags, then any type in the class." id="range">
+        <RangeMap pool={pool.map((r) => r.id)} initial={pick} />
       </XSection>
 
       {aircraft.length > 0 && (
