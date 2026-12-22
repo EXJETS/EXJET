@@ -1,4 +1,4 @@
-import { MemberBand } from "@/components/x/page";
+import { MemberBand, XHead, XSection } from "@/components/x/page";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FLEET, FleetCard, HowCharter, SecHead } from "@/components/x/cards";
@@ -15,17 +15,15 @@ export const metadata: Metadata = {
 export default function FleetPage() {
   return (
     <>
-      <div className="x-wrap">
-        <div className="x-ph2"><div className="x-cap">The fleet</div><h1>Aircraft categories</h1><p>Five classes. Part 135 operators only. The whole jet is yours.</p></div>
-      </div>
-      <div className="x-sec" style={{ paddingTop: 20 }}><div className="x-wrap">
+      <XHead crumbs={[["The fleet"]]} cap="The fleet" title="Aircraft categories" intro="Five classes. Part 135 operators only. The whole jet is yours." />
+      <XSection cap="Five classes" title="Choose a class">
         <div className="x-air">{FLEET.map((c) => <FleetCard key={c} c={c} book />)}</div>
         <p className="x-note"><XI n="info" />Rates are starting hourly rates for the class. Your quote names the operator, tail and crew before you pay.</p>
-      </div></div>
+      </XSection>
       <div className="x-sec"><div className="x-wrap">
         <SecHead cap="Jet charter" title="How it works" />
         <HowCharter />
-        <div style={{ marginTop: 24 }}><Link href="/" className="x-btn">Start a charter</Link></div>
+        <div style={{ marginTop: 24 }}><Link href="/#quote" className="x-btn">Start a charter</Link></div>
       </div></div>
       <MemberBand />
     </>

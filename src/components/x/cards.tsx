@@ -74,7 +74,7 @@ export function TravelInfo() {
 export function Services() {
   return (
     <div className="x-svc x-s3">
-      <Link href="/" className="x-sv"><span className="x-ic"><XI n="plane" /></span><h3>Jet charter</h3><p>The whole aircraft. Your schedule, any airport.</p></Link>
+      <Link href="/#quote" className="x-sv"><span className="x-ic"><XI n="plane" /></span><h3>Jet charter</h3><p>The whole aircraft. Your schedule, any airport.</p></Link>
       <Link href="/empty-legs" className="x-sv"><span className="x-ic"><XI n="tko" /></span><h3>Confirmed one ways</h3><p>Set departures. Firm prices.</p></Link>
       <Link href="/membership" className="x-sv"><span className="x-ic"><XI n="gem" /></span><h3>Membership</h3><p>$65,000 a year or $35,000 for 3 years. Wholesale operator rates and every confirmed one way.</p></Link>
     </div>
@@ -98,7 +98,7 @@ export function FleetCard({ c, book = false }: { c: CategorySlug; book?: boolean
   const body = (<>
     <div className="x-airp"><FitImg src={s.photo ?? "/images/jet-placeholder.svg"} alt={`${cat.short}, ${cat.types[0]}`} frame={16 / 10} loading="lazy" /></div>
     <div className="x-airb">
-      <div className="x-airh"><h2>{cat.name}</h2><span>{cat.types.slice(0, 3).join(" · ")}</span></div>
+      <div className="x-airh"><h3>{cat.name}</h3><span>{cat.types.slice(0, 3).join(" · ")}</span></div>
       <ul className="x-airs">
         <li><XI n="users" />{s.maxSeats} seats</li>
         <li><XI n="ruler" />{s.rangeNm.toLocaleString("en-US")} nm</li>

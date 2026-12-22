@@ -1,10 +1,8 @@
-import { MemberBand } from "@/components/x/page";
+import { MemberBand, XHead, XSection } from "@/components/x/page";
 import { typeByName } from "@/content/aircraft-types";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Gauge, Clock } from "@/components/icons";
-import { CabinSeat } from "@/components/icons";
 import { CATEGORIES, getCategory } from "@/lib/catalog";
 import { listAircraft } from "@/lib/data";
 import { AircraftCard } from "@/components/AircraftCard";
@@ -30,47 +28,41 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
-      <JsonLd data={breadcrumbs([["Charter categories", "/search"], [`${c.name} jets`, `/categories/${c.slug}`]])} />
-      <div className="border-b border-line bg-mist/60">
-        <div className="wrap py-12 lg:py-16">
-          <Link href="/search" className="eyebrow hover:text-ink">Charter categories</Link>
-          <h1 className="mt-2 text-[24px] lg:text-[31px] font-semibold tracking-[-0.01em]">{c.name} jets</h1>
-          <p className="muted mt-3 max-w-2xl text-[17px]">{c.bestFor}.</p>
-          <div className="mt-6 flex flex-wrap gap-3 text-[14px]">
-            <span className="chip"><CabinSeat size={15} /> {c.seats}</span>
-            <span className="chip"><Gauge size={15} /> {c.range}</span>
-            <span className="chip"><Clock size={15} /> {c.bestFor}</span>
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={`/search?category=${c.slug}`} className="btn-primary">Search {c.name.toLowerCase()} jets <ArrowRight size={16} /></Link>
-            <Link href={`/book?category=${c.slug}`} className="btn-secondary">Book this class</Link>
-          </div>
-        </div>
-      </div>
+      <JsonLd data={breadcrumbs([["Charter categories", "/fleet"], [`${c.name} jets`, `/categories/${c.slug}`]])} />
+      {/* Layout pass, Dec 22 2026: same head and section template as every other page. */}
+      <XHead
+        crumbs={[["Charter categories", "/fleet"], [`${c.name} jets`]]}
+        cap="Charter category"
+        title={`${c.name} jets`}
+        intro={`${c.bestFor}.`}
+        facts={[{ k: "Seats", v: c.seats }, { k: "Range", v: c.range }, { k: "Types", v: String(c.types.length) }]}
+        actions={<><Link href={`/book?category=${c.slug}`} className="x-btn x-lt">Charter a {c.name.toLowerCase()} jet</Link><Link href={`/search?category=${c.slug}`} className="x-btn x-ol">Search this class</Link></>}
+      />
 
-      <div className="wrap py-12">
-        <h2 className="h2">Types in this category</h2>
-        <div className="mt-4 flex flex-wrap gap-2">
+      <XSection cap="Aircraft" title="Types in this category">
+        <div className="x-chips">
           {c.types.map((t) => { const ty = typeByName(t); return ty ? <Link key={t} href={`/aircraft/${ty.slug}`} className="chip">{t}</Link> : <span key={t} className="chip">{t}</span>; })}
         </div>
+      </XSection>
 
-        {aircraft.length > 0 && <>
-          <h2 className="h2 mt-12">Listed aircraft</h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {aircraft.length > 0 && (
+        <XSection cap="Available" title="Listed aircraft">
+          <div className="x-cards">
             {aircraft.map((a) => <AircraftCard key={a.id} a={a} />)}
           </div>
-        </>}
+        </XSection>
+      )}
 
-        <h2 className="h2 mt-16">Other categories</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <XSection cap="Compare" title="Other categories" href="/fleet" label="The fleet">
+        <div className="x-cards">
           {others.map((o) => (
-            <Link key={o.slug} href={`/categories/${o.slug}`} className="card p-4 transition hover:ring-ink">
-              <p className="font-semibold">{o.name}</p>
-              <p className="muted text-[13px]">{o.seats}</p>
+            <Link key={o.slug} href={`/categories/${o.slug}`} className="x-card">
+              <h3>{o.name}</h3>
+              <p>{o.seats}</p>
             </Link>
           ))}
         </div>
-      </div>
+      </XSection>
       <MemberBand />
     </>
   );

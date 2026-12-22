@@ -71,7 +71,7 @@ export default async function OneWays({ searchParams }: { searchParams: Promise<
         lead={pick ? `${pick.maker} ${pick.type}, ${pick.seats} seats, ${oneWayWindow(pick)}. The trip desk confirms with the operator before anything is charged.` : "Tell us where you fly. New one ways on your routes come to you first."}
         points={[["mail", "Requests go to charter@exjet.com.", "Answered by the trip desk."], ["shield", "Nothing is charged", "until the operator confirms."]]}>
         <div className="x-cap">{pick ? "Request" : "Alerts"}</div>
-        <h2>{pick ? "Your details" : "Your routes"}</h2>
+        <h3 className="x-fh">{pick ? "Your details" : "Your routes"}</h3>
         <div style={{ marginTop: 16 }}>
           <InquiryForm service="empty-legs" submitLabel={pick ? "Request this flight" : "Register your routes"} inboxLabel="charter@exjet.com" defaults={defaults}
             hidden={pick ? { leg: `${pick.ref} ${pick.from_icao} to ${pick.to_icao}, ${oneWayWindow(pick)}, ${pick.maker} ${pick.type}` } : {}}

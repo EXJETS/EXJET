@@ -127,7 +127,7 @@ export default async function MembershipPage() {
       <XRequest id="apply" cap="Apply" title="Apply for membership" lead={<>By application. Nothing is charged before you sign. No automatic renewal. See the <Link href="/legal/membership" className="underline">Membership terms</Link>.</>}
         points={[["mail", "Applications go to charter@exjet.com.", "Answered by the trip desk."], ["shield", "Paid up front at signing.", `${PLANS_LINE}.`]]}>
         <div className="x-cap">Application</div>
-        <h2>Your details</h2>
+        <h3 className="x-fh">Your details</h3>
         <div style={{ marginTop: 16 }}>
           <InquiryForm service="membership" submitLabel="Apply for membership" inboxLabel={MEMBERSHIP.inbox}
             fields={[

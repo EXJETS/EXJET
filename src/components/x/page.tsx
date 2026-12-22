@@ -94,27 +94,30 @@ export function MemberCardArt({ since = "2027" }: { since?: string }) {
     </div>
   );
 }
-export function MemberBand({ title = `Save up to ${usd0(saved(100, SAVINGS.wholesaleLow))} on 100 hours.`, cap = "EXJET Membership" }: { title?: string; cap?: string }) {
+// Layout pass (Dec 22 2026, "detailed but not overwhelming"): the full band
+// with figures and benefits shows once, on the home page. Every other page
+// closes with the compact band: title, one line, two actions.
+export function MemberBand({ title = `Save up to ${usd0(saved(100, SAVINGS.wholesaleLow))} on 100 hours.`, cap = "EXJET Membership", full = false }: { title?: string; cap?: string; full?: boolean }) {
   return (
     <section className="x-sec" aria-label="EXJET Membership"><div className="x-wrap">
-      <div className="x-mband">
+      <div className={`x-mband${full ? "" : " x-mb-c"}`}>
         <div className="x-mb-copy">
           <div className="x-cap">{cap}</div>
           <h2>{title}</h2>
           <p className="x-mb-price">{SAVINGS.aircraft} at wholesale operator rates plus the <span className="x-num">{usd0(SAVINGS.fee)}</span> membership, against a {usd0(SAVINGS.jetCard)} an hour jet card.</p>
-          <div className="x-mb-stats">
+          {full && <><div className="x-mb-stats">
             {[50, 100].map((h) => <div key={h}><span className="x-num">{usd0(saved(h, SAVINGS.wholesaleLow))}</span><span>saved over {h} hours</span></div>)}
             <div><span className="x-num">{Math.ceil(breakEvenHours(SAVINGS.wholesaleLow)!)} to {Math.ceil(breakEvenHours(SAVINGS.wholesaleHigh)!)} h</span><span>to pay back the fee</span></div>
           </div>
           <ul className="x-mb-list">
             {MEMBER_BENEFITS.map(([i, t, d]) => <li key={t}><XI n={i} /><span><b>{t}.</b> {d}</span></li>)}
-          </ul>
+          </ul></>}
           <div className="x-actb">
             <Link href="/membership#apply" className="x-btn x-lt">Apply for membership</Link>
             <Link href="/membership#savings" className="x-btn x-ol">See your savings</Link>
           </div>
           {/* Dec 21 2026: "Need Exjet heavily focused on the membership but we do offer on demand charters". */}
-          <p className="x-mb-od">Not a member? <Link href="/#quote">Book on demand</Link>. Any jet, quoted per trip by Part 135 operators.</p>
+          {full && <p className="x-mb-od">Not a member? <Link href="/#quote">Book on demand</Link>. Any jet, quoted per trip by Part 135 operators.</p>}
         </div>
         <div className="x-mb-card x-dsk"><MemberCardArt /></div>
       </div>

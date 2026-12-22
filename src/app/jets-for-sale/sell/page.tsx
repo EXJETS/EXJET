@@ -38,7 +38,7 @@ export default function SellPage() {
         lead={<>The sales desk replies from {inboxAddress("sales")}. Verified owners can also <Link href="/jets-for-sale/list">submit a full listing</Link>.</>}
         fine={<>{SALES_FEE.line} Auction terms are confirmed before launch.</>}>
         <div className="x-cap">Seller</div>
-        <h2>Your aircraft</h2>
+        <h3 className="x-fh">Your aircraft</h3>
         <div style={{ marginTop: 16 }}>
           <InquiryForm service="sell-aircraft" submitLabel="Submit aircraft" inboxLabel={inboxAddress("sales")}
             fields={[

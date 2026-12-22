@@ -9,9 +9,9 @@ export const dynamic = "force-dynamic";
 export const metadata = { alternates: { canonical: "/" } };
 
 // Home (EXJET, a jet charter company, Dec 17 2026): G700 hero, charter
-// search first, the fleet, how charter works, confirmed one ways, popular
-// routes, travel information, three services. Dec 21 2026: the membership band
-// sits right under the search ("Focus heavily on Exjet membership").
+// search first. Dec 21 2026: membership leads ("Focus heavily on Exjet
+// membership"). Dec 22 2026 layout pass: the three offers, membership, how it
+// works, operator proof, one ways, fleet, routes, reading.
 export default function Home() {
   return (
     <>
@@ -39,19 +39,21 @@ export default function Home() {
         </div>
       </div></div>
 
-      <MemberBand />
-
-      <OperatorProof />
-
+      {/* Layout pass, Dec 22 2026: what EXJET offers first, then membership,
+          how it works and proof, then inventory and reading. */}
       <div className="x-sec"><div className="x-wrap">
-        <SecHead cap="The fleet" title="Aircraft categories" href="/fleet" />
-        <FleetRail />
+        <SecHead cap="EXJET" title="Three ways to fly" />
+        <Services />
       </div></div>
+
+      <MemberBand full />
 
       <div className="x-sec"><div className="x-wrap">
         <SecHead cap="Jet charter" title="How charter works" />
         <HowCharter />
       </div></div>
+
+      <OperatorProof mist />
 
       <div className="x-sec"><div className="x-wrap">
         <SecHead cap="This week" title="Confirmed one ways" href="/empty-legs" />
@@ -59,18 +61,18 @@ export default function Home() {
       </div></div>
 
       <div className="x-sec"><div className="x-wrap">
+        <SecHead cap="The fleet" title="Aircraft categories" href="/fleet" />
+        <FleetRail />
+      </div></div>
+
+      <div className="x-sec"><div className="x-wrap">
         <SecHead cap="From Dallas" title="Popular routes" href="/routes" />
         <RouteRows />
       </div></div>
 
-      <div className="x-sec"><div className="x-wrap">
-        <SecHead cap="Before you fly" title="Travel information" />
+      <div className="x-sec x-last"><div className="x-wrap">
+        <SecHead cap="Before you fly" title="Travel information" href="/insights" label="All articles" />
         <TravelInfo />
-      </div></div>
-
-      <div className="x-sec x-mist"><div className="x-wrap">
-        <SecHead cap="EXJET" title="Services" />
-        <Services />
       </div></div>
     </>
   );

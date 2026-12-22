@@ -106,10 +106,15 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             </table>
           </div>
           <p className="x-note">Estimates only. The operator&apos;s quote is final and lists positioning, overnight and airport fees before you sign.</p>
+          {rts.length > 0 && (
+            <div className="x-chips x-rchips" aria-label={`${c.name} route guides`}>
+              {rts.slice(0, 9).map((r) => <Link key={r.slug} href={`/routes/${r.slug}`} className="chip">{r.from.city} to {r.to.city}</Link>)}
+            </div>
+          )}
         </XSection>
       )}
 
-      {rts.length > 0 && (
+      {flights.length === 0 && rts.length > 0 && (
         <XSection cap="Routes" title={`${c.name} routes`} href="/routes" label="All routes">
           <div className="x-cards">
             {rts.slice(0, 9).map((r) => (
@@ -135,10 +140,6 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         </div>
       </XSection>
 
-      <XSection cap="Questions" title={`Flying private in ${c.name}`}>
-        <XFaq items={faq} />
-      </XSection>
-
       {near.length > 0 && (
         <XSection cap={c.region} title="Nearby destinations" href="/destinations" label="All destinations">
           <div className="x-chips">
@@ -149,6 +150,10 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           </div>
         </XSection>
       )}
+
+      <XSection cap="Questions" title={`Flying private in ${c.name}`}>
+        <XFaq items={faq} />
+      </XSection>
 
       <CharterBand title={`Fly private from ${c.name}`} />
     </>

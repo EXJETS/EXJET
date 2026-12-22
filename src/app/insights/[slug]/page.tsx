@@ -25,6 +25,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const a = getArticle((await params).slug);
   if (!a) notFound();
   const related = [...articles.filter((x) => x.slug !== a.slug && x.category === a.category), ...articles.filter((x) => x.slug !== a.slug && x.category !== a.category)].slice(0, 3);
+  const firstH2 = a.body.findIndex((b) => b.type === "h2");
   const modified = a.updatedAt ?? a.publishedAt;
   const jsonLd = [
     {
@@ -67,7 +68,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             {a.body.map((b, i) =>
               b.type === "p" ? <p key={i}><Rich text={b.text} /></p> :
               b.type === "h2" ? <h2 key={i}>{b.text}</h2> :
-              b.type === "h3" ? <h3 key={i}>{b.text}</h3> :
+              // A subheading before the first section heading reads as a section heading (no h1 to h3 jump).
+              b.type === "h3" ? (firstH2 === -1 || i < firstH2 ? <h2 key={i}>{b.text}</h2> : <h3 key={i}>{b.text}</h3>) :
               b.type === "ul" ? <ul key={i}>{b.items.map((x, j) => <li key={j}><Rich text={x} /></li>)}</ul> :
               b.type === "table" ? (
                 <div key={i} className="x-tw"><table className="x-dt">

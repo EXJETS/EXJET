@@ -49,7 +49,7 @@ export default function PrivateSalesPage() {
       </XSection>
       <XRequest id="details" cap="Request details" title="Request details" lead={`Sales desk: ${inboxAddress("sales")}`} fine={SALES_FEE.line}>
         <div className="x-cap">Buyer</div>
-        <h2>Your details</h2>
+        <h3 className="x-fh">Your details</h3>
         <div style={{ marginTop: 16 }}>
           <InquiryForm service="jet-for-sale" submitLabel="Request details" inboxLabel={inboxAddress("sales")}
             hidden={{ aircraft: a ? `${a.year} ${a.type}` : "Private sale" }}

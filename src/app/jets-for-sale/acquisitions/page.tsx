@@ -27,7 +27,7 @@ export default function AcquisitionsPage() {
       </XSection>
       <XRequest id="brief" cap="Buyer brief" title="Tell us what to find" lead={`Briefs go to the sales desk at ${inboxAddress("sales")} and are kept private.`} fine={SALES_FEE.line}>
         <div className="x-cap">Buyer brief</div>
-        <h2>Your aircraft</h2>
+        <h3 className="x-fh">Your aircraft</h3>
         <div style={{ marginTop: 16 }}>
           <InquiryForm service="sales-acquisition" submitLabel="Send buyer brief" inboxLabel={inboxAddress("sales")}
             fields={[

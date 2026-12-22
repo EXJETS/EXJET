@@ -42,7 +42,7 @@ export default function AircraftIndex() {
           </XSection>
         );
       })}
-      <XSection title="Figures"><p className="x-note">Manufacturer published figures, rounded. Seats are typical charter layouts. Real range depends on passengers, bags, winds and airports.</p></XSection>
+      <div className="x-wrap"><p className="x-note x-notel">Manufacturer published figures, rounded. Seats are typical charter layouts. Real range depends on passengers, bags, winds and airports.</p></div>
       <CharterBand />
     </>
   );

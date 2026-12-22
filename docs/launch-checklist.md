@@ -2,61 +2,59 @@
 
 Website first. Staging is PR #80 and the private preview. Nothing goes live until EXJET reviews the preview and says go live.
 
-Status: **Done**, **Yours** (waiting on EXJET), **Counsel** (attorney review).
+Status: **Done**, **Yours** (waiting on EXJET), **Counsel** (attorney review). Updated Dec 22 2026.
 
-## 1. Brand
+## 1. Brand and design
 
 | Item | Status | Note |
 |---|---|---|
-| Nav bar mark | Done | Chevron alone, slim bar 52 px phone, 64 px desktop |
-| Wordmark | Done | Michroma EXJET everywhere else, navy #06213E and platinum |
-| Icons and favicon | Done | Jet focused set, app icons and favicon from the wordmark |
-| Photography | Done | Private jet images only. Group and cargo photos no longer needed for launch |
+| Nav bar mark | Done | Chevron alone, slim bar |
+| Wordmark | Done | Michroma EXJET, about 21% bolder (Dec 20), navy #06213E and platinum |
+| Icons | Done | One set: Lucide (ISC), 1.5 stroke everywhere (Dec 21). See THIRD_PARTY_NOTICES.md |
+| Layout | Done | One head, section and closing template on every page; hubs grouped; one heading order (Dec 22) |
+| Photography | Yours | 8 manufacturer marketing photos with no written license. Get written permission or a stock license, or replace, before launch. Light and VIP classes and 34 of 42 aircraft types show a navy panel, no photo |
 
 ## 2. Services and pages
 
 | Item | Status | Note |
 |---|---|---|
-| Four services | Done | Jet charter, Confirmed one ways, Membership, Aircraft sales & acquisitions (Dec 20) |
-| Empty legs label | Yours | Site says "Confirmed one ways" (Dec 17). Dec 20 list said "Empty leg" |
-| Membership price | Settled | $35,000 for 3 years, paid up front (Dec 20). Replaces $55,000 a year (Dec 20), $75,000 (Dec 17) and $25,000 founding. Whether a $55,000 tier stays is open |
-| Sales and acquisition fee | Settled | $150,000 flat or 2% of the price, whichever is greater (Dec 20) |
-| Aircraft sales | Done | 2014 Citation M2 sold (N74KM, $3.3M), off market 2010 G550 under NDA, buyer briefs, sell your aircraft |
-| Sample auctions | Done | Hidden until real lots exist (switch EXJET_SAMPLE_AUCTIONS) |
-| Hidden pages | Done | Group charter, cargo charter, management, dry lease, fractional kept, unlinked, not indexed |
-| Search box | Done | Jet charter box. Best fit by passengers, bags and distance |
+| Offers | Done | Jet charter, Confirmed one ways, Membership (Dec 21). Aircraft sales, group and cargo hidden, not deleted |
+| Membership price | Done | $65,000 for 1 year and $35,000 for 3 years, paid up front, no automatic renewal (Dec 21) |
+| Savings comparison | Done | Challenger 300 at $7,000 to $9,200 an hour plus the fee against a $13,000 jet card; subject to FET on U.S. flights; members pay operators directly |
+| Operator network | Done | 285 ARGUS rated operators, 2,600+ jets, approved types only |
+| Empty legs label | Yours | Site says "Confirmed one ways" (Dec 17); later messages say "Empty leg". Keep or change |
+| Insights | Done | 75 articles |
 
 ## 3. Requests and inboxes
 
 | Item | Status | Note |
 |---|---|---|
-| Routing | Done | Charter, one ways and membership to charter@exjet.com; sales to sales@exjet.com |
-| Inboxes exist | Yours | Confirm charter@ and sales@ are live, and who answers each |
-| Production email | Yours | Resend key and verified sending domain in production settings |
-| Marketplace flag | Done | Off in production; requests go to the desk inboxes |
+| Routing | Done | Charter, one ways and membership to charter@exjet.com |
+| Inboxes exist | Yours | Confirm charter@exjet.com is live and who answers it |
+| Production email | Yours | Resend account, verified exjet.com sending domain (DNS records), RESEND_API_KEY |
 
 ## 4. SEO
 
 | Item | Status | Note |
 |---|---|---|
-| Titles, descriptions, canonicals, JSON-LD | Done | Broker wording, two desk contact points |
-| Sitemap and robots | Done | Previews never indexed; hidden services left out |
-| llms.txt | Done | Four services, two inboxes |
+| Titles, descriptions, canonicals, JSON-LD, sitemap, robots, llms.txt | Done | Previews never indexed |
 | Search Console and Bing | Yours | Verify exjet.com and submit the sitemap after launch |
 
 ## 5. Legal
 
 | Item | Status | Note |
 |---|---|---|
-| Broker disclosures (14 CFR 295) | Done | Footer, results, booking, checkout, service pages |
-| Terms, privacy, refunds, cookies, accessibility | Counsel | Drafted on the site |
-| Open points | Counsel | Broker role, broker insurance, membership terms, aircraft sales role, firm price and "Confirmed" claims, refund timing, privacy, arbitration |
+| Broker disclosures (14 CFR 295) | Done | Footer, results, booking, service pages |
+| Terms, privacy, privacy choices, refunds, cookies, accessibility, membership terms | Counsel | Drafted on the site, marked for attorney review |
+| Open answers | Yours, Counsel | Broker insurance limits and the other open legal points in the legal notes |
 
 ## 6. Go live
 
 | Item | Status | Note |
 |---|---|---|
-| Production settings | Yours | Database, session secret, site URL, inbox overrides if needed |
+| Vercel | Yours | Grant access to the Vercel team, or create the project from the EXJETS/EXJET repo yourself |
+| Production settings | Yours | NEXT_PUBLIC_SITE_URL=https://exjet.com, SESSION_SECRET (long random), DATABASE_URL (Postgres), ADMIN_EMAILS, RESEND_API_KEY, EMAIL_FROM. Optional: TWILIO_* for phone codes |
+| Production build | Done | Builds and runs with production settings; marketplace, sample tails and sample auctions off (Dec 22) |
 | Merge PR #80 and deploy | Yours | Only after EXJET says go live |
 | DNS for exjet.com | Yours | Point to Vercel, check HTTPS |
 | Analytics | Yours | Choose a tool; cookie notice follows it |
