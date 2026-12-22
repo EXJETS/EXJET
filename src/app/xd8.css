@@ -49,3 +49,4 @@
   .x-rm{grid-template-columns:340px minmax(0,1fr);grid-template-areas:"ctl map" "pick map" "note note";column-gap:48px;row-gap:24px;align-items:start}
   .x-rm-pick{align-self:start}
 }
+.x-rm-key .x-rm-rwy{display:block;font-size:13px;color:var(--ink2);margin-top:2px}

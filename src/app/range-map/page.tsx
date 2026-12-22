@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { runwayFigs } from "@/content/runway-data";
 import { XHead, XSection, CharterBand } from "@/components/x/page";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { RangeMap } from "@/components/x/RangeMap";
@@ -38,13 +39,14 @@ export default function RangeMapPage() {
             <h3>{g.cat.name}<span>{g.types.length} types</span></h3>
             <div className="x-dtw">
               <table className="x-dt">
-                <thead><tr><th>Aircraft</th><th>Range</th><th>Passengers</th><th>Source</th></tr></thead>
+                <thead><tr><th>Aircraft</th><th>Range</th><th>Passengers</th><th>Takeoff</th><th>Source</th></tr></thead>
                 <tbody>
                   {g.types.map((t) => (
                     <tr key={t.id}>
                       <td><Link href={`/aircraft/${t.page}`}>{t.name}</Link></td>
                       <td className="n" data-label="Range">{t.rangeNm.toLocaleString()} nm{t.nbaa ? "" : "*"}</td>
                       <td className="n" data-label="Passengers">{t.pax ?? "Not stated"}</td>
+                      <td className="n" data-label="Takeoff">{runwayFigs[t.id] ? `${runwayFigs[t.id].takeoffFt.toLocaleString()} ft` : "Not stated"}</td>
                       <td data-label="Source">{t.source}</td>
                     </tr>
                   ))}
@@ -53,7 +55,7 @@ export default function RangeMapPage() {
             </div>
           </div>
         ))}
-        <p className="x-note x-notel">NBAA IFR reserves, zero wind, standard day. Makers&apos; figures where published; Jetcraft, Business Jet Traveler or the BCA Purchase Planning Handbook where the maker publishes no current figure. * Not on an NBAA IFR basis: the maker gives a nominal figure without reserves. Operators confirm final range and any fuel stop on the quote.</p>
+        <p className="x-note x-notel">NBAA IFR reserves, zero wind, standard day. Makers&apos; figures where published; Jetcraft, Business Jet Traveler or the BCA Purchase Planning Handbook where the maker publishes no current figure. * Not on an NBAA IFR basis: the maker gives a nominal figure without reserves. Takeoff is the published field length at max takeoff weight, sea level, standard day; heat, altitude, a wet runway or a lighter load change it. Operators confirm final range, runway and any fuel stop on the quote.</p>
       </XSection>
       <CharterBand title="Fly the jet that reaches nonstop" />
     </>

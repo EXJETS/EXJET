@@ -10,6 +10,7 @@ import { cities } from "@/content/cities";
 import { rangeTypes, type RangeType } from "@/content/range-data";
 import { LOAD_BAGS, LOAD_LB, loadLb, rangeFor, hasRing, rangeGroups, type Load, type LoadBag, type RangeStatus } from "@/lib/range-load";
 import { XI } from "./icons";
+import { runwayFigs } from "@/content/runway-data";
 
 // Range map (Dec 22 2026, user: "range map with NBAA IFR reserve for every type
 // approved ... based on passenger bags"). Azimuthal equidistant projection centred
@@ -139,6 +140,7 @@ export function RangeMap({ pool, initial, from = "KDAL", full = false }: {
               <div>
                 <b><Link href={`/aircraft/${t.page}`}>{t.name}</Link></b>
                 <span className={hasRing(s) ? "" : "x-rm-no"}>{statusText(t, s)}{hasRing(s) ? ` · reaches ${reach(s.nm)} of ${dests.length} EXJET destinations` : ""}</span>
+                {runwayFigs[t.id] && <span className="x-rm-rwy">Runway: {runwayFigs[t.id].takeoffFt.toLocaleString()} ft paved for a full weight takeoff ({runwayFigs[t.id].source})</span>}
                 <small>{t.basis}. {t.sourceKind === "maker" ? t.source : `${t.source}, as the maker publishes no current figure`}.{t.note ? ` ${t.note}` : ""}</small>
               </div>
               <button type="button" onClick={() => toggle(t.id)} aria-label={`Remove ${t.name}`}><XI n="x" /></button>
