@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { liveOneWays, oneWayWindow, type OneWay } from "@/lib/one-ways";
 import { routes } from "@/content/routes";
-import { CLASS_SPECS, tripEstimate, usd } from "@/lib/pricing";
+import { RouteGrid } from "./RouteCard";
+import { CLASS_SPECS, usd } from "@/lib/pricing";
 import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
 import { FitImg } from "@/components/FitImg";
 import { XI } from "./icons";
-import { usToday } from "@/lib/today";
 
 const short = (c: string) => (c.length === 4 && c.startsWith("K") ? c.slice(1) : c);
-const plusDays = (n: number) => { const d = new Date(`${usToday()}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 /** Confirmed one way as a boarding pass card, as the EXJET desk posted it. */
 export function OneWayPost({ l, cta = false }: { l: OneWay; cta?: boolean }) {
@@ -38,26 +37,10 @@ export async function OneWayRail({ n = 3 }: { n?: number }) {
   return <div className="x-rail">{legs.map((l) => <OneWayPost key={l.ref} l={l} cta />)}</div>;
 }
 
-/** Popular routes from Dallas, each opening search for that route a week out. */
+/** Popular routes from Dallas, as the shared route cards. */
 export function RouteRows({ n = 6 }: { n?: number }) {
   const dallas = routes.filter((r) => /dallas/i.test(r.from.city));
-  const list = (dallas.length >= 3 ? dallas : routes).slice(0, n);
-  const date = plusDays(7);
-  return (
-    <div className="x-routes">
-      {list.map((r) => {
-        const est = tripEstimate([{ from: r.from.code, to: r.to.code }], "midsize");
-        const q = new URLSearchParams({ trip: "one_way", pax: "4", legs: JSON.stringify([{ from: r.from.code, to: r.to.code, date, time: "" }]) });
-        return (
-          <Link key={r.slug} href={`/search?${q}`} className="x-rrow">
-            <span className="x-p"><span className="x-pill">{short(r.from.code)}</span><XI n="plane" /><span className="x-pill">{short(r.to.code)}</span></span>
-            <span className="x-m"><b>{r.to.city}</b>{r.flightTime.replace(/^about /, "")} nonstop</span>
-            <span className="x-f">from<b className="x-num">{est.total ? usd(est.total) : "Request"}</b></span>
-          </Link>
-        );
-      })}
-    </div>
-  );
+  return <RouteGrid list={(dallas.length >= 3 ? dallas : routes).slice(0, n)} />;
 }
 
 export const TRAVEL_INFO: [string, string, string, string][] = [
@@ -76,7 +59,7 @@ export function Services() {
     <div className="x-svc x-s3">
       <Link href="/#quote" className="x-sv"><span className="x-ic"><XI n="plane" /></span><h3>Jet charter</h3><p>The whole aircraft. Your schedule, any airport.</p></Link>
       <Link href="/empty-legs" className="x-sv"><span className="x-ic"><XI n="tko" /></span><h3>Confirmed one ways</h3><p>Set departures. Firm prices.</p></Link>
-      <Link href="/membership" className="x-sv"><span className="x-ic"><XI n="gem" /></span><h3>Membership</h3><p>$65,000 a year or $35,000 for 3 years. Wholesale operator rates and every confirmed one way.</p></Link>
+      <Link href="/membership" className="x-sv"><span className="x-ic"><XI n="gem" /></span><h3>Membership</h3><p>$40,000 a year, or $25,000 a year on a 3 year term. Wholesale operator rates and every confirmed one way.</p></Link>
     </div>
   );
 }

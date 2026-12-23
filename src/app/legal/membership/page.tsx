@@ -4,11 +4,11 @@ import { MEMBERSHIP, PLANS_LINE } from "@/lib/membership";
 import { SALES_FEE } from "@/lib/sales-fee";
 import { SALES_SHOWN } from "@/lib/site-services";
 
-export const metadata: Metadata = { title: "Membership and advisory terms", description: "EXJET Membership: two plans paid up front ($65,000 a year or $35,000 for 3 years), no automatic renewal, cancellation and refunds. Membership terms.", alternates: { canonical: "/legal/membership" } };
+export const metadata: Metadata = { title: "Membership and advisory terms", description: "EXJET Membership: two plans ($40,000 a year, or $25,000 a year on a 3 year term), no automatic renewal, cancellation and refunds. Membership terms.", alternates: { canonical: "/legal/membership" } };
 
 // Draft for counsel. Refund windows below are proposed defaults pending EXJET's decision.
 const SECTIONS: LegalSection[] = [
-  { title: "Price and term", body: [`${MEMBERSHIP.name} has two plans: ${PLANS_LINE}. Each is paid in full when you sign the membership agreement. The price includes no flights. Members pay the Operator directly for each flight, at the rate on the Operator's quote and under the Operator's charter agreement, with all taxes and fees shown in each quote. EXJET collects only the membership fee.`] },
+  { title: "Price and term", body: [`${MEMBERSHIP.name} has two plans: ${PLANS_LINE}. The 1 year plan is paid in full when you sign the membership agreement. Your membership agreement sets out when the 3 year plan is billed. The price includes no flights. Members pay the Operator directly for each flight, at the rate on the Operator's quote and under the Operator's charter agreement, with all taxes and fees shown in each quote. EXJET collects only the membership fee.`] },
   { title: "No automatic renewal", body: ["Membership does not renew by itself and never charges you again without your signed agreement. We will remind you by email at least 30 days before your term ends."] },
   { title: "What members receive", body: [[
     "Wholesale operator rates on charter, quoted per trip.",

@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { routes } from "@/content/routes";
 import { XHead, XSection, CharterBand } from "@/components/x/page";
-import { XI } from "@/components/x/icons";
+import { RouteGrid } from "@/components/x/RouteCard";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
 import { pageMeta } from "@/lib/seo";
 
@@ -31,15 +30,7 @@ export default function RoutesPage() {
         {order.map(([city, list]) => (
           <div key={city} id={`from-${slug(city)}`} className="x-grp">
             <h3>From {city}<span>{list.length} route{list.length > 1 ? "s" : ""}</span></h3>
-            <div className="x-cards">
-              {list.map((r) => (
-                <Link key={r.slug} href={`/routes/${r.slug}`} className="x-card">
-                  <span className="x-p" style={{ display: "flex", alignItems: "center", gap: 8 }}><span className="x-pill">{r.from.code}</span><XI n="plane" style={{ width: 16, height: 16, color: "var(--ink2)" }} /><span className="x-pill">{r.to.code}</span></span>
-                  <h4>{r.from.city} to {r.to.city}</h4>
-                  <p className="x-num">{r.distanceNm.toLocaleString()} nm · {r.flightTime}</p>
-                </Link>
-              ))}
-            </div>
+            <RouteGrid list={list} />
           </div>
         ))}
       </XSection>

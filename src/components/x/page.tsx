@@ -141,11 +141,12 @@ export function SavingsTable() {
   );
 }
 export const SAVINGS_FINE = `What EXJET saw on the charter market over the past year, not a quote: ${SAVINGS.aircraft}, wholesale operator rates of ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a jet card at ${usd0(SAVINGS.jetCard)} an hour. Rates vary by aircraft, route and date; your quote names the actual rate. Hourly rates are subject to the 7.5% federal excise tax (FET) on U.S. flights. Compare like for like: both sides should include FET, fuel and positioning. ${POINT_TO_POINT} ${MEMBERS_PAY_DIRECT}`;
+const be3 = (rate: number) => breakEvenHours(rate, SAVINGS.jetCard, SAVINGS.fee3)!.toFixed(1);
 export function MemberSavings({ id = "savings", mist = false }: { id?: string; mist?: boolean }) {
   const lo = Math.ceil(breakEvenHours(SAVINGS.wholesaleLow)!), hi = Math.ceil(breakEvenHours(SAVINGS.wholesaleHigh)!);
   return (
     <XSection id={id} mist={mist} cap="Savings" title={`Save up to ${usd0(saved(100, SAVINGS.wholesaleLow))} on 100 hours.`}
-      intro={`${SAVINGS.aircraft}, member against a ${usd0(SAVINGS.jetCard)} an hour jet card. The membership pays for itself after ${lo} to ${hi} flight hours.`}>
+      intro={`${SAVINGS.aircraft}, member against a ${usd0(SAVINGS.jetCard)} an hour jet card. The 1 year membership pays for itself after ${lo} to ${hi} flight hours. On the 3 year plan, at ${usd0(SAVINGS.fee3)} a year, it takes ${be3(SAVINGS.wholesaleLow)} to ${be3(SAVINGS.wholesaleHigh)} hours a year.`}>
       <div className="x-savs">
         {SAVINGS.hours.map((h) => (
           <div key={h} className="x-savc"><span className="x-sav-k">{h} hours</span><span className="x-num x-savn">{usd0(saved(h, SAVINGS.wholesaleLow))}</span><span className="x-sav-k">saved, from {usd0(saved(h, SAVINGS.wholesaleHigh))}</span></div>

@@ -1164,7 +1164,7 @@ export const articles: Article[] = [
       { type: "h2", text: "EXJET Membership" },
       {
         type: "p",
-        text: "EXJET Membership is $65,000 a year or $35,000 for 3 years, paid up front: wholesale operator rates and every confirmed one way, from ARGUS rated operators. No prepaid hours.",
+        text: "EXJET Membership is $40,000 a year, or $25,000 a year on a 3 year term: wholesale operator rates and every confirmed one way, from ARGUS rated operators. No prepaid hours.",
       },
     ],
     faq: [
@@ -1178,7 +1178,7 @@ export const articles: Article[] = [
       },
       {
         q: "How much does an EXJET membership cost?",
-        a: "EXJET Membership is $65,000 a year or $35,000 for 3 years, paid up front. Members get wholesale operator rates and every confirmed one way, from ARGUS rated operators.",
+        a: "EXJET Membership is $40,000 a year, or $25,000 a year on a 3 year term. Members get wholesale operator rates and every confirmed one way, from ARGUS rated operators.",
       },
     ],
   },

@@ -11,6 +11,7 @@ import { usd } from "@/lib/pricing";
 import { CATEGORIES } from "@/lib/catalog";
 import { popularFlights, className, routeBetween } from "@/lib/destinations";
 import { routesFor } from "@/content/routes";
+import { RouteGrid } from "@/components/x/RouteCard";
 import { pageMeta, faqLd, charterServiceLd } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -106,25 +107,12 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             </table>
           </div>
           <p className="x-note">Estimates only. The operator&apos;s quote is final and lists positioning, overnight and airport fees before you sign.</p>
-          {rts.length > 0 && (
-            <div className="x-chips x-rchips" aria-label={`${c.name} route guides`}>
-              {rts.slice(0, 9).map((r) => <Link key={r.slug} href={`/routes/${r.slug}`} className="chip">{r.from.city} to {r.to.city}</Link>)}
-            </div>
-          )}
         </XSection>
       )}
 
-      {flights.length === 0 && rts.length > 0 && (
-        <XSection cap="Routes" title={`${c.name} routes`} href="/routes" label="All routes">
-          <div className="x-cards">
-            {rts.slice(0, 9).map((r) => (
-              <Link key={r.slug} href={`/routes/${r.slug}`} className="x-card">
-                <span className="code">{r.from.code} to {r.to.code}</span>
-                <h3>{r.from.city} to {r.to.city}</h3>
-                <p className="x-num">{r.distanceNm.toLocaleString()} nm · {r.flightTime}</p>
-              </Link>
-            ))}
-          </div>
+      {rts.length > 0 && (
+        <XSection cap="Routes" title={`${c.name} routes`} intro="Flight time and the one way estimate with 7.5% FET. Open a route to compare every class." href="/routes" label="All routes">
+          <RouteGrid list={rts.slice(0, 6)} />
         </XSection>
       )}
 

@@ -12,7 +12,7 @@ import { Steps } from "@/components/brand/Editorial";
 export const dynamic = "force-dynamic";
 
 const TITLE = "Private Jet Membership, Wholesale Operator Rates";
-const DESC = "EXJET Membership: $65,000 a year or $35,000 for 3 years, paid up front. Wholesale operator rates and every confirmed one way, from ARGUS rated operators.";
+const DESC = "EXJET Membership: $40,000 a year, or $25,000 a year on a 3 year term. Wholesale operator rates and every confirmed one way, from ARGUS rated operators.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | EXJET` },
@@ -42,7 +42,7 @@ const COMPARE: [string, string, string][] = [
 ];
 
 const FAQ = [
-  { q: "What does membership cost?", a: "Two plans: $65,000 a year, or $35,000 for a 3 year term. All memberships are paid up front. Flights are billed per trip at wholesale operator rates." },
+  { q: "What does membership cost?", a: "Two plans: $40,000 a year, or $25,000 a year on a 3 year term. Flights are billed per trip at wholesale operator rates." },
   { q: "How much do members save?", a: `On a ${SAVINGS.aircraft} at ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a ${usd0(SAVINGS.jetCard)} an hour jet card: ${usd0(saved(25, SAVINGS.wholesaleHigh))} to ${usd0(saved(25, SAVINGS.wholesaleLow))} at 25 hours and ${usd0(saved(100, SAVINGS.wholesaleHigh))} to ${usd0(saved(100, SAVINGS.wholesaleLow))} at 100 hours. ${SAVINGS_BASIS} Your quote names the actual rate.` },
   { q: "What are wholesale operator rates?", a: "The rate the operator quotes for the aircraft, passed to members on every trip. Each quote shows one point to point total, taxes included: occupied and non occupied legs, positioning to your departure airport and on to your arrival airport. Subject to FET on U.S. flights." },
   { q: "Who do members pay for flights?", a: "The operator, directly, at the wholesale rate on each quote. EXJET charges only the membership." },
@@ -59,7 +59,7 @@ export default async function MembershipPage() {
     {
       "@context": "https://schema.org", "@type": "Product", name: MEMBERSHIP.name, description: DESC, brand: { "@type": "Brand", name: "EXJET" }, url: `${SITE_URL}/membership`,
       offers: PLANS.map((p) => ({ "@type": "Offer", name: p.name, price: p.feeUsd, priceCurrency: "USD", url: `${SITE_URL}/membership`, availability: "https://schema.org/InStock",
-        priceSpecification: { "@type": "UnitPriceSpecification", price: p.feeUsd, priceCurrency: "USD", billingDuration: p.isoDuration, unitText: p.period } })),
+        priceSpecification: { "@type": "UnitPriceSpecification", price: p.feeUsd, priceCurrency: "USD", billingDuration: p.isoDuration, unitText: "year" } })),
     },
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];
@@ -125,7 +125,7 @@ export default async function MembershipPage() {
       </XSection>
 
       <XRequest id="apply" cap="Apply" title="Apply for membership" lead={<>By application. Nothing is charged before you sign. No automatic renewal. See the <Link href="/legal/membership" className="underline">Membership terms</Link>.</>}
-        points={[["mail", "Applications go to charter@exjet.com.", "Answered by the trip desk."], ["shield", "Paid up front at signing.", `${PLANS_LINE}.`]]}>
+        points={[["mail", "Applications go to charter@exjet.com.", "Answered by the trip desk."], ["shield", "No automatic renewal.", `${PLANS_LINE}.`]]}>
         <div className="x-cap">Application</div>
         <h3 className="x-fh">Your details</h3>
         <div style={{ marginTop: 16 }}>

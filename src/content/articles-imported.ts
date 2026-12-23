@@ -887,6 +887,275 @@ export const importedArticles: Article[] = [
     ]
   },
   {
+    "slug": "best-time-to-find-empty-leg-flights",
+    "title": "Best Time to Find Empty Leg Flights: Seasons and Timing",
+    "description": "The best time to find empty leg flights: why they exist, the holiday and seasonal flows that create them, how close to departure they appear, and how to watch.",
+    "category": "Guides",
+    "readMinutes": 6,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "best time to find empty leg flights",
+      "when are empty legs available",
+      "empty leg flights after Christmas",
+      "empty leg flights Florida",
+      "how to find empty leg flights",
+      "last minute empty legs",
+      "empty leg seasonality"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "The best time to find an empty leg flight is right after a demand peak, flying the opposite way to the crowd. Empty legs are repositioning flights, so they appear where paying trips just ended. Published listing data for the 2025 holidays shows Florida empty leg departures more than quadrupled the weekend after Christmas, then reversed direction the weekend after New Year, and most empty legs are released only days or hours before departure."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Empty legs are created by other clients' one way trips, so their timing follows peak travel dates.",
+          "Look for the reverse flow: out of Florida and Colorado after Christmas, back in after New Year.",
+          "In one year of U.S. listings, Sunday had the most departures and Tuesday the fewest.",
+          "Most empty legs are short: 78 percent were scheduled for two hours or less.",
+          "Release is usually last minute, so flexibility matters more than early planning."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Why empty legs exist in the first place"
+      },
+      {
+        "type": "p",
+        "text": "A charter jet rarely ends a trip where its next one begins. Air Charter Service describes an empty leg as a repositioning flight, usually without passengers, flown after a one way trip either to the next departure point or back to base. Business Travel Executive puts it simply: every one way charter creates an empty return."
+      },
+      {
+        "type": "p",
+        "text": "That is why the supply follows demand with a lag. When families fly to Florida or the mountains for the holidays, the jets that dropped them off need to go home or to their next pickup. The same thing happens in reverse when everyone flies back. Our guide to [confirmed one ways vs empty legs](/insights/confirmed-one-ways-vs-empty-legs) covers the mechanics in more detail."
+      },
+      {
+        "type": "h2",
+        "text": "The holiday reversal: what the data shows"
+      },
+      {
+        "type": "p",
+        "text": "SkyAccess, a private aviation marketplace, counted 301,362 U.S. empty leg listings with departure dates from November 1, 2025, through October 31, 2026, about 5,800 a week, and published the results through Stacker in December 2026. The holiday weeks stand out."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Weekend",
+          "Florida departures",
+          "Florida arrivals",
+          "Colorado departures",
+          "Colorado arrivals"
+        ],
+        "rows": [
+          [
+            "Ordinary December weekend (average)",
+            "376",
+            "Not reported",
+            "64",
+            "Not reported"
+          ],
+          [
+            "December 26 to 28, 2025",
+            "1,651",
+            "479",
+            "429",
+            "Not reported"
+          ],
+          [
+            "January 2 to 4, 2026",
+            "640",
+            "1,233",
+            "171",
+            "591"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Source: SkyAccess analysis via Stacker. Listings, not completed flights."
+      },
+      {
+        "type": "p",
+        "text": "The pattern is the point. After Christmas, jets that carried families south and to the ski towns left empty, so listings poured out of Florida and Colorado. After New Year, the jets returned to collect those families, so listings poured in. New York showed the mirror image: 275 arrivals and 92 departures after Christmas, then 246 departures and 111 arrivals after New Year. The three busiest days of the whole year were January 3, December 27 and January 4, each more than double a typical day."
+      },
+      {
+        "type": "p",
+        "text": "The practical lesson: if you are heading to Florida or the mountains after New Year's Day, or home to the Northeast after Christmas, you are travelling against the flow, which is where empty legs cluster."
+      },
+      {
+        "type": "h2",
+        "text": "Seasons and routes to watch"
+      },
+      {
+        "type": "p",
+        "text": "The same logic applies to any concentrated travel period, even where no one has published the counts. Think about where crowds of private flyers go, then about the jets that must leave after dropping them."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Winter holidays.** The clearest pattern in the data, covered above.",
+          "**Florida season.** Florida led all states with 50,351 empty leg departures in the year, about 1 in 6 nationally, and Florida, California and Texas together made up 38 percent. Busy states produce more repositioning.",
+          "**Ski season.** Colorado's holiday swing shows how mountain trips create one way flows in both directions. See our [ski season airport guide](/insights/ski-season-private-jet-airports).",
+          "**Big events.** Paramount Business Jets names Thanksgiving, the Christmas and New Year holidays, Super Bowl weekend and Art Basel Miami as peak dates. Charter prices rise going in; the flights out afterwards are where empty legs appear.",
+          "**Busy airports.** The data counted 10,891 departures from Teterboro, 7,346 from Van Nuys, 6,430 from Miami-Opa Locka Executive and 3,998 from Dallas Love Field. Business aviation airports near major cities produced far more listings than the larger airline hubs nearby, such as LAX with 1,105 and Miami International with 818."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What day and how far ahead?"
+      },
+      {
+        "type": "p",
+        "text": "**Day of the week.** In the SkyAccess data, Sunday had the largest share of departures at 16.3 percent, Thursday and Friday 15.2 percent each, and Tuesday the smallest at 12.4 percent. That fits weekend trips ending and jets heading home."
+      },
+      {
+        "type": "p",
+        "text": "**Lead time.** Expect short notice. Air Charter Service says empty legs usually become available at the last minute, and Business Travel Executive reported the same. The flight exists only once a paying trip is booked, and its timing can change until that trip flies."
+      },
+      {
+        "type": "p",
+        "text": "**Flight length.** Most listings are short hops: 44 percent were scheduled for an hour or less, 78 percent for two hours or less, and about 1 in 4 stayed within one state. A coast to coast empty leg is rarer than a regional one."
+      },
+      {
+        "type": "h2",
+        "text": "How to watch for empty legs"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Name your routes.** Business Travel Executive quoted an operator saying that outside a few popular reverse routes, a match is highly unlikely. Pick the city pairs you fly often and register them.",
+          "**Give a window, not a time.** A flexible morning, or a day either side, widens what can match.",
+          "**Watch the day after the peak.** If your trip runs against a holiday or event flow, start looking as the event ends.",
+          "**Be ready to decide quickly.** Good matches do not stay open long.",
+          "**Price the backup.** Know what a standard charter on the same route costs, so you can switch if the empty leg moves."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The trade offs"
+      },
+      {
+        "type": "p",
+        "text": "Empty legs save money because you fly when and where the aircraft already has to go. In return you give up control."
+      },
+      {
+        "type": "table",
+        "head": [
+          "",
+          "Empty leg",
+          "Standard charter"
+        ],
+        "rows": [
+          [
+            "Who sets time and route",
+            "The original trip",
+            "You"
+          ],
+          [
+            "Notice",
+            "Usually short",
+            "As much as you want"
+          ],
+          [
+            "If plans change upstream",
+            "Can move or vanish",
+            "Not affected"
+          ],
+          [
+            "Return flight",
+            "Arrange separately",
+            "Can be included"
+          ],
+          [
+            "Catering and extras",
+            "May be limited (Air Charter Service)",
+            "As requested"
+          ],
+          [
+            "Best for",
+            "Flexible, one direction",
+            "Fixed meetings, must arrive trips"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Air Charter Service notes that empty legs can be cancelled at any time if another booking takes priority or the aircraft needs maintenance. Business Travel Executive quoted a broker calling them unreliable for mission critical business travel. Treat an empty leg as an opportunity, not a plan, when the trip matters."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET's confirmed one ways work"
+      },
+      {
+        "type": "p",
+        "text": "EXJET calls its empty legs confirmed one ways because each is offered only once the operator agrees the seat can be sold. Before you pay you see the operator named on the quote, the aircraft type, route, date and price, and the flight is booked in your name. Timing can still follow the trip behind it, but you are a booked passenger with written terms. Browse current [confirmed one ways](/empty-legs) or read [how it works](/how-it-works)."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "Tell EXJET the routes you fly and your usual flexibility, and we watch them across 285 ARGUS rated operators with 2,600+ jets, including the holiday and event reversals described above. Members of [EXJET Membership](/membership) get confirmed one ways alongside wholesale operator rates, with a $40,000 1 year membership or a 3 year plan at $25,000 a year. For a trip on your own schedule, [request a quote](/find-a-flight)."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "When are empty leg flights most available?",
+        "a": "Right after demand peaks, in the opposite direction to the crowd. In SkyAccess's count of U.S. listings from November 2025 to October 2026, Florida departures on the weekend after Christmas were about 4.4 times an ordinary December weekend, and the flow reversed the next weekend."
+      },
+      {
+        "q": "How far in advance are empty legs released?",
+        "a": "Usually close to departure. Air Charter Service says they usually become available at the last minute, and Business Travel Executive reported that availability is usually last minute too."
+      },
+      {
+        "q": "Which days of the week have the most empty legs?",
+        "a": "In SkyAccess's year of listings, Sunday had the largest share of departures at 16.3 percent, Thursday and Friday 15.2 percent each, and Tuesday the smallest at 12.4 percent."
+      },
+      {
+        "q": "Are empty legs mostly short flights?",
+        "a": "In the same data, 44 percent of listed flights were scheduled for an hour or less and 78 percent for two hours or less, and about 1 in 4 stayed within one state."
+      },
+      {
+        "q": "Why do empty legs get cancelled?",
+        "a": "Each one depends on another client's trip. If that trip changes or another booking takes priority, the repositioning flight moves or disappears."
+      },
+      {
+        "q": "What is a confirmed one way?",
+        "a": "It is EXJET's name for an empty leg offered only once it can be booked in your name, with the operator, aircraft, route, date and price stated before you pay."
+      }
+    ],
+    "updatedAt": "2026-12-23",
+    "summary": "Empty legs follow the paying trips that create them, so the best time to find one is the day after a peak, heading the opposite way. Published listing data shows Florida departures more than quadrupled the weekend after Christmas 2025, and most empty legs are released at short notice.",
+    "cluster": "How it works",
+    "sources": [
+      {
+        "title": "Florida's empty private flight listings quadrupled after Christmas, SkyAccess via Stacker (December 17, 2026)",
+        "url": "https://stacker.com/stories/travel/floridas-empty-private-flight-listings-quadrupled-after-christmas-heres-count-every"
+      },
+      {
+        "title": "Empty legs on private jets: what you should know, Air Charter Service",
+        "url": "https://www.aircharterservice.com/about-us/news-features/blog/empty-legs-on-private-jets-what-you-should-know"
+      },
+      {
+        "title": "Empty legs, empty promises, Business Travel Executive (Kathryn B. Creedy)",
+        "url": "https://www.businesstravelexecutive.com/special-report/empty-legs-empty-promises/"
+      },
+      {
+        "title": "Private Jet Rental Cost (rates last reviewed December 3, 2026), Paramount Business Jets",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      }
+    ]
+  },
+  {
     "slug": "challenger-350-vs-gulfstream-g280",
     "title": "Challenger 350 vs Gulfstream G280: Which Super Midsize Fits?",
     "description": "Challenger 350 vs Gulfstream G280 on cabin size, range, speed, seats, baggage and runway needs, plus the Challenger 3500 and who each jet suits best.",
@@ -1429,6 +1698,347 @@ export const importedArticles: Article[] = [
       {
         "title": "SkyVector airport data (reference point coordinates)",
         "url": "https://skyvector.com/airport/KTEB"
+      }
+    ]
+  },
+  {
+    "slug": "cheapest-way-to-fly-private",
+    "title": "Cheapest Way to Fly Private: 8 Options Ranked",
+    "description": "The cheapest ways to fly private, ranked: confirmed one ways, the right size jet, no empty return legs, flexible dates and wholesale rates for frequent flyers.",
+    "category": "Guides",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "cheapest way to fly private",
+      "cheap private jet flights",
+      "affordable private jet",
+      "how to fly private for less",
+      "cheap empty leg flights",
+      "lower private jet charter cost",
+      "private jet one way deals"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "The cheapest way to fly private is usually a confirmed one way, often called an empty leg: the aircraft has to make that flight anyway, so the price is a fraction of a normal charter. If no confirmed one way fits your route and time, the next biggest savings come from choosing the smallest jet that fits the trip, avoiding separately billed empty legs, flying off peak and, if you fly often, booking at wholesale operator rates."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Most of a private jet bill is billable flight hours. EXJET's starting rates include positioning, so you are billed for your time aboard, with a daily minimum of about 2 hours.",
+          "Confirmed one ways are the lowest price per trip, but the route and time belong to another trip and can move.",
+          "Each step up in category raises the hourly rate, from $7,100 for a light jet to $17,400 for ultra long range at EXJET's starting rates, so match the cabin to the mission, not the occasion.",
+          "Peak dates and short notice add 10 to 20 percent, according to published charter rates.",
+          "Frequent flyers save most with wholesale operator rates through a membership.",
+          "A price that looks too good to be true is a safety warning, not a deal."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The options, ranked by typical saving"
+      },
+      {
+        "type": "p",
+        "text": "The table ranks the levers by how much they usually take off a trip, using published figures where they exist. Savings do not simply add up: an empty leg already avoids positioning, for example."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Rank",
+          "Option",
+          "Typical saving (published source)",
+          "Trade off",
+          "Best for"
+        ],
+        "rows": [
+          [
+            "1",
+            "Confirmed one way (empty leg)",
+            "Up to 75% off standard rates (Paramount Business Jets)",
+            "Route and time set by another trip; can move",
+            "Flexible travelers, routes you fly often"
+          ],
+          [
+            "2",
+            "Avoid the paid empty return",
+            "No separate charge for the flight home (EXJET starting rates)",
+            "Peak dates and short notice still price higher",
+            "One way trips"
+          ],
+          [
+            "3",
+            "Right size the category",
+            "$600 to $5,900 per hour between categories (EXJET starting rates)",
+            "Less cabin, range and baggage room",
+            "Short and medium trips, small groups"
+          ],
+          [
+            "4",
+            "Book a nearby aircraft",
+            "Up to 30% on one ways where positioning is billed separately (Paramount)",
+            "Fewer aircraft to choose from",
+            "Any trip"
+          ],
+          [
+            "5",
+            "Fly off peak, book ahead",
+            "Avoids 10 to 20% premiums (Paramount)",
+            "Less flexibility on dates",
+            "Leisure and planned trips"
+          ],
+          [
+            "6",
+            "Shape the trip well",
+            "Avoids extra daily minimums and crew overnights",
+            "Planning around the aircraft",
+            "Round trips and multi stop trips"
+          ],
+          [
+            "7",
+            "Share the aircraft",
+            "Cost per person falls with each seat filled",
+            "Everyone travels together",
+            "Families and teams"
+          ],
+          [
+            "8",
+            "Membership at wholesale rates",
+            "Breaks even at about 7 to 11 hours (EXJET)",
+            "Membership fee",
+            "People who fly regularly"
+          ]
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "1. Confirmed one ways (empty legs)"
+      },
+      {
+        "type": "p",
+        "text": "Aircraft rarely end a trip where the next one starts, so operators fly many legs with no passengers. Selling a seat on that flight recovers cost the operator would otherwise lose. Paramount Business Jets, a charter company, says empty legs are offered at up to 75 percent off standard rates, but only to travelers who can be flexible on dates and routing."
+      },
+      {
+        "type": "p",
+        "text": "The catch is control. The flight exists because of someone else's booking, so if that trip moves, yours moves too. EXJET calls these [confirmed one ways](/empty-legs) and lists one only as a bookable flight with the operator, aircraft, route, date and price stated. Our guide on [confirmed one ways vs empty legs](/insights/confirmed-one-ways-vs-empty-legs) covers what to check before you pay. If your meeting cannot move, book a standard charter."
+      },
+      {
+        "type": "h2",
+        "text": "2. Don't pay for an empty return"
+      },
+      {
+        "type": "p",
+        "text": "On many one way charters you pay for the aircraft to fly home empty. Paramount notes that a one way is rarely half the price of a round trip and can cost nearly as much, because the repositioning is built in."
+      },
+      {
+        "type": "p",
+        "text": "EXJET's starting rates include positioning, getting the aircraft to you and home again, so a one way is billed only for your time aboard. As an illustration, Flycraft estimates 1 hour 45 minutes for a midsize jet such as a Citation XLS from Dallas Love Field to Aspen. At EXJET's $7,700 midsize starting rate:"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Scenario (illustrative)",
+          "Billed hours",
+          "Flight charge",
+          "With 7.5% tax"
+        ],
+        "rows": [
+          [
+            "One way, positioning inside the starting rate",
+            "1.75",
+            "$13,475",
+            "$14,486"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The figures are estimates from the starting rate, not quotes: your quote names the operator, aircraft and final price. Peak dates, short notice and newer aircraft price above the starting rate, and de icing is quoted separately when a winter trip needs it. For the full worked trips, see [how much does it cost to charter a private jet](/insights/how-much-does-it-cost-to-charter-a-private-jet)."
+      },
+      {
+        "type": "h2",
+        "text": "3. Choose the smallest jet that fits the mission"
+      },
+      {
+        "type": "p",
+        "text": "Charter is priced per aircraft per hour, and cabin size drives the rate. EXJET's 2026 starting rates, before the 7.5 percent federal excise tax, show the spread:"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Category",
+          "Example aircraft",
+          "Starting rate per hour"
+        ],
+        "rows": [
+          [
+            "Light",
+            "Citation CJ3, Citation CJ4, Pilatus PC-24",
+            "$7,100"
+          ],
+          [
+            "Midsize",
+            "Citation XLS, Learjet 60, Hawker 800",
+            "$7,700"
+          ],
+          [
+            "Super midsize",
+            "Challenger 350, Citation Longitude",
+            "$9,000"
+          ],
+          [
+            "Heavy (large cabin)",
+            "Challenger 650, Falcon 900, Gulfstream G450",
+            "$11,500"
+          ],
+          [
+            "Ultra long range",
+            "Gulfstream G650, Global 7500",
+            "$17,400"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Example aircraft are EXJET's grouping. A two hour trip costs from $14,200 in a light jet and $18,000 in a super midsize jet, before tax and any trip specific items."
+      },
+      {
+        "type": "p",
+        "text": "Two cautions. A daily minimum of about 2 billable hours blunts the saving on very short hops, since a 45 minute flight is billed as two hours in any category. And a smaller jet that needs a fuel stop, or cannot fit your bags, is not cheaper in practice. Our guide to [choosing the right private jet category](/insights/choosing-the-right-private-jet-category) helps match passengers, bags and distance."
+      },
+      {
+        "type": "h2",
+        "text": "4. Book an aircraft that is already nearby"
+      },
+      {
+        "type": "p",
+        "text": "Where positioning, the flight that brings the aircraft to you, is billed separately, Paramount calls it one of the largest swing factors in a quote and says aircraft already near the departure city can save up to 30 percent on one way trips. EXJET's starting rates already include positioning, so you are not billed separately for the aircraft's trip to you. Searching for an aircraft near your route still matters, because it widens the choice of aircraft when dates are tight."
+      },
+      {
+        "type": "h2",
+        "text": "5. Fly off peak and book ahead"
+      },
+      {
+        "type": "p",
+        "text": "Paramount cites premiums of 10 to 20 percent for bookings inside 14 days and around peak dates such as Thanksgiving, the year end holidays, Super Bowl weekend and Art Basel Miami. It suggests booking 30 to 60 days out for the widest choice."
+      },
+      {
+        "type": "h2",
+        "text": "6. Shape the trip around the aircraft"
+      },
+      {
+        "type": "p",
+        "text": "How you structure a trip changes how many hours you pay for. At EXJET's starting rates you are billed for occupied flight time, with a daily minimum of about 2 billable hours for each day of flying, so grouping short hops into the same day keeps billed hours down. Keeping the aircraft for idle days can bring crew overnights, which are quoted separately and which Paramount puts at $200 to $600 per crew member per night. Ask for both versions when you request a quote."
+      },
+      {
+        "type": "h2",
+        "text": "7. Share the aircraft"
+      },
+      {
+        "type": "p",
+        "text": "Charter pricing is per aircraft, not per seat, so the cost per person falls with every seat you fill. EXJET's starting rates include domestic segment fees, so on a U.S. trip another passenger adds no separate segment charge. The federal domestic segment tax is $5.30 per passenger per segment as of December 2026, according to the FAA."
+      },
+      {
+        "type": "p",
+        "text": "Some companies sell individual seats instead. Under the Department of Transportation's public charter rules in 14 CFR Part 380, a public charter operator can resell seats one at a time on a flight run by a certificated carrier, NATA explains. That is a different product from a whole aircraft charter: you share the cabin and follow a published schedule. EXJET arranges whole aircraft charter and confirmed one ways, not individual seats."
+      },
+      {
+        "type": "h2",
+        "text": "8. Fly at wholesale rates if you fly often"
+      },
+      {
+        "type": "p",
+        "text": "If you fly regularly, the rate itself becomes the lever. EXJET Membership gives members wholesale operator rates and access to confirmed one ways, and members pay operators directly for each flight. There are two options: a $40,000 1 year membership and a 3 year plan at $25,000 a year."
+      },
+      {
+        "type": "p",
+        "text": "On the Challenger 300 rates EXJET saw on the charter market over the past year, wholesale rates of $7,000 to $9,200 per hour against a $13,000 per hour jet card mean the $40,000 1 year membership breaks even at about 7 to 11 flight hours. Below that, paying trip by trip costs less. Run the numbers in [is a private jet membership worth it](/insights/is-a-private-jet-membership-worth-it)."
+      },
+      {
+        "type": "h2",
+        "text": "Cheap is fine. Illegal is not."
+      },
+      {
+        "type": "p",
+        "text": "The cheapest flight is worthless if it is not legal. The FAA warns that if a price seems too good to be true it probably is, notes that legitimate operators carry real costs for maintenance, training and compliance, and lists a missing federal excise tax as a red flag, because a legitimate operator must charge it. Federal law sets that tax at 7.5 percent on taxable air transportation. Before you book, ask to see the operator's certificate. Our guide to [illegal charter flights](/insights/illegal-charter-flights) explains the warning signs."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET searches 285 ARGUS rated operators with 2,600+ jets for an aircraft near your route, which is where most savings start. We match [confirmed one ways](/empty-legs) to the routes you fly and quote point to point totals that show occupied and non occupied legs, so you can see exactly where the hours go. If you fly often, [EXJET Membership](/membership) puts wholesale operator rates on every trip. To price a trip, [request a quote](/find-a-flight) or write to charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the cheapest way to fly on a private jet?",
+        "a": "A confirmed one way, also called an empty leg, is usually the lowest price, because the aircraft must fly that route anyway. The trade off is that the route and time are set by another trip and can change."
+      },
+      {
+        "q": "How much cheaper are empty leg flights?",
+        "a": "Paramount Business Jets, a charter company, says empty legs are offered at up to 75 percent off standard rates. Prices vary by flight and require flexibility on dates and routing."
+      },
+      {
+        "q": "Is a smaller private jet always cheaper?",
+        "a": "Usually per hour, but not always per trip. A daily minimum of about two billable hours means a very short flight can cost almost the same in several categories, and a smaller jet that needs a fuel stop can lose its advantage."
+      },
+      {
+        "q": "Is a one way private jet flight cheaper than a round trip?",
+        "a": "On many charter quotes a one way is rarely half the price, because the aircraft's empty flight home is billed. EXJET's starting rates include positioning, so a one way is billed on your own flight time, and a confirmed one way is priced against a flight the aircraft has to make anyway."
+      },
+      {
+        "q": "When are private jet prices lowest?",
+        "a": "Away from peak dates and with some notice. Paramount Business Jets cites premiums of 10 to 20 percent for bookings inside 14 days and around dates such as Thanksgiving, the year end holidays and Super Bowl weekend."
+      },
+      {
+        "q": "Is a private jet membership cheaper than chartering trip by trip?",
+        "a": "For frequent flyers it can be. On the Challenger 300 rates EXJET saw on the charter market over the past year, a $40,000 1 year membership at wholesale rates breaks even against a $13,000 per hour jet card at about 7 to 11 flight hours."
+      },
+      {
+        "q": "Can a private jet be too cheap?",
+        "a": "Yes. The FAA warns that if a price seems too good to be true it probably is, and that a legitimate charter operator must charge the federal excise tax. Always check who operates the flight."
+      }
+    ],
+    "updatedAt": "2026-12-23",
+    "summary": "The cheapest way to fly private is usually a confirmed one way (an empty leg) on a route and time that suits you, because the aircraft has to make that flight anyway. After that, the biggest savings come from choosing the smallest jet that fits the trip, avoiding separately billed empty legs, flying off peak and, if you fly often, booking at wholesale operator rates.",
+    "cluster": "Cost",
+    "sources": [
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
+      },
+      {
+        "title": "Private Jet Rental Cost (rates last reviewed December 3, 2026), Paramount Business Jets",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      },
+      {
+        "title": "Private jet Dallas to Aspen: cost and flight time, Flycraft",
+        "url": "https://www.flycraft.com/private-jet-cost/dallas-to-aspen"
+      },
+      {
+        "title": "Thinking of Chartering an Aircraft?, FAA Safe Charter Operations",
+        "url": "https://www.faa.gov/about/initiatives/safecharteroperations/thinking-chartering-aircraft"
+      },
+      {
+        "title": "Public Charter FAQs, NATA",
+        "url": "https://nata.aero/advocacy/initiatives-and-issues/public-charter-operations/public-charter-faqs/"
+      },
+      {
+        "title": "Current Aviation Excise Tax Structure and Rates 2026, FAA",
+        "url": "https://www.faa.gov/about/budget/aatf/Current-Aviation-Excise-Tax-Structure-and-Rates-2026.pdf"
+      },
+      {
+        "title": "26 U.S. Code 4261, Imposition of tax",
+        "url": "https://uscode.house.gov/us/usc/119-118/t26/s4261/"
       }
     ]
   },
@@ -2770,6 +3380,271 @@ export const importedArticles: Article[] = [
       {
         "title": "DFW Airport, Corporate Aviation",
         "url": "https://www.dfwairport.com/corporateaviation/"
+      }
+    ]
+  },
+  {
+    "slug": "do-private-jets-have-bathrooms",
+    "title": "Do Private Jets Have Bathrooms? Lavatories by Jet Size",
+    "description": "Do private jets have bathrooms? Most do. How lavatories differ from light jets to ultra long range, what externally serviced and belted lav mean, and FAA rules.",
+    "category": "Guides",
+    "readMinutes": 6,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "do private jets have bathrooms",
+      "private jet bathroom",
+      "private jet lavatory",
+      "light jet bathroom",
+      "belted lavatory private jet",
+      "private jet with shower",
+      "externally serviced lavatory"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Yes, most private jets have a bathroom, but what you get depends on the size of the jet. Light jets have a compact lavatory, sometimes with a seat belt so it doubles as an extra passenger seat. Super midsize and large jets have a proper washroom with a vanity and sink, and the largest jets list lavatories at both ends of the cabin, with a shower as an option."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Light jets such as the Pilatus PC-24 and Citation CJ4 list a lavatory, but the space is small and in some layouts it doubles as a seat.",
+          "A belted lavatory has a seat belt so it can be used as a passenger seat for takeoff and landing, with the lavatory closed.",
+          "Externally serviced means the waste tank is emptied from outside, which matters for comfort on the ground and in the cabin.",
+          "Super midsize and larger jets add a vanity, sink and more privacy; the biggest offer suites with private lavatories and optional showers.",
+          "Federal rules ban smoking in any aircraft lavatory and require everyone to be belted in an approved seat for taxi, takeoff and landing."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Lavatories by jet category"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Category",
+          "Approved type",
+          "What the manufacturer lists"
+        ],
+        "rows": [
+          [
+            "Light",
+            "Phenom 300E",
+            "Optional belted lavatory in seventh seat and divan layouts"
+          ],
+          [
+            "Light",
+            "Pilatus PC-24",
+            "Fresh water, vacuum operated, externally serviced lavatory with hard door, standard"
+          ],
+          [
+            "Light",
+            "Citation CJ4 Gen3",
+            "Externally serviceable lavatory"
+          ],
+          [
+            "Super midsize",
+            "Challenger 350",
+            "Lavatory with backlit mirror, vanity, sink and faucet"
+          ],
+          [
+            "Super midsize",
+            "Challenger 3500",
+            "Lavatory with vanity, sink and faucet, plus access to the 106 cubic foot baggage compartment"
+          ],
+          [
+            "Ultra long range",
+            "Global 7500",
+            "Furnished lavatory with window, vanity and sink near the entrance; optional en suite with stand up shower"
+          ],
+          [
+            "Ultra long range",
+            "Gulfstream G700",
+            "Vacuum lavatories forward and aft; optional suite with shower"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Sources: Embraer, Pilatus, Cessna, Bombardier and Gulfstream published specifications for current production aircraft."
+      },
+      {
+        "type": "p",
+        "text": "These are factory descriptions. A charter aircraft may be several years old or fitted to a different layout, so the lavatory on the jet you fly can differ. Ask the operator about the specific aircraft on your quote. Our [category guide](/categories) shows how cabin size grows from light to ultra long range."
+      },
+      {
+        "type": "h2",
+        "text": "Light jets: compact, and sometimes a seat"
+      },
+      {
+        "type": "p",
+        "text": "In a light jet, the lavatory is small. The key questions are whether it has a solid door, whether it is externally serviced, and whether it is also counted as a seat."
+      },
+      {
+        "type": "p",
+        "text": "Pilatus is clear about the PC-24: a fresh water, vacuum operated, externally serviced lavatory with a hard door comes standard. Cessna lists an externally serviceable lavatory on the CJ4 Gen3, and Textron Aviation offers a service bulletin to install an externally serviceable toilet on earlier CJ4s. For older CitationJet models, AIN reported in November 2026 that a repair station won FAA parts approval for a kit that makes the lavatory on CJ1, CJ2 and CJ3 series jets externally serviceable, giving them what AIN called the same external service option as the big business jets. In other words, on some light jets it depends on the individual aircraft."
+      },
+      {
+        "type": "p",
+        "text": "Embraer's Phenom 300E brochure shows a belted lavatory in its optional seventh seat and divan layouts. That arrangement lets a light jet carry an extra passenger, but if every seat is filled, the lavatory seat is occupied for takeoff and landing. For a long flight with a full cabin, a size up may be more comfortable. See [how many passengers fit on a private jet](/insights/how-many-passengers-fit-on-a-private-jet)."
+      },
+      {
+        "type": "h2",
+        "text": "What \"belted lavatory\" means for takeoff and landing"
+      },
+      {
+        "type": "p",
+        "text": "The rule behind the belted lavatory is 14 CFR 135.128: during movement on the ground, takeoff and landing, everyone aboard a charter must occupy an approved seat or berth with their own belt fastened. A lavatory seat counts only if it is fitted and approved as a seat with a belt."
+      },
+      {
+        "type": "p",
+        "text": "Two practical effects follow. First, nobody uses the lavatory during taxi, takeoff or landing, whatever the jet. Second, if the operator counts the belted lavatory as one of your seats, someone will sit there for those phases. Ask how many seats on the specific aircraft are approved for takeoff and landing, and whether the lavatory is one of them."
+      },
+      {
+        "type": "h2",
+        "text": "Externally serviced vs not"
+      },
+      {
+        "type": "p",
+        "text": "An externally serviced lavatory is emptied from outside the aircraft through a service panel, so the waste tank never comes through the cabin. Pilatus pairs it with a vacuum operated system on the PC-24, and Gulfstream lists vacuum lavatories on the G700."
+      },
+      {
+        "type": "p",
+        "text": "For passengers the difference is comfort and turnaround. Ask the operator whether the lavatory on your aircraft is externally serviced, especially for long legs or multi stop days, and use the FBO restroom before boarding on a short hop in a light jet."
+      },
+      {
+        "type": "h2",
+        "text": "Super midsize and larger: a real washroom"
+      },
+      {
+        "type": "p",
+        "text": "From super midsize up, the lavatory becomes a small room. Bombardier lists a lavatory with a large backlit mirror, vanity, sink and faucet on the Challenger 350, and the Challenger 3500 adds easy to clean surfaces and walk through access to its 106 cubic foot baggage compartment. Bombardier describes that access as unrestricted, so a bag stays within reach."
+      },
+      {
+        "type": "p",
+        "text": "Large cabin jets push further. Bombardier describes the Global 7500's standard lavatory as furnished, with a window, vanity and sink, and offers a principal suite with its own private lavatory and an available stand up shower. Gulfstream lists vacuum lavatories forward and aft on the G700 and offers a suite with a shower. On a long flight with a group, a second lavatory makes a real difference."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Trip",
+          "Practical choice"
+        ],
+        "rows": [
+          [
+            "Under 1 hour, 2 to 4 people",
+            "Light jet; any lavatory works, use the FBO first"
+          ],
+          [
+            "2 to 3 hours, full cabin",
+            "Light jet with a dedicated lavatory, or a midsize"
+          ],
+          [
+            "Coast to coast",
+            "Super midsize with a vanity and sink"
+          ],
+          [
+            "Overnight or transatlantic, group",
+            "Large or ultra long range jet with two lavatories"
+          ]
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Lavatory rules on board"
+      },
+      {
+        "type": "p",
+        "text": "The FAA's rules for charter flights reach into the lavatory. Under 14 CFR 135.127, no one may smoke in any aircraft lavatory, and no one may tamper with, disable or destroy a lavatory smoke detector. Aircraft with a detector carry a placard warning of a federal penalty of up to $2,000 for tampering. Passengers must also follow crewmember instructions on smoking and smoke detectors. Our [private jet etiquette guide](/insights/private-jet-etiquette) covers the rest of the on board rules."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "When you request a quote, tell us the flight length, the number of passengers and whether a private, externally serviced lavatory matters to you. We ask operators to confirm the lavatory and seat layout on the specific aircraft, including whether a belted lavatory is counted as a seat, before you book. [Request a quote](/find-a-flight), or see how [EXJET Membership](/membership) gives members wholesale operator rates across every category."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do private jets have bathrooms?",
+        "a": "Most do. Light jets such as the Pilatus PC-24 and Citation CJ4 list a lavatory, super midsize jets such as the Challenger 350 have a washroom with vanity and sink, and the largest jets such as the Gulfstream G700 list forward and aft lavatories."
+      },
+      {
+        "q": "What is a belted lavatory?",
+        "a": "It is a lavatory whose seat has a safety belt so it can count as a passenger seat. Embraer shows a belted lavatory in optional Phenom 300E layouts that add a seventh seat or a divan."
+      },
+      {
+        "q": "Can you use the lavatory during takeoff and landing?",
+        "a": "No. Under 14 CFR 135.128, everyone must be in an approved seat or berth with their own belt fastened during taxi, takeoff and landing. A belted lavatory seat is used only as a seat at those times."
+      },
+      {
+        "q": "What does externally serviced mean?",
+        "a": "The waste tank is emptied from outside the aircraft rather than removed through the cabin. Pilatus lists a fresh water, vacuum operated, externally serviced lavatory with a hard door as standard on the PC-24."
+      },
+      {
+        "q": "Do any private jets have showers?",
+        "a": "Some of the largest do, as an option. Gulfstream offers a suite with shower on the G700, and Bombardier offers a stand up shower in the Global 7500's principal suite."
+      },
+      {
+        "q": "Can you smoke in a private jet lavatory?",
+        "a": "No. 14 CFR 135.127 prohibits smoking in any aircraft lavatory and tampering with a lavatory smoke detector, and passengers must follow crew instructions on both."
+      }
+    ],
+    "summary": "Yes. The jets most often chartered have a lavatory, but it ranges from a compact unit in a light jet, sometimes a belted seat used for takeoff and landing, to a full washroom with vanity and sink in super midsize and larger jets, and forward and aft lavatories with an optional shower in the largest.",
+    "cluster": "Aircraft",
+    "sources": [
+      {
+        "title": "Pilatus PC-24 Just the Facts",
+        "url": "https://www.pilatus-aircraft.com/assets/files/PC-24-Just-The-Facts_2026-05-22-083119_osoc.pdf"
+      },
+      {
+        "title": "Embraer, Phenom 300E brochure",
+        "url": "https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf"
+      },
+      {
+        "title": "Cessna Citation CJ4 Gen3 page",
+        "url": "https://cessna.txtav.com/cj4-gen3"
+      },
+      {
+        "title": "Textron Aviation upgrades, Externally serviceable lavatory (SB525C-38-01)",
+        "url": "https://upgrades.txtav.com/en/interior/externally-serviceable-lavatory"
+      },
+      {
+        "title": "SkyWay Group earns PMA for CJ series lav modification, AIN (November 2026)",
+        "url": "https://www.ainonline.com/aviation-news/business-aviation/2026-10-28/skyway-group-earns-pma-cj-series-lav-modification"
+      },
+      {
+        "title": "Bombardier Challenger 350 brochure (2020)",
+        "url": "https://bombardier.com/sites/default/files/2020-07/Bombardier_Brochures2020_Challenger350.pdf"
+      },
+      {
+        "title": "Bombardier Challenger 3500 brochure",
+        "url": "https://businessaircraft.bombardier.com/sites/default/files/2024-04/Challenger3500-Brochure.pdf"
+      },
+      {
+        "title": "Bombardier Global 7500 brochure",
+        "url": "https://bombardier.com/sites/default/files/2024-04/Global7500-Brochure.pdf"
+      },
+      {
+        "title": "Gulfstream, G700",
+        "url": "https://www.gulfstream.com/en/aircraft/gulfstream-g700/"
+      },
+      {
+        "title": "LII: 14 CFR 135.128, Use of safety belts and child restraint systems",
+        "url": "https://www.law.cornell.edu/cfr/text/14/135.128"
+      },
+      {
+        "title": "eCFR: 14 CFR 135.127, Passenger information requirements and smoking prohibitions",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-135/subpart-B/section-135.127"
       }
     ]
   },
@@ -7056,7 +7931,7 @@ export const importedArticles: Article[] = [
   {
     "slug": "how-much-does-it-cost-to-charter-a-private-jet",
     "title": "How Much Does It Cost to Charter a Private Jet?",
-    "description": "What a private jet charter really costs, with three illustrative trips: Dallas to Aspen, Teterboro to Palm Beach and Los Angeles to New York, every line shown.",
+    "description": "What a private jet charter costs at EXJET's 2026 starting rates: three illustrative trips, Dallas to Aspen, Teterboro to Palm Beach and Los Angeles to New York.",
     "category": "Guides",
     "readMinutes": 7,
     "publishedAt": "2026-12-21",
@@ -7072,7 +7947,7 @@ export const importedArticles: Article[] = [
     "body": [
       {
         "type": "p",
-        "text": "Chartering a private jet costs the operator's hourly rate times every billable hour, including the empty legs needed to bring the aircraft to you or take it home, plus the 7.5 percent federal excise tax on U.S. flights, a small per passenger segment tax and airport costs. Using published 2026 rates, a one way midsize trip from Dallas to Aspen works out to roughly $17,700 to $20,700 before airport fees, and a one way heavy jet from Los Angeles to New York to roughly $91,000 to $108,000."
+        "text": "Chartering a private jet costs the starting rate times your billable hours, plus the 7.5 percent federal excise tax on U.S. flights. EXJET's 2026 starting rates already include positioning (getting the aircraft to you and home again), standard landing and handling fees and domestic segment fees. On those rates, a one way midsize trip from Dallas to Aspen works out to about $14,500 including tax, and a one way heavy jet from Los Angeles to New York to about $61,800."
       },
       {
         "type": "h2",
@@ -7081,11 +7956,11 @@ export const importedArticles: Article[] = [
       {
         "type": "ul",
         "items": [
-          "Total cost = hourly rate × billable hours (occupied plus positioning) + 7.5 percent tax + segment fees + airport and trip costs.",
-          "Positioning is often the biggest variable. A one way trip can be billed for twice your time in the cabin.",
-          "The domestic segment tax is $5.30 per passenger per segment for 2026 and rises to $5.50 for 2027, per IRS guidance.",
-          "Round trips with a short stay, and confirmed one ways, usually cost less per hour of travel than a one way with an empty return.",
-          "The examples below are illustrative calculations, not quotes."
+          "Total cost = starting rate × billable hours + 7.5 percent tax on U.S. flights + trip specific items only when a trip needs them.",
+          "Positioning is inside EXJET's starting rate, so a one way is billed on your own flight time, not on the aircraft's flight home.",
+          "A daily minimum of about 2 billable hours applies, so short flights cost more per hour flown.",
+          "Peak dates, short notice and newer aircraft price above the starting rate.",
+          "The examples below are illustrative estimates, not quotes. Your quote names the operator, aircraft and final price."
         ]
       },
       {
@@ -7094,7 +7969,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Every operator starts from the same building blocks. Our guide to [private jet charter cost per hour](/insights/private-jet-charter-cost-per-hour) compares published hourly ranges by category. Paramount Business Jets, whose ranges we use below, says its hourly rates include the aircraft, crew, fuel and insurance and exclude repositioning, taxes and airport fees."
+        "text": "Our guide to [private jet charter cost per hour](/insights/private-jet-charter-cost-per-hour) lists EXJET's 2026 starting rates by category. Each starting rate covers the aircraft, crew, fuel, positioning, standard landing and handling fees and domestic segment fees."
       },
       {
         "type": "p",
@@ -7103,11 +7978,15 @@ export const importedArticles: Article[] = [
       {
         "type": "ul",
         "items": [
-          "**Billable hours.** Your occupied flight time plus any positioning time. Operators also apply a daily minimum; Paramount puts it at 2 to 3 billable hours per day.",
-          "**Federal excise tax.** 26 U.S.C. 4261 sets a 7.5 percent tax on amounts paid for taxable air transportation of persons.",
-          "**Segment tax.** A flat amount per passenger for each domestic takeoff and landing. The IRS set it at $5.30 for 2026 in Rev. Proc. 2025-32 and at $5.50 for 2027 in Rev. Proc. 2026-35.",
-          "**Airport and trip costs.** Landing and handling fees, crew overnights, de icing, catering and similar items, which vary by airport and season."
+          "**Billable hours.** Your occupied flight time. A daily minimum of about 2 billable hours applies for each day of flying.",
+          "**Flight charge.** Billable hours × the starting rate for the category.",
+          "**Federal excise tax.** 26 U.S.C. 4261 sets a 7.5 percent tax on amounts paid for taxable air transportation of persons. It is shown as its own line on U.S. flights.",
+          "**Trip specific items.** Quoted separately only when a trip needs them: de icing, catering, international handling and permits, and crew overnights on multi day trips."
         ]
+      },
+      {
+        "type": "p",
+        "text": "The federal per passenger domestic segment tax is $5.30 for 2026 under Rev. Proc. 2025-32 and $5.50 for 2027 under Rev. Proc. 2026-35. EXJET's starting rates include domestic segment fees, so the examples do not add it as a separate line."
       },
       {
         "type": "h2",
@@ -7120,12 +7999,12 @@ export const importedArticles: Article[] = [
       {
         "type": "ul",
         "items": [
-          "Hourly rates are the top and bottom of Paramount Business Jets' published ranges as reviewed December 3, 2026. We show the top of the range in the tables.",
+          "Rates are EXJET's 2026 starting rates, before the 7.5 percent federal excise tax.",
           "Flight times are Flycraft's published still air estimates for each route and category. Real flight times change with winds and routing.",
-          "The aircraft is based at the departure airport and returns to base empty unless stated.",
-          "The 7.5 percent tax is applied to the whole flight charge, positioning included, to keep the estimate conservative. Ask your tax advisor how it applies to a specific trip.",
-          "Segment tax is $5.30 per passenger per segment, the 2026 amount.",
-          "Airport fees, crew overnights, catering and de icing are left out because they vary too much to estimate fairly."
+          "Billable hours are occupied flight time only, because positioning is inside the starting rate. A 2.0 hour minimum per flying day applies where a flight is shorter.",
+          "The 7.5 percent tax is applied to the whole flight charge. Ask your tax advisor how it applies to a specific trip.",
+          "De icing, catering and crew overnights are left out because they are quoted only when a trip needs them.",
+          "Peak dates, short notice and newer aircraft would price above these figures."
         ]
       },
       {
@@ -7134,7 +8013,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Four passengers fly from Dallas Love Field to Aspen in a midsize jet such as a Citation XLS. Flycraft estimates 1 hour 45 minutes for that category on the 619 nautical mile route. The aircraft returns to Dallas empty."
+        "text": "Four passengers fly from Dallas Love Field to Aspen in a midsize jet such as a Citation XLS. Flycraft estimates 1 hour 45 minutes for that category on the 619 nautical mile route."
       },
       {
         "type": "table",
@@ -7145,40 +8024,25 @@ export const importedArticles: Article[] = [
         ],
         "rows": [
           [
-            "Occupied flight",
-            "1.75 hr × $5,500",
-            "$9,625.00"
-          ],
-          [
-            "Return to base (empty)",
-            "1.75 hr × $5,500",
-            "$9,625.00"
-          ],
-          [
             "Flight charge",
-            "3.5 hr",
-            "$19,250.00"
+            "1.75 hr × $7,700",
+            "$13,475.00"
           ],
           [
             "Federal excise tax",
-            "7.5% × $19,250",
-            "$1,443.75"
+            "7.5% × $13,475",
+            "$1,010.63"
           ],
           [
-            "Segment tax",
-            "4 passengers × 1 segment × $5.30",
-            "$21.20"
-          ],
-          [
-            "**Estimated total**",
+            "**Estimated total, from**",
             "",
-            "**$20,714.95**"
+            "**$14,485.63**"
           ]
         ]
       },
       {
         "type": "p",
-        "text": "At the bottom of the range ($4,700 per hour) the same trip comes to $17,704.95. Notice that half the flight charge is the empty return. If an aircraft were already heading from Dallas to Aspen, or needed to be in Colorado anyway, that half could largely disappear. See our [Aspen private jet charter](/private-jet-charter/aspen) page for airport details."
+        "text": "Getting the aircraft to Dallas and home again is inside the starting rate, so it does not appear as a line. In winter, de icing at Aspen is quoted separately if the trip needs it. See our [Aspen private jet charter](/private-jet-charter/aspen) page for airport details."
       },
       {
         "type": "h2",
@@ -7186,7 +8050,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Six passengers fly from Teterboro to Palm Beach in a super midsize jet such as a Challenger 350 and return five days later. Flycraft estimates 2 hours 25 minutes for the 902 nautical mile leg; we round to 2.4 hours. Because the stay is five days, we assume the aircraft flies home empty after dropping off and comes back empty for the return, so there are four legs."
+        "text": "Six passengers fly from Teterboro to Palm Beach in a super midsize jet such as a Challenger 350 and return five days later. Flycraft estimates 2 hours 25 minutes for the 902 nautical mile leg; we round to 2.4 hours. Positioning between the two trips is inside the starting rate, so only the two occupied legs are billed."
       },
       {
         "type": "table",
@@ -7198,39 +8062,24 @@ export const importedArticles: Article[] = [
         "rows": [
           [
             "Two occupied legs",
-            "4.8 hr × $7,500",
-            "$36,000.00"
-          ],
-          [
-            "Two empty legs (home and back)",
-            "4.8 hr × $7,500",
-            "$36,000.00"
-          ],
-          [
-            "Flight charge",
-            "9.6 hr",
-            "$72,000.00"
+            "4.8 hr × $9,000",
+            "$43,200.00"
           ],
           [
             "Federal excise tax",
-            "7.5% × $72,000",
-            "$5,400.00"
+            "7.5% × $43,200",
+            "$3,240.00"
           ],
           [
-            "Segment tax",
-            "6 passengers × 2 segments × $5.30",
-            "$63.60"
-          ],
-          [
-            "**Estimated total**",
+            "**Estimated total, from**",
             "",
-            "**$77,463.60**"
+            "**$46,440.00**"
           ]
         ]
       },
       {
         "type": "p",
-        "text": "At $6,200 per hour the total is $64,047.60. On a short stay the operator might keep the aircraft in Palm Beach instead, which removes the two empty legs but adds crew lodging and may trigger daily minimums for the idle days. Ask for both versions when you request a quote. Read more in [one way, round trip and multi leg charter explained](/insights/one-way-round-trip-and-multi-leg-charter-explained)."
+        "text": "Each leg runs longer than the 2 hour daily minimum, so no minimum applies. If the operator keeps the aircraft and crew in Palm Beach for the five days, crew overnights are quoted separately. Ask for both versions when you request a quote. Read more in [one way, round trip and multi leg charter explained](/insights/one-way-round-trip-and-multi-leg-charter-explained)."
       },
       {
         "type": "h2",
@@ -7238,7 +8087,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Eight passengers fly from Van Nuys to Teterboro in a heavy jet such as a Challenger 605. Flycraft estimates 5 hours nonstop for that category on the 2,129 nautical mile route. Flycraft notes its times are still air estimates and that headwinds can add billed time, so the empty flight west could run longer than shown."
+        "text": "Eight passengers fly from Van Nuys to Teterboro in a heavy jet such as a Challenger 605. Flycraft estimates 5 hours nonstop for that category on the 2,129 nautical mile route. Flycraft notes its times are still air estimates and that headwinds can add billed time, so the flight could run longer than shown."
       },
       {
         "type": "table",
@@ -7249,40 +8098,25 @@ export const importedArticles: Article[] = [
         ],
         "rows": [
           [
-            "Occupied flight",
-            "5.0 hr × $10,000",
-            "$50,000.00"
-          ],
-          [
-            "Return to base (empty)",
-            "5.0 hr × $10,000",
-            "$50,000.00"
-          ],
-          [
             "Flight charge",
-            "10.0 hr",
-            "$100,000.00"
+            "5.0 hr × $11,500",
+            "$57,500.00"
           ],
           [
             "Federal excise tax",
-            "7.5% × $100,000",
-            "$7,500.00"
+            "7.5% × $57,500",
+            "$4,312.50"
           ],
           [
-            "Segment tax",
-            "8 passengers × 1 segment × $5.30",
-            "$42.40"
-          ],
-          [
-            "**Estimated total**",
+            "**Estimated total, from**",
             "",
-            "**$107,542.40**"
+            "**$61,812.50**"
           ]
         ]
       },
       {
         "type": "p",
-        "text": "At $8,500 per hour the total is $91,417.40. Now suppose the quote carries no return leg, for example because the aircraft already has a westbound trip booked. The flight charge falls to $50,000, the tax to $3,750 and the total to $53,792.40, about half. That is the logic behind [confirmed one ways](/empty-legs)."
+        "text": "Because positioning sits inside the starting rate, a one way coast to coast trip is billed for your five hours aboard, not for the aircraft's flight home. If your dates are flexible, [confirmed one ways](/empty-legs) are priced against a flight the aircraft has to make anyway."
       },
       {
         "type": "h2",
@@ -7291,11 +8125,11 @@ export const importedArticles: Article[] = [
       {
         "type": "ul",
         "items": [
-          "**Where the aircraft is based.** Positioning time is billed like flight time.",
-          "**Category.** Each step up in cabin size adds thousands of dollars per hour.",
-          "**Dates and notice.** Paramount cites 10 to 20 percent premiums for bookings within 14 days or around peak dates.",
-          "**Trip shape.** Round trips with short stays and multi leg itineraries keep the aircraft working.",
-          "**Aircraft age and operator.** Newer aircraft command higher rates within the same category."
+          "**Category.** Each step up in cabin size raises the starting rate: $7,700 per hour for midsize, $9,000 for super midsize, $11,500 for heavy and $17,400 for ultra long range.",
+          "**Flight time and daily minimums.** You pay for occupied hours, with about 2 billable hours as the daily minimum.",
+          "**Dates and notice.** Peak dates and short notice price above the starting rate. Paramount cites 10 to 20 percent premiums for bookings within 14 days or around peak dates.",
+          "**Trip shape.** Multi day trips can add crew overnights when the aircraft waits for you.",
+          "**Aircraft age and operator.** Newer aircraft price above the starting rate within the same category."
         ]
       },
       {
@@ -7314,32 +8148,37 @@ export const importedArticles: Article[] = [
     "faq": [
       {
         "q": "How much does it cost to charter a private jet one way?",
-        "a": "It depends on the aircraft and how far it must fly empty. In our illustrative example, a midsize jet from Dallas Love Field to Aspen comes to about $17,700 to $20,700 before airport fees when the aircraft has to fly home empty."
+        "a": "It depends on the aircraft, the flight time and the dates. In our illustrative example, a midsize jet from Dallas Love Field to Aspen comes to about $14,500 at EXJET's starting rate, including the 7.5 percent federal excise tax. Your quote names the operator, aircraft and final price."
       },
       {
-        "q": "Why does a one way charter cost almost as much as a round trip?",
-        "a": "If no other trip is booked, the operator bills the empty flight back to base. That repositioning leg can be as long as your own flight, so the bill can double."
+        "q": "Do I pay for the aircraft to fly to me or home again?",
+        "a": "Not as a separate line at EXJET's starting rates. Positioning, getting the aircraft to you and home again, is inside the starting rate, so a one way is billed on your own flight time. Peak dates, short notice and newer aircraft price above the starting rate."
       },
       {
         "q": "What taxes apply to a private jet charter?",
-        "a": "U.S. flights carry the 7.5 percent federal excise tax plus a per passenger domestic segment tax, which is $5.30 per passenger per segment for 2026 and $5.50 for 2027 under IRS guidance. International trips follow different per passenger rules."
+        "a": "U.S. flights carry the 7.5 percent federal excise tax, shown as its own line. Federal law also sets a per passenger domestic segment tax, $5.30 for 2026 and $5.50 for 2027 under IRS guidance, and EXJET's starting rates already include domestic segment fees. International trips follow different per passenger rules."
       },
       {
         "q": "What costs are usually extra on a charter quote?",
-        "a": "Common extras include airport landing and handling fees, crew overnights on multi day trips, de icing in winter, catering and international handling. A good quote lists them or says how they will be billed."
+        "a": "Standard landing and handling fees are inside EXJET's starting rate. Quoted separately only when a trip needs them: de icing, catering, international handling and permits, and crew overnights on multi day trips."
       },
       {
         "q": "How can I lower the cost of a private jet charter?",
-        "a": "Choose an aircraft based near your departure airport, keep the aircraft busy on round trips, look at confirmed one ways that match your route, and avoid peak dates and short notice where you can."
+        "a": "Choose the smallest category that fits the trip, keep short hops within one flying day so the daily minimum is used well, look at confirmed one ways that match your route, and avoid peak dates and short notice where you can."
       },
       {
         "q": "Are these example prices quotes?",
-        "a": "No. They are illustrative calculations using published 2026 hourly ranges and estimated flight times. A real quote depends on the specific aircraft, operator, date and routing."
+        "a": "No. They are illustrative estimates from EXJET's 2026 starting rates and published flight time estimates. Your quote names the operator, aircraft and final price."
       }
     ],
-    "summary": "A private jet charter costs the hourly rate times all billable hours, including empty positioning legs, plus the 7.5 percent federal excise tax on U.S. flights, per passenger segment fees and airport costs. On our illustrative examples that comes to roughly $17,700 to $20,700 for a one way midsize trip from Dallas to Aspen and about $91,000 to $108,000 one way coast to coast in a heavy jet.",
+    "updatedAt": "2026-12-23",
+    "summary": "A private jet charter costs the starting rate times your billable hours, plus the 7.5 percent federal excise tax on U.S. flights. EXJET's starting rates include positioning, standard landing and handling fees and domestic segment fees. On our illustrative examples that comes to about $14,500 for a one way midsize trip from Dallas to Aspen and about $61,800 one way coast to coast in a heavy jet.",
     "cluster": "Cost",
     "sources": [
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
+      },
       {
         "title": "Private Jet Rental Cost (rates last reviewed December 3, 2026), Paramount Business Jets",
         "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
@@ -7371,10 +8210,6 @@ export const importedArticles: Article[] = [
       {
         "title": "Current Aviation Excise Tax Structure and Rates 2026, FAA",
         "url": "https://www.faa.gov/about/budget/aatf/Current-Aviation-Excise-Tax-Structure-and-Rates-2026.pdf"
-      },
-      {
-        "title": "Private Jet Cost Per Hour (2026), Flycraft",
-        "url": "https://flycraft.com/charters/private-jet-cost-per-hour/"
       }
     ]
   },
@@ -8456,7 +9291,7 @@ export const importedArticles: Article[] = [
     "body": [
       {
         "type": "p",
-        "text": "A private jet membership is worth it when the money you save per flight hour adds up to more than the fee. In EXJET's illustrative Challenger 300 comparison, a $65,000 membership with wholesale operator rates of $7,000 to $9,200 per hour breaks even against a $13,000 per hour jet card after about 11 to 17 flight hours. Above that, every hour saves $3,800 to $6,000."
+        "text": "A private jet membership is worth it when the money you save per flight hour adds up to more than the fee. On the Challenger 300 rates EXJET saw on the charter market over the past year, a $40,000 1 year membership with wholesale operator rates of $7,000 to $9,200 per hour breaks even against a $13,000 per hour jet card after about 7 to 11 flight hours. Above that, every hour saves $3,800 to $6,000."
       },
       {
         "type": "h2",
@@ -8466,8 +9301,8 @@ export const importedArticles: Article[] = [
         "type": "ul",
         "items": [
           "Break even hours = membership fee ÷ (alternative hourly rate minus member hourly rate).",
-          "In the example, the membership pays for itself at roughly 11 to 17 hours and saves $30,000 to $535,000 between 25 and 100 hours.",
-          "Below about 11 hours, the fee outweighs the savings and a jet card or on demand charter costs less.",
+          "In the example, the membership pays for itself at roughly 7 to 11 hours and saves $55,000 to $560,000 between 25 and 100 hours.",
+          "Below about 7 hours, the fee outweighs the savings and a jet card or on demand charter costs less. Between 7 and 11 hours it depends on your rate.",
           "Compare rates on the same basis. If one includes the 7.5 percent federal excise tax and fuel and the other does not, adjust before you decide.",
           "Price is not the only test. Availability, peak days, minimums, prepaid capital and the operator matter as much."
         ]
@@ -8478,11 +9313,11 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET's illustrative comparison uses a Challenger 300, a super midsize jet. It sets EXJET Membership, a $65,000 fee with wholesale operator rates of $7,000 to $9,200 per hour, against a jet card at $13,000 per hour. The $13,000 figure sits within published card pricing for the category: Flycraft's jet card index showed super midsize rates from $9,250 to $13,895 per hour, with a median of $11,895, as of October 2, 2026. One published Challenger 300 and 350 card listed there costs $12,950 per hour on 25 hours."
+        "text": "EXJET's comparison uses a Challenger 300, a super midsize jet, and the rates we saw on the charter market over the past year: wholesale operator rates of $7,000 to $9,200 per hour, against $13,000 per hour on a jet card. It sets EXJET Membership, a $40,000 fee for 1 year at those wholesale rates, against that card. The $13,000 figure sits within published card pricing for the category: Flycraft's jet card index showed super midsize rates from $9,250 to $13,895 per hour, with a median of $11,895, as of October 2, 2026. One published Challenger 300 and 350 card listed there costs $12,950 per hour on 25 hours."
       },
       {
         "type": "p",
-        "text": "The member total is the fee plus hours times the wholesale rate. The jet card total is hours times $13,000. Savings are the difference."
+        "text": "The member total is the fee plus hours times the wholesale rate, for hours flown in one membership year. The jet card total is hours times $13,000. Savings are the difference."
       },
       {
         "type": "table",
@@ -8496,37 +9331,37 @@ export const importedArticles: Article[] = [
         "rows": [
           [
             "25",
-            "$240,000",
-            "$295,000",
+            "$215,000",
+            "$270,000",
             "$325,000",
-            "$30,000 to $85,000"
+            "$55,000 to $110,000"
           ],
           [
             "50",
-            "$415,000",
-            "$525,000",
+            "$390,000",
+            "$500,000",
             "$650,000",
-            "$125,000 to $235,000"
+            "$150,000 to $260,000"
           ],
           [
             "75",
-            "$590,000",
-            "$755,000",
+            "$565,000",
+            "$730,000",
             "$975,000",
-            "$220,000 to $385,000"
+            "$245,000 to $410,000"
           ],
           [
             "100",
-            "$765,000",
-            "$985,000",
+            "$740,000",
+            "$960,000",
             "$1,300,000",
-            "$315,000 to $535,000"
+            "$340,000 to $560,000"
           ]
         ]
       },
       {
         "type": "p",
-        "text": "All figures are illustrative. They assume both options are priced on the same basis per flight hour and leave out positioning, airport fees and taxes on both sides."
+        "text": "Rates are what EXJET saw over the past year, not a quote; your rate depends on the aircraft, operator and date. The totals assume both options are priced on the same basis per flight hour and leave out positioning, airport fees and taxes on both sides."
       },
       {
         "type": "h2",
@@ -8539,13 +9374,13 @@ export const importedArticles: Article[] = [
       {
         "type": "ul",
         "items": [
-          "At a $7,000 wholesale rate: $65,000 ÷ ($13,000 minus $7,000) = $65,000 ÷ $6,000 = 10.8 hours.",
-          "At a $9,200 wholesale rate: $65,000 ÷ ($13,000 minus $9,200) = $65,000 ÷ $3,800 = 17.1 hours."
+          "At a $7,000 wholesale rate: $40,000 ÷ ($13,000 minus $7,000) = $40,000 ÷ $6,000 = 6.7 hours.",
+          "At a $9,200 wholesale rate: $40,000 ÷ ($13,000 minus $9,200) = $40,000 ÷ $3,800 = 10.5 hours."
         ]
       },
       {
         "type": "p",
-        "text": "So the membership in this example recovers its fee somewhere between about 11 and 17 hours of flying. On the $35,000 three year plan, the same math gives about 5.8 hours at $7,000 and 9.2 hours at $9,200, counted across the 3 years. Swap in your own rates and hours; the math holds for any category."
+        "text": "So the membership in this example recovers its fee somewhere between about 7 and 11 hours of flying. On the 3 year plan at $25,000 a year, the same math gives about 4.2 hours a year at $7,000 and 6.6 hours a year at $9,200. Swap in your own rates and hours; the math holds for any category."
       },
       {
         "type": "h2",
@@ -8553,11 +9388,11 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "If you fly only a few hours, the fee dominates. At 5 hours, the jet card in the example totals $65,000, while the membership totals $100,000 to $111,000. At 10 hours, the jet card totals $130,000 and the membership $135,000 to $157,000. In both cases, paying as you go or buying a small block of card hours costs less."
+        "text": "If you fly only a few hours, the fee dominates. At 5 hours, the jet card in the example totals $65,000, while the membership totals $75,000 to $86,000, so paying as you go or buying a small block of card hours costs less. At 10 hours the two are close: the jet card totals $130,000 and the membership $110,000 to $132,000."
       },
       {
         "type": "p",
-        "text": "A membership also adds little if your flying is mostly one ways where a confirmed one way already matches your route, or if you need a specific aircraft and crew every time, which points more toward fractional ownership or a dedicated arrangement. Read [how fractional jet ownership works](/insights/how-fractional-jet-ownership-works) if that sounds like you."
+        "text": "A membership also adds little if your flying is mostly one ways where a confirmed one way already matches your route, or if you need a specific aircraft and crew every time, which points more toward fractional ownership or a dedicated arrangement. Our guide to [jet cards, membership and on demand charter](/insights/jet-card-vs-membership-vs-on-demand-charter) compares the options EXJET does offer."
       },
       {
         "type": "h2",
@@ -8582,18 +9417,18 @@ export const importedArticles: Article[] = [
           [
             "$7,000",
             "$7,525",
-            "11.9 hours"
+            "7.3 hours"
           ],
           [
             "$9,200",
             "$9,890",
-            "20.9 hours"
+            "12.9 hours"
           ]
         ]
       },
       {
         "type": "p",
-        "text": "On that basis the savings at 100 hours are $246,000 to $482,500 rather than $315,000 to $535,000. The conclusion holds for regular flyers, but the break even point moves later. Positioning works the same way: a quote with a long empty leg can erase the hourly gap on a single trip. See [what is included in a private jet charter quote](/insights/what-is-included-in-a-private-jet-charter-quote) for the line items to line up."
+        "text": "On that basis the savings at 100 hours are $271,000 to $507,500 rather than $340,000 to $560,000. The conclusion holds for regular flyers, but the break even point moves later. Positioning works the same way: a quote with a long empty leg can erase the hourly gap on a single trip. See [what is included in a private jet charter quote](/insights/what-is-included-in-a-private-jet-charter-quote) for the line items to line up."
       },
       {
         "type": "h2",
@@ -8616,7 +9451,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET Membership is paid up front, as a $65,000 membership or a $35,000 plan covering 3 years, with no prepaid hours. Members fly at wholesale operator rates, pay the operator directly for each flight and get access to confirmed one ways. EXJET works with 285 ARGUS rated operators and 2,600+ jets, which helps when the date you need is a busy one. Run your own numbers with us at [EXJET Membership](/membership), compare a specific trip through [Find a flight](/find-a-flight), or write to charter@exjet.com."
+        "text": "EXJET Membership comes as a $40,000 1 year membership or a 3 year plan at $25,000 a year, with no prepaid hours. Members fly at wholesale operator rates, pay the operator directly for each flight and get access to confirmed one ways. EXJET works with 285 ARGUS rated operators and 2,600+ jets, which helps when the date you need is a busy one. Run your own numbers with us at [EXJET Membership](/membership), compare a specific trip through [Find a flight](/find-a-flight), or write to charter@exjet.com."
       },
       {
         "type": "p",
@@ -8626,19 +9461,19 @@ export const importedArticles: Article[] = [
     "faq": [
       {
         "q": "Is a private jet membership worth it?",
-        "a": "It is worth it when the hours you fly multiplied by the hourly saving exceed the fee. In EXJET's illustrative Challenger 300 example, that happens at roughly 11 to 17 hours against a $13,000 per hour jet card."
+        "a": "It is worth it when the hours you fly multiplied by the hourly saving exceed the fee. On the Challenger 300 rates EXJET saw on the charter market over the past year, that happens at roughly 7 to 11 hours against a $13,000 per hour jet card."
       },
       {
         "q": "How do you calculate the break even point for a jet membership?",
-        "a": "Divide the membership fee by the difference between the alternative hourly rate and the member hourly rate. For a $65,000 fee, a $13,000 card rate and a $9,200 member rate, that is 65,000 divided by 3,800, or about 17.1 hours."
+        "a": "Divide the membership fee by the difference between the alternative hourly rate and the member hourly rate. For a $40,000 fee, a $13,000 card rate and a $9,200 member rate, that is 40,000 divided by 3,800, or about 10.5 hours."
       },
       {
         "q": "When is a private jet membership not worth it?",
-        "a": "When you fly only a handful of hours. At 5 hours in the example, the jet card totals $65,000 while the membership totals $100,000 to $111,000, so the fee outweighs the savings."
+        "a": "When you fly only a handful of hours. At 5 hours in the example, the jet card totals $65,000 while the membership totals $75,000 to $86,000, so the fee outweighs the savings."
       },
       {
         "q": "Should I compare rates with or without the federal excise tax?",
-        "a": "Compare them on the same basis. Some jet card rates include fuel and the 7.5 percent tax while charter rates usually do not, and adding the tax to the member rate moves the example break even to about 12 to 21 hours."
+        "a": "Compare them on the same basis. Some jet card rates include fuel and the 7.5 percent tax while charter rates usually do not, and adding the tax to the member rate moves the example break even to about 7 to 13 hours."
       },
       {
         "q": "What matters besides price?",
@@ -8646,10 +9481,11 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "How much is EXJET Membership?",
-        "a": "EXJET offers two options, both paid up front: a $65,000 membership, the figure used in this comparison, and a $35,000 plan that covers 3 years. Members pay operators directly for each flight at wholesale rates, and EXJET charges only the membership."
+        "a": "EXJET offers two options: a $40,000 1 year membership, the figure used in this comparison, and a 3 year plan at $25,000 a year. Members pay operators directly for each flight at wholesale rates, and EXJET charges only the membership."
       }
     ],
-    "summary": "A membership is worth it once the hourly savings cover the fee. In EXJET's illustrative Challenger 300 comparison, a $65,000 fee with wholesale rates of $7,000 to $9,200 per hour breaks even against a $13,000 per hour jet card at about 11 to 17 flight hours, and saves $30,000 to $535,000 between 25 and 100 hours.",
+    "updatedAt": "2026-12-23",
+    "summary": "A membership is worth it once the hourly savings cover the fee. Using the Challenger 300 rates EXJET saw on the charter market over the past year, a $40,000 1 year fee with wholesale rates of $7,000 to $9,200 per hour breaks even against a $13,000 per hour jet card at about 7 to 11 flight hours, and saves $55,000 to $560,000 between 25 and 100 hours.",
     "cluster": "Membership",
     "sources": [
       {
@@ -8975,6 +9811,724 @@ export const importedArticles: Article[] = [
     ]
   },
   {
+    "slug": "los-angeles-to-las-vegas-private-jet",
+    "title": "Private Jet Los Angeles to Las Vegas: Airports and Cost",
+    "description": "Private jet Los Angeles to Las Vegas: Van Nuys, Burbank and Vegas airports, the 45 minute flight, why minimums set the price, plus one way and round trip math.",
+    "category": "Destinations",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "private jet Los Angeles to Las Vegas",
+      "LA to Vegas private jet cost",
+      "Van Nuys to Las Vegas private jet",
+      "private jet to Henderson Executive",
+      "private jet Burbank to Las Vegas",
+      "Los Angeles to Las Vegas private jet flight time",
+      "empty leg Los Angeles to Las Vegas"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "A private jet from Los Angeles to Las Vegas covers about 190 to 205 nautical miles, depending on the airports, a great circle estimate, and takes roughly 45 to 50 minutes in a business jet. Because the flight is so short, the operator's daily minimum usually sets the price. At EXJET's 2026 starting rates, an illustrative one way trip in a light jet comes to from about $15,300 including the 7.5 percent federal excise tax, and a weekend round trip in a midsize jet to from about $33,100."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Van Nuys (VNY) and Burbank (BUR) are the usual Los Angeles departure points; LAX and John Wayne (SNA) also work.",
+          "In Las Vegas, choose between Harry Reid International (LAS), Henderson Executive (HND) and North Las Vegas (VGT).",
+          "The flight is about 45 minutes, but light and midsize jets typically carry a 2.0 hour daily minimum, so short flights are billed as longer ones.",
+          "Cabin size, not range, should drive the aircraft choice.",
+          "The figures below are illustrative calculations, not quotes."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Which airports work best on each end?"
+      },
+      {
+        "type": "p",
+        "text": "Most Los Angeles charters to Las Vegas leave from Van Nuys, which has an 8,001 foot main runway. Our [Van Nuys private jet guide](/insights/van-nuys-private-jet-guide) covers its noise rules and FBOs. Hollywood Burbank (BUR), with a 6,886 foot main runway, sits a few miles east. For the Westside and South Bay, LAX is an option, and for Orange County, John Wayne (SNA) has a 5,700 foot main runway and noise abatement procedures in effect."
+      },
+      {
+        "type": "p",
+        "text": "In Las Vegas, the Clark County Department of Aviation runs Harry Reid International and four general aviation airports, including Henderson Executive and North Las Vegas. Henderson's own history page describes it as a business aviation airport and the primary reliever for Harry Reid, with two parallel runways, the longest 6,501 feet, and a terminal that opened in 2006. North Las Vegas presents itself as an economical alternative close to downtown and the Strip, with runways of about 5,000 feet that the operator checks against each aircraft's performance."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Airport",
+          "Code",
+          "Longest runway (FAA data)",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Van Nuys",
+            "VNY",
+            "8,001 ft",
+            "San Fernando Valley"
+          ],
+          [
+            "Hollywood Burbank",
+            "BUR",
+            "6,886 ft",
+            "East San Fernando Valley"
+          ],
+          [
+            "Los Angeles International",
+            "LAX",
+            "12,923 ft",
+            "Westside and South Bay"
+          ],
+          [
+            "John Wayne",
+            "SNA",
+            "5,700 ft",
+            "Orange County, noise procedures"
+          ],
+          [
+            "Harry Reid International",
+            "LAS",
+            "14,835 ft",
+            "Elevation 2,183 ft"
+          ],
+          [
+            "Henderson Executive",
+            "HND",
+            "6,501 ft",
+            "Elevation 2,491 ft, business aviation reliever"
+          ],
+          [
+            "North Las Vegas",
+            "VGT",
+            "5,005 ft",
+            "Near downtown and the Strip"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "All three Las Vegas airports sit more than 2,000 feet above sea level, which can matter for takeoff performance on hot days. The operator checks each aircraft's performance for the actual runway and conditions, so a shorter runway may limit which jets can use it. See our pages for [private jet charter in Los Angeles](/private-jet-charter/los-angeles) and [private jet charter in Las Vegas](/private-jet-charter/las-vegas)."
+      },
+      {
+        "type": "h2",
+        "text": "How far is it and how long does the flight take?"
+      },
+      {
+        "type": "p",
+        "text": "We computed great circle distances from the FAA airport coordinates published on SkyVector."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Route",
+          "Great circle distance"
+        ],
+        "rows": [
+          [
+            "VNY to LAS",
+            "199 nm (229 statute miles)"
+          ],
+          [
+            "VNY to HND",
+            "196 nm"
+          ],
+          [
+            "BUR to LAS",
+            "194 nm"
+          ],
+          [
+            "LAX to LAS",
+            "205 nm"
+          ],
+          [
+            "SNA to HND",
+            "193 nm"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Flycraft estimates 50 minutes from Van Nuys to Harry Reid in a light Phenom 300 and 45 minutes in a midsize Citation XLS, a super midsize Challenger 350 or a large Challenger 605. Those are still air figures; winds and air traffic routing can add time."
+      },
+      {
+        "type": "h2",
+        "text": "Which jet categories fit the route?"
+      },
+      {
+        "type": "p",
+        "text": "Any business jet has the range. The question is how many people and bags. Embraer lists the Phenom 300E with six passenger seats as standard and up to nine or ten in high density layouts."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Light jet** (Phenom 300, Citation CJ3, Citation CJ4, Pilatus PC-24): couples and small groups.",
+          "**Midsize** (Citation XLS, Learjet 60): groups who want more cabin and baggage room.",
+          "**Super midsize** (Challenger 350, Gulfstream G280): larger groups or heavier bags.",
+          "**Large** (Challenger 605, Challenger 650): big parties who want the most space."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "On a 45 minute flight, each step up in category costs its full hourly difference times the minimum, so pick the smallest cabin that is comfortable for your group."
+      },
+      {
+        "type": "h2",
+        "text": "Why daily minimums set the price"
+      },
+      {
+        "type": "p",
+        "text": "Paramount Business Jets puts typical daily minimums at 2.0 billable hours for light and midsize jets and says some operators add a short leg fee on segments under 60 minutes. Flycraft notes that jet card programs bill minimums of 48 to 120 minutes per leg. On a route this short, the minimum is often larger than the flying itself."
+      },
+      {
+        "type": "p",
+        "text": "That changes how you plan. Two short legs on the same day, out and back, may fit inside one daily minimum, so a same day round trip can cost about the same as a one way. It can be the best value on this route if your schedule allows it."
+      },
+      {
+        "type": "h2",
+        "text": "What does a one way flight cost? (illustrative)"
+      },
+      {
+        "type": "p",
+        "text": "Assumptions: four passengers fly VNY to LAS in a light jet such as a Phenom 300. Flycraft's 50 minute estimate is rounded to 0.8 hours, so the 2.0 hour daily minimum applies. The rate is EXJET's 2026 starting rate for a light jet, $7,100 per hour before the 7.5 percent federal excise tax. It includes aircraft, crew, fuel, positioning, standard landing and handling fees and domestic segment fees, so there is no separate empty return or segment tax line. Any short leg fee is excluded."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Line",
+          "Calculation",
+          "Amount"
+        ],
+        "rows": [
+          [
+            "Occupied flight time",
+            "0.8 hr",
+            "0.8 hr"
+          ],
+          [
+            "Billed time",
+            "2.0 hr daily minimum",
+            "2.0 hr"
+          ],
+          [
+            "Flight charge",
+            "2.0 hr × $7,100",
+            "$14,200.00"
+          ],
+          [
+            "Federal excise tax",
+            "7.5% × $14,200",
+            "$1,065.00"
+          ],
+          [
+            "**Estimated total, from**",
+            "",
+            "**$15,265.00**"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "This is an estimate from the starting rate, not a quote. Peak dates, short notice and newer aircraft price above it, and your quote names the operator, aircraft and final price."
+      },
+      {
+        "type": "h2",
+        "text": "What does a round trip cost? (illustrative)"
+      },
+      {
+        "type": "p",
+        "text": "Assumptions: six passengers fly VNY to LAS on Friday and back on Sunday in a midsize jet such as a Citation XLS. Flycraft's 45 minute estimate is 0.75 hours, so each flying day bills the 2.0 hour minimum. The rate is EXJET's 2026 starting rate for a midsize jet, $7,700 per hour before the 7.5 percent federal excise tax, with positioning included."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Line",
+          "Calculation",
+          "Amount"
+        ],
+        "rows": [
+          [
+            "Friday (VNY to LAS)",
+            "2.0 hr minimum × $7,700",
+            "$15,400.00"
+          ],
+          [
+            "Sunday (LAS to VNY)",
+            "2.0 hr minimum × $7,700",
+            "$15,400.00"
+          ],
+          [
+            "Flight charge",
+            "4.0 hr",
+            "$30,800.00"
+          ],
+          [
+            "Federal excise tax",
+            "7.5% × $30,800",
+            "$2,310.00"
+          ],
+          [
+            "**Estimated total, from**",
+            "",
+            "**$33,110.00**"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Positioning is inside the starting rate, so there are no separate empty legs whether the aircraft goes home between days or stays in Las Vegas. If it stays, crew overnights are quoted separately."
+      },
+      {
+        "type": "h2",
+        "text": "When should you book, and what about peak dates?"
+      },
+      {
+        "type": "p",
+        "text": "Paramount cites premiums of 10 to 20 percent for bookings inside 14 days and around peak dates. Plan big event weeks early. CES, for example, runs on the Consumer Technology Association's published schedule from January 4 to January 9, 2027. Plan those trips weeks ahead and confirm parking at your chosen airport with the operator."
+      },
+      {
+        "type": "h2",
+        "text": "Confirmed one ways between Los Angeles and Las Vegas"
+      },
+      {
+        "type": "p",
+        "text": "On a 45 minute route, the daily minimum is most of the price. When an aircraft is already scheduled between the two cities, it can be offered as a confirmed one way, EXJET's name for an empty leg, priced against a flight the aircraft must make anyway. On a route this short, a confirmed one way is worth checking before you book a full daily minimum. See current [confirmed one ways](/empty-legs)."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET sources aircraft from 285 ARGUS rated operators with 2,600+ jets, looking for one already based in the Los Angeles basin or Las Vegas so it is ready close to you. Every quote is a point to point total that shows occupied and non occupied legs and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $40,000 1 year membership or a 3 year plan at $25,000 a year, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long is a private jet flight from Los Angeles to Las Vegas?",
+        "a": "Flycraft estimates about 45 minutes in a midsize or super midsize jet and 50 minutes in a light Phenom 300, from Van Nuys to Harry Reid International. Winds, routing and air traffic can add time."
+      },
+      {
+        "q": "How much does a private jet from Los Angeles to Las Vegas cost?",
+        "a": "In our illustrative example, a one way light jet comes to from about $15,300 including the 7.5 percent federal excise tax: a 2 hour daily minimum at EXJET's 2026 starting rate of $7,100 per hour, which includes positioning. Peak dates price higher, and your quote names the operator, aircraft and final price."
+      },
+      {
+        "q": "Which Las Vegas airport is best for a private jet?",
+        "a": "Harry Reid International (LAS) has four long runways, Henderson Executive (HND) is the county's business aviation airport south of the main population center, and North Las Vegas (VGT) has runways of about 5,000 feet. The right one depends on where you are staying and the aircraft."
+      },
+      {
+        "q": "Why does a 45 minute private flight cost as much as two hours?",
+        "a": "Operators bill a daily minimum of about 2.0 billable hours, and EXJET's starting rates carry the same minimum, so a 45 minute hop is billed as two hours."
+      },
+      {
+        "q": "Is a larger jet worth it for Los Angeles to Las Vegas?",
+        "a": "On a short route the minimum, not the distance, drives the bill, so each step up in category adds its full hourly difference times the minimum. Choose the cabin your group and bags need rather than range you will not use."
+      },
+      {
+        "q": "Can I find empty legs from Los Angeles to Las Vegas?",
+        "a": "Aircraft repositioning between the two cities can be offered as confirmed one ways, EXJET's name for empty legs. Availability changes daily, so share your dates and flexibility."
+      }
+    ],
+    "updatedAt": "2026-12-23",
+    "summary": "Los Angeles to Las Vegas is about 190 to 205 nautical miles depending on the airports, roughly 45 to 50 minutes in a business jet. Because the flight is so short, the daily minimum sets the price: at EXJET's 2026 starting rates, an illustrative one way light jet runs from about $15,300 with tax.",
+    "cluster": "Routes",
+    "sources": [
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
+      },
+      {
+        "title": "Private Jet Rental Cost (rates last reviewed December 3, 2026), Paramount Business Jets",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      },
+      {
+        "title": "Private jet Los Angeles to Las Vegas: cost and flight time, Flycraft",
+        "url": "https://www.flycraft.com/private-jet-cost/los-angeles-to-las-vegas"
+      },
+      {
+        "title": "SkyVector airport pages for VNY, BUR, LAX, SNA, LAS, HND and VGT (Official FAA data effective November 26, 2026)",
+        "url": "https://skyvector.com/airport/VNY"
+      },
+      {
+        "title": "Harry Reid International Airport, Our Airports",
+        "url": "https://www.harryreidairport.com/our-airports"
+      },
+      {
+        "title": "Henderson Executive Airport, Airport History",
+        "url": "https://hnd.aero/Events/AirportHistory"
+      },
+      {
+        "title": "CES, Dates and Hours",
+        "url": "https://www.ces.tech/About-CES/Dates-and-Hours.aspx"
+      },
+      {
+        "title": "Embraer, Phenom 300E brochure",
+        "url": "https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf"
+      },
+      {
+        "title": "26 U.S. Code 4261, Imposition of tax",
+        "url": "https://uscode.house.gov/us/usc/119-118/t26/s4261/"
+      }
+    ]
+  },
+  {
+    "slug": "miami-to-nassau-private-jet",
+    "title": "Private Jet Miami to Bahamas: Nassau Time, Cost, Customs",
+    "description": "Private jet Miami to the Bahamas: airports, the 40 minute flight to Nassau, illustrative one way and round trip costs, Bahamas entry rules and the U.S. return.",
+    "category": "Destinations",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "private jet Miami to Bahamas",
+      "private jet Miami to Nassau",
+      "Miami to Nassau private jet cost",
+      "private jet to the Bahamas cost",
+      "Opa Locka to Nassau private jet",
+      "Bahamas private jet entry requirements",
+      "private jet Bahamas customs return"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "A private jet from Miami to Nassau in the Bahamas covers about 160 nautical miles, a great circle estimate, and takes roughly 40 to 45 minutes. Because the trip is international, the 7.5 percent federal excise tax does not apply; per passenger U.S. international taxes and Bahamas fees do. At EXJET's 2026 starting rates, an illustrative one way light jet comes to from about $14,600, and a round trip with a four night stay to from about $29,300."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Opa Locka (OPF), Miami International (MIA), Fort Lauderdale Executive (FXE) and Fort Lauderdale/Hollywood (FLL) all work for departure; Nassau's airport is Lynden Pindling International (NAS).",
+          "The flight is short enough that a 2.0 hour daily minimum usually sets the bill.",
+          "Every traveler needs a passport book; the Bahamas does not accept passport cards.",
+          "The operator files eAPIS manifests both ways and handles Bahamas clearance.",
+          "Coming home, the aircraft clears U.S. customs at a designated airport such as OPF, MIA or FXE."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Which airports work best?"
+      },
+      {
+        "type": "p",
+        "text": "On the Miami end, Opa Locka has an 8,002 foot main runway and customs landing rights in FAA data. Fort Lauderdale Executive lists U.S. customs available from 8 a.m. to 11:59 p.m., which suits Broward County travelers. Miami International and Fort Lauderdale/Hollywood also handle business jets. All four appear on CBP's list of designated airports for flights arriving from the south, which matters on the way home."
+      },
+      {
+        "type": "p",
+        "text": "In Nassau, Lynden Pindling International has an 11,107 foot main runway, and the FAA's country page for the Bahamas lists it as open 24 hours. See our [Nassau charter page](/private-jet-charter/nassau) for more."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Route",
+          "Great circle distance"
+        ],
+        "rows": [
+          [
+            "OPF to NAS",
+            "161 nm (185 statute miles)"
+          ],
+          [
+            "MIA to NAS",
+            "160 nm"
+          ],
+          [
+            "FLL to NAS",
+            "158 nm"
+          ],
+          [
+            "FXE to NAS",
+            "162 nm"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "We computed these from FAA airport coordinates published on SkyVector. Flycraft estimates 45 minutes in a light Phenom 300 and 40 minutes in a midsize Citation XLS or super midsize Challenger 350. Miami and Nassau share a time zone."
+      },
+      {
+        "type": "h2",
+        "text": "Which jet categories fit?"
+      },
+      {
+        "type": "p",
+        "text": "Any business jet has the range for this trip, so choose by group size and bags. A light jet such as a Phenom 300, Citation CJ4 or Pilatus PC-24 suits small groups; a Citation XLS or Learjet 60 adds cabin room; a Challenger 350 or Gulfstream G280 carries larger groups with more luggage. Because the minimum applies whatever the flight time, each step up in category adds its full hourly difference."
+      },
+      {
+        "type": "h2",
+        "text": "What does the trip cost? (illustrative)"
+      },
+      {
+        "type": "p",
+        "text": "Assumptions for both examples: four passengers in a light jet such as a Phenom 300, based at OPF. Flycraft's 45 minute estimate is 0.75 hours, so the 2.0 hour daily minimum applies to each flying day. The rate is EXJET's 2026 starting rate for a light jet, $7,100 per hour. It includes aircraft, crew, fuel, positioning and standard landing and handling fees, so there are no separate empty leg lines. Taxes and fees use 2026 amounts. International handling, permits and any overtime charges in Nassau are quoted separately and are excluded here."
+      },
+      {
+        "type": "p",
+        "text": "**How taxes work here.** Under 26 U.S.C. 4262, taxable transportation for the 7.5 percent tax must begin and end in the United States or in the 225 mile zone, which covers only parts of Canada and Mexico. A Miami to Nassau flight falls outside that, so section 4261(c) applies instead: a per passenger tax on travel that begins or ends in the United States. The FAA lists it at $23.40 for 2026, and the IRS has set $24.10 for 2027. Ask your tax advisor how it applies to your trip."
+      },
+      {
+        "type": "h3",
+        "text": "One way, aircraft returns to Miami the same day"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Line",
+          "Calculation",
+          "Amount"
+        ],
+        "rows": [
+          [
+            "Occupied flight time",
+            "0.75 hr",
+            "0.75 hr"
+          ],
+          [
+            "Flight charge",
+            "2.0 hr minimum × $7,100",
+            "$14,200.00"
+          ],
+          [
+            "7.5% federal excise tax",
+            "Not applicable to this international flight",
+            "$0.00"
+          ],
+          [
+            "U.S. international departure tax",
+            "4 passengers × $23.40",
+            "$93.60"
+          ],
+          [
+            "Bahamas customs fee, charter over four seats",
+            "$150 inbound + $150 outbound",
+            "$300.00"
+          ],
+          [
+            "**Estimated total, from**",
+            "",
+            "**$14,593.60**"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The $29 Bahamas departure tax is paid when the passengers later leave Nassau. This is an estimate from the starting rate, not a quote; peak dates and short notice price above it, and your quote names the operator, aircraft and final price."
+      },
+      {
+        "type": "h3",
+        "text": "Round trip, four nights in Nassau, aircraft goes home between legs"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Line",
+          "Calculation",
+          "Amount"
+        ],
+        "rows": [
+          [
+            "Day 1 (OPF to NAS)",
+            "2.0 hr minimum × $7,100",
+            "$14,200.00"
+          ],
+          [
+            "Day 5 (NAS to OPF)",
+            "2.0 hr minimum × $7,100",
+            "$14,200.00"
+          ],
+          [
+            "U.S. international taxes",
+            "4 passengers × 2 (departure and arrival) × $23.40",
+            "$187.20"
+          ],
+          [
+            "Bahamas customs fees",
+            "4 Nassau movements × $150",
+            "$600.00"
+          ],
+          [
+            "Bahamas departure tax",
+            "4 passengers × $29",
+            "$116.00"
+          ],
+          [
+            "**Estimated total, from**",
+            "",
+            "**$29,303.20**"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Positioning is inside the starting rate, so the aircraft's trips home and back carry no separate flight charge; the Bahamas customs fee still applies to each of its four Nassau movements. If it stays in Nassau instead, crew overnights are quoted separately."
+      },
+      {
+        "type": "h2",
+        "text": "Bahamas entry requirements"
+      },
+      {
+        "type": "p",
+        "text": "Bahamas Immigration asks every visitor for a passport valid at least six months and says passport cards are not accepted. The U.S. State Department says the passport must be valid for the whole stay with two blank pages, and that U.S. citizens need no visa for a stay of one month or less. Visitors complete a Bahamas immigration card and show a return or onward ticket; the officer at arrival sets how long you may stay. The State Department lists a $10,000 currency limit on entry and exit."
+      },
+      {
+        "type": "p",
+        "text": "For the aircraft, Bahamas Customs requires a General Declaration for flights that are not purely recreational and lists a $150 fee each way for a charter with more than four seats, plus a $29 departure tax per passenger, infants included. The FAA's Bahamas country page says non scheduled commercial flights need prior permission from the Bahamas Director of Civil Aviation at least 48 hours ahead. The operator arranges all of this; your job is to send passport details early. Our guide to [flying private to the Caribbean](/insights/flying-private-to-the-caribbean) compares Nassau with other islands."
+      },
+      {
+        "type": "h2",
+        "text": "The return to the United States: CBP and eAPIS"
+      },
+      {
+        "type": "p",
+        "text": "A paid charter is a commercial aircraft under 19 CFR 122.1, and CBP's definitions also keep the empty flights tied to it out of the private aircraft category. The operator transmits an electronic passenger manifest under 19 CFR 122.75a when leaving the U.S. and 122.49a when coming back; batch filings are due no later than 30 minutes before the doors are closed and locked for flight. CBP's general aviation page adds that the operator must get permission to land from the arrival port before departing, and that any change in travelers needs an updated manifest. Read more in [eAPIS and customs for private jet charter](/insights/eapis-and-customs-for-private-jet-charter)."
+      },
+      {
+        "type": "p",
+        "text": "CBP lists Nassau among its preclearance locations, but its general aviation guidance names only Shannon and Aruba for private and charter preclearance, so plan to clear customs after landing. Under 19 CFR 122.23 and 122.24, aircraft arriving across the Atlantic coast from south of 30 degrees north must notify CBP at least one hour before crossing the coastline and land at the nearest designated airport. For a Miami trip that is usually OPF, MIA, FXE or FLL. If you are flying on to New York or elsewhere, expect a customs stop in Florida unless the operator holds an overflight exemption."
+      },
+      {
+        "type": "h2",
+        "text": "Timing tips and confirmed one ways"
+      },
+      {
+        "type": "p",
+        "text": "Paramount cites 10 to 20 percent premiums for bookings inside 14 days and around peak dates, including the Christmas and New Year holidays. Send passport details when you book so the operator can request Bahamas permission and file manifests on time, and allow for FXE's customs hours if you return late."
+      },
+      {
+        "type": "p",
+        "text": "On a flight this short, the daily minimum is most of the price. When an aircraft is already scheduled to make that flight, it can be offered as a confirmed one way, EXJET's name for an empty leg, priced against a flight it must make anyway. See current [confirmed one ways](/empty-legs)."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET sources aircraft from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft based in South Florida so positioning stays short. We collect passport details once and pass them to the operator, which files manifests and arranges Bahamas and U.S. clearance. Every quote is a point to point total showing occupied and non occupied legs. Frequent flyers can choose [EXJET Membership](/membership): a $40,000 1 year membership or a 3 year plan at $25,000 a year, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long is a private jet flight from Miami to Nassau?",
+        "a": "Flycraft estimates about 40 minutes in a midsize Citation XLS and 45 minutes in a light Phenom 300, from Opa Locka to Lynden Pindling International. The great circle distance is about 161 nautical miles."
+      },
+      {
+        "q": "How much does a private jet from Miami to the Bahamas cost?",
+        "a": "In our illustrative example, a one way light jet to Nassau comes to from about $14,600 and a round trip from about $29,300, using EXJET's 2026 starting rate of $7,100 per hour, which includes positioning, plus taxes and Bahamas fees. International handling and peak dates are extra, and your quote names the operator, aircraft and final price."
+      },
+      {
+        "q": "Does the 7.5 percent federal excise tax apply to a flight to the Bahamas?",
+        "a": "Under 26 U.S.C. 4262, a flight between the United States and the Bahamas is not taxable transportation for the 7.5 percent tax. Instead a per passenger international arrival and departure tax applies, which the FAA lists at $23.40 for 2026. Ask your tax advisor how it applies to your trip."
+      },
+      {
+        "q": "What documents do I need to fly private to Nassau?",
+        "a": "Bring a passport book for every traveler; Bahamas Immigration does not accept passport cards and asks for six months of validity. You also complete a Bahamas immigration card and need a return or onward ticket, which your charter itinerary covers."
+      },
+      {
+        "q": "Can I clear U.S. customs in Nassau on a private jet?",
+        "a": "CBP lists Nassau among its preclearance airports, but its general aviation guidance names only Shannon and Aruba for private and charter preclearance. Plan to clear customs after landing in the United States, at a designated airport such as Opa Locka, Miami International or Fort Lauderdale Executive."
+      },
+      {
+        "q": "Who files eAPIS for a charter to the Bahamas?",
+        "a": "The operator does. A paid charter is a commercial aircraft under 19 CFR 122.1, so the operator transmits passenger manifests under 19 CFR 122.75a when leaving the U.S. and 122.49a when returning. You supply accurate passport details early."
+      }
+    ],
+    "updatedAt": "2026-12-23",
+    "summary": "Miami to Nassau is about 160 nautical miles, roughly 40 to 45 minutes in a business jet. Because the trip is international, the 7.5 percent tax does not apply; per passenger U.S. international taxes and Bahamas fees do. At EXJET's 2026 starting rates, an illustrative one way light jet runs from about $14,600.",
+    "cluster": "Routes",
+    "sources": [
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
+      },
+      {
+        "title": "Private Jet Rental Cost (rates last reviewed December 3, 2026), Paramount Business Jets",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      },
+      {
+        "title": "Private jet Miami to Nassau: cost and flight time, Flycraft",
+        "url": "https://www.flycraft.com/private-jet-cost/miami-to-nassau"
+      },
+      {
+        "title": "SkyVector airport pages for OPF, MIA, FLL, FXE and MYNN (Official FAA data effective November 26, 2026)",
+        "url": "https://skyvector.com/airport/MYNN"
+      },
+      {
+        "title": "26 U.S. Code 4261, Imposition of tax",
+        "url": "https://uscode.house.gov/us/usc/119-118/t26/s4261/"
+      },
+      {
+        "title": "26 U.S. Code 4262, Definition of taxable transportation",
+        "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section4262&num=0&edition=prelim"
+      },
+      {
+        "title": "Current Aviation Excise Tax Structure and Rates 2026, FAA",
+        "url": "https://www.faa.gov/about/budget/aatf/Current-Aviation-Excise-Tax-Structure-and-Rates-2026.pdf"
+      },
+      {
+        "title": "Rev. Proc. 2026-35, section 3.48, IRS",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+      },
+      {
+        "title": "Bahamas Immigration Department, Entry Requirements",
+        "url": "https://www.immigration.gov.bs/entry-requirements/"
+      },
+      {
+        "title": "U.S. Department of State, The Bahamas International Travel Information",
+        "url": "https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Bahamas.html"
+      },
+      {
+        "title": "Bahamas Customs Department, Private Aircraft Declarations",
+        "url": "https://www.bahamascustoms.gov.bs/visitor-info/private-aircraft-declarations/"
+      },
+      {
+        "title": "FAA International Flight Information Manual, Bahamas (verified November 1, 2014)",
+        "url": "https://www.faa.gov/air_traffic/publications/ifim/country_info/PDF/BS.pdf"
+      },
+      {
+        "title": "CBP, Preclearance",
+        "url": "https://www.cbp.gov/travel/preclearance"
+      },
+      {
+        "title": "CBP, General Aviation Processing",
+        "url": "https://www.cbp.gov/travel/general-aviation-processing"
+      },
+      {
+        "title": "19 CFR 122.1, Definitions (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-19/chapter-I/part-122/subpart-A/section-122.1"
+      },
+      {
+        "title": "19 CFR 122.49a, Electronic manifest for passengers on commercial aircraft arriving in the United States (LII, Cornell)",
+        "url": "https://www.law.cornell.edu/cfr/text/19/122.49a"
+      },
+      {
+        "title": "19 CFR 122.75a, Electronic manifest for passengers on commercial aircraft departing the United States (LII, Cornell)",
+        "url": "https://www.law.cornell.edu/cfr/text/19/122.75a"
+      },
+      {
+        "title": "19 CFR 122.23, Certain aircraft arriving from areas south of the U.S. (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-19/chapter-I/part-122/subpart-C/section-122.23"
+      },
+      {
+        "title": "19 CFR 122.24, Landing requirements (eCFR)",
+        "url": "https://www.ecfr.gov/current/title-19/chapter-I/part-122/subpart-C/section-122.24"
+      }
+    ]
+  },
+  {
     "slug": "midsize-jets-explained",
     "title": "Midsize Jets Explained: Cabin, Range and the Main Models",
     "description": "What a midsize private jet is, how far it flies and how the Citation XLS, Latitude, Praetor 500, Learjet 60 and Hawker 800 series compare on published specs.",
@@ -9263,6 +10817,765 @@ export const importedArticles: Article[] = [
       {
         "title": "SkyVector airport data: KTEB, KVNY and KDAL",
         "url": "https://skyvector.com/airport/KVNY"
+      }
+    ]
+  },
+  {
+    "slug": "new-york-to-los-angeles-private-jet",
+    "title": "Private Jet New York to Los Angeles: Airports, Time, Cost",
+    "description": "Private jet New York to Los Angeles: airports at each end, distance, flight time by jet category, which jets fly nonstop, and an illustrative cost breakdown.",
+    "category": "Destinations",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "private jet New York to Los Angeles",
+      "New York to Los Angeles private jet cost",
+      "Teterboro to Van Nuys private jet",
+      "private jet NYC to LA flight time",
+      "nonstop private jet coast to coast",
+      "private jet charter New York Los Angeles round trip",
+      "empty leg New York to Los Angeles"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "A private jet from New York to Los Angeles covers about 2,129 nautical miles from Teterboro to Van Nuys, a great circle estimate, and takes about 5 to 5.25 hours in still air in a super midsize or large jet. Westbound flights usually run longer because of headwinds. At EXJET's 2026 starting rates, an illustrative one way trip in a super midsize jet comes to from about $51,300 including the 7.5 percent federal excise tax, and a round trip in a large jet to from about $127,200."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Teterboro (TEB) and Westchester (HPN) are the usual New York departure points; Van Nuys (VNY) is the main business aviation airport in Los Angeles, with Burbank (BUR), LAX and John Wayne (SNA) as alternatives.",
+          "Super midsize jets and larger fly the route nonstop in normal conditions. Light and midsize jets usually plan a fuel stop.",
+          "Flying west into the jet stream adds time, most of all in winter. Flying east usually saves time.",
+          "EXJET's starting rates include positioning, so a one way is priced on the hours you fly. Confirmed one ways can price lower still.",
+          "The figures below are illustrative calculations, not quotes."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Which airports work best on each end?"
+      },
+      {
+        "type": "p",
+        "text": "In New York, most charters start at Teterboro, covered in our [Teterboro private jet guide](/insights/teterboro-private-jet-guide). Westchester County (HPN) is often easier for Connecticut and northern Westchester."
+      },
+      {
+        "type": "p",
+        "text": "In Los Angeles, Los Angeles World Airports describes Van Nuys as one of the world's busiest general aviation airports and dedicated to non commercial travel, with an FAA tower open 6:00 a.m. to 10:45 p.m. daily. Our [Van Nuys private jet guide](/insights/van-nuys-private-jet-guide) covers its noise rules. Burbank lists restrictions and fines from 10 p.m. to 7 a.m. for certain operations, and John Wayne in Orange County runs a mandatory General Aviation Noise Ordinance that sets operating hours and noise limits."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Airport",
+          "Code",
+          "Longest runway (FAA data)",
+          "Typical use"
+        ],
+        "rows": [
+          [
+            "Teterboro",
+            "TEB",
+            "6,997 ft",
+            "Manhattan and New Jersey"
+          ],
+          [
+            "Westchester County",
+            "HPN",
+            "6,549 ft",
+            "Westchester and Connecticut"
+          ],
+          [
+            "Van Nuys",
+            "VNY",
+            "8,001 ft",
+            "San Fernando Valley, West LA, business aviation"
+          ],
+          [
+            "Hollywood Burbank",
+            "BUR",
+            "6,886 ft",
+            "Burbank, Pasadena, studios"
+          ],
+          [
+            "Los Angeles International",
+            "LAX",
+            "12,923 ft",
+            "Airport area and South Bay"
+          ],
+          [
+            "John Wayne/Orange County",
+            "SNA",
+            "5,700 ft",
+            "Orange County; general aviation aprons limited to 100,000 lb aircraft"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "See our page on [private jet charter in Los Angeles](/private-jet-charter/los-angeles) for local options."
+      },
+      {
+        "type": "h2",
+        "text": "How far is it and how long does the flight take?"
+      },
+      {
+        "type": "p",
+        "text": "We computed great circle distances from the FAA airport coordinates published on SkyVector. They are straight line estimates; the route flown is usually longer."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Route",
+          "Great circle distance"
+        ],
+        "rows": [
+          [
+            "TEB to VNY",
+            "2,129 nm (2,450 statute miles)"
+          ],
+          [
+            "TEB to BUR",
+            "2,124 nm"
+          ],
+          [
+            "TEB to LAX",
+            "2,132 nm"
+          ],
+          [
+            "TEB to SNA",
+            "2,114 nm"
+          ],
+          [
+            "HPN to VNY",
+            "2,145 nm"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Flycraft publishes still air estimates for TEB to VNY: 6 hours 5 minutes in a light Phenom 300 with one fuel stop, 5 hours 40 minutes in a midsize Citation XLS with one stop, 5 hours 15 minutes nonstop in a super midsize Challenger 350 and 5 hours nonstop in a large Challenger 605. Los Angeles is 3 hours behind New York, so a morning departure from Teterboro can land in Van Nuys before lunch local time."
+      },
+      {
+        "type": "h2",
+        "text": "Why westbound takes longer"
+      },
+      {
+        "type": "p",
+        "text": "Still air estimates are the same both ways. Real flights are not. NOAA explains that winds in the jet stream blow from west to east, typically around 30,000 feet, can exceed 275 mph and are strongest in winter. Business jets cruise in that band, so a westbound crossing flies into the wind and an eastbound one rides it."
+      },
+      {
+        "type": "p",
+        "text": "In practice, expect the trip to Los Angeles to take longer than the trip home, and plan the westbound leg with a margin, especially from December through February. Headwinds also burn more fuel, which is why the operator may plan a fuel stop on a jet that would make the same distance nonstop flying east."
+      },
+      {
+        "type": "h2",
+        "text": "Which jets make it nonstop?"
+      },
+      {
+        "type": "p",
+        "text": "At about 2,129 nautical miles, the route sits at the edge of light jet range and well inside super midsize range. Manufacturers quote range in standard conditions with set passenger loads, not into a winter headwind, so treat the table as a starting point."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Approved type",
+          "Category",
+          "Manufacturer range",
+          "Nonstop New York to LA?"
+        ],
+        "rows": [
+          [
+            "Phenom 300E",
+            "Light",
+            "2,010 nm, 5 occupants",
+            "Plan a fuel stop"
+          ],
+          [
+            "Citation CJ4 Gen3",
+            "Light",
+            "2,165 nm",
+            "Possible eastbound with light load and good winds (Flycraft); plan a stop westbound"
+          ],
+          [
+            "Citation Latitude",
+            "Midsize",
+            "2,700 nm, 4 passengers",
+            "Possible with a light load in good winds; operator confirms"
+          ],
+          [
+            "Challenger 350",
+            "Super midsize",
+            "3,200 nm, 8 passengers",
+            "Yes, normally"
+          ],
+          [
+            "Challenger 3500",
+            "Super midsize",
+            "3,400 nm, 4 passengers",
+            "Yes, normally"
+          ],
+          [
+            "Challenger 650",
+            "Large",
+            "4,000 nm, 6 passengers",
+            "Yes"
+          ],
+          [
+            "Gulfstream G700",
+            "Ultra long range",
+            "7,750 nm, 8 passengers",
+            "Yes, with large margin"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Sources: Embraer, Cessna, Bombardier and Gulfstream published specifications. For most travelers the super midsize category is the sweet spot here: nonstop in normal conditions without paying for a large cabin jet."
+      },
+      {
+        "type": "h2",
+        "text": "What does a one way flight cost? (illustrative)"
+      },
+      {
+        "type": "p",
+        "text": "Assumptions: four passengers fly TEB to VNY in a super midsize jet such as a Challenger 350. Flight time is Flycraft's still air 5 hours 15 minutes, rounded to 5.3 hours. The rate is EXJET's 2026 starting rate for a super midsize jet, $9,000 per hour before the 7.5 percent federal excise tax. It includes aircraft, crew, fuel, positioning, standard landing and handling fees and domestic segment fees, so there is no separate return to base or segment tax line."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Line",
+          "Calculation",
+          "Amount"
+        ],
+        "rows": [
+          [
+            "Flight charge",
+            "5.3 hr × $9,000",
+            "$47,700.00"
+          ],
+          [
+            "Federal excise tax",
+            "7.5% × $47,700",
+            "$3,577.50"
+          ],
+          [
+            "**Estimated total, from**",
+            "",
+            "**$51,277.50**"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A real westbound flight into a headwind would likely bill more time than the still air estimate. Peak dates, short notice and newer aircraft price above the starting rate, and your quote names the operator, aircraft and final price."
+      },
+      {
+        "type": "h2",
+        "text": "What does a round trip cost? (illustrative)"
+      },
+      {
+        "type": "p",
+        "text": "Assumptions: six passengers fly TEB to VNY and back three nights later in a large jet such as a Challenger 605. Flycraft's estimate is 5 hours, so 5.0 hours each way. The rate is EXJET's 2026 starting rate for a heavy (large cabin) jet, $11,500 per hour before the 7.5 percent federal excise tax, with positioning included. On a coast to coast trip the aircraft usually waits in Los Angeles, and crew overnights on multi day trips are quoted separately, so we add 2 crew for 3 nights at the top of Paramount Business Jets' $200 to $600 per crew member per night."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Line",
+          "Calculation",
+          "Amount"
+        ],
+        "rows": [
+          [
+            "Two occupied legs",
+            "10.0 hr × $11,500",
+            "$115,000.00"
+          ],
+          [
+            "Crew overnights",
+            "2 crew × 3 nights × $600",
+            "$3,600.00"
+          ],
+          [
+            "Federal excise tax",
+            "7.5% × $115,000",
+            "$8,625.00"
+          ],
+          [
+            "**Estimated total, from**",
+            "",
+            "**$127,225.00**"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Paramount notes that most operators bill a daily minimum of 2.0 to 3.0 hours, so ask whether any minimum applies to days the aircraft sits in Los Angeles."
+      },
+      {
+        "type": "h2",
+        "text": "Confirmed one ways on New York to Los Angeles"
+      },
+      {
+        "type": "p",
+        "text": "Both coasts generate a steady flow of repositioning. In a year of empty leg listings from November 2025 to October 2026, SkyAccess, a private aviation marketplace, counted 10,891 departures from Teterboro and 7,346 from Van Nuys, against 1,105 from LAX. When an aircraft must cross the country anyway, that capacity can be offered as a confirmed one way, EXJET's name for an empty leg, priced against a flight the aircraft is making regardless. Browse current [confirmed one ways](/empty-legs) and tell us your dates so we can watch the route for you."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET sources aircraft for this route from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft already near Teterboro, Westchester or Los Angeles so positioning stays short. Every quote is a point to point total that shows occupied and non occupied legs separately and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $40,000 1 year membership or a 3 year plan at $25,000 a year, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long is a private jet flight from New York to Los Angeles?",
+        "a": "Flycraft estimates about 5 hours 15 minutes in a super midsize Challenger 350 and 5 hours in a large Challenger 605 from Teterboro to Van Nuys, in still air. Westbound flights usually take longer because the jet stream blows from west to east."
+      },
+      {
+        "q": "How much does a private jet from New York to Los Angeles cost?",
+        "a": "In our illustrative example, a one way super midsize jet comes to from about $51,300 including the 7.5 percent federal excise tax, using EXJET's 2026 starting rate of $9,000 per hour, which includes positioning. Headwinds, crew overnights and peak dates add to it, and your quote names the operator, aircraft and final price."
+      },
+      {
+        "q": "Can a light jet fly nonstop from New York to Los Angeles?",
+        "a": "Usually not. The route is about 2,129 nautical miles, and Embraer lists the Phenom 300E's range at 2,010 nautical miles with five occupants, so Flycraft plans light and midsize jets with one fuel stop. Super midsize and larger jets are the categories that normally fly it nonstop."
+      },
+      {
+        "q": "Which airports do private jets use between New York and Los Angeles?",
+        "a": "Teterboro (TEB) and Westchester County (HPN) are common in New York. In Los Angeles, Van Nuys (VNY) is the main business aviation airport, with Hollywood Burbank (BUR), Los Angeles International (LAX) and John Wayne/Orange County (SNA) as alternatives depending on where you are going."
+      },
+      {
+        "q": "Why does the flight take longer going west?",
+        "a": "NOAA says winds in the jet stream blow from west to east and are strongest in winter. A westbound jet flies into that wind, so its ground speed drops, while an eastbound jet gets a push."
+      },
+      {
+        "q": "Is there a cheaper way to fly private from New York to Los Angeles?",
+        "a": "Look for a confirmed one way, an aircraft already scheduled to fly the route. Because the flight happens anyway, it is priced against a flight the aircraft must make, rather than as an on demand charter."
+      }
+    ],
+    "updatedAt": "2026-12-23",
+    "summary": "New York to Los Angeles is about 2,129 nautical miles from Teterboro to Van Nuys, roughly 5 to 5.25 hours in still air in a super midsize or large jet, and usually longer westbound because of headwinds. At EXJET's 2026 starting rates, an illustrative one way super midsize trip runs from about $51,300 including the 7.5 percent federal excise tax.",
+    "cluster": "Routes",
+    "sources": [
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
+      },
+      {
+        "title": "Private Jet Rental Cost (rates last reviewed December 3, 2026), Paramount Business Jets",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      },
+      {
+        "title": "Private jet New York to Los Angeles: cost and flight time, Flycraft",
+        "url": "https://www.flycraft.com/private-jet-cost/new-york-to-los-angeles"
+      },
+      {
+        "title": "Private jet Los Angeles to New York: cost and flight time, Flycraft",
+        "url": "https://www.flycraft.com/private-jet-cost/los-angeles-to-new-york"
+      },
+      {
+        "title": "The jet stream, NOAA",
+        "url": "https://www.noaa.gov/jetstream/global/jet-stream"
+      },
+      {
+        "title": "SkyVector airport pages for TEB, HPN, VNY, BUR, LAX and SNA (Official FAA data effective November 26, 2026)",
+        "url": "https://skyvector.com/airport/VNY"
+      },
+      {
+        "title": "About Van Nuys Airport, Los Angeles World Airports",
+        "url": "https://iflyvny.com/pilot-information/about-van-nuys-airport"
+      },
+      {
+        "title": "John Wayne Airport, General Aviation Noise",
+        "url": "https://ocair.com/generalaviation/noise"
+      },
+      {
+        "title": "Embraer, Phenom 300E brochure",
+        "url": "https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf"
+      },
+      {
+        "title": "Cessna Citation CJ4 Gen3 page",
+        "url": "https://cessna.txtav.com/cj4-gen3"
+      },
+      {
+        "title": "Cessna Citation Latitude product card",
+        "url": "https://txtav.com/-/media/cessna/files/product-cards/citation/citation_latitude_product_card.pdf"
+      },
+      {
+        "title": "Bombardier Challenger 350 factsheet",
+        "url": "https://businessaircraft.bombardier.com/sites/default/files/2024-04/Challenger350-factsheet.pdf"
+      },
+      {
+        "title": "Bombardier Challenger 3500 brochure",
+        "url": "https://businessaircraft.bombardier.com/sites/default/files/2024-04/Challenger3500-Brochure.pdf"
+      },
+      {
+        "title": "Bombardier Challenger 650 factsheet",
+        "url": "https://bombardier.com/sites/default/files/2024-04/Challenger650-factsheet.pdf"
+      },
+      {
+        "title": "Gulfstream, G700",
+        "url": "https://www.gulfstream.com/en/aircraft/gulfstream-g700/"
+      },
+      {
+        "title": "26 U.S. Code 4261, Imposition of tax",
+        "url": "https://uscode.house.gov/us/usc/119-118/t26/s4261/"
+      },
+      {
+        "title": "Florida's empty private flight listings quadrupled after Christmas, SkyAccess via Stacker (December 17, 2026)",
+        "url": "https://stacker.com/stories/travel/floridas-empty-private-flight-listings-quadrupled-after-christmas-heres-count-every"
+      }
+    ]
+  },
+  {
+    "slug": "new-york-to-miami-private-jet",
+    "title": "Private Jet New York to Miami: Airports, Time and Cost",
+    "description": "Private jet New York to Miami: which airports to use, distance, flight time by jet category, and what a one way or round trip costs, with every line shown.",
+    "category": "Destinations",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "private jet New York to Miami",
+      "New York to Miami private jet cost",
+      "Teterboro to Miami private jet",
+      "private jet NYC to Miami flight time",
+      "Teterboro to Opa Locka",
+      "private jet charter New York Miami round trip",
+      "empty leg New York to Miami"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "A private jet from New York to Miami covers about 949 nautical miles from Teterboro to Opa Locka, a great circle estimate, and takes roughly 2 hours 30 minutes to 2 hours 45 minutes in a light to super midsize jet. At EXJET's 2026 starting rates, an illustrative one way trip in a midsize jet comes to from about $21,500 including the 7.5 percent federal excise tax, and a round trip in a super midsize jet to from about $48,400."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Teterboro (TEB) and Westchester (HPN) are the usual New York departure points; Opa Locka (OPF), Miami International (MIA), Fort Lauderdale Executive (FXE) and Fort Lauderdale/Hollywood (FLL) serve the Miami end.",
+          "Every jet category from light to large flies the route nonstop in most conditions, so the choice is about cabin, bags and price.",
+          "EXJET's starting rates include positioning, so a one way is priced on the hours you fly. Confirmed one ways can price lower still.",
+          "Holidays and Art Basel Miami are peak dates, when published premiums of 10 to 20 percent apply.",
+          "The figures below are illustrative calculations, not quotes."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Which airports work best on each end?"
+      },
+      {
+        "type": "p",
+        "text": "In New York, most charters start at Teterboro, which has a 6,997 foot main runway and its own weight and noise rules, covered in our [Teterboro private jet guide](/insights/teterboro-private-jet-guide). Westchester County (HPN), with a 6,549 foot main runway, is often easier for Connecticut and northern Westchester."
+      },
+      {
+        "type": "p",
+        "text": "In South Florida, the Miami-Dade Aviation Department describes Miami-Opa Locka Executive (OPF) as a reliever for Miami International, about 12 miles northwest of the city center. The FAA calls it primarily a general and business aviation airport, with a tower open 7 a.m. to 11 p.m. local. Its longest runway is 8,002 feet. If you are heading to Fort Lauderdale, Fort Lauderdale Executive (FXE) may be closer."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Airport",
+          "Code",
+          "Longest runway (FAA data)",
+          "Typical use"
+        ],
+        "rows": [
+          [
+            "Teterboro",
+            "TEB",
+            "6,997 ft",
+            "Manhattan and New Jersey"
+          ],
+          [
+            "Westchester County",
+            "HPN",
+            "6,549 ft",
+            "Westchester and Connecticut"
+          ],
+          [
+            "Miami-Opa Locka Executive",
+            "OPF",
+            "8,002 ft",
+            "Miami business aviation"
+          ],
+          [
+            "Miami International",
+            "MIA",
+            "13,016 ft",
+            "Miami, with a county general aviation center"
+          ],
+          [
+            "Fort Lauderdale Executive",
+            "FXE",
+            "6,002 ft",
+            "Fort Lauderdale business aviation"
+          ],
+          [
+            "Fort Lauderdale/Hollywood International",
+            "FLL",
+            "9,000 ft",
+            "Fort Lauderdale"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Miami Executive (TMB), also run by the county, serves south Miami-Dade. See our pages for [private jet charter in New York](/private-jet-charter/new-york) and [private jet charter in Miami](/private-jet-charter/miami)."
+      },
+      {
+        "type": "h2",
+        "text": "How far is it and how long does the flight take?"
+      },
+      {
+        "type": "p",
+        "text": "We computed great circle distances from the FAA airport coordinates published on SkyVector. They are straight line estimates; the route flown is usually longer."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Route",
+          "Great circle distance"
+        ],
+        "rows": [
+          [
+            "TEB to OPF",
+            "949 nm (1,092 statute miles)"
+          ],
+          [
+            "TEB to MIA",
+            "956 nm"
+          ],
+          [
+            "TEB to FXE",
+            "931 nm"
+          ],
+          [
+            "HPN to OPF",
+            "967 nm"
+          ],
+          [
+            "HPN to FXE",
+            "949 nm"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Flycraft publishes still air estimates for TEB to OPF: 2 hours 45 minutes in a light Phenom 300, 2 hours 35 minutes in a midsize Citation XLS, 2 hours 30 minutes in a super midsize Challenger 350 and 2 hours 25 minutes in a large Challenger 605. It notes that headwinds and air traffic routing can add time, and billed time with it."
+      },
+      {
+        "type": "h2",
+        "text": "Which jet categories fit the route?"
+      },
+      {
+        "type": "p",
+        "text": "At roughly 950 nautical miles, the route sits well inside the range of most jets. Embraer lists the Phenom 300E at 2,010 nautical miles with five occupants and standard reserves, with six passenger seats as standard and up to nine or ten in high density layouts. Flycraft also notes that payload, winds and runway conditions can force a fuel stop, so the operator confirms the plan for your load."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Light jet** (Phenom 300, Citation CJ3, Citation CJ4, Pilatus PC-24): couples and small groups with modest bags.",
+          "**Midsize** (Citation XLS, Learjet 60): a little more cabin and baggage room for the same flight time.",
+          "**Super midsize** (Challenger 350, Citation Longitude): larger groups with golf bags or a week of luggage.",
+          "**Large** (Challenger 605, Challenger 650): bigger families and groups who want the most cabin space."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Because the time saved by a faster jet is only a few minutes on this route, choose on cabin and bags, not speed. Ask for quotes in two categories to see the price step between them."
+      },
+      {
+        "type": "h2",
+        "text": "What does a one way flight cost? (illustrative)"
+      },
+      {
+        "type": "p",
+        "text": "Assumptions: four passengers fly TEB to OPF in a midsize jet such as a Citation XLS. Flight time is Flycraft's 2 hours 35 minutes, rounded to 2.6 hours, above the 2.0 hour daily minimum. The rate is EXJET's 2026 starting rate for a midsize jet, $7,700 per hour before the 7.5 percent federal excise tax. It includes aircraft, crew, fuel, positioning, standard landing and handling fees and domestic segment fees, so there is no separate return to base or segment tax line."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Line",
+          "Calculation",
+          "Amount"
+        ],
+        "rows": [
+          [
+            "Flight charge",
+            "2.6 hr × $7,700",
+            "$20,020.00"
+          ],
+          [
+            "Federal excise tax",
+            "7.5% × $20,020",
+            "$1,501.50"
+          ],
+          [
+            "**Estimated total, from**",
+            "",
+            "**$21,521.50**"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "This is an estimate from the starting rate, not a quote. Peak dates, short notice and newer aircraft price above it, and your quote names the operator, aircraft and final price."
+      },
+      {
+        "type": "h2",
+        "text": "What does a round trip cost? (illustrative)"
+      },
+      {
+        "type": "p",
+        "text": "Assumptions: six passengers fly TEB to OPF and back four nights later in a super midsize jet such as a Challenger 350. Flycraft's estimate is 2 hours 30 minutes, or 2.5 hours each way, above the 2.0 hour daily minimum. The rate is EXJET's 2026 starting rate for a super midsize jet, $9,000 per hour before the 7.5 percent federal excise tax, with positioning included."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Line",
+          "Calculation",
+          "Amount"
+        ],
+        "rows": [
+          [
+            "Two occupied legs",
+            "5.0 hr × $9,000",
+            "$45,000.00"
+          ],
+          [
+            "Federal excise tax",
+            "7.5% × $45,000",
+            "$3,375.00"
+          ],
+          [
+            "**Estimated total, from**",
+            "",
+            "**$48,375.00**"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Positioning is inside the starting rate, so whether the aircraft goes home between legs or waits in Miami, there are no separate empty legs to pay for. If it waits on a short stay, crew overnights are quoted separately."
+      },
+      {
+        "type": "h2",
+        "text": "When should you book, and what about peak dates?"
+      },
+      {
+        "type": "p",
+        "text": "Paramount cites premiums of 10 to 20 percent for bookings made inside 14 days and around peak dates, naming Thanksgiving, the Christmas and New Year holidays, Super Bowl weekend and Art Basel Miami. Those dates fill aircraft in South Florida first, and prices run above the starting rate."
+      },
+      {
+        "type": "p",
+        "text": "A few practical tips:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Request quotes early for holiday weeks and Art Basel, and hold the aircraft once the itinerary is firm.",
+          "Ask whether arriving at OPF, FXE or MIA changes the price; aircraft availability differs by airport.",
+          "Keep return dates flexible by a day if you can. A day's shift can match an aircraft that is already flying the route."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Confirmed one ways on New York to Miami"
+      },
+      {
+        "type": "p",
+        "text": "Confirmed one ways can beat even the starting rate. When an aircraft is already scheduled to fly between New York and South Florida, that seat capacity can be offered as a confirmed one way, EXJET's name for an empty leg, priced against a flight the aircraft must make anyway. Browse current [confirmed one ways](/empty-legs) and tell us your dates so we can watch the route for you."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET sources aircraft for this route from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft near Teterboro, Westchester or South Florida so positioning stays short. Every quote is a point to point total that shows occupied and non occupied legs separately and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $40,000 1 year membership or a 3 year plan at $25,000 a year, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long is a private jet flight from New York to Miami?",
+        "a": "Flycraft estimates about 2 hours 35 minutes in a midsize jet such as a Citation XLS and 2 hours 30 minutes in a super midsize Challenger 350, from Teterboro to Opa Locka. Winds and routing change the real time."
+      },
+      {
+        "q": "How much does a private jet from New York to Miami cost?",
+        "a": "In our illustrative example, a one way midsize jet comes to from about $21,500 including the 7.5 percent federal excise tax, using EXJET's 2026 starting rate of $7,700 per hour, which includes positioning. A super midsize round trip runs from about $48,400. Peak dates and short notice price higher, and your quote names the operator, aircraft and final price."
+      },
+      {
+        "q": "Which airports do private jets use between New York and Miami?",
+        "a": "Teterboro (TEB) and Westchester County (HPN) are common in New York. In South Florida, Miami-Opa Locka Executive (OPF), Miami International (MIA), Fort Lauderdale Executive (FXE) and Fort Lauderdale/Hollywood International (FLL) all serve business jets."
+      },
+      {
+        "q": "Can a light jet fly New York to Miami nonstop?",
+        "a": "Usually, yes. The route is about 949 nautical miles, and Embraer lists the Phenom 300E's range at 2,010 nautical miles with five occupants and standard reserves. Heavy payload or strong headwinds can still require a fuel stop, which the operator decides."
+      },
+      {
+        "q": "Is there a cheaper way to fly private from New York to Miami?",
+        "a": "Look for a confirmed one way, an aircraft already scheduled to fly the route. Because the flight is happening anyway, it is priced against a flight the aircraft must make, rather than as an on demand charter."
+      },
+      {
+        "q": "Are these prices quotes?",
+        "a": "No. They are illustrative estimates from EXJET's 2026 starting rates and estimated flight times. Your quote names the operator, aircraft and final price for your date."
+      }
+    ],
+    "updatedAt": "2026-12-23",
+    "summary": "New York to Miami is about 949 nautical miles from Teterboro to Opa Locka, roughly 2.5 to 2.75 hours in a light to super midsize jet. At EXJET's 2026 starting rates, an illustrative one way midsize trip runs from about $21,500 including the 7.5 percent federal excise tax.",
+    "cluster": "Routes",
+    "sources": [
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
+      },
+      {
+        "title": "Private Jet Rental Cost (rates last reviewed December 3, 2026), Paramount Business Jets",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      },
+      {
+        "title": "Private jet New York to Miami: cost and flight time, Flycraft",
+        "url": "https://www.flycraft.com/private-jet-cost/new-york-to-miami"
+      },
+      {
+        "title": "SkyVector airport pages for TEB, HPN, OPF, MIA, FLL and FXE (Official FAA data effective November 26, 2026)",
+        "url": "https://skyvector.com/airport/TEB"
+      },
+      {
+        "title": "FAA, Miami-Opa Locka Executive Airport (OPF)",
+        "url": "https://www.faa.gov/opf"
+      },
+      {
+        "title": "Miami-Dade Aviation Department, General Aviation",
+        "url": "https://miami-airport.com/general_aviation.asp"
+      },
+      {
+        "title": "Embraer, Phenom 300E brochure",
+        "url": "https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf"
+      },
+      {
+        "title": "26 U.S. Code 4261, Imposition of tax",
+        "url": "https://uscode.house.gov/us/usc/119-118/t26/s4261/"
+      },
+      {
+        "title": "Current Aviation Excise Tax Structure and Rates 2026, FAA",
+        "url": "https://www.faa.gov/about/budget/aatf/Current-Aviation-Excise-Tax-Structure-and-Rates-2026.pdf"
       }
     ]
   },
@@ -11415,7 +13728,7 @@ export const importedArticles: Article[] = [
   {
     "slug": "private-jet-charter-cost-per-hour",
     "title": "Private Jet Charter Cost per Hour by Category",
-    "description": "What a private jet costs per hour by category, light to ultra long range: published 2026 ranges, daily minimums, positioning and the 7.5 percent tax.",
+    "description": "EXJET's 2026 starting rates per hour by jet category, light to ultra long range: what the rate includes, daily minimums, peak pricing and the 7.5 percent tax.",
     "category": "Guides",
     "readMinutes": 7,
     "publishedAt": "2026-12-21",
@@ -11431,7 +13744,7 @@ export const importedArticles: Article[] = [
     "body": [
       {
         "type": "p",
-        "text": "Published 2026 charter guides put a light jet at roughly $3,500 to $6,000 per flight hour and an ultra long range jet at $12,000 to $28,000, with midsize, super midsize and heavy jets in between. Those figures are base rates. Positioning, daily minimums, airport fees and the 7.5 percent federal excise tax on U.S. flights are added to reach the price you actually pay."
+        "text": "EXJET's 2026 starting rates run from $7,100 per flight hour for a light jet to $17,400 for an ultra long range jet, with midsize, super midsize and heavy jets in between. The starting rate already covers the aircraft, crew, fuel, positioning, standard landing and handling fees and domestic segment fees. The 7.5 percent federal excise tax is added on U.S. flights, and your quote names the operator, aircraft and final price."
       },
       {
         "type": "h2",
@@ -11440,75 +13753,66 @@ export const importedArticles: Article[] = [
       {
         "type": "ul",
         "items": [
-          "Hourly rates rise with cabin size, range and aircraft age. Newer aircraft cost more within the same category.",
-          "Sources disagree, sometimes by thousands of dollars per hour, because each publisher samples different operators and includes different costs.",
-          "The hourly rate usually excludes positioning, taxes and airport fees. Those can move the total more than the rate itself.",
-          "Most operators apply a daily minimum, so a 45 minute hop can be billed as two hours or more.",
-          "Jet card rates are published and fixed in advance, and they often run higher per hour than charter base rates because they bundle fuel, tax and availability."
+          "EXJET's starting rates rise with cabin size and range: $7,100, $7,700, $9,000, $11,500 and $17,400 per hour from light to ultra long range, before tax.",
+          "The starting rate includes positioning, so you are not billed separately for the aircraft's trip to you or its flight home.",
+          "The 7.5 percent federal excise tax is added on taxable U.S. flights as its own line.",
+          "A daily minimum of about 2 billable hours applies, so a 45 minute hop is billed as two hours.",
+          "Peak dates, short notice and newer aircraft price above the starting rate.",
+          "Jet card rates are published and fixed in advance, and they often run higher per hour than charter starting rates because they bundle fuel, tax and availability."
         ]
       },
       {
         "type": "h2",
-        "text": "Private jet hourly rates by category"
+        "text": "EXJET's 2026 starting rates by category"
       },
       {
         "type": "p",
-        "text": "The table below sets four 2026 sources side by side. The first three are charter estimates from companies that sell charter. The last column is the median published jet card rate, which is a different product and is shown for context."
+        "text": "The table shows where pricing for each category begins, before and after the 7.5 percent federal excise tax on U.S. flights. The last column is the median published jet card rate, which is a different product and is shown for context only."
       },
       {
         "type": "table",
         "head": [
           "Category",
-          "Paramount Business Jets (Dec 2026)",
-          "flyExclusive",
-          "Blade",
+          "EXJET starting rate per hour, before FET",
+          "With 7.5% FET",
           "Flycraft jet card median (Oct 2026)"
         ],
         "rows": [
           [
             "Light",
-            "$3,750 to $4,600",
-            "$4,000 to $6,000",
-            "$3,500 to $5,500",
+            "$7,100",
+            "$7,632.50",
             "$8,531"
           ],
           [
             "Midsize",
-            "$4,700 to $5,500",
-            "$6,000 to $8,000",
-            "$5,500 to $8,500",
+            "$7,700",
+            "$8,277.50",
             "$9,434"
           ],
           [
             "Super midsize",
-            "$6,200 to $7,500",
-            "$8,000 to $10,000",
-            "$8,500 to $12,000",
+            "$9,000",
+            "$9,675.00",
             "$11,895"
           ],
           [
             "Heavy (large cabin)",
-            "$8,500 to $10,000",
-            "$10,000 to $18,000+",
-            "$12,000 to $18,000",
+            "$11,500",
+            "$12,362.50",
             "$13,968"
           ],
           [
             "Ultra long range",
-            "$12,000 to $17,000",
-            "Included in large cabin",
-            "$18,000 to $28,000",
+            "$17,400",
+            "$18,705.00",
             "$17,103"
           ]
         ]
       },
       {
         "type": "p",
-        "text": "Notes on the table: Paramount splits light jets into light ($3,750 to $4,200) and super light ($4,200 to $4,600); the light row combines both. flyExclusive does not publish a separate ultra long range tier. Flycraft's index is built from jet card rates posted on each company's own website and is not a quote."
-      },
-      {
-        "type": "p",
-        "text": "Why the spread? Paramount describes its figures as estimated base rates that include the aircraft, crew, fuel and insurance but exclude repositioning, taxes and airport fees. Blade says its base rates exclude several items, including fuel surcharges and crew fees, which it estimates add 20 to 40 percent. When you compare numbers from different publishers, check what each one counts before you compare the totals."
+        "text": "Notes on the table: starting rates are estimates \"from\", not quotes; your quote names the operator, aircraft and final price. Flycraft's index is built from jet card rates posted on each company's own website and is not a quote."
       },
       {
         "type": "h2",
@@ -11563,37 +13867,60 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "The hourly rate is the operator's price for the aircraft and crew per billable hour. flyExclusive says fuel, maintenance, insurance and depreciation are built into its rate. Paramount says its rates include the aircraft, crew, fuel and insurance."
+        "text": "EXJET's starting rate is the price per billable hour for the aircraft and the costs of getting it to you and flying your trip."
       },
       {
         "type": "p",
-        "text": "What normally sits outside the hourly rate:"
+        "text": "Inside the starting rate:"
       },
       {
         "type": "ul",
         "items": [
-          "**Positioning.** If the aircraft is based elsewhere, the empty flight to reach you, and on a one way trip the flight home, is usually billed. Blade notes positioning can add one to two billable hours before a trip begins.",
-          "**Taxes and segment fees.** Federal law sets a 7.5 percent tax on amounts paid for taxable air transportation of persons, plus a per passenger tax on each domestic segment. The IRS set that segment amount at $5.30 for 2026.",
-          "**Airport and handling fees.** Landing, ramp and FBO handling charges vary by airport. flyExclusive says these are passed through at cost.",
-          "**Crew costs on multi day trips.** Overnight lodging and, on long days, extra crew.",
-          "**Seasonal and trip specific items.** Flycraft lists de icing, international surcharges and peak day surcharges among the costs outside its hourly estimates."
+          "**Aircraft and crew.**",
+          "**Fuel.**",
+          "**Positioning.** Getting the aircraft to you and home again.",
+          "**Standard landing and handling fees.**",
+          "**Domestic segment fees.**"
         ]
       },
       {
         "type": "p",
-        "text": "For a line by line walk through a real quote, read [what is included in a private jet charter quote](/insights/what-is-included-in-a-private-jet-charter-quote)."
+        "text": "Added on top:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Federal excise tax.** 7.5 percent on taxable U.S. flights, shown as its own line."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Quoted separately, only when a trip needs them:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**De icing.**",
+          "**Catering.**",
+          "**International handling and permits.**",
+          "**Crew overnights on multi day trips.**"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Peak dates, short notice and newer aircraft price above the starting rate. For a line by line walk through a real quote, read [what is included in a private jet charter quote](/insights/what-is-included-in-a-private-jet-charter-quote)."
       },
       {
         "type": "h2",
-        "text": "How positioning changes the effective hourly rate"
+        "text": "Positioning is inside the starting rate"
       },
       {
         "type": "p",
-        "text": "Positioning is the reason a $5,000 per hour aircraft can produce a total that looks like $9,000 per hour of your time aboard. Take a one way flight of 1.5 hours on an aircraft based at your departure airport. If the aircraft must fly home empty, the operator bills about 3.0 hours, double your time in the cabin."
+        "text": "Positioning is the flight that brings an aircraft to your departure airport and, after a one way trip, takes it home. At EXJET's starting rates that time is already included, so you are billed for your own flight time. Take a one way flight of 1.5 hours in a midsize jet: at the $7,700 starting rate the flight charge is $11,550, plus $866.25 in federal excise tax on a U.S. flight, or $12,416.25 in all."
       },
       {
         "type": "p",
-        "text": "The fix is usually to find an aircraft already near your route, or to fly a trip that matches an aircraft's planned movement. EXJET calls these [confirmed one ways](/empty-legs). They are priced against a flight the aircraft has to make anyway, so the positioning cost largely disappears."
+        "text": "If your dates are flexible, look at trips that match an aircraft's planned movement. EXJET calls these [confirmed one ways](/empty-legs). They are priced against a flight the aircraft has to make anyway."
       },
       {
         "type": "h2",
@@ -11601,11 +13928,11 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Operators set a minimum number of billable hours for each day of flying. Paramount puts typical charter minimums at 2 to 3 billable hours per day and adds roughly 0.2 hours of taxi time per leg. Blade cites 1 to 2 hours. On the jet card side, Private Jet Card Comparisons reported an average daily minimum of 96.1 minutes at the end of the first quarter of 2026."
+        "text": "A daily minimum sets the fewest billable hours for each day of flying. At EXJET's starting rates it is about 2 billable hours. Across the market, Paramount puts typical charter minimums at 2 to 3 billable hours per day and Blade cites 1 to 2 hours. On the jet card side, Private Jet Card Comparisons reported an average daily minimum of 96.1 minutes at the end of the first quarter of 2026."
       },
       {
         "type": "p",
-        "text": "Minimums matter most on short hops. A 50 minute flight billed at a two hour minimum costs the same as a two hour flight, which is why a larger aircraft can sometimes cost almost the same as a smaller one on a short trip."
+        "text": "Minimums matter most on short hops. A 50 minute flight billed at a two hour minimum costs the same as a two hour flight: in a light jet at the $7,100 starting rate, that is $14,200 before tax, or $15,265 with the 7.5 percent tax. This is why a larger aircraft can sometimes cost almost the same as a smaller one on a short trip."
       },
       {
         "type": "h2",
@@ -11613,7 +13940,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Under 26 U.S.C. 4261, amounts paid for taxable air transportation of persons carry a tax of 7.5 percent. A separate per passenger tax applies to each domestic segment, indexed for inflation each year. As of December 2026 that amount is $5.30 per passenger per segment. International trips follow different per passenger rules. Our guide to the federal excise tax on private jet charter covers when each applies. For how the tax applies to your specific arrangement, ask your tax advisor."
+        "text": "Under 26 U.S.C. 4261, amounts paid for taxable air transportation of persons carry a tax of 7.5 percent. A separate per passenger tax applies to each domestic segment, indexed for inflation each year. As of December 2026 that amount is $5.30 per passenger per segment. EXJET's starting rates include domestic segment fees, so it is not added on top; the 7.5 percent tax is. International trips follow different per passenger rules. Our guide to the federal excise tax on private jet charter covers when each applies. For how the tax applies to your specific arrangement, ask your tax advisor."
       },
       {
         "type": "h2",
@@ -11621,7 +13948,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Demand is not flat. Paramount cites premiums of 10 to 20 percent for bookings within 14 days or around peak dates. Blade puts peak period increases at 15 to 30 percent. Holidays, major events and ski season fill aircraft first, and positioning gets longer when nearby aircraft are already booked."
+        "text": "Demand is not flat, which is why peak dates and short notice price above the starting rate. Paramount cites premiums of 10 to 20 percent for bookings within 14 days or around peak dates. Blade puts peak period increases at 15 to 30 percent. Holidays, major events and ski season fill aircraft first."
       },
       {
         "type": "p",
@@ -11637,7 +13964,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sources aircraft from 285 ARGUS rated operators with 2,600+ jets, so we can look for an aircraft near your departure point before positioning inflates the price. Every quote is a point to point total that shows occupied and non occupied legs, and notes that U.S. flights are subject to the 7.5 percent federal excise tax. If you fly regularly, [EXJET Membership](/membership) gives access to wholesale operator rates. To price a specific trip, [request a quote](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sources aircraft from 285 ARGUS rated operators with 2,600+ jets, so we can look for an aircraft near your departure point. Every quote is a point to point total that shows occupied and non occupied legs, and notes that U.S. flights are subject to the 7.5 percent federal excise tax. If you fly regularly, [EXJET Membership](/membership) gives access to wholesale operator rates. To price a specific trip, [request a quote](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -11647,19 +13974,19 @@ export const importedArticles: Article[] = [
     "faq": [
       {
         "q": "How much does a private jet cost per hour?",
-        "a": "Published 2026 guides from charter companies put base hourly rates at about $3,500 to $6,000 for light jets and up to $12,000 to $28,000 for ultra long range jets. Rates vary by operator, aircraft age, season and how far the aircraft must fly to reach you."
+        "a": "EXJET's 2026 starting rates run from $7,100 per hour for a light jet to $17,400 for an ultra long range jet, before the 7.5 percent federal excise tax. Peak dates, short notice and newer aircraft price above the starting rate, and your quote names the operator, aircraft and final price."
       },
       {
         "q": "Does the hourly rate include taxes?",
-        "a": "Usually not. Charter hourly rates are generally quoted before the 7.5 percent federal excise tax on U.S. flights and before per passenger segment fees, which are added to the quote."
+        "a": "EXJET's starting rates include domestic segment fees but not the 7.5 percent federal excise tax, which is added as its own line on taxable U.S. flights. With the tax, the midsize starting rate of $7,700 per hour becomes $8,277.50."
       },
       {
         "q": "What is a daily minimum on a private jet?",
-        "a": "It is the fewest billable hours an operator charges for a day of flying, even if the flight is shorter. Paramount Business Jets puts typical charter minimums at 2 to 3 billable hours per day."
+        "a": "It is the fewest billable hours charged for a day of flying, even if the flight is shorter. A daily minimum of about 2 billable hours applies at EXJET's starting rates, so short flights cost more per hour flown."
       },
       {
         "q": "Why do two quotes for the same aircraft category differ so much?",
-        "a": "The biggest swing is usually positioning: the empty time needed to bring the aircraft to your departure airport or return it home afterward. Aircraft age, the operator's cost base, peak dates and short notice also move the price."
+        "a": "Aircraft age, the operator, peak dates and short notice can all move a price above the starting rate. Trip specific items such as de icing, catering, international handling and permits, and crew overnights on multi day trips are quoted separately when a trip needs them."
       },
       {
         "q": "Are jet card hourly rates higher than charter rates?",
@@ -11667,19 +13994,20 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "Is the hourly rate the same as what I pay per hour in the cabin?",
-        "a": "No. You pay for billable flight time, which can include positioning legs, taxi time and daily minimums, so your total divided by your time in the cabin is usually higher than the quoted rate."
+        "a": "Not always. Positioning is inside EXJET's starting rate, but the daily minimum of about 2 billable hours means a short flight costs more per hour flown, and the 7.5 percent federal excise tax is added on U.S. flights."
       }
     ],
-    "summary": "Published 2026 charter guides put light jets at roughly $3,500 to $6,000 per hour, midsize at $4,700 to $8,500, super midsize at $6,200 to $12,000, heavy jets at $8,500 to $18,000 and ultra long range at $12,000 to $28,000. Positioning, daily minimums, fees and the 7.5 percent federal excise tax come on top.",
+    "updatedAt": "2026-12-23",
+    "summary": "EXJET's 2026 starting rates, before the 7.5 percent federal excise tax, are $7,100 per hour for a light jet, $7,700 midsize, $9,000 super midsize, $11,500 heavy and $17,400 ultra long range. They include aircraft, crew, fuel, positioning, standard landing and handling fees and domestic segment fees. Peak dates, short notice and newer aircraft price higher.",
     "cluster": "Cost",
     "sources": [
       {
-        "title": "Private Jet Rental Cost (rates last reviewed December 3, 2026)",
-        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
       },
       {
-        "title": "Private Jet Charter Cost, flyExclusive",
-        "url": "https://www.flyexclusive.com/blog/private-jet-charter-cost.html"
+        "title": "Private Jet Rental Cost (rates last reviewed December 3, 2026)",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
       },
       {
         "title": "How Much Is Private Jet Cost Per Hour, Blade",
@@ -11688,10 +14016,6 @@ export const importedArticles: Article[] = [
       {
         "title": "Jet Card Rate Index (updated October 2, 2026), Flycraft",
         "url": "https://www.flycraft.com/jet-cards/rate-index"
-      },
-      {
-        "title": "Private Jet Cost Per Hour (2026), Flycraft",
-        "url": "https://flycraft.com/charters/private-jet-cost-per-hour/"
       },
       {
         "title": "Q1 2026 Jet Card hourly rates, daily minimums, callouts increase, Private Jet Card Comparisons",
@@ -11742,7 +14066,7 @@ export const importedArticles: Article[] = [
           "Charter is priced per aircraft, so the cost per traveler falls as the team grows.",
           "The strongest cases are multi stop days, same day returns, secondary airports and confidential trips.",
           "Put a number on time: compare the charter total with airline fares, hotels and the value of hours saved.",
-          "U.S. charter is generally subject to the 7.5 percent federal excise tax, plus segment taxes.",
+          "U.S. charter is generally subject to the 7.5 percent federal excise tax and a domestic segment tax; EXJET's starting rates already include the segment fees.",
           "Personal legs and guests can create taxable income and deduction limits; get tax advice.",
           "Federal rules require brokers to disclose who operates the flight and what it costs."
         ]
@@ -11781,7 +14105,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "**Illustrative example, not a quote.** Four executives fly from Dallas to two customer sites in different cities and back. All figures are assumptions chosen to show the method."
+        "text": "**Illustrative example, not a quote.** Four executives fly from Dallas to two customer sites in different cities and back in a midsize jet. The charter rate is EXJET's 2026 starting rate for a midsize jet, before the 7.5 percent federal excise tax, with positioning inside the rate; the other figures are assumptions chosen to show the method. Your quote names the operator, aircraft and final price."
       },
       {
         "type": "table",
@@ -11793,7 +14117,7 @@ export const importedArticles: Article[] = [
         "rows": [
           [
             "Transportation",
-            "6.5 billable hours at an assumed $8,500 per hour, plus 7.5% tax: $59,394",
+            "6.5 billable hours at $7,700 per hour, plus 7.5% tax: from $53,804",
             "4 travelers at an assumed $1,200 each: $4,800"
           ],
           [
@@ -11808,14 +14132,14 @@ export const importedArticles: Article[] = [
           ],
           [
             "Cash cost",
-            "$59,394",
+            "From $53,804",
             "$7,000"
           ]
         ]
       },
       {
         "type": "p",
-        "text": "On cash alone the airline wins by about $52,400. Divide that gap by the 36 hours saved and charter breaks even if an hour of each traveler's time is worth about $1,455 to the company. Some companies use a loaded salary figure; others look at what the trip itself is worth, such as closing a deal a day sooner. Rerun the math with your own numbers, and add travelers: at eight people the airline column roughly doubles while the charter total barely moves."
+        "text": "On cash alone the airline wins by about $46,800. Divide that gap by the 36 hours saved and charter breaks even if an hour of each traveler's time is worth about $1,300 to the company. Some companies use a loaded salary figure; others look at what the trip itself is worth, such as closing a deal a day sooner. Rerun the math with your own numbers, and add travelers: at eight people the airline column roughly doubles while the charter total barely moves."
       },
       {
         "type": "p",
@@ -11831,7 +14155,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "**Excise tax.** Amounts paid for taxable air transportation in the U.S. are generally subject to a 7.5 percent federal excise tax under 26 U.S.C. 4261, plus a domestic segment tax. IRS Publication 510 lists the segment tax at $5.30 for 2026, adjusted for inflation each year. Our [federal excise tax guide](/insights/federal-excise-tax-private-jet-charter) goes deeper."
+        "text": "**Excise tax.** Amounts paid for taxable air transportation in the U.S. are generally subject to a 7.5 percent federal excise tax under 26 U.S.C. 4261, plus a domestic segment tax. IRS Publication 510 lists the segment tax at $5.30 for 2026, adjusted for inflation each year. EXJET's starting rates already include domestic segment fees, so only the 7.5 percent tax is added on top. Our [federal excise tax guide](/insights/federal-excise-tax-private-jet-charter) goes deeper."
       },
       {
         "type": "p",
@@ -11877,7 +14201,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET arranges business charter with FAA certificated Part 135 operators and names the operator on every quote, so procurement and security teams can check it before booking. Quotes show the full point to point cost, including positioning legs, subject to the 7.5 percent tax on U.S. flights. Members of EXJET Membership pay one fee up front, then pay operators directly at wholesale rates, which makes charter easier to budget. [Request a quote](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET arranges business charter with FAA certificated Part 135 operators and names the operator on every quote, so procurement and security teams can check it before booking. Quotes show the full point to point cost, with positioning included in the rate, subject to the 7.5 percent tax on U.S. flights. Members of EXJET Membership pay one fee up front, then pay operators directly at wholesale rates, which makes charter easier to budget. [Request a quote](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -11899,7 +14223,7 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "What taxes apply to a business charter flight?",
-        "a": "U.S. charter flights are generally subject to the 7.5 percent federal excise tax on taxable air transportation under 26 U.S.C. 4261, plus a domestic segment tax that IRS Publication 510 lists at $5.30 for 2026."
+        "a": "U.S. charter flights are generally subject to the 7.5 percent federal excise tax on taxable air transportation under 26 U.S.C. 4261, plus a domestic segment tax that IRS Publication 510 lists at $5.30 for 2026. EXJET's starting rates already include domestic segment fees, so the 7.5 percent tax is the line added on top."
       },
       {
         "q": "What must a charter broker disclose to a company?",
@@ -11910,6 +14234,7 @@ export const importedArticles: Article[] = [
         "a": "Set who can approve charter, the minimum operator standards such as an FAA Part 135 certificate and a current safety audit, rules for guests and personal legs, and how trips are tracked for duty of care. ISO 31030 offers a framework for travel risk management."
       }
     ],
+    "updatedAt": "2026-12-23",
     "summary": "Charter makes the most sense for business when a trip has several stops in one day, moves a team together, or reaches airports with little airline service. Companies weigh the full charter cost against airline fares, hotels and the value of hours saved, and should get tax advice on excise tax, deductions and personal use.",
     "cluster": "How it works",
     "sources": [
@@ -11940,6 +14265,10 @@ export const importedArticles: Article[] = [
       {
         "title": "ISO 31030:2021, Travel risk management, Guidance for organizations",
         "url": "https://www.iso.org/standard/54204.html"
+      },
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
       }
     ]
   },
@@ -12205,6 +14534,271 @@ export const importedArticles: Article[] = [
       {
         "title": "NBAA, Ski Country STMP (updated Dec 2018)",
         "url": "https://nbaa.org/?p=18605"
+      }
+    ]
+  },
+  {
+    "slug": "private-jet-etiquette",
+    "title": "Private Jet Etiquette: What to Know Before You Fly",
+    "description": "Private jet etiquette: when to arrive, ID and bags, the pilot's authority, FAA smoking and alcohol rules, pets, catering, tipping and being on time.",
+    "category": "Guides",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "private jet etiquette",
+      "private jet rules for passengers",
+      "how early to arrive for a private jet",
+      "can you drink on a private jet",
+      "can you smoke on a private jet",
+      "do you tip private jet pilots",
+      "first time flying private"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Good private jet etiquette comes down to a few habits: arrive at the FBO about 15 to 30 minutes before departure with the right ID, tell the operator about bags, pets and catering when you book, not at the airport, and follow the crew, because the pilot in command has the final say. Federal rules also govern smoking and alcohol on every charter flight, and being on time matters more than most first time flyers expect."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Arrive 15 to 30 minutes before departure unless the operator says otherwise, with REAL ID compliant identification or a passport.",
+          "Share your passenger list, bag sizes, pets and catering requests with the quote request.",
+          "The pilot in command is the final authority on the flight, and interfering with a crewmember is a federal violation.",
+          "FAA rules ban smoking in lavatories and during taxi, takeoff and landing, and you may drink only alcohol the operator serves.",
+          "Being late eats into the crew's legal duty day, which can end the day's flying."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "When should you arrive?"
+      },
+      {
+        "type": "p",
+        "text": "One of the real advantages of flying private is the short arrival window. Paramount Business Jets suggests arriving at the FBO 15 to 30 minutes before departure unless your provider recommends otherwise. Our guide to [what an FBO is](/insights/what-is-an-fbo) explains the private terminal."
+      },
+      {
+        "type": "p",
+        "text": "Allow more time on international departures, at busy airports on holiday weekends, or when you have a lot of luggage to load. The operator will tell you if your trip needs it."
+      },
+      {
+        "type": "h2",
+        "text": "Bring the right ID"
+      },
+      {
+        "type": "p",
+        "text": "Many charter flights run under TSA security programs. NBAA explains that from May 7, 2025, adult passengers on commercial flights under those programs, including Part 135 charter under the Twelve Five Standard Security Program, must carry REAL ID compliant identification. Accepted alternatives include a U.S. passport or passport card, a trusted traveler card such as Global Entry, and a U.S. military ID. Minors are not required to present identification. International trips need a passport. See [do you need ID to fly private](/insights/private-jet-security-and-id-requirements) for the full list."
+      },
+      {
+        "type": "h2",
+        "text": "Bags: tell the operator early"
+      },
+      {
+        "type": "p",
+        "text": "There is no liquids rule like the airlines' 3-1-1, but space is limited. Paramount notes that luggage capacity depends on the aircraft type and advises asking before you book. Soft bags pack more easily than hard cases, and skis, golf clubs and oversized items should be on the quote request so the operator can confirm they fit. Our [private jet baggage allowance guide](/insights/private-jet-baggage-allowance) covers what fits where."
+      },
+      {
+        "type": "h2",
+        "text": "The crew's authority"
+      },
+      {
+        "type": "p",
+        "text": "On every flight, one person has the last word. Under 14 CFR 91.3 the pilot in command is directly responsible for, and the final authority as to, the operation of the aircraft. That covers whether to depart in marginal weather, how much fuel and baggage to carry, and where everyone sits."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Rule",
+          "What it means for you"
+        ],
+        "rows": [
+          [
+            "14 CFR 91.3",
+            "The pilot in command has final authority over the flight"
+          ],
+          [
+            "14 CFR 135.120",
+            "No one may assault, threaten, intimidate or interfere with a crewmember doing their job"
+          ],
+          [
+            "14 CFR 135.128",
+            "Everyone must be in an approved seat with their own belt fastened during taxi, takeoff and landing"
+          ],
+          [
+            "14 CFR 135.127",
+            "Passengers must follow crew instructions on smoking and smoke detectors"
+          ],
+          [
+            "14 CFR 135.121",
+            "You may drink only alcohol the operator serves"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The practical etiquette is simple: listen to the safety briefing, sit and buckle up when asked, and do not press the crew to depart when they say no. A delay for weather or weight is a safety decision, not a service failure."
+      },
+      {
+        "type": "h2",
+        "text": "Smoking and alcohol"
+      },
+      {
+        "type": "p",
+        "text": "**Smoking.** Under 14 CFR 135.127, smoking is never allowed during movement on the surface, takeoff or landing, or while the No Smoking sign is lit, and no one may smoke in any aircraft lavatory or tamper with a lavatory smoke detector. Treat the aircraft as non smoking unless the operator confirms otherwise in writing before the flight."
+      },
+      {
+        "type": "p",
+        "text": "**Alcohol.** Under 14 CFR 135.121, you may drink alcohol aboard only if the operator serves it to you. You can ask the operator to stock a particular bottle, or hand over your own for the crew to serve, but you should not pour from your own bag. The operator may not serve anyone who appears intoxicated, and may not let them board."
+      },
+      {
+        "type": "h2",
+        "text": "Pets and catering"
+      },
+      {
+        "type": "p",
+        "text": "**Pets.** Mention any pet in your quote request, with breed and weight, so the operator can confirm it is accepted on that aircraft. Paramount lists pet cleaning at $250 to $500 as a possible as incurred charge. For international trips, entry rules for animals apply. See [flying private with pets](/insights/flying-private-with-pets)."
+      },
+      {
+        "type": "p",
+        "text": "**Catering.** Order with the booking, not on the day. Paramount lists premium catering at $600 to $2,000 as an as incurred extra. On an empty leg, Air Charter Service notes catering may be limited or unavailable because of short notice."
+      },
+      {
+        "type": "h2",
+        "text": "Tipping"
+      },
+      {
+        "type": "p",
+        "text": "Tipping is a personal choice, and nothing in the charter price assumes it. Business Jet Traveler reported in 2013 that charter pilots typically say they do not expect tips but appreciate them, that flight attendants never expect them, and that FBO line crew who handle bags are regularly tipped. It also noted that some operators build gratuities into the price, so ask if you want to know. A thank you to the crew, or a note to the operator, is always appropriate."
+      },
+      {
+        "type": "h2",
+        "text": "Being on time: daily minimums and waiting"
+      },
+      {
+        "type": "p",
+        "text": "The jet waits for you, which is part of what you pay for. But waiting is not free of consequences. Two things are at work."
+      },
+      {
+        "type": "p",
+        "text": "**The crew's duty day.** Under 14 CFR 135.267, a charter crew's regularly assigned duty period can be no more than 14 hours, with at least 10 consecutive hours of rest before and after. Daily flight time is capped at 8 hours for a one pilot crew and 10 for two. A long delay on a multi leg day can push the crew past its limit, so the last leg cannot fly until they rest."
+      },
+      {
+        "type": "p",
+        "text": "**What you are billed.** Charter is priced on flight time, but Paramount notes that most operators bill a daily minimum of 2.0 to 3.0 hours, and that crew overnights run $200 to $600 per crew member per night. A delay that turns a day trip into an overnight can add those costs. Read the quote's terms on delays and changes before you book."
+      },
+      {
+        "type": "table",
+        "head": [
+          "If you",
+          "What can happen"
+        ],
+        "rows": [
+          [
+            "Arrive 30 minutes late",
+            "A later departure, if the airport and the crew's duty day allow"
+          ],
+          [
+            "Arrive hours late on a multi leg day",
+            "The crew may run out of duty time for the last leg"
+          ],
+          [
+            "Turn a day trip into an overnight",
+            "Crew overnight costs and possibly another daily minimum"
+          ]
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET puts these details on the quote request, so passenger names, ID, bags, pets and catering reach the operator before the day of travel. Every quote names the FAA certificated operator and shows the point to point total, occupied and non occupied legs. New to private flying? [Request a quote](/find-a-flight) or ask about [EXJET Membership](/membership)."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How early should I arrive for a private jet?",
+        "a": "Paramount Business Jets suggests arriving at the FBO 15 to 30 minutes before departure unless your operator recommends otherwise. International flights and busy airports can need more time, so follow the operator's instruction."
+      },
+      {
+        "q": "Do I need ID to fly on a private jet?",
+        "a": "On a charter, usually yes. NBAA says that from May 7, 2025, adult passengers on commercial flights under TSA security programs, including Part 135 charter under the Twelve Five program, must carry REAL ID compliant identification or an accepted alternative such as a passport. Minors are not required to present identification."
+      },
+      {
+        "q": "Can I bring my own alcohol on a charter flight?",
+        "a": "You can supply it, but under 14 CFR 135.121 you may drink alcohol aboard only if the operator serves it to you. The operator may not serve anyone who appears intoxicated or let them board."
+      },
+      {
+        "q": "Can you smoke on a private jet?",
+        "a": "On a charter, rarely. 14 CFR 135.127 bans smoking in any lavatory, during movement on the surface, takeoff and landing, and whenever the No Smoking sign is on, and passengers must follow crew instructions. Treat the aircraft as non smoking unless the operator confirms otherwise in writing."
+      },
+      {
+        "q": "Do you tip private jet pilots?",
+        "a": "It is not required. Business Jet Traveler reported in 2013 that charter pilots typically say they do not expect tips but appreciate them, and that flight attendants never expect them. A thank you note or a word to the operator is always welcome."
+      },
+      {
+        "q": "What happens if I am late for my private jet?",
+        "a": "The jet usually waits, but the crew's duty day keeps running. Under 14 CFR 135.267 a regularly assigned duty period can be no more than 14 hours, so a long delay can force the crew to rest and end the day's flying."
+      },
+      {
+        "q": "Who is in charge on a private jet?",
+        "a": "The pilot in command. Under 14 CFR 91.3 the pilot in command is directly responsible for and the final authority as to the operation of the aircraft, including decisions on weather, weight and passengers."
+      }
+    ],
+    "summary": "Arrive at the FBO about 15 to 30 minutes before departure with REAL ID compliant identification, tell the operator about bags, pets and catering when you book, and follow the crew: the pilot in command has final authority. FAA rules ban smoking in lavatories and during taxi, takeoff and landing, and allow only alcohol the operator serves.",
+    "cluster": "First time flyers",
+    "sources": [
+      {
+        "title": "Logistics and preparedness for private jet travel, Paramount Business Jets",
+        "url": "https://www.paramountbusinessjets.com/private-jet-guide/logistics-and-preparedness"
+      },
+      {
+        "title": "REAL ID deadline approaching: charter operators should update policies, NBAA (March 18, 2025)",
+        "url": "https://nbaa.org/aircraft-operations/part-135/real-id-deadline-approaching-charter-operators-should-update-policies-procedures-and-training/"
+      },
+      {
+        "title": "eCFR: 14 CFR 91.3, Responsibility and authority of the pilot in command",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-A/section-91.3"
+      },
+      {
+        "title": "eCFR: 14 CFR 135.120, Prohibition on interference with crewmembers",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-135/subpart-B/section-135.120"
+      },
+      {
+        "title": "eCFR: 14 CFR 135.127, Passenger information requirements and smoking prohibitions",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-135/subpart-B/section-135.127"
+      },
+      {
+        "title": "eCFR: 14 CFR 135.121, Alcoholic beverages",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-135/subpart-B/section-135.121"
+      },
+      {
+        "title": "LII: 14 CFR 135.128, Use of safety belts and child restraint systems",
+        "url": "https://www.law.cornell.edu/cfr/text/14/135.128"
+      },
+      {
+        "title": "eCFR: 14 CFR 135.267, Flight time limitations and rest requirements: unscheduled one and two pilot crews",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-135/subpart-F/section-135.267"
+      },
+      {
+        "title": "Private Jet Rental Cost (rates last reviewed December 3, 2026), Paramount Business Jets",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      },
+      {
+        "title": "Tipping Points, Business Jet Traveler (Jennifer Leach English, November 2013)",
+        "url": "https://bjtonline.com/node/4111"
+      },
+      {
+        "title": "Empty legs on private jets: what you should know, Air Charter Service",
+        "url": "https://www.aircharterservice.com/about-us/news-features/blog/empty-legs-on-private-jets-what-you-should-know"
       }
     ]
   },
@@ -13104,7 +15698,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "NBAA says most programs run a five year commitment and that the share's value at exit will likely be lower than for a traditionally owned aircraft because fractional aircraft fly so much. Flexjet notes fractional ownership is often considered by people flying 50 hours or more a year. For the mechanics, read [how fractional jet ownership works](/insights/how-fractional-jet-ownership-works). Tax treatment of a share is a question for your tax advisor."
+        "text": "NBAA says most programs run a five year commitment and that the share's value at exit will likely be lower than for a traditionally owned aircraft because fractional aircraft fly so much. Flexjet notes fractional ownership is often considered by people flying 50 hours or more a year. Tax treatment of a share is a question for your tax advisor."
       },
       {
         "type": "h2",
@@ -13121,7 +15715,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "For the break even math on a membership, see [is a private jet membership worth it](/insights/is-a-private-jet-membership-worth-it). For a wider view, compare [charter, fractional, dry lease and ownership](/insights/charter-vs-fractional-vs-dry-lease-vs-ownership)."
+        "text": "For the break even math on a membership, see [is a private jet membership worth it](/insights/is-a-private-jet-membership-worth-it). For a wider view, compare [jet cards, membership and on demand charter](/insights/jet-card-vs-membership-vs-on-demand-charter)."
       },
       {
         "type": "h2",
@@ -13129,7 +15723,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET Membership is paid up front, as a $65,000 membership or a $35,000 plan covering 3 years. There are no prepaid hours and no flight fund to draw down. Members get wholesale operator rates on each trip, and access to confirmed one ways. Members pay the operator directly for each flight, and EXJET charges only the membership."
+        "text": "EXJET Membership comes as a $40,000 1 year membership or a 3 year plan at $25,000 a year. There are no prepaid hours and no flight fund to draw down. Members get wholesale operator rates on each trip, and access to confirmed one ways. Members pay the operator directly for each flight, and EXJET charges only the membership."
       },
       {
         "type": "h2",
@@ -13167,9 +15761,10 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "How is EXJET Membership priced?",
-        "a": "EXJET Membership is paid up front, as a $65,000 membership or a $35,000 plan covering 3 years, with no prepaid hours. Members fly at wholesale operator rates and pay the operator directly for each flight; EXJET charges only the membership."
+        "a": "EXJET Membership comes as a $40,000 1 year membership or a 3 year plan at $25,000 a year, with no prepaid hours. Members fly at wholesale operator rates and pay the operator directly for each flight; EXJET charges only the membership."
       }
     ],
+    "updatedAt": "2026-12-23",
     "summary": "Private aviation access is priced in three main ways: a membership fee or deposit that unlocks member rates, a prepaid jet card of usually 25 hours or more at a fixed or capped hourly rate, or a fractional share with an acquisition cost, a monthly management fee and an hourly rate. Published 2026 examples range from a $200,000 minimum deposit to a 25 hour card of about $324,000 to fractional shares starting around $300,000 for a light jet.",
     "cluster": "Membership",
     "sources": [
@@ -13498,6 +16093,292 @@ export const importedArticles: Article[] = [
       {
         "title": "SkyVector airport data: KDAL, KTEB, EGGW, RJTT",
         "url": "https://skyvector.com/airport/KDAL"
+      }
+    ]
+  },
+  {
+    "slug": "private-jet-rental-guide",
+    "title": "Rent a Private Jet: Cost, Process and What's Included",
+    "description": "Renting a private jet means chartering one. How private jet rental works, 2026 hourly costs by category, what the price includes and how to check the operator.",
+    "category": "Guides",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "rent a private jet",
+      "private jet rental",
+      "private jet rental cost",
+      "how much does it cost to rent a private jet",
+      "rent a jet",
+      "private plane rental",
+      "private jet rental price per hour"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Renting a private jet means chartering one. You pay an FAA certificated Part 135 operator for the whole aircraft, with its crew, for your trip, and the operator stays in control of the flight. EXJET's 2026 starting rates run from $7,100 per hour for a light jet to $17,400 for an ultra long range jet, before the 7.5 percent federal excise tax, with positioning and standard landing and handling fees included."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "\"Private jet rental\" and \"private jet charter\" are the same thing: you hire the aircraft and crew, not the keys.",
+          "You pay for billable flight hours, with a daily minimum of about 2 hours.",
+          "EXJET's starting rates include the aircraft, crew, fuel, positioning, standard landing and handling fees and domestic segment fees.",
+          "U.S. flights add the 7.5 percent federal excise tax as its own line.",
+          "The operator named on your quote holds operational control. Check that operator before you pay."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What does it mean to rent a private jet?"
+      },
+      {
+        "type": "p",
+        "text": "Nobody hands you the keys to a jet for a weekend. When people search for a private jet rental, what they book is a charter: the entire aircraft, with its crew, for a trip you define. The aircraft flies under an operator's Part 135 certificate, and that operator is responsible for the safety of the flight."
+      },
+      {
+        "type": "p",
+        "text": "You can book directly with an operator or through an air charter broker. Federal rules in 14 CFR Part 295 define a broker as a company that arranges charter using a direct air carrier, and require its advertising to say clearly that it is not the direct air carrier in operational control of the aircraft. For the difference in practice, see [Part 135 operator vs charter broker](/insights/part-135-operator-vs-charter-broker)."
+      },
+      {
+        "type": "p",
+        "text": "One warning is worth knowing early. The FAA lists as a red flag any company that provides the aircraft and at least one crewmember but tries, through any document, to shift operational control to you. A legal rental leaves that responsibility with the operator."
+      },
+      {
+        "type": "h2",
+        "text": "How much does it cost to rent a private jet?"
+      },
+      {
+        "type": "p",
+        "text": "EXJET's 2026 starting rates show where pricing for each category begins. Peak dates, short notice and newer aircraft price above the starting rate, and your quote names the operator, aircraft and final price."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Category",
+          "Example aircraft",
+          "Starting rate per hour, before FET",
+          "With 7.5% FET",
+          "One day minimum, illustrative (2.0 hr, before FET)"
+        ],
+        "rows": [
+          [
+            "Light",
+            "Phenom 300, Citation CJ3, Citation CJ4, Pilatus PC-24",
+            "$7,100",
+            "$7,632.50",
+            "$14,200"
+          ],
+          [
+            "Midsize",
+            "Citation XLS, Learjet 60, Hawker 800",
+            "$7,700",
+            "$8,277.50",
+            "$15,400"
+          ],
+          [
+            "Super midsize",
+            "Challenger 300, Challenger 350, Citation Longitude",
+            "$9,000",
+            "$9,675.00",
+            "$18,000"
+          ],
+          [
+            "Heavy (large cabin)",
+            "Challenger 650, Falcon 900, Gulfstream G450",
+            "$11,500",
+            "$12,362.50",
+            "$23,000"
+          ],
+          [
+            "Ultra long range",
+            "Gulfstream G650, Gulfstream G700, Global 7500",
+            "$17,400",
+            "$18,705.00",
+            "$34,800"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Notes: Example aircraft are EXJET's grouping. The one day column multiplies the daily minimum of about 2 billable hours by each starting rate and is not a quote. VIP airliners such as the Boeing Business Jet and Airbus ACJ are priced by quote."
+      },
+      {
+        "type": "p",
+        "text": "Our guide to [private jet charter cost per hour](/insights/private-jet-charter-cost-per-hour) explains what moves a price above the starting rate, and [how much does it cost to charter a private jet](/insights/how-much-does-it-cost-to-charter-a-private-jet) works through three full trips line by line."
+      },
+      {
+        "type": "h2",
+        "text": "What the rental price includes, and what it doesn't"
+      },
+      {
+        "type": "p",
+        "text": "EXJET's starting rate covers the aircraft and the costs of getting it to you and flying your trip. A few items sit outside it:"
+      },
+      {
+        "type": "table",
+        "head": [
+          "In EXJET's starting rate",
+          "Added on top, or quoted only when a trip needs it"
+        ],
+        "rows": [
+          [
+            "Aircraft",
+            "7.5% federal excise tax on taxable U.S. flights"
+          ],
+          [
+            "Flight crew",
+            "De icing"
+          ],
+          [
+            "Fuel",
+            "Catering"
+          ],
+          [
+            "Positioning, to you and home again",
+            "International handling and permits"
+          ],
+          [
+            "Standard landing and handling fees",
+            "Crew overnights on multi day trips"
+          ],
+          [
+            "Domestic segment fees",
+            "Peak dates, short notice and newer aircraft, priced above the starting rate"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Across the market, Paramount puts crew overnight costs at $200 to $600 per crew member per night and cites premiums of 10 to 20 percent inside 14 days or around peak dates. The FAA lists the 2026 domestic segment tax at $5.30 per passenger per segment; EXJET's starting rates include domestic segment fees, so it is not a separate line. For a walk through each line on a real quote, read [what is included in a private jet charter quote](/insights/what-is-included-in-a-private-jet-charter-quote)."
+      },
+      {
+        "type": "h2",
+        "text": "How renting a private jet works, start to finish"
+      },
+      {
+        "type": "p",
+        "text": "The process takes a few calls and a few signatures. Our [step by step guide to chartering a private jet](/insights/how-to-charter-a-private-jet) covers each stage in detail. In short:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Define the trip.** Route, dates, times, passengers and bags. Paramount suggests 30 to 60 days of notice for the widest choice, though short notice trips are possible.",
+          "**Choose a category.** Match cabin size and range to the trip, not the occasion.",
+          "**Get quotes.** Each should name the operator, aircraft type, every leg including empty ones, and the total.",
+          "**Check the operator.** See the next section.",
+          "**Sign and pay.** Read the cancellation terms before you sign.",
+          "**Send passenger details.** Names and ID details for the passenger manifest.",
+          "**Fly.** You board at a private terminal, called an FBO, rather than an airline terminal."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "One way, round trip or empty leg?"
+      },
+      {
+        "type": "p",
+        "text": "Trip shape still changes the price. At EXJET's starting rates, positioning is inside the rate, so a one way is billed on your own flight time rather than on the aircraft's flight home. For a stay of several days, keeping the aircraft and crew with you can add crew overnights, which are quoted separately, so ask for both versions."
+      },
+      {
+        "type": "p",
+        "text": "Another option is a flight the aircraft has to make anyway. EXJET calls these [confirmed one ways](/empty-legs): an empty leg offered as a booking in your name, with the operator, aircraft, date and price stated. The route and time come from another trip, so they suit flexible plans. More ways to lower the bill are in [the cheapest way to fly private](/insights/cheapest-way-to-fly-private)."
+      },
+      {
+        "type": "h2",
+        "text": "How to pick an operator safely"
+      },
+      {
+        "type": "p",
+        "text": "Price and safety are separate questions, so check the operator before you compare totals."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Ask who operates the flight.** Under Part 295, a broker must tell you the corporate name of the carrier in operational control before you contract, and the capacity in which the broker is acting.",
+          "**Ask to see the certificate.** The FAA advises asking to see the operator's air carrier or operating certificate, and finding another operator if it refuses. The FAA also publishes a list of aircraft on Part 135 certificates.",
+          "**Look for an independent audit.** ARGUS says its Gold rating uses a remote audit of an operator's safety management system and maintenance practices, and Gold Certified adds an independent assessment covering operational control and training as well.",
+          "**Read the red flags.** The FAA warns about quotes with no federal excise tax, no safety briefing, evasive answers and prices that seem too good to be true.",
+          "**Get the total.** Part 295 lets you ask a broker for the total cost and any fees you will pay directly, and gives a refund right if required disclosures are not made in a reasonable time."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Go deeper with [how to verify a charter operator](/insights/how-to-verify-a-charter-operator), what [ARGUS, Wyvern and IS-BAO ratings](/insights/private-jet-safety-ratings-argus-wyvern-is-bao) mean, and how to spot [illegal charter flights](/insights/illegal-charter-flights)."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET arranges private jet charter with 285 ARGUS rated operators and 2,600+ jets, so the search starts with aircraft near your route. Every quote names the operator and shows a point to point total with occupied and non occupied legs, and notes that U.S. flights are subject to the 7.5 percent federal excise tax. If you fly often, [EXJET Membership](/membership) gives you wholesale operator rates and access to confirmed one ways, with two options: a $40,000 1 year membership or a 3 year plan at $25,000 a year. To price a trip, [request a quote](/find-a-flight) or write to charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can you rent a private jet?",
+        "a": "Yes. In practice, renting a private jet means chartering it: you hire the whole aircraft with its crew from an FAA certificated Part 135 operator, which keeps operational control of the flight."
+      },
+      {
+        "q": "How much does it cost to rent a private jet?",
+        "a": "EXJET's 2026 starting rates run from $7,100 per hour for a light jet to $17,400 for an ultra long range jet, before the 7.5 percent federal excise tax on U.S. flights. They include positioning, standard landing and handling fees and domestic segment fees."
+      },
+      {
+        "q": "How much is a private jet rental for one day?",
+        "a": "A daily minimum of about 2 billable hours applies, so a short day in a light jet starts from $14,200 at EXJET's starting rate, or $15,265 with the 7.5 percent federal excise tax on a U.S. flight. Your quote names the operator, aircraft and final price."
+      },
+      {
+        "q": "Can I rent a private jet and fly it myself?",
+        "a": "Not on a charter. A charter includes the operator's crew, and the FAA warns that a company which supplies both aircraft and crew but tries to shift operational control to you is a red flag for an illegal charter."
+      },
+      {
+        "q": "Is a one way private jet rental cheaper?",
+        "a": "At EXJET's starting rates a one way is billed on your own flight time, because positioning, including the aircraft's flight home, is inside the rate. A confirmed one way, an empty leg booked in your name, is priced against a flight the aircraft has to make anyway."
+      },
+      {
+        "q": "How do I know a private jet rental company is legitimate?",
+        "a": "Ask who operates the flight and to see its air carrier certificate, as the FAA advises. A broker must disclose the operator's corporate name before you contract, and a quote with no federal excise tax is a warning sign."
+      }
+    ],
+    "updatedAt": "2026-12-23",
+    "summary": "Renting a private jet means chartering one: you pay a certificated Part 135 operator for the whole aircraft with its crew, and the operator stays in control of the flight. EXJET's 2026 starting rates run from $7,100 per hour for a light jet to $17,400 for an ultra long range jet, before the 7.5 percent federal excise tax, with positioning included.",
+    "cluster": "First time flyers",
+    "sources": [
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
+      },
+      {
+        "title": "Private Jet Rental Cost (rates last reviewed December 3, 2026), Paramount Business Jets",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      },
+      {
+        "title": "Thinking of Chartering an Aircraft?, FAA Safe Charter Operations",
+        "url": "https://www.faa.gov/about/initiatives/safecharteroperations/thinking-chartering-aircraft"
+      },
+      {
+        "title": "eCFR 14 CFR Part 295, Air Charter Brokers",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-295"
+      },
+      {
+        "title": "ARGUS Gold, ARGUS International",
+        "url": "https://www.argus.aero/products/argus-gold"
+      },
+      {
+        "title": "Current Aviation Excise Tax Structure and Rates 2026, FAA",
+        "url": "https://www.faa.gov/about/budget/aatf/Current-Aviation-Excise-Tax-Structure-and-Rates-2026.pdf"
+      },
+      {
+        "title": "26 U.S. Code 4261, Imposition of tax",
+        "url": "https://uscode.house.gov/us/usc/119-118/t26/s4261/"
       }
     ]
   },
@@ -14361,6 +17242,945 @@ export const importedArticles: Article[] = [
     ]
   },
   {
+    "slug": "private-jet-to-coachella-2027",
+    "title": "Private Jet to Coachella 2027: Thermal and Palm Springs",
+    "description": "Flying private to Coachella 2027, April 9 to 11 and 16 to 18 in Indio: Jacqueline Cochran (TRM), Palm Springs (PSP) and Bermuda Dunes (UDD) compared.",
+    "category": "Destinations",
+    "readMinutes": 6,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "private jet to coachella",
+      "coachella 2027 private jet",
+      "thermal airport private jet",
+      "palm springs private jet",
+      "jacqueline cochran regional airport",
+      "fly private to indio"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Coachella 2027 runs over two weekends, April 9 to 11 and April 16 to 18, 2027, at the Empire Polo Club in Indio, California, according to the festival's official site. Private flights use Jacqueline Cochran Regional (TRM), Palm Springs International (PSP) or Bermuda Dunes (UDD), and the right choice comes down to runway length, tower hours and how late you want to leave."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Coachella's site lists April 9 to 11 and April 16 to 18, 2027, at the Empire Polo Club, 81-800 Avenue 51, Indio.",
+          "Jacqueline Cochran Regional (TRM) has an 8,500 foot runway, no control tower, and is attended 7 a.m. to 6 p.m., per FAA data.",
+          "Palm Springs International (PSP) has a 10,000 foot runway, a tower open 6 a.m. to 11 p.m., and 24 hour customs with four hours notice.",
+          "Bermuda Dunes (UDD) has a 5,002 foot runway and is closed to turbine powered aircraft from 11 p.m. to 6 a.m.",
+          "Two festival weekends mean two waves of arrivals and departures, and a chance at [confirmed one ways](/empty-legs) in between."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "When is Coachella 2027?"
+      },
+      {
+        "type": "p",
+        "text": "The festival's Getting Here page lists April 9 to 11 and April 16 to 18, 2027, at the Empire Polo Club, 81-800 Avenue 51, Indio, California 92201. The official hospitality site shows the same two weekends."
+      },
+      {
+        "type": "p",
+        "text": "For air travel, Coachella's own page points visitors to Palm Springs International, as well as Los Angeles International and Ontario International for airline travelers who drive in. It does not mention Jacqueline Cochran Regional or Bermuda Dunes, the two smaller fields in the eastern Coachella Valley."
+      },
+      {
+        "type": "h2",
+        "text": "Which airports serve the Empire Polo Club?"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Airport",
+          "Code",
+          "Location (FAA data)",
+          "Runways",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Jacqueline Cochran Regional",
+            "TRM",
+            "20 miles southeast of Palm Springs",
+            "8,500 and 4,995 ft",
+            "No control tower; attended 7 am to 6 pm; soft ground off the pavement"
+          ],
+          [
+            "Palm Springs International",
+            "PSP",
+            "2 miles east of Palm Springs",
+            "10,000 and 4,953 ft",
+            "Tower 6 am to 11 pm; customs 24 hours with 4 hours notice; noise sensitive area"
+          ],
+          [
+            "Bermuda Dunes",
+            "UDD",
+            "13 miles east of Palm Springs",
+            "5,002 ft (70 ft wide)",
+            "No control tower; closed to turbine aircraft 11 pm to 6 am"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Runway, tower and hours data come from FAA airport data effective November 26, 2026. Whether a given aircraft can use a given runway depends on its weight, the weather and the operator's own performance planning, so the operator makes that call."
+      },
+      {
+        "type": "p",
+        "text": "These three airports know event traffic. The FAA's notice for Super Bowl LXI puts Palm Springs International, Jacqueline Cochran Regional and Bermuda Dunes in a ramp reservation program from February 10 to 15, 2027. That program ends two months before Coachella and does not apply to the festival."
+      },
+      {
+        "type": "h2",
+        "text": "How to choose between Thermal, Palm Springs and Bermuda Dunes"
+      },
+      {
+        "type": "p",
+        "text": "**Jacqueline Cochran Regional (TRM)**, 20 miles southeast of Palm Springs, has a long 8,500 by 150 foot runway. It has no tower, FAA data lists Southern California Approach for IFR clearances, and FAA data lists the airport as attended only from 7 a.m. to 6 p.m. Ask the operator to confirm FBO hours and services for the time you plan to land or leave."
+      },
+      {
+        "type": "p",
+        "text": "**Palm Springs International (PSP)** is the most capable of the three: a 10,000 foot runway, a tower until 11 p.m. and customs around the clock with notice. It is the logical choice for the largest aircraft, for guests arriving from outside the U.S., and for anyone who wants to leave after dark. Compare the ground time to Indio from each airport with your car service."
+      },
+      {
+        "type": "p",
+        "text": "**Bermuda Dunes (UDD)** is a smaller field with a single 5,002 foot runway that is 70 feet wide. Its turbine curfew from 11 p.m. to 6 a.m. rules out a jet departure after a late set, so it works best for daytime arrivals in smaller aircraft."
+      },
+      {
+        "type": "h2",
+        "text": "Does the FAA run special procedures for Coachella?"
+      },
+      {
+        "type": "p",
+        "text": "When we checked the FAA's domestic notices page in December 2026, the only major event notice listed was Super Bowl LXI, and there was no notice for Coachella. That can change. Your operator checks NOTAMs in the days before the flight and handles any restriction or traffic program."
+      },
+      {
+        "type": "p",
+        "text": "What you control is timing. At a fixed date event, many travelers want the same arrival and departure windows, so commit early and give the operator a first choice and an alternate."
+      },
+      {
+        "type": "h2",
+        "text": "Which aircraft category fits?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Light jets**, such as the Phenom 300 or Citation CJ4, suit small groups on short hops and are the most likely candidates for Bermuda Dunes by day, if the operator confirms the fit.",
+          "**Midsize jets**, such as the Citation XLS or Citation Latitude, add cabin room for a group with festival luggage.",
+          "**Super midsize and large jets**, such as the Challenger 350 or Gulfstream G450, fit longer trips and are best planned into Thermal or Palm Springs."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Our guide to [choosing the right private jet category](/insights/choosing-the-right-private-jet-category) helps match the cabin to your group."
+      },
+      {
+        "type": "h2",
+        "text": "What does a private jet to Coachella cost?"
+      },
+      {
+        "type": "p",
+        "text": "These are EXJET's 2026 starting rates per hour, before the 7.5 percent federal excise tax. They include the aircraft, crew, fuel, positioning (getting the aircraft to you and home again), standard landing and handling fees and domestic segment fees. Peak dates, short notice and newer aircraft price above the starting rate."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Category",
+          "Starting rate per hour, before FET"
+        ],
+        "rows": [
+          [
+            "Light jets",
+            "$7,100"
+          ],
+          [
+            "Midsize jets",
+            "$7,700"
+          ],
+          [
+            "Super midsize jets",
+            "$9,000"
+          ],
+          [
+            "Heavy jets (large cabin)",
+            "$11,500"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "**Illustrative estimate only, not a quote.** Assumptions: a light jet at EXJET's starting rate and a round trip that bills 4 hours of occupied flight time across two flight days, which meets the 2 hour daily minimum. Positioning is inside the rate, so there is no separate positioning line. Your quote names the operator, aircraft and final price."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Line item",
+          "From"
+        ],
+        "rows": [
+          [
+            "Flight time, 4 hours at $7,100",
+            "$28,400"
+          ],
+          [
+            "Federal excise tax, 7.5 percent",
+            "$2,130"
+          ],
+          [
+            "Estimated total",
+            "$30,530"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Quoted separately only when the trip needs them: crew overnights if the aircraft waits with you, which Paramount Business Jets puts at $200 to $600 per crew member per night, plus catering. Paramount cites premiums of 10 to 20 percent for bookings inside 14 days or around peak dates. For a three night festival stay, compare the waiting aircraft against a drop off and a separate pickup."
+      },
+      {
+        "type": "h2",
+        "text": "Confirmed one ways around festival weekends"
+      },
+      {
+        "type": "p",
+        "text": "Two weekends a week apart create one way flying. An aircraft that drops guests and does not wait flies its next leg empty unless the operator sells it, and the same happens when it comes back to collect them. When an operator releases one of those legs, EXJET lists it as a confirmed one way. Availability depends on the operator's schedule, so treat it as a bonus, not the plan. Our guide to [confirmed one ways vs empty legs](/insights/confirmed-one-ways-vs-empty-legs) explains how they differ."
+      },
+      {
+        "type": "h2",
+        "text": "When should you book?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Book as soon as your passes or hospitality are confirmed.",
+          "Pick your airport by departure time. If you want to leave after dark, plan on Palm Springs or confirm FBO hours at Thermal.",
+          "Give the operator a first choice and an alternate in the valley.",
+          "Ask for both versions of the quote: aircraft waits, or drop off and return.",
+          "Read the cancellation terms. Peak weekends often carry firmer terms."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Big events also attract offers from aircraft that are not authorized to fly paying passengers. Our guide to [illegal charter flights](/insights/illegal-charter-flights) explains how to check the operator."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft and airports in the valley side by side. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $40,000 1 year membership or a 3 year plan at $25,000 a year, gives members wholesale operator rates and access to confirmed one ways, and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "When is Coachella 2027?",
+        "a": "Coachella's official site lists April 9 to 11 and April 16 to 18, 2027, at the Empire Polo Club, 81-800 Avenue 51, Indio, California."
+      },
+      {
+        "q": "What is the best airport for a private jet to Coachella?",
+        "a": "It depends on the aircraft and your hours. Jacqueline Cochran Regional (TRM) has an 8,500 foot runway but no control tower and is attended 7 a.m. to 6 p.m., while Palm Springs International (PSP) has a 10,000 foot runway and a tower open 6 a.m. to 11 p.m."
+      },
+      {
+        "q": "Can a private jet land at Bermuda Dunes for Coachella?",
+        "a": "Bermuda Dunes (UDD) has one 5,002 foot runway and, per FAA data, is closed to turbine powered aircraft from 11 p.m. to 6 a.m., so late night jet departures are not possible there. The operator confirms whether a given aircraft fits."
+      },
+      {
+        "q": "Does the FAA require reservations for Coachella?",
+        "a": "When we checked the FAA's list of domestic notices in December 2026, there was no special traffic notice for the festival. Your operator should check NOTAMs closer to the date and secure FBO parking early."
+      },
+      {
+        "q": "Should I keep the aircraft for the whole Coachella weekend?",
+        "a": "Either works. Keeping the aircraft means paying for crew overnights and parking, while a drop off and a separate return flight can cost less if the aircraft has other work in between. Ask for both versions in your quote."
+      },
+      {
+        "q": "Can I use an empty leg to get home from Coachella?",
+        "a": "Sometimes. An aircraft that drops festival guests and does not wait may fly its next leg empty. EXJET lists such flights as confirmed one ways when operators release them, but timing and availability are never guaranteed."
+      }
+    ],
+    "updatedAt": "2026-12-23",
+    "summary": "Coachella 2027 runs over two weekends, April 9 to 11 and April 16 to 18, 2027, at the Empire Polo Club in Indio, California. Private flights use Jacqueline Cochran Regional (TRM), Palm Springs International (PSP) or Bermuda Dunes (UDD), each with different runway, tower and hours limits.",
+    "cluster": "Events and seasons",
+    "sources": [
+      {
+        "title": "Coachella, Getting Here",
+        "url": "https://www.coachella.com/getting-here"
+      },
+      {
+        "title": "Coachella Hospitality, Coachella Weekend 1",
+        "url": "https://hospitality.coachella.com/products/coachella-weekend-1"
+      },
+      {
+        "title": "AirNav, Jacqueline Cochran Regional Airport (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KTRM"
+      },
+      {
+        "title": "AirNav, Palm Springs International (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KPSP"
+      },
+      {
+        "title": "AirNav, Bermuda Dunes Airport (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KUDD"
+      },
+      {
+        "title": "FAA, 2027 Super Bowl LXI Special Air Traffic Procedures (Domestic Notice)",
+        "url": "https://www.faa.gov/superbowl/Super-Bowl-LXI-Domestic-Notice.pdf"
+      },
+      {
+        "title": "FAA, Domestic Notices list",
+        "url": "https://www.faa.gov/air_traffic/publications/domesticnotices/"
+      },
+      {
+        "title": "Paramount Business Jets, Private Jet Rental Cost (rates last reviewed December 3, 2026)",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      },
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
+      },
+      {
+        "title": "26 U.S. Code 4261 (Cornell LII)",
+        "url": "https://www.law.cornell.edu/uscode/text/26/4261"
+      }
+    ]
+  },
+  {
+    "slug": "private-jet-to-the-hamptons",
+    "title": "Private Jet to the Hamptons: Airports, Rules and Timing",
+    "description": "Private jet to the Hamptons: East Hampton, Westhampton Beach Gabreski and Montauk compared, the runway limits that decide which jets fit, and summer timing.",
+    "category": "Destinations",
+    "readMinutes": 6,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "private jet to the Hamptons",
+      "East Hampton airport private jet",
+      "Teterboro to East Hampton",
+      "Gabreski airport private jet",
+      "Montauk airport jet",
+      "East Hampton airport curfew",
+      "Hamptons private jet cost"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Private jets reach the Hamptons through two main airports: East Hampton Town Airport, listed in current FAA data as JPX and long known as HTO, with a 4,255 foot main runway, and Francis S. Gabreski Airport (FOK) in Westhampton Beach, with a 9,002 foot runway. Montauk (MTP) is a short strip that requires prior permission for jets. From Teterboro the flight is about 82 nautical miles and roughly 30 minutes, so runway length, curfews and minimums matter more than flight time."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "East Hampton is closest to the East End villages but has a 4,255 by 100 foot runway, which limits the larger jets on some days.",
+          "Gabreski has a 9,002 foot runway, customs by appointment and room for every approved jet type.",
+          "Montauk's 3,246 foot runway requires prior permission for jets and is attended only from mid April through October.",
+          "East Hampton's 10 p.m. to 7 a.m. curfew is voluntary as of 2026, but its FBO stops services at 10 p.m.",
+          "The flight is about 30 minutes, so most of the cost comes from the operator's daily or per leg minimum."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The Hamptons airports compared"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Airport",
+          "Code (FAA data)",
+          "Main runway",
+          "Worth knowing"
+        ],
+        "rows": [
+          [
+            "East Hampton Town",
+            "JPX (formerly HTO)",
+            "4,255 x 100 ft",
+            "Town owned, public use; landing fee for all aircraft; seasonal tower"
+          ],
+          [
+            "Francis S. Gabreski, Westhampton Beach",
+            "FOK",
+            "9,002 x 150 ft",
+            "Two more runways of about 5,000 ft; customs by appointment; Air National Guard base on field"
+          ],
+          [
+            "Montauk",
+            "MTP",
+            "3,246 x 75 ft",
+            "Jets need prior permission from the airport manager; attended April 15 through October, daylight"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Source: FAA data effective November 26, 2026, as published on SkyVector."
+      },
+      {
+        "type": "p",
+        "text": "From Teterboro, the great circle distance is about 82 nautical miles to East Hampton, 65 to Gabreski and 98 to Montauk, computed from FAA coordinates. From Westchester (HPN), East Hampton is about 66 nautical miles. Flycraft estimates about 30 minutes for the Teterboro to East Hampton hop in a light, midsize or super midsize jet."
+      },
+      {
+        "type": "h2",
+        "text": "East Hampton: current rules and what changed"
+      },
+      {
+        "type": "p",
+        "text": "The town tried in May 2022 to close the airport and reopen it as a private use field with prior permission and mandatory curfews. A restraining order blocked the move, and in April 2024 NBAA reported that a New York appellate court had upheld the injunction keeping the airport public. The FAA corrected its charts to show the field as public use on February 20, 2025."
+      },
+      {
+        "type": "p",
+        "text": "As of 2026, the East Hampton Star reports that the mandatory curfews from the 2022 plan were never enacted and no operating restrictions are in force. What remains is a voluntary curfew from 10 p.m. to 7 a.m., moved earlier from 11 p.m., and the airport's FBO does not provide services after 10 p.m. Local groups are still pressing for limits, mostly aimed at helicopters, so the rules can change. NBAA advises calling ahead for current airport information, and the FAA data lists a landing fee for all aircraft."
+      },
+      {
+        "type": "p",
+        "text": "The control tower is seasonal. NBAA reported in February 2025 that it opens May 1, closes September 7 and runs 7 a.m. to 8 p.m. Outside those hours the crew works with New York Approach."
+      },
+      {
+        "type": "h2",
+        "text": "Which jets fit East Hampton's runway?"
+      },
+      {
+        "type": "p",
+        "text": "Runway length decides more Hamptons trips than anything else. Federal rules add a margin on top of the manufacturer's numbers. Under 14 CFR 135.385, a large transport category turbine airplane must be able to stop within 60 percent of the effective runway length at its destination, with another 15 percent for a turbojet on a wet runway, unless the operator holds an approved destination airport analysis allowing 80 percent. On a 4,255 foot runway, 60 percent is about 2,550 feet."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Approved type",
+          "Manufacturer takeoff distance",
+          "Manufacturer landing distance",
+          "Fit at East Hampton"
+        ],
+        "rows": [
+          [
+            "Pilatus PC-24",
+            "3,090 ft at max weight",
+            "2,410 ft at max landing weight",
+            "Designed for short runways"
+          ],
+          [
+            "Phenom 300E",
+            "3,209 ft at max weight",
+            "2,212 ft, 5 occupants",
+            "Usually fits"
+          ],
+          [
+            "Citation CJ4 Gen3",
+            "3,410 ft",
+            "2,940 ft",
+            "Usually fits; operator checks"
+          ],
+          [
+            "Citation Latitude",
+            "3,580 ft at max weight",
+            "Not on product card",
+            "Operator checks weight and weather"
+          ],
+          [
+            "Challenger 350",
+            "4,835 ft at max weight",
+            "2,364 ft at typical weight",
+            "Lighter loads only; operator's analysis decides"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Sources: Pilatus, Embraer, Cessna and Bombardier published figures at sea level, standard conditions."
+      },
+      {
+        "type": "p",
+        "text": "The short trip helps: an aircraft flying 82 nautical miles carries little fuel and departs well below its maximum weight. Rain, heat and a tailwind work the other way. If the operator cannot make the numbers for your jet at East Hampton, Gabreski's 9,002 foot runway is the usual answer. Our guide to [private jet runway requirements](/insights/private-jet-runway-requirements) explains the factors."
+      },
+      {
+        "type": "h2",
+        "text": "Gabreski and Montauk"
+      },
+      {
+        "type": "p",
+        "text": "**Gabreski (FOK)** is the safe choice for larger jets and international arrivals. FAA data lists customs from 8 a.m. to 10 p.m. local with at least 24 hours' notice on the prior business day, for up to 15 passengers, and voluntary noise abatement with Runway 24 preferred. The Air National Guard shares the field, so ramp parking on the military side needs prior permission, while civil passengers use the FBO."
+      },
+      {
+        "type": "p",
+        "text": "**Montauk (MTP)** sits at the far end of the South Fork. Its 3,246 by 75 foot runway is attended from April 15 through October in daylight, and jets need prior permission from the airport manager. For most charters, it is a request to check with the operator, not a default."
+      },
+      {
+        "type": "h2",
+        "text": "Timing on summer Fridays"
+      },
+      {
+        "type": "p",
+        "text": "On a summer Friday the practical limits are airport hours and ground handling, not flying time. A few habits help:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Work back from 10 p.m.** East Hampton's curfew is voluntary, but its FBO stops services at 10 p.m. A late Friday departure from Teterboro that slips can leave you arriving after services end.",
+          "**Remember the tower season.** Outside its seasonal hours, arrivals still work but the crew coordinates differently, so build in time.",
+          "**Book early for holiday weekends.** Paramount Business Jets cites premiums of 10 to 20 percent for bookings inside 14 days and around peak dates. Our guide on [how far in advance to book](/insights/how-far-in-advance-to-book-a-private-jet) covers lead times.",
+          "**Have a second airport ready.** If weather or runway numbers rule out East Hampton, Gabreski is about 17 nautical miles closer to Teterboro and takes any approved type."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What does it cost? (illustrative)"
+      },
+      {
+        "type": "p",
+        "text": "Assumptions: four passengers fly Teterboro to East Hampton in a light jet such as a Phenom 300E. The flight takes about 30 minutes, but a daily minimum of 2.0 hours applies, so we bill 2.0 hours at EXJET's 2026 starting rate for a light jet, $7,100 per hour before the 7.5 percent federal excise tax. The rate includes aircraft, crew, fuel, positioning, standard landing and handling fees and domestic segment fees, so there is no separate segment tax or positioning line."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Line",
+          "Calculation",
+          "Amount"
+        ],
+        "rows": [
+          [
+            "Flight charge (daily minimum)",
+            "2.0 hr × $7,100",
+            "$14,200.00"
+          ],
+          [
+            "Federal excise tax",
+            "7.5% × $14,200",
+            "$1,065.00"
+          ],
+          [
+            "**Estimated total, from**",
+            "",
+            "**$15,265.00**"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "This is an estimate from the starting rate, not a quote. Peak dates, short notice and newer aircraft price above it, and your quote names the operator, aircraft and final price. Flycraft notes that on its own card a same day out and back shares one daily minimum; ask whether the operator on your quote works the same way and how it applies its minimums. Then check [confirmed one ways](/empty-legs) for jets already heading east for the weekend."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET asks operators to quote the Hamptons airport that fits your address, aircraft and timing, and to confirm the runway analysis for East Hampton before you book. Every quote is a point to point total showing occupied and non occupied legs, subject to the 7.5 percent federal excise tax on U.S. flights. Members of [EXJET Membership](/membership) get wholesale operator rates and confirmed one ways, which suit a summer of weekend shuttles. Start at [find a flight](/find-a-flight) or see [private jet charter in New York](/private-jet-charter/new-york)."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which airport do private jets use for the Hamptons?",
+        "a": "Most use East Hampton Town Airport, listed in current FAA data as JPX and long known as HTO, or Francis S. Gabreski Airport (FOK) in Westhampton Beach. Montauk (MTP) has a short runway and requires prior permission for jets."
+      },
+      {
+        "q": "How long is the flight from New York to the Hamptons?",
+        "a": "Teterboro to East Hampton is about 82 nautical miles. Flycraft estimates about 30 minutes in a light, midsize or super midsize jet, before taxi and ground time."
+      },
+      {
+        "q": "Does East Hampton airport have a curfew?",
+        "a": "As of April 2026, East Hampton had a voluntary curfew from 10 p.m. to 7 a.m., according to the East Hampton Star, and the airport's FBO did not provide services after 10 p.m. The town's 2022 attempt to impose mandatory restrictions was blocked in court."
+      },
+      {
+        "q": "Can a large jet land at East Hampton?",
+        "a": "East Hampton's main runway is 4,255 by 100 feet. Light jets such as the Pilatus PC-24 and Phenom 300E are built for runways that size, while larger jets depend on weight, weather and the operator's runway analysis. Gabreski's 9,002 foot runway takes every approved type."
+      },
+      {
+        "q": "How much does a private jet to the Hamptons cost?",
+        "a": "The flight is short, so the bill is usually set by the daily minimum of about 2.0 hours, not the flight time. At EXJET's 2026 starting rate for a light jet, $7,100 per hour with positioning included, an illustrative one way comes to from about $15,300 including the 7.5 percent federal excise tax."
+      },
+      {
+        "q": "Is there customs at Gabreski?",
+        "a": "Yes. FAA data lists customs at FOK from 8 a.m. to 10 p.m. local with at least 24 hours' notice on the prior business day, for up to 15 passengers."
+      }
+    ],
+    "updatedAt": "2026-12-23",
+    "summary": "Private jets reach the Hamptons through East Hampton Town Airport (JPX, long known as HTO), with a 4,255 foot main runway, or Francis S. Gabreski in Westhampton Beach (FOK), with a 9,002 foot runway. Montauk's 3,246 foot strip requires prior permission for jets. From Teterboro the flight is about 82 nautical miles and roughly 30 minutes.",
+    "cluster": "Airports",
+    "sources": [
+      {
+        "title": "SkyVector, East Hampton Town Airport (JPX) (Official FAA data effective November 26, 2026)",
+        "url": "https://skyvector.com/airport/JPX/East-Hampton-Town-Airport"
+      },
+      {
+        "title": "SkyVector, Francis S. Gabreski Airport (FOK) (Official FAA data effective November 26, 2026)",
+        "url": "https://skyvector.com/airport/FOK"
+      },
+      {
+        "title": "SkyVector, Montauk Airport (MTP) (Official FAA data effective November 26, 2026)",
+        "url": "https://skyvector.com/airport/MTP"
+      },
+      {
+        "title": "SkyVector, Teterboro (TEB) and Westchester County (HPN)",
+        "url": "https://skyvector.com/airport/TEB"
+      },
+      {
+        "title": "Private jet New York to the Hamptons, Flycraft",
+        "url": "https://www.flycraft.com/private-jet-cost/new-york-to-hamptons"
+      },
+      {
+        "title": "After nearly 3 years, East Hampton's airport now correctly labeled public use, NBAA (February 26, 2025)",
+        "url": "https://nbaa.org/aircraft-operations/airports/jpx/after-nearly-3-years-east-hamptons-airport-now-correctly-labeled-public-use/"
+      },
+      {
+        "title": "Court upholds injunction preserving access to East Hampton Town Airport, NBAA (April 8, 2024)",
+        "url": "https://nbaa.org/aircraft-operations/airports/jpx/court-upholds-injunction-preserving-access-to-east-hampton-town-airport/"
+      },
+      {
+        "title": "Wainscott wants action on airport noise, East Hampton Star (January 15, 2026)",
+        "url": "https://www.easthamptonstar.com/government/2026115/wainscott-wants-action-airport-noise"
+      },
+      {
+        "title": "Helicopters drive noise complaints, East Hampton Star (April 23, 2026)",
+        "url": "https://www.easthamptonstar.com/government/2026423/helicopters-drive-noise-complaints"
+      },
+      {
+        "title": "eCFR: 14 CFR 135.385, Landing limitations: destination airports",
+        "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-135/subpart-I/section-135.385"
+      },
+      {
+        "title": "Pilatus PC-24 Just the Facts",
+        "url": "https://www.pilatus-aircraft.com/assets/files/PC-24-Just-The-Facts_2026-05-22-083119_osoc.pdf"
+      },
+      {
+        "title": "Embraer, Phenom 300E brochure",
+        "url": "https://www.embraer.com/media/kvajetsu/114-2025-brochure-phenom-300e-17-fb-eletronic-low.pdf"
+      },
+      {
+        "title": "Cessna Citation CJ4 Gen3 page",
+        "url": "https://cessna.txtav.com/cj4-gen3"
+      },
+      {
+        "title": "Cessna Citation Latitude product card",
+        "url": "https://txtav.com/-/media/cessna/files/product-cards/citation/citation_latitude_product_card.pdf"
+      },
+      {
+        "title": "Bombardier Challenger 350 factsheet",
+        "url": "https://businessaircraft.bombardier.com/sites/default/files/2024-04/Challenger350-factsheet.pdf"
+      },
+      {
+        "title": "Private Jet Rental Cost (rates last reviewed December 3, 2026), Paramount Business Jets",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      },
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
+      },
+      {
+        "title": "26 U.S. Code 4261, Imposition of tax",
+        "url": "https://uscode.house.gov/us/usc/119-118/t26/s4261/"
+      }
+    ]
+  },
+  {
+    "slug": "private-jet-to-the-kentucky-derby-2027",
+    "title": "Private Jet to the Kentucky Derby 2027: Louisville Airports",
+    "description": "Flying private to the 153rd Kentucky Derby on May 1, 2027: SDF, Bowman Field and Clark Regional compared, FAA Derby procedures, parking and when to book.",
+    "category": "Destinations",
+    "readMinutes": 6,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "private jet to the kentucky derby",
+      "kentucky derby 2027 private jet",
+      "louisville private jet",
+      "bowman field kentucky derby",
+      "fly private to louisville",
+      "kentucky derby airports"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "The 153rd Kentucky Derby is on Saturday, May 1, 2027, at Churchill Downs in Louisville, with the Kentucky Oaks on Friday, April 30, according to kentuckyderby.com. Most private jets use Louisville Muhammad Ali International (SDF), with Bowman Field (LOU) and Clark Regional (JVY) across the river in Indiana as the alternatives, and the FAA has published special Derby procedures for all three airports in recent years."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Derby day is Saturday, May 1, 2027. Post time is about 6:57 PM ET, per the official FAQ.",
+          "SDF has runways up to 11,887 feet and sits about 2 nautical miles from Churchill Downs, per the FAA.",
+          "Bowman Field requires prior permission for aircraft over 30,000 pounds, and its runways are 4,358 and 3,580 feet, so it suits smaller jets.",
+          "The FAA's 2026 Derby notice ran April 29 to May 3 and warned of departure delays and airborne holding. The 2027 notice is not out yet.",
+          "Formula 1's Miami race weekend is April 30 to May 2, 2027, the same weekend, so book early."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "When is the 2027 Kentucky Derby?"
+      },
+      {
+        "type": "p",
+        "text": "The official ticket page lists the 153rd Kentucky Derby for Saturday, May 1, 2027, and the Kentucky Oaks for Friday, April 30, 2027, both at Churchill Downs. The FAQ adds that gates open at 9 AM on Derby day, post time is about 6:57 PM ET, and there is a full week of daily events at the track during Derby Week."
+      },
+      {
+        "type": "p",
+        "text": "That evening post time shapes the trip. Departures after the race compete for the same window on Saturday night. In 2026 the FAA's heavy demand windows ran on Saturday until about 10 PM local and on Sunday from 6 AM to about 4 PM, so build slack into either plan."
+      },
+      {
+        "type": "h2",
+        "text": "Which airports serve Churchill Downs?"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Airport",
+          "Code",
+          "Location (FAA data)",
+          "Runways",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Louisville Muhammad Ali International",
+            "SDF",
+            "4 miles south of Louisville",
+            "11,887, 8,578 and 7,251 ft",
+            "About 2 nm from Churchill Downs (FAA); customs landing rights airport; Atlantic Aviation FBO"
+          ],
+          [
+            "Bowman Field",
+            "LOU",
+            "5 miles southeast of Louisville",
+            "4,358 and 3,580 ft",
+            "Tower 7 am to 10 pm; PPR over 30,000 lb gross weight; Stage 3 required for turbojets"
+          ],
+          [
+            "Clark Regional, Jeffersonville, Indiana",
+            "JVY",
+            "About 5 miles north of Jeffersonville",
+            "7,000 and 3,899 ft",
+            "No permanent tower; temporary tower during Derby week in 2026; landing fee for visiting aircraft"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Runway data comes from FAA airport data effective November 26, 2026. The FAA's 2026 Derby notice places Bowman about 5 nautical miles northeast and Clark Regional about 11 nautical miles north. Whether a given aircraft can use a given runway depends on its weight, the weather and the operator's own performance planning, so the operator makes that call."
+      },
+      {
+        "type": "p",
+        "text": "In practice, SDF handles the widest range of aircraft. Bowman's short runways and the 30,000 pound permission rule narrow the field to smaller jets. Ask the operator about Bowman if you are flying a light jet such as the Phenom 300 or Citation CJ3. Clark Regional's 7,000 foot runway gives larger aircraft an alternative when SDF parking is tight."
+      },
+      {
+        "type": "h2",
+        "text": "How does the FAA handle Derby week?"
+      },
+      {
+        "type": "p",
+        "text": "The FAA's 2026 notice put special procedures in effect from April 29 to May 3, 2026, at SDF, Bowman and Clark Regional. The main points:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Delays.** Pilots were told to expect departure clearance times and airborne holding when demand exceeds capacity, with heavy demand windows covering Wednesday through Sunday.",
+          "**Flight plans.** Air filed flight plans to or from the Louisville area might not be accepted except in emergencies, so plans are filed before departure.",
+          "**Routes.** Jets and turboprops were asked to file preferred RNAV arrival routes into SDF, Bowman or Clark Regional.",
+          "**Parking.** General aviation parking at SDF ran through the FBO, with an advance reservation line. Smaller propeller aircraft were encouraged to use Bowman or Clark Regional because of parking congestion at SDF.",
+          "**Temporary tower.** Clark Regional received a temporary tower for the event.",
+          "**Airspace.** Helicopter, banner tow and blimp operations were expected near Churchill Downs, and aircraft not landing in the area were asked to avoid overflight below 14,000 feet within 50 miles of SDF."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The 2026 notice did not describe a reservation program or a temporary flight restriction. The 2027 notice had not been published as of December 21, 2026, so treat the above as last year's plan and expect updates."
+      },
+      {
+        "type": "h2",
+        "text": "Parking and ground transport on Derby day"
+      },
+      {
+        "type": "p",
+        "text": "The ramp is the constraint, and so is the road. The official FAQ says onsite parking at Churchill Downs is limited, and that ticket parking is at the Kentucky Exposition Center with shuttles to the track. Arrange your car service early and ask it how it reaches the gate you need."
+      },
+      {
+        "type": "p",
+        "text": "Decide early whether the aircraft stays or drops you and repositions. A parked aircraft uses ramp space for every night it waits, while drop and go frees the ramp but needs a reliable return slot."
+      },
+      {
+        "type": "h2",
+        "text": "Same weekend as the Miami Grand Prix"
+      },
+      {
+        "type": "p",
+        "text": "Formula 1 lists the 2027 Miami race weekend for April 30 to May 2, the same days as the Oaks and the Derby. Two major events in one weekend draw on the same pool of operators and crews in the eastern U.S. Our guide to [flying private to the Miami Grand Prix 2027](/insights/private-jet-to-the-miami-grand-prix-2027) covers the Miami airports."
+      },
+      {
+        "type": "h2",
+        "text": "What does a private jet to the Derby cost?"
+      },
+      {
+        "type": "p",
+        "text": "These are EXJET's 2026 starting rates per hour, before the 7.5 percent federal excise tax. They include the aircraft, crew, fuel, positioning (getting the aircraft to you and home again), standard landing and handling fees and domestic segment fees. Peak dates, short notice and newer aircraft price above the starting rate."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Category",
+          "Starting rate per hour, before FET"
+        ],
+        "rows": [
+          [
+            "Light jets",
+            "$7,100"
+          ],
+          [
+            "Midsize jets",
+            "$7,700"
+          ],
+          [
+            "Super midsize jets",
+            "$9,000"
+          ],
+          [
+            "Heavy jets (large cabin)",
+            "$11,500"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "**Illustrative estimate only, not a quote.** Assumptions: a midsize jet at EXJET's starting rate and a round trip that bills 4 hours of occupied flight time across two flight days, which meets the 2 hour daily minimum. Positioning is inside the rate, so there is no separate positioning line. Your quote names the operator, aircraft and final price."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Line item",
+          "From"
+        ],
+        "rows": [
+          [
+            "Flight time, 4 hours at $7,700",
+            "$30,800"
+          ],
+          [
+            "Federal excise tax, 7.5 percent",
+            "$2,310"
+          ],
+          [
+            "Estimated total",
+            "$33,110"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Quoted separately only when the trip needs them: crew overnights if the aircraft waits with you, which Paramount Business Jets puts at $200 to $600 per crew member per night, plus catering. Paramount cites premiums of 10 to 20 percent for bookings inside 14 days or around peak dates."
+      },
+      {
+        "type": "h2",
+        "text": "When should you book?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Start the request as soon as your seats or hospitality are confirmed.",
+          "Give the operator SDF as the first choice and Clark Regional or Bowman as the alternate, depending on aircraft size.",
+          "Decide early whether you leave Saturday night or Sunday, and leave slack for departure delays either way.",
+          "If you are attending the Oaks too, ask whether the aircraft waits for both days or repositions.",
+          "Read the cancellation terms. Peak event trips often carry firmer terms."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Before you pay, make sure the quote names the operator that will fly the trip and that it holds a Part 135 certificate. Our guide to [illegal charter flights](/insights/illegal-charter-flights) lists the warning signs, and [how far in advance to book a private jet](/insights/how-far-in-advance-to-book-a-private-jet) covers timing."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare a light jet for Bowman against larger aircraft for SDF or Clark Regional. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $40,000 1 year membership or a 3 year plan at $25,000 a year, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "When is the 2027 Kentucky Derby?",
+        "a": "The 153rd Kentucky Derby is on Saturday, May 1, 2027, at Churchill Downs in Louisville, according to kentuckyderby.com. The Kentucky Oaks is the day before, on Friday, April 30, 2027."
+      },
+      {
+        "q": "What is the best airport for a private jet to the Kentucky Derby?",
+        "a": "Louisville Muhammad Ali International (SDF) has the longest runways and sits about 2 nautical miles from Churchill Downs, per the FAA. Bowman Field (LOU) is smaller and requires prior permission for aircraft over 30,000 pounds, and Clark Regional (JVY) in Indiana has a 7,000 foot runway."
+      },
+      {
+        "q": "Does the FAA have special procedures for the Kentucky Derby?",
+        "a": "Yes, in recent years. The FAA's 2026 notice covered SDF, LOU and JVY from April 29 to May 3, warned of departure delays and airborne holding, and set up a temporary tower at Clark Regional. The 2027 notice had not been published as of December 21, 2026."
+      },
+      {
+        "q": "Do I need a parking reservation at SDF for Derby weekend?",
+        "a": "The FAA's 2026 notice pointed general aviation parking at SDF to the FBO and listed an advance reservation line. Your operator should secure parking through the FBO as soon as you commit."
+      },
+      {
+        "q": "Is the 2027 Kentucky Derby the same weekend as the Miami Grand Prix?",
+        "a": "Yes. Formula 1 lists the Miami race weekend for April 30 to May 2, 2027, so demand for aircraft in the eastern U.S. peaks that weekend."
+      },
+      {
+        "q": "How early should I book a private jet to the Derby?",
+        "a": "As soon as your seats or hospitality are confirmed. Published guidance shows premiums for bookings inside 14 days and around peak dates, and ramp space near Churchill Downs is limited."
+      }
+    ],
+    "updatedAt": "2026-12-23",
+    "summary": "The 153rd Kentucky Derby is on Saturday, May 1, 2027, at Churchill Downs in Louisville, with the Kentucky Oaks on Friday, April 30. Most private jets use Louisville Muhammad Ali International (SDF), with Bowman Field (LOU) and Clark Regional (JVY) as alternatives, and the FAA has published special Derby procedures in past years.",
+    "cluster": "Events and seasons",
+    "sources": [
+      {
+        "title": "Kentucky Derby, 2027 tickets",
+        "url": "https://www.kentuckyderby.com/tickets/2027/"
+      },
+      {
+        "title": "Kentucky Derby, Frequently Asked Questions",
+        "url": "https://kentuckyderby.com/faq/"
+      },
+      {
+        "title": "FAA Domestic Notice, Kentucky Derby, Louisville, KY (2026)",
+        "url": "https://www.faa.gov/air_traffic/publications/domesticnotices/dom26014_sp.html"
+      },
+      {
+        "title": "AirNav, Louisville Muhammad Ali International (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KSDF"
+      },
+      {
+        "title": "AirNav, Bowman Field (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KLOU"
+      },
+      {
+        "title": "AirNav, Clark Regional Airport (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KJVY"
+      },
+      {
+        "title": "Formula 1, Formula 1 Hard Rock Miami Grand Prix 2027 tickets",
+        "url": "https://ticketing.formula1.com/miami/"
+      },
+      {
+        "title": "Paramount Business Jets, Private Jet Rental Cost (rates last reviewed December 3, 2026)",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      },
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
+      },
+      {
+        "title": "26 U.S. Code 4261 (Cornell LII)",
+        "url": "https://www.law.cornell.edu/uscode/text/26/4261"
+      }
+    ]
+  },
+  {
     "slug": "private-jet-to-the-masters-2027",
     "title": "Private Jet to the Masters 2027: Augusta Airports Guide",
     "description": "Flying private to the 2027 Masters in Augusta: AGS, Daniel Field, Aiken and other airports, FAA procedures from past years, ramp parking and when to book.",
@@ -14600,6 +18420,679 @@ export const importedArticles: Article[] = [
       {
         "title": "AirNav, Columbia Metro Airport (FAA data effective November 26, 2026)",
         "url": "https://www.airnav.com/airport/KCAE"
+      }
+    ]
+  },
+  {
+    "slug": "private-jet-to-the-miami-grand-prix-2027",
+    "title": "Private Jet to the Miami Grand Prix 2027: Airports Guide",
+    "description": "Flying private to the 2027 Miami Grand Prix, April 30 to May 2 in Miami Gardens: OPF, MIA, FLL, FXE and TMB compared, customs, FAA notes and when to book.",
+    "category": "Destinations",
+    "readMinutes": 6,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "private jet to the miami grand prix",
+      "miami grand prix 2027 private jet",
+      "f1 miami private jet",
+      "opa locka private jet",
+      "fly private to miami gardens",
+      "miami grand prix airports"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Formula 1 lists the 2027 Miami race weekend for April 30 to May 2, 2027, at the Miami International Autodrome on the grounds of the Hard Rock Stadium complex in Miami Gardens. For a private flight, Miami-Opa locka Executive (OPF) is the business aviation airport closest to the stadium, with Miami International, Fort Lauderdale/Hollywood, Fort Lauderdale Executive and Miami Executive as alternatives."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Formula 1's ticketing site lists April 30 to May 2, 2027. Organizers announced the dates in December 2026, per NBC Miami.",
+          "OPF has an 8,002 foot main runway, several FBOs and customs from 9 a.m. to midnight daily, per Miami-Dade.",
+          "Miami International and Fort Lauderdale/Hollywood take the largest aircraft. Fort Lauderdale Executive and Miami Executive have runways of about 6,000 feet.",
+          "No FAA special traffic notice for the Miami race was listed when we checked in December 2026.",
+          "The Kentucky Derby is on Saturday, May 1, 2027, the same weekend, so aircraft demand peaks across the eastern U.S."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "When is the 2027 Miami Grand Prix?"
+      },
+      {
+        "type": "p",
+        "text": "Formula 1's official ticketing site lists the Formula 1 Hard Rock Miami Grand Prix 2027 for April 30 to May 2, 2027. The venue is the Miami International Autodrome, set across the grounds of the Hard Rock Stadium complex at 347 Don Shula Drive in Miami Gardens. NBC Miami reported on December 8, 2026, that organizers had announced those dates."
+      },
+      {
+        "type": "p",
+        "text": "On the 2027 calendar Formula 1 published in September 2026, Miami is followed by the Canadian Grand Prix and is not among the ten Sprint weekends it listed. Confirm session times on the official schedule before you set flight times."
+      },
+      {
+        "type": "h2",
+        "text": "Which airports serve the Miami Grand Prix?"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Airport",
+          "Code",
+          "Location (FAA data)",
+          "Longest runway",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Miami-Opa locka Executive",
+            "OPF",
+            "About 10 miles north of Miami",
+            "8,002 ft",
+            "3 miles from the stadium (Miami-Dade); five FBOs listed; customs 9 a.m. to midnight; tower 7 am to 11 pm"
+          ],
+          [
+            "Miami International",
+            "MIA",
+            "8 miles northwest of Miami",
+            "13,016 ft",
+            "International airport of entry; one FBO listed"
+          ],
+          [
+            "Fort Lauderdale/Hollywood International",
+            "FLL",
+            "About 3 miles southwest of Fort Lauderdale",
+            "9,000 ft",
+            "International airport of entry; FBOs with 24 hour on site customs"
+          ],
+          [
+            "Fort Lauderdale Executive",
+            "FXE",
+            "5 miles north of Fort Lauderdale",
+            "6,002 ft",
+            "Customs 8 am to 11:59 pm; noise abatement procedures"
+          ],
+          [
+            "Miami Executive",
+            "TMB",
+            "About 13 miles southwest of Miami",
+            "6,000 ft",
+            "Customs 9 am to midnight; tower 7 am to 11 pm"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Runway and tower data come from FAA airport data effective November 26, 2026. Customs hours for OPF come from Miami-Dade, and for the others from FAA data. Whether a specific aircraft can use a specific runway is the operator's call, based on weight, weather and its own performance planning."
+      },
+      {
+        "type": "p",
+        "text": "OPF is the obvious first choice. Miami-Dade's fact page places it 3 miles from the stadium it still calls Sun Life Stadium, the name Hard Rock Stadium carried from 2010 until its 2016 renaming, and FAA data lists five FBOs on the field. Miami International and Fort Lauderdale/Hollywood have the longest runways in the area. Fort Lauderdale Executive and Miami Executive have runways of about 6,000 feet, so confirm aircraft fit with the operator, and Fort Lauderdale Executive requires prior permission for aircraft that exceed its runway weight bearing capacity."
+      },
+      {
+        "type": "h2",
+        "text": "International arrivals and customs"
+      },
+      {
+        "type": "p",
+        "text": "If any guests arrive from outside the U.S., customs hours shape the arrival time. Miami-Dade says customs at OPF runs daily from 9 a.m. to midnight with one hour advance notice through air traffic control. FAA data shows customs at Fort Lauderdale Executive from 8 a.m. to 11:59 p.m. and at Miami Executive from 9 a.m. to midnight, and several Fort Lauderdale/Hollywood FBOs offer customs around the clock."
+      },
+      {
+        "type": "p",
+        "text": "The operator handles the passenger manifest and customs filings, but it needs passport details from you early. Our guide to [eAPIS and customs for private jet charter](/insights/eapis-and-customs-for-private-jet-charter) explains the steps."
+      },
+      {
+        "type": "h2",
+        "text": "Does the FAA run special procedures for the race?"
+      },
+      {
+        "type": "p",
+        "text": "When we checked the FAA's domestic notices page in December 2026, the only major event notice listed was Super Bowl LXI, and there was no notice for the Miami race. The U.S. Grand Prix in Austin shows what an F1 notice can look like: in 2026 the FAA ran a ramp reservation program at Austin Bergstrom, a race day departure program, and noted that TFRs are normally issued 3 to 5 days before the event."
+      },
+      {
+        "type": "p",
+        "text": "Nothing like that had been announced for Miami as of December 21, 2026. Your operator checks NOTAMs in the days before the flight and handles any restriction. Your part is to commit early so the FBO can hold parking."
+      },
+      {
+        "type": "h2",
+        "text": "Same weekend as the Kentucky Derby"
+      },
+      {
+        "type": "p",
+        "text": "The 153rd Kentucky Derby is on Saturday, May 1, 2027, in the middle of the Miami race weekend. Both events draw on the same operators and crews in the eastern U.S., so expect a tight market. Our guide to [flying private to the Kentucky Derby 2027](/insights/private-jet-to-the-kentucky-derby-2027) covers the Louisville side."
+      },
+      {
+        "type": "h2",
+        "text": "What does a private jet to Miami cost?"
+      },
+      {
+        "type": "p",
+        "text": "These are EXJET's 2026 starting rates per hour, before the 7.5 percent federal excise tax. They include the aircraft, crew, fuel, positioning (getting the aircraft to you and home again), standard landing and handling fees and domestic segment fees. Peak dates, short notice and newer aircraft price above the starting rate."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Category",
+          "Starting rate per hour, before FET"
+        ],
+        "rows": [
+          [
+            "Midsize jets",
+            "$7,700"
+          ],
+          [
+            "Super midsize jets",
+            "$9,000"
+          ],
+          [
+            "Heavy jets (large cabin)",
+            "$11,500"
+          ],
+          [
+            "Ultra long range jets",
+            "$17,400"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "**Illustrative estimate only, not a quote.** Assumptions: a heavy (large cabin) jet such as a Gulfstream G450 or Falcon 900 at EXJET's starting rate, and a round trip within the U.S. that bills 6 hours of occupied flight time across two flight days, which meets the 2.5 to 3.0 hour daily minimum Paramount Business Jets cites for large jets. Positioning is inside the rate, so there is no separate positioning line. Your quote names the operator, aircraft and final price."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Line item",
+          "From"
+        ],
+        "rows": [
+          [
+            "Flight time, 6 hours at $11,500",
+            "$69,000"
+          ],
+          [
+            "Federal excise tax, 7.5 percent",
+            "$5,175"
+          ],
+          [
+            "Estimated total",
+            "$74,175"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Quoted separately only when the trip needs them: crew overnights if the aircraft waits with you, which Paramount puts at $200 to $600 per crew member per night, plus catering. Paramount cites premiums of 10 to 20 percent for bookings inside 14 days or around peak dates. A smaller group can cut the total sharply with a midsize jet such as the Citation Latitude or a super midsize such as the Challenger 350."
+      },
+      {
+        "type": "h2",
+        "text": "When should you book?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Start the request as soon as your tickets or hospitality are confirmed.",
+          "Give OPF as the first choice and Fort Lauderdale/Hollywood or Miami Executive as the alternate.",
+          "Decide whether the aircraft stays all weekend or drops you and repositions, and ask what parking costs per night.",
+          "If you fly in from abroad, confirm the customs airport and hours before you set an arrival time.",
+          "Read the cancellation terms. Peak weekends often carry firmer terms."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Before you pay, make sure the quote names the operator that will fly the trip and that it holds a Part 135 certificate. Our guide to [illegal charter flights](/insights/illegal-charter-flights) lists the warning signs."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft and airports for race weekend side by side. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $40,000 1 year membership or a 3 year plan at $25,000 a year, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "When is the 2027 Miami Grand Prix?",
+        "a": "Formula 1's official ticketing site lists the race weekend for April 30 to May 2, 2027, at the Miami International Autodrome on the grounds of the Hard Rock Stadium complex in Miami Gardens."
+      },
+      {
+        "q": "What is the closest private jet airport to the Miami Grand Prix?",
+        "a": "Miami-Opa locka Executive (OPF). Miami-Dade's airport fact page places it 3 miles from the stadium it calls Sun Life Stadium, the name Hard Rock Stadium carried from 2010 until its 2016 renaming."
+      },
+      {
+        "q": "Can international flights clear customs at Opa-locka for the race?",
+        "a": "Yes. Miami-Dade says U.S. Customs at OPF operates daily from 9 a.m. to midnight with one hour advance notice through air traffic control. Fort Lauderdale Executive, Miami Executive and the two international airports also have customs."
+      },
+      {
+        "q": "Does the FAA require reservations for the Miami Grand Prix?",
+        "a": "When we checked the FAA's list of domestic notices in December 2026, there was no special traffic notice for the Miami race. Your operator should check NOTAMs closer to the date and secure FBO parking early."
+      },
+      {
+        "q": "Is the Miami Grand Prix the same weekend as the Kentucky Derby?",
+        "a": "Yes. The 153rd Kentucky Derby is on Saturday, May 1, 2027, in the middle of the Miami race weekend, so aircraft demand in the eastern U.S. peaks that weekend."
+      },
+      {
+        "q": "How early should I book a private jet to the Miami Grand Prix?",
+        "a": "As soon as your tickets or hospitality are confirmed. Published guidance shows premiums of 10 to 20 percent for bookings inside 14 days or around peak dates."
+      }
+    ],
+    "updatedAt": "2026-12-23",
+    "summary": "Formula 1 lists the 2027 Miami race weekend for April 30 to May 2, 2027, at the Miami International Autodrome on the Hard Rock Stadium grounds in Miami Gardens. Miami-Opa locka Executive (OPF) is the business aviation airport closest to the stadium, with Miami International, Fort Lauderdale, Fort Lauderdale Executive and Miami Executive as alternatives.",
+    "cluster": "Events and seasons",
+    "sources": [
+      {
+        "title": "Formula 1, Formula 1 Hard Rock Miami Grand Prix 2027 tickets",
+        "url": "https://ticketing.formula1.com/miami/"
+      },
+      {
+        "title": "Formula 1, Formula 1 reveals calendar for 2027 season with 10 Sprint events (September 16, 2026)",
+        "url": "https://www.formula1.com/en/latest/article/formula-1-reveals-calendar-for-2027-season-with-10-sprint-events.5J8ePLyjRuMyWEIDNUKgY4"
+      },
+      {
+        "title": "NBC Miami, F1 returns to Miami in 2027 (December 8, 2026)",
+        "url": "https://www.nbcmiami.com/news/local/f1-returns-miami-2027-dates-concerts-fan-hospitality/3897561/"
+      },
+      {
+        "title": "Hard Rock Stadium, History and Tradition",
+        "url": "https://media.hardrockstadium.com/history-tradition/"
+      },
+      {
+        "title": "Miami-Dade Aviation Department, Miami-Opa locka Executive Airport facts",
+        "url": "https://miami-airport.com/opalocka_facts.asp"
+      },
+      {
+        "title": "AirNav, Miami-Opa Locka Executive Airport (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KOPF"
+      },
+      {
+        "title": "AirNav, Miami International Airport (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KMIA"
+      },
+      {
+        "title": "AirNav, Fort Lauderdale/Hollywood International (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KFLL"
+      },
+      {
+        "title": "AirNav, Fort Lauderdale Executive Airport (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KFXE"
+      },
+      {
+        "title": "AirNav, Miami Executive Airport (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KTMB"
+      },
+      {
+        "title": "FAA, Domestic Notices list",
+        "url": "https://www.faa.gov/air_traffic/publications/domesticnotices/"
+      },
+      {
+        "title": "FAA Domestic Notice, 2026 United States Grand Prix, Austin",
+        "url": "https://www.faa.gov/air_traffic/publications/domesticnotices/dom26040_sp.html"
+      },
+      {
+        "title": "Kentucky Derby, 2027 tickets",
+        "url": "https://www.kentuckyderby.com/tickets/2027/"
+      },
+      {
+        "title": "Paramount Business Jets, Private Jet Rental Cost (rates last reviewed December 3, 2026)",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      },
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
+      },
+      {
+        "title": "26 U.S. Code 4261 (Cornell LII)",
+        "url": "https://www.law.cornell.edu/uscode/text/26/4261"
+      }
+    ]
+  },
+  {
+    "slug": "private-jet-to-the-phoenix-open-2027",
+    "title": "Private Jet to the Phoenix Open 2027: Scottsdale Airports",
+    "description": "Flying private to the 2027 WM Phoenix Open at TPC Scottsdale: SDL, PHX, DVT, IWA and GYR compared, Super Bowl week overlap, ramp limits and cost framing.",
+    "category": "Destinations",
+    "readMinutes": 6,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "private jet to the phoenix open",
+      "phoenix open 2027 private jet",
+      "scottsdale airport private jet",
+      "fly private to scottsdale",
+      "tpc scottsdale airport",
+      "wm phoenix open travel"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "The PGA TOUR lists the 2027 WM Phoenix Open for February 11 to 14, 2027, on the Stadium Course at TPC Scottsdale. For a private flight, Scottsdale Airport (SDL) is the usual first choice, with Phoenix Sky Harbor, Deer Valley, Mesa Gateway and Goodyear as the alternatives when Scottsdale's ramp fills or the aircraft is too large for it."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tournament rounds run February 11 to 14, 2027, per the PGA TOUR. The tournament's own site describes the week as February 8 to 14.",
+          "The final round falls on Sunday, February 14, 2027, the same day as Super Bowl LXI in Inglewood, California. Expect tight aircraft availability across the West.",
+          "Scottsdale Airport has one 8,249 foot runway. FAA data says aircraft with wingspans over 100 feet are not permitted and aircraft above 75,000 pounds need prior permission.",
+          "No FAA special traffic notice for the tournament was listed when we checked in December 2026. Ramp space is arranged through the FBOs.",
+          "Book only with a quote that names the FAA certificated Part 135 operator flying the trip."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "When is the 2027 WM Phoenix Open?"
+      },
+      {
+        "type": "p",
+        "text": "The PGA TOUR's tournament page lists February 11 to 14, 2027, at TPC Scottsdale in Scottsdale, Arizona. The tournament's own site frames the full week as February 8 to 14, 2027, and says its concert series runs February 10 to 13 during tournament week."
+      },
+      {
+        "type": "p",
+        "text": "That longer window matters for flight planning. In February 2026 local reporting, a Scottsdale charter company told AZFamily that the busiest period starts Tuesday night and runs through Wednesday. Arrivals and departures spread across the week rather than landing on one day."
+      },
+      {
+        "type": "h2",
+        "text": "Why the Super Bowl overlap matters"
+      },
+      {
+        "type": "p",
+        "text": "The NFL lists Super Bowl LXI for Sunday, February 14, 2027, at SoFi Stadium. The FAA has already published a ramp reservation program for 14 Southern California airports from February 10 to 15, 2027. No Arizona airport is on that list, so the Super Bowl program does not govern flights into Scottsdale."
+      },
+      {
+        "type": "p",
+        "text": "It does affect supply. Many of the same operators, aircraft and crews serve both events in the same week, so an early commitment gives you more choice. If you plan to attend both, our guide to [flying private to the Super Bowl 2027](/insights/private-jet-to-the-super-bowl-2027) covers the Los Angeles side, including the reservation airports."
+      },
+      {
+        "type": "h2",
+        "text": "Which airports serve TPC Scottsdale?"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Airport",
+          "Code",
+          "Location (FAA data)",
+          "Longest runway",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Scottsdale Airport",
+            "SDL",
+            "9 miles north of Scottsdale",
+            "8,249 ft",
+            "Tower 6 am to 9 pm; no wingspans over 100 ft; PPR above 75,000 lb; customs with prepaid user fee"
+          ],
+          [
+            "Phoenix Sky Harbor International",
+            "PHX",
+            "3 miles east of Phoenix",
+            "11,489 ft",
+            "Three runways; customs landing rights airport"
+          ],
+          [
+            "Phoenix Deer Valley",
+            "DVT",
+            "15 miles north of Phoenix",
+            "8,196 ft",
+            "Tower 6 am to midnight"
+          ],
+          [
+            "Mesa Gateway",
+            "IWA",
+            "20 miles southeast of Phoenix",
+            "10,401 ft",
+            "Three runways over 9,000 ft; tower 5 am to midnight"
+          ],
+          [
+            "Phoenix Goodyear",
+            "GYR",
+            "About 1 mile southwest of Goodyear",
+            "8,500 ft",
+            "Tower 6 am to 9 pm"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Runway and tower data come from FAA airport data effective November 26, 2026. Whether a specific aircraft can use a specific runway and ramp on a given day is the operator's call, based on weight, weather and its own performance planning."
+      },
+      {
+        "type": "p",
+        "text": "Scottsdale is popular for its proximity to the course, as local reporting notes. Its limits sit at the top end. With a 100 foot wingspan cap and prior permission required above 75,000 pounds, some of the largest long range jets may be planned into Phoenix Sky Harbor or Mesa Gateway instead. Scottsdale also lists a voluntary noise abatement curfew from 10 pm to 6 am, which is worth knowing if you want to leave late on Sunday night."
+      },
+      {
+        "type": "h2",
+        "text": "How busy does Scottsdale Airport get?"
+      },
+      {
+        "type": "p",
+        "text": "Ramp space fills before the runway does. When the Super Bowl last came to the Phoenix area, the City of Scottsdale reported 911 aircraft parked overnight at Scottsdale Airport from Thursday through Monday, 780 of them visiting corporate jets, and 490 corporate jet operations in under 24 hours. The city said transient jets lined the ramps from end to end and that the three FBOs handled positioning and reservations."
+      },
+      {
+        "type": "p",
+        "text": "Those figures come from a Super Bowl weekend, not a typical Phoenix Open, but they show the pattern. The constraint is parking, and parking runs through the FBOs. FAA data also notes that Scottsdale charges no landing fee but applies a fee to aircraft of 12,500 pounds and above, plus an overnight parking fee."
+      },
+      {
+        "type": "h2",
+        "text": "Does the FAA run special procedures for the Phoenix Open?"
+      },
+      {
+        "type": "p",
+        "text": "When we checked the FAA's domestic notices page in December 2026, the only major event notice listed was Super Bowl LXI. There was no notice for the WM Phoenix Open. Compare that with the U.S. Grand Prix in Austin, where the FAA's 2026 notice ran a ramp reservation program and required a prior permission number in the flight plan remarks."
+      },
+      {
+        "type": "p",
+        "text": "If the FAA publishes procedures for Phoenix, the operator's flight department follows them. Your part is to commit early and give the operator a preferred airport and an alternate."
+      },
+      {
+        "type": "h2",
+        "text": "Which aircraft category fits the trip?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Light jets**, such as the Phenom 300 or Citation CJ4, suit small groups on shorter trips.",
+          "**Midsize jets**, such as the Citation XLS or Citation Latitude, add cabin room for a foursome with golf bags.",
+          "**Super midsize jets**, such as the Challenger 350 or Praetor 600, cover longer trips with more baggage space.",
+          "**Large and long range jets** may need Phoenix Sky Harbor or Mesa Gateway if they exceed Scottsdale's wingspan or weight limits."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Golf bags take real space. Give the operator your bag count when you request a quote, and our guide to [choosing the right private jet category](/insights/choosing-the-right-private-jet-category) helps with the rest."
+      },
+      {
+        "type": "h2",
+        "text": "What does a private jet to the Phoenix Open cost?"
+      },
+      {
+        "type": "p",
+        "text": "These are EXJET's 2026 starting rates per hour, before the 7.5 percent federal excise tax. They include the aircraft, crew, fuel, positioning (getting the aircraft to you and home again), standard landing and handling fees and domestic segment fees. Peak dates, short notice and newer aircraft price above the starting rate."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Category",
+          "Starting rate per hour, before FET"
+        ],
+        "rows": [
+          [
+            "Light jets",
+            "$7,100"
+          ],
+          [
+            "Midsize jets",
+            "$7,700"
+          ],
+          [
+            "Super midsize jets",
+            "$9,000"
+          ],
+          [
+            "Heavy jets (large cabin)",
+            "$11,500"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "**Illustrative estimate only, not a quote.** Assumptions: a super midsize jet at EXJET's starting rate and a round trip that bills 5 hours of occupied flight time. Positioning is inside the rate, so there is no separate positioning line. Your quote names the operator, aircraft and final price."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Line item",
+          "From"
+        ],
+        "rows": [
+          [
+            "Flight time, 5 hours at $9,000",
+            "$45,000"
+          ],
+          [
+            "Federal excise tax, 7.5 percent",
+            "$3,375"
+          ],
+          [
+            "Estimated total",
+            "$48,375"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Quoted separately only when the trip needs them: crew overnights if the aircraft waits with you, which Paramount Business Jets puts at $200 to $600 per crew member per night, plus catering. Paramount also cites premiums of 10 to 20 percent for bookings inside 14 days or around peak dates, so budget a tournament week that shares its Sunday with the Super Bowl accordingly."
+      },
+      {
+        "type": "h2",
+        "text": "When should you book?"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Book as soon as your tickets or hospitality are confirmed.",
+          "Name Scottsdale as your preference and Phoenix Sky Harbor or Mesa Gateway as the alternate.",
+          "Decide whether the aircraft waits or drops you and repositions. A waiting aircraft needs ramp space for every night it stays.",
+          "Avoid the Tuesday night to Wednesday arrival rush if your plans allow.",
+          "Read the cancellation terms. Peak weeks often carry firmer terms."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Big events also bring offers from aircraft that are not authorized to fly paying passengers. Our guide to [illegal charter flights](/insights/illegal-charter-flights) explains how to check the operator before you pay."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft for Scottsdale against larger jets bound for Phoenix Sky Harbor or Mesa Gateway. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $40,000 1 year membership or a 3 year plan at $25,000 a year, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "When is the 2027 WM Phoenix Open?",
+        "a": "The PGA TOUR lists the tournament for February 11 to 14, 2027, on the Stadium Course at TPC Scottsdale. The tournament's own site describes the week as February 8 to 14, 2027."
+      },
+      {
+        "q": "What is the best airport for a private jet to the Phoenix Open?",
+        "a": "Scottsdale Airport (SDL) is the usual first choice because it is close to the course. Its single 8,249 foot runway does not accept aircraft with wingspans over 100 feet, so the largest jets are usually planned into Phoenix Sky Harbor or Mesa Gateway instead."
+      },
+      {
+        "q": "Does the FAA require reservations to fly into Scottsdale for the Phoenix Open?",
+        "a": "When we checked the FAA's list of domestic notices in December 2026, there was no special traffic notice for the tournament. Parking is arranged through the FBOs, so your operator should secure ramp space as early as possible."
+      },
+      {
+        "q": "Is the 2027 Phoenix Open on the same weekend as the Super Bowl?",
+        "a": "Yes. The final round is Sunday, February 14, 2027, the same day as Super Bowl LXI at SoFi Stadium in Inglewood, California. Expect strong demand for aircraft and crews across the West that week."
+      },
+      {
+        "q": "How early should I book a private jet to the Phoenix Open?",
+        "a": "As soon as your tickets or hospitality are set. Published guidance shows that bookings inside 14 days and around peak dates can carry premiums, and the best aircraft and ramp space go first."
+      },
+      {
+        "q": "How much does a private jet to the Phoenix Open cost?",
+        "a": "It depends on the aircraft, the hours flown and the nights the aircraft waits. EXJET's 2026 starting rate for a super midsize jet is $9,000 per hour before the 7.5 percent federal excise tax, with positioning included, so a round trip that bills 5 hours starts from about $48,375. Your quote names the operator, aircraft and final price."
+      }
+    ],
+    "updatedAt": "2026-12-23",
+    "summary": "The PGA TOUR lists the 2027 WM Phoenix Open for February 11 to 14, 2027, at TPC Scottsdale. Scottsdale Airport (SDL) is the usual first choice for private flights, with Phoenix Sky Harbor, Deer Valley, Mesa Gateway and Goodyear as alternatives when its ramp fills.",
+    "cluster": "Events and seasons",
+    "sources": [
+      {
+        "title": "PGA TOUR, WM Phoenix Open 2027 tournament overview",
+        "url": "https://www.pgatour.com/tournaments/2027/wm-phoenix-open/R2027003/overview"
+      },
+      {
+        "title": "WM Phoenix Open, official site",
+        "url": "https://wmphoenixopen.com/"
+      },
+      {
+        "title": "NFL, Super Bowl LXI Event Info Overview",
+        "url": "https://www.nfl.com/news/super-bowl-lxi-event-info-overview"
+      },
+      {
+        "title": "FAA, 2027 Super Bowl LXI Special Air Traffic Procedures (Domestic Notice)",
+        "url": "https://www.faa.gov/superbowl/Super-Bowl-LXI-Domestic-Notice.pdf"
+      },
+      {
+        "title": "FAA, Domestic Notices list",
+        "url": "https://www.faa.gov/air_traffic/publications/domesticnotices/"
+      },
+      {
+        "title": "FAA Domestic Notice, 2026 United States Grand Prix, Austin",
+        "url": "https://www.faa.gov/air_traffic/publications/domesticnotices/dom26040_sp.html"
+      },
+      {
+        "title": "AirNav, Scottsdale Airport (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KSDL"
+      },
+      {
+        "title": "AirNav, Phoenix Sky Harbor International (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KPHX"
+      },
+      {
+        "title": "AirNav, Phoenix Deer Valley Airport (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KDVT"
+      },
+      {
+        "title": "AirNav, Mesa Gateway Airport (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KIWA"
+      },
+      {
+        "title": "AirNav, Phoenix Goodyear Airport (FAA data effective November 26, 2026)",
+        "url": "https://www.airnav.com/airport/KGYR"
+      },
+      {
+        "title": "City of Scottsdale, Scottsdale Airport takes off during Super Bowl LVII",
+        "url": "https://scottsdaleaz.gov/news/scottsdale-airport-takes-off-during-super-bowl-lvii"
+      },
+      {
+        "title": "AZFamily, PrismJet partners with WM Phoenix Open for busy charter week (February 6, 2026)",
+        "url": "https://www.azfamily.com/2026/02/06/prismjet-partners-with-wm-phoenix-open-busy-charter-week/?outputType=amp"
+      },
+      {
+        "title": "Paramount Business Jets, Private Jet Rental Cost (rates last reviewed December 3, 2026)",
+        "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      },
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
+      },
+      {
+        "title": "26 U.S. Code 4261 (Cornell LII)",
+        "url": "https://www.law.cornell.edu/uscode/text/26/4261"
       }
     ]
   },
@@ -14988,39 +19481,39 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Airline fares are per person. Charter is priced per aircraft, based on flight hours for the occupied legs and any non occupied positioning legs, plus fees and taxes. That makes the math depend on headcount."
+        "text": "Airline fares are per person. Charter is priced per aircraft. EXJET's 2026 starting rates are per hour of occupied flight time and already include the aircraft, crew, fuel, positioning, standard landing and handling fees and domestic segment fees. The 7.5 percent federal excise tax goes on top. That makes the math depend on headcount."
       },
       {
         "type": "p",
-        "text": "**Illustrative example, not a quote.** Assumptions: a round trip in a super midsize jet totaling 6.0 billable flight hours, including any positioning, at an assumed all in rate of $10,000 per hour, plus the 7.5 percent federal excise tax that applies to taxable U.S. air transportation. Real prices vary with aircraft, route, date, positioning and fees."
+        "text": "**Illustrative estimate, not a quote.** Assumptions: a round trip in a super midsize jet that bills 6.0 hours of occupied flight time at EXJET's starting rate of $9,000 per hour, plus the 7.5 percent federal excise tax that applies to taxable U.S. air transportation. Positioning is inside the rate. Peak dates, short notice and newer aircraft price above the starting rate, and your quote names the operator, aircraft and final price."
       },
       {
         "type": "table",
         "head": [
           "Travelers",
-          "Trip total (6.0 hours at $10,000, plus 7.5% tax)",
+          "Trip total from (6.0 hours at $9,000, plus 7.5% tax)",
           "Cost per person"
         ],
         "rows": [
           [
             "2",
-            "$64,500",
-            "$32,250"
+            "$58,050",
+            "$29,025"
           ],
           [
             "4",
-            "$64,500",
-            "$16,125"
+            "$58,050",
+            "$14,513"
           ],
           [
             "6",
-            "$64,500",
-            "$10,750"
+            "$58,050",
+            "$9,675"
           ],
           [
             "8",
-            "$64,500",
-            "$8,063"
+            "$58,050",
+            "$7,256"
           ]
         ]
       },
@@ -15154,6 +19647,7 @@ export const importedArticles: Article[] = [
         "a": "Yes. Charter flights within the U.S. are generally subject to the 7.5 percent federal excise tax on air transportation, the same tax rate that applies to airline tickets."
       }
     ],
+    "updatedAt": "2026-12-23",
     "summary": "First class is usually cheaper per person, especially for one or two travelers on big airline routes. A private jet wins on door to door time, airport choice, privacy and schedule control, and the cost per seat narrows quickly as more people share the aircraft.",
     "cluster": "Passenger experience",
     "sources": [
@@ -15172,6 +19666,10 @@ export const importedArticles: Article[] = [
       {
         "title": "Gulfstream: G700",
         "url": "https://www.gulfstream.com/en/aircraft/gulfstream-g700/"
+      },
+      {
+        "title": "EXJET starting hourly rates by category (December 2026)",
+        "url": "https://exjet.com/fleet"
       }
     ]
   },
@@ -17226,7 +21724,7 @@ export const importedArticles: Article[] = [
           "Every charter flight starts with an operator's price. Anything between that price and what you pay is someone's margin.",
           "Federal broker rules require the total cost to be disclosed on request, but they do not require the margin to be shown as its own line.",
           "Comparing rates only works on the same basis: same aircraft, same positioning, same taxes and fees.",
-          "EXJET Membership replaces a per flight margin with an up front membership fee. Members see and pay the operator's rate.",
+          "EXJET Membership replaces a per flight margin with a membership fee. Members see and pay the operator's rate.",
           "Wholesale access pays off once you fly enough hours for the savings to exceed the fee."
         ]
       },
@@ -17325,7 +21823,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET Membership is paid up front, as a $65,000 membership or a $35,000 plan covering 3 years, with no prepaid hours and no flight fund to draw down. For each flight a member gets the operator's wholesale rate. The quote is a point to point total that shows occupied and non occupied legs, and it notes that U.S. flights are subject to the 7.5 percent federal excise tax. Members pay the operator directly. EXJET charges only the membership, not a margin on each trip."
+        "text": "EXJET Membership comes as a $40,000 1 year membership or a 3 year plan at $25,000 a year, with no prepaid hours and no flight fund to draw down. For each flight a member gets the operator's wholesale rate. The quote is a point to point total that shows occupied and non occupied legs, and it notes that U.S. flights are subject to the 7.5 percent federal excise tax. Members pay the operator directly. EXJET charges only the membership, not a margin on each trip."
       },
       {
         "type": "p",
@@ -17399,7 +21897,7 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "How does EXJET Membership pricing work?",
-        "a": "Members pay up front, either $65,000 for the membership or $35,000 for a 3 year plan, with no prepaid hours. For each flight they get the operator's wholesale rate and pay the operator directly; EXJET charges only the membership."
+        "a": "Members choose a $40,000 1 year membership or a 3 year plan at $25,000 a year, with no prepaid hours. For each flight they get the operator's wholesale rate and pay the operator directly; EXJET charges only the membership."
       },
       {
         "q": "Do wholesale rates include tax?",
@@ -17410,6 +21908,7 @@ export const importedArticles: Article[] = [
         "a": "Only once you fly enough for the hourly savings to exceed the fee. Below that point, paying as you go or a small jet card block can cost less."
       }
     ],
+    "updatedAt": "2026-12-23",
     "summary": "A wholesale charter rate is the operator's own price for the aircraft and crew. A retail charter price is what a client pays when a reseller adds its margin on top. EXJET Membership gives members wholesale operator rates: members pay the operator directly for each flight, and EXJET charges only the membership.",
     "cluster": "Membership",
     "sources": [
