@@ -2,6 +2,7 @@
 // booking path and its own aircraft classes. Private jet classes live in
 // catalog.ts (CATEGORIES) because listings and pricing use them.
 
+import { CLASS_SPECS, usd } from "./pricing";
 export type ServiceKind = "jet" | "airliner" | "cargo";
 
 export type ServiceClass = {
@@ -111,7 +112,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     ],
     uses: ["Business trips with same day returns", "Family travel and holidays", "Multi city roadshows", "Last minute and one way flights"],
     faqs: [
-      { q: "How much does it cost to charter a private jet?", a: "By class and flight time. Midsize from $6,500 an hour before 7.5% FET." },
+      { q: "How much does it cost to charter a private jet?", a: `By class and flight time. Midsize from ${usd(CLASS_SPECS.midsize.ratePerHour)} an hour before 7.5% FET.` },
       { q: "How fast can I get a quote?", a: "Within 2 hours of a complete request." },
       { q: "Who operates my flight?", a: "The FAA Part 135 operator named on your quote." },
       { q: "Can I book one way?", a: "Yes. One way, round trip or multi leg." },
