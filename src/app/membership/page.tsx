@@ -12,7 +12,7 @@ import { Steps } from "@/components/brand/Editorial";
 export const dynamic = "force-dynamic";
 
 const TITLE = "Private Jet Membership, Wholesale Operator Rates";
-const DESC = "EXJET Membership: $40,000 a year, or $25,000 a year on a 3 year term. Wholesale operator rates, every confirmed one way, and on and off market aircraft intelligence.";
+const DESC = "EXJET Membership: $40,000 a year, or $25,000 a year on a 3 year term, paid as $75,000 at signing. Wholesale operator rates, every confirmed one way, and on and off market aircraft intelligence.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | EXJET` },
@@ -44,7 +44,7 @@ const COMPARE: [string, string, string][] = [
 ];
 
 const FAQ = [
-  { q: "What does membership cost?", a: "Two plans: $40,000 a year, or $25,000 a year on a 3 year term. Flights are billed per trip at wholesale operator rates." },
+  { q: "What does membership cost?", a: "Two plans: $40,000 a year, or $25,000 a year on a 3 year term, paid as $75,000 at signing. Flights are billed per trip at wholesale operator rates." },
   { q: "How much do members save?", a: `On a ${SAVINGS.aircraft} at ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a ${usd0(SAVINGS.jetCard)} an hour jet card: ${usd0(saved(25, SAVINGS.wholesaleHigh))} to ${usd0(saved(25, SAVINGS.wholesaleLow))} at 25 hours and ${usd0(saved(100, SAVINGS.wholesaleHigh))} to ${usd0(saved(100, SAVINGS.wholesaleLow))} at 100 hours. ${SAVINGS_BASIS} Your quote names the actual rate.` },
   { q: "What are wholesale operator rates?", a: "The rate the operator quotes for the aircraft, passed to members on every trip. Each quote shows one point to point total, taxes included: occupied and non occupied legs, positioning to your departure airport and on to your arrival airport. Subject to FET on U.S. flights." },
   { q: "Who do members pay for flights?", a: "The operator, directly, at the wholesale rate on each quote. EXJET charges only the membership." },

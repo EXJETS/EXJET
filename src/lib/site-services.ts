@@ -13,7 +13,7 @@ export type SiteService = { key: SiteServiceKey; label: string; href: string; li
 export const ALL_SERVICES: SiteService[] = [
   { key: "charter", label: "Jet charter", href: "/private-jet-charter", line: "Any aircraft, any route, quoted in full.", icon: JetProfile },
   { key: "empty-legs", label: "Confirmed one ways", href: "/empty-legs", line: "Point to point flights, confirmed by the operator.", icon: JetEmptyLeg },
-  { key: "membership", label: "Membership", href: "/membership", line: "$40,000 a year, or $25,000 a year on a 3 year term. Wholesale operator rates and every confirmed one way.", icon: JetMember },
+  { key: "membership", label: "Membership", href: "/membership", line: "$40,000 a year, or $25,000 a year on a 3 year term, paid as $75,000 at signing. Wholesale operator rates and every confirmed one way.", icon: JetMember },
   { key: "concierge", label: "Concierge", href: "/concierge", line: "Hotels, rental cars and chauffeurs, arranged around your flight.", icon: Building2 },
   { key: "bundle", label: "Trip bundle", href: "/trip-bundle", line: "Jet, hotel, rental car and chauffeur in one request.", icon: JetChauffeur },
   { key: "sale", label: "Aircraft sales & acquisitions", href: "/jets-for-sale", line: "Private sales and searches. $150,000 or 2%, whichever is greater.", icon: JetSale },

@@ -1100,7 +1100,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Tell EXJET the routes you fly and your usual flexibility, and we watch them across 285 ARGUS rated operators with 2,600+ jets, including the holiday and event reversals described above. Members of [EXJET Membership](/membership) get confirmed one ways alongside wholesale operator rates, with a $40,000 1 year membership or a 3 year plan at $25,000 a year. For a trip on your own schedule, [request a quote](/find-a-flight)."
+        "text": "Tell EXJET the routes you fly and your usual flexibility, and we watch them across 285 ARGUS rated operators with 2,600+ jets, including the holiday and event reversals described above. Members of [EXJET Membership](/membership) get confirmed one ways alongside wholesale operator rates, with a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing. For a trip on your own schedule, [request a quote](/find-a-flight)."
       },
       {
         "type": "p",
@@ -1133,7 +1133,7 @@ export const importedArticles: Article[] = [
         "a": "It is EXJET's name for an empty leg offered only once it can be booked in your name, with the operator, aircraft, route, date and price stated before you pay."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "Empty legs follow the paying trips that create them, so the best time to find one is the day after a peak, heading the opposite way. Published listing data shows Florida departures more than quadrupled the weekend after Christmas 2025, and most empty legs are released at short notice.",
     "cluster": "How it works",
     "sources": [
@@ -1951,7 +1951,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "If you fly regularly, the rate itself becomes the lever. EXJET Membership gives members wholesale operator rates and access to confirmed one ways, and members pay operators directly for each flight. There are two options: a $40,000 1 year membership and a 3 year plan at $25,000 a year."
+        "text": "If you fly regularly, the rate itself becomes the lever. EXJET Membership gives members wholesale operator rates and access to confirmed one ways, and members pay operators directly for each flight. There are two options: a $40,000 1 year membership and a 3 year plan at $25,000 a year, paid as $75,000 at signing."
       },
       {
         "type": "p",
@@ -2008,7 +2008,7 @@ export const importedArticles: Article[] = [
         "a": "Yes. The FAA warns that if a price seems too good to be true it probably is, and that a legitimate charter operator must charge the federal excise tax. Always check who operates the flight."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "The cheapest way to fly private is usually a confirmed one way (an empty leg) on a route and time that suits you, because the aircraft has to make that flight anyway. After that, the biggest savings come from choosing the smallest jet that fits the trip, avoiding separately billed empty legs, flying off peak and, if you fly often, booking at wholesale operator rates.",
     "cluster": "Cost",
     "sources": [
@@ -9380,7 +9380,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "So the membership in this example recovers its fee somewhere between about 7 and 11 hours of flying. On the 3 year plan at $25,000 a year, the same math gives about 4.2 hours a year at $7,000 and 6.6 hours a year at $9,200. Swap in your own rates and hours; the math holds for any category."
+        "text": "So the membership in this example recovers its fee somewhere between about 7 and 11 hours of flying. On the 3 year plan, $25,000 a year paid as $75,000 at signing, the same math gives about 4.2 hours a year at $7,000 and 6.6 hours a year at $9,200, or 12.5 to 19.7 hours across the 3 years. Swap in your own rates and hours; the math holds for any category."
       },
       {
         "type": "h2",
@@ -9451,7 +9451,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET Membership comes as a $40,000 1 year membership or a 3 year plan at $25,000 a year, with no prepaid hours. Members fly at wholesale operator rates, pay the operator directly for each flight and get access to confirmed one ways. EXJET works with 285 ARGUS rated operators and 2,600+ jets, which helps when the date you need is a busy one. Run your own numbers with us at [EXJET Membership](/membership), compare a specific trip through [Find a flight](/find-a-flight), or write to charter@exjet.com."
+        "text": "EXJET Membership comes as a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing, with no prepaid hours. Members fly at wholesale operator rates, pay the operator directly for each flight and get access to confirmed one ways. EXJET works with 285 ARGUS rated operators and 2,600+ jets, which helps when the date you need is a busy one. Run your own numbers with us at [EXJET Membership](/membership), compare a specific trip through [Find a flight](/find-a-flight), or write to charter@exjet.com."
       },
       {
         "type": "p",
@@ -9481,10 +9481,10 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "How much is EXJET Membership?",
-        "a": "EXJET offers two options: a $40,000 1 year membership, the figure used in this comparison, and a 3 year plan at $25,000 a year. Members pay operators directly for each flight at wholesale rates, and EXJET charges only the membership."
+        "a": "EXJET offers two options: a $40,000 1 year membership, the figure used in this comparison, and a 3 year plan at $25,000 a year, paid as $75,000 at signing. Members pay operators directly for each flight at wholesale rates, and EXJET charges only the membership."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "A membership is worth it once the hourly savings cover the fee. Using the Challenger 300 rates EXJET saw on the charter market over the past year, a $40,000 1 year fee with wholesale rates of $7,000 to $9,200 per hour breaks even against a $13,000 per hour jet card at about 7 to 11 flight hours, and saves $55,000 to $560,000 between 25 and 100 hours.",
     "cluster": "Membership",
     "sources": [
@@ -10104,7 +10104,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sources aircraft from 285 ARGUS rated operators with 2,600+ jets, looking for one already based in the Los Angeles basin or Las Vegas so it is ready close to you. Every quote is a point to point total that shows occupied and non occupied legs and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $40,000 1 year membership or a 3 year plan at $25,000 a year, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sources aircraft from 285 ARGUS rated operators with 2,600+ jets, looking for one already based in the Los Angeles basin or Las Vegas so it is ready close to you. Every quote is a point to point total that shows occupied and non occupied legs and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -10137,7 +10137,7 @@ export const importedArticles: Article[] = [
         "a": "Aircraft repositioning between the two cities can be offered as confirmed one ways, EXJET's name for empty legs. Availability changes daily, so share your dates and flexibility."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "Los Angeles to Las Vegas is about 190 to 205 nautical miles depending on the airports, roughly 45 to 50 minutes in a business jet. Because the flight is so short, the daily minimum sets the price: at EXJET's 2026 starting rates, an illustrative one way light jet runs from about $15,300 with tax.",
     "cluster": "Routes",
     "sources": [
@@ -10413,7 +10413,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sources aircraft from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft based in South Florida so positioning stays short. We collect passport details once and pass them to the operator, which files manifests and arranges Bahamas and U.S. clearance. Every quote is a point to point total showing occupied and non occupied legs. Frequent flyers can choose [EXJET Membership](/membership): a $40,000 1 year membership or a 3 year plan at $25,000 a year, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sources aircraft from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft based in South Florida so positioning stays short. We collect passport details once and pass them to the operator, which files manifests and arranges Bahamas and U.S. clearance. Every quote is a point to point total showing occupied and non occupied legs. Frequent flyers can choose [EXJET Membership](/membership): a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -10446,7 +10446,7 @@ export const importedArticles: Article[] = [
         "a": "The operator does. A paid charter is a commercial aircraft under 19 CFR 122.1, so the operator transmits passenger manifests under 19 CFR 122.75a when leaving the U.S. and 122.49a when returning. You supply accurate passport details early."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "Miami to Nassau is about 160 nautical miles, roughly 40 to 45 minutes in a business jet. Because the trip is international, the 7.5 percent tax does not apply; per passenger U.S. international taxes and Bahamas fees do. At EXJET's 2026 starting rates, an illustrative one way light jet runs from about $14,600.",
     "cluster": "Routes",
     "sources": [
@@ -11129,7 +11129,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sources aircraft for this route from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft already near Teterboro, Westchester or Los Angeles so positioning stays short. Every quote is a point to point total that shows occupied and non occupied legs separately and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $40,000 1 year membership or a 3 year plan at $25,000 a year, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sources aircraft for this route from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft already near Teterboro, Westchester or Los Angeles so positioning stays short. Every quote is a point to point total that shows occupied and non occupied legs separately and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -11162,7 +11162,7 @@ export const importedArticles: Article[] = [
         "a": "Look for a confirmed one way, an aircraft already scheduled to fly the route. Because the flight happens anyway, it is priced against a flight the aircraft must make, rather than as an on demand charter."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "New York to Los Angeles is about 2,129 nautical miles from Teterboro to Van Nuys, roughly 5 to 5.25 hours in still air in a super midsize or large jet, and usually longer westbound because of headwinds. At EXJET's 2026 starting rates, an illustrative one way super midsize trip runs from about $51,300 including the 7.5 percent federal excise tax.",
     "cluster": "Routes",
     "sources": [
@@ -11504,7 +11504,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sources aircraft for this route from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft near Teterboro, Westchester or South Florida so positioning stays short. Every quote is a point to point total that shows occupied and non occupied legs separately and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $40,000 1 year membership or a 3 year plan at $25,000 a year, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sources aircraft for this route from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft near Teterboro, Westchester or South Florida so positioning stays short. Every quote is a point to point total that shows occupied and non occupied legs separately and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -11537,7 +11537,7 @@ export const importedArticles: Article[] = [
         "a": "No. They are illustrative estimates from EXJET's 2026 starting rates and estimated flight times. Your quote names the operator, aircraft and final price for your date."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "New York to Miami is about 949 nautical miles from Teterboro to Opa Locka, roughly 2.5 to 2.75 hours in a light to super midsize jet. At EXJET's 2026 starting rates, an illustrative one way midsize trip runs from about $21,500 including the 7.5 percent federal excise tax.",
     "cluster": "Routes",
     "sources": [
@@ -15723,7 +15723,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET Membership comes as a $40,000 1 year membership or a 3 year plan at $25,000 a year. There are no prepaid hours and no flight fund to draw down. Members get wholesale operator rates on each trip, and access to confirmed one ways. Members pay the operator directly for each flight, and EXJET charges only the membership."
+        "text": "EXJET Membership comes as a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing. There are no prepaid hours and no flight fund to draw down. Members get wholesale operator rates on each trip, and access to confirmed one ways. Members pay the operator directly for each flight, and EXJET charges only the membership."
       },
       {
         "type": "h2",
@@ -15761,10 +15761,10 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "How is EXJET Membership priced?",
-        "a": "EXJET Membership comes as a $40,000 1 year membership or a 3 year plan at $25,000 a year, with no prepaid hours. Members fly at wholesale operator rates and pay the operator directly for each flight; EXJET charges only the membership."
+        "a": "EXJET Membership comes as a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing, with no prepaid hours. Members fly at wholesale operator rates and pay the operator directly for each flight; EXJET charges only the membership."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "Private aviation access is priced in three main ways: a membership fee or deposit that unlocks member rates, a prepaid jet card of usually 25 hours or more at a fixed or capped hourly rate, or a fractional share with an acquisition cost, a monthly management fee and an hourly rate. Published 2026 examples range from a $200,000 minimum deposit to a 25 hour card of about $324,000 to fractional shares starting around $300,000 for a light jet.",
     "cluster": "Membership",
     "sources": [
@@ -16315,7 +16315,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET arranges private jet charter with 285 ARGUS rated operators and 2,600+ jets, so the search starts with aircraft near your route. Every quote names the operator and shows a point to point total with occupied and non occupied legs, and notes that U.S. flights are subject to the 7.5 percent federal excise tax. If you fly often, [EXJET Membership](/membership) gives you wholesale operator rates and access to confirmed one ways, with two options: a $40,000 1 year membership or a 3 year plan at $25,000 a year. To price a trip, [request a quote](/find-a-flight) or write to charter@exjet.com."
+        "text": "EXJET arranges private jet charter with 285 ARGUS rated operators and 2,600+ jets, so the search starts with aircraft near your route. Every quote names the operator and shows a point to point total with occupied and non occupied legs, and notes that U.S. flights are subject to the 7.5 percent federal excise tax. If you fly often, [EXJET Membership](/membership) gives you wholesale operator rates and access to confirmed one ways, with two options: a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing. To price a trip, [request a quote](/find-a-flight) or write to charter@exjet.com."
       },
       {
         "type": "p",
@@ -16348,7 +16348,7 @@ export const importedArticles: Article[] = [
         "a": "Ask who operates the flight and to see its air carrier certificate, as the FAA advises. A broker must disclose the operator's corporate name before you contract, and a quote with no federal excise tax is a warning sign."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "Renting a private jet means chartering one: you pay a certificated Part 135 operator for the whole aircraft with its crew, and the operator stays in control of the flight. EXJET's 2026 starting rates run from $7,100 per hour for a light jet to $17,400 for an ultra long range jet, before the 7.5 percent federal excise tax, with positioning included.",
     "cluster": "First time flyers",
     "sources": [
@@ -17470,7 +17470,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft and airports in the valley side by side. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $40,000 1 year membership or a 3 year plan at $25,000 a year, gives members wholesale operator rates and access to confirmed one ways, and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft and airports in the valley side by side. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing, gives members wholesale operator rates and access to confirmed one ways, and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -17503,7 +17503,7 @@ export const importedArticles: Article[] = [
         "a": "Sometimes. An aircraft that drops festival guests and does not wait may fly its next leg empty. EXJET lists such flights as confirmed one ways when operators release them, but timing and availability are never guaranteed."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "Coachella 2027 runs over two weekends, April 9 to 11 and April 16 to 18, 2027, at the Empire Polo Club in Indio, California. Private flights use Jacqueline Cochran Regional (TRM), Palm Springs International (PSP) or Bermuda Dunes (UDD), each with different runway, tower and hours limits.",
     "cluster": "Events and seasons",
     "sources": [
@@ -18101,7 +18101,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare a light jet for Bowman against larger aircraft for SDF or Clark Regional. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $40,000 1 year membership or a 3 year plan at $25,000 a year, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare a light jet for Bowman against larger aircraft for SDF or Clark Regional. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -18134,7 +18134,7 @@ export const importedArticles: Article[] = [
         "a": "As soon as your seats or hospitality are confirmed. Published guidance shows premiums for bookings inside 14 days and around peak dates, and ramp space near Churchill Downs is limited."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "The 153rd Kentucky Derby is on Saturday, May 1, 2027, at Churchill Downs in Louisville, with the Kentucky Oaks on Friday, April 30. Most private jets use Louisville Muhammad Ali International (SDF), with Bowman Field (LOU) and Clark Regional (JVY) as alternatives, and the FAA has published special Derby procedures in past years.",
     "cluster": "Events and seasons",
     "sources": [
@@ -18646,7 +18646,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft and airports for race weekend side by side. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $40,000 1 year membership or a 3 year plan at $25,000 a year, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft and airports for race weekend side by side. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -18679,7 +18679,7 @@ export const importedArticles: Article[] = [
         "a": "As soon as your tickets or hospitality are confirmed. Published guidance shows premiums of 10 to 20 percent for bookings inside 14 days or around peak dates."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "Formula 1 lists the 2027 Miami race weekend for April 30 to May 2, 2027, at the Miami International Autodrome on the Hard Rock Stadium grounds in Miami Gardens. Miami-Opa locka Executive (OPF) is the business aviation airport closest to the stadium, with Miami International, Fort Lauderdale, Fort Lauderdale Executive and Miami Executive as alternatives.",
     "cluster": "Events and seasons",
     "sources": [
@@ -18993,7 +18993,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft for Scottsdale against larger jets bound for Phoenix Sky Harbor or Mesa Gateway. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $40,000 1 year membership or a 3 year plan at $25,000 a year, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft for Scottsdale against larger jets bound for Phoenix Sky Harbor or Mesa Gateway. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -19026,7 +19026,7 @@ export const importedArticles: Article[] = [
         "a": "It depends on the aircraft, the hours flown and the nights the aircraft waits. EXJET's 2026 starting rate for a super midsize jet is $9,000 per hour before the 7.5 percent federal excise tax, with positioning included, so a round trip that bills 5 hours starts from about $48,375. Your quote names the operator, aircraft and final price."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "The PGA TOUR lists the 2027 WM Phoenix Open for February 11 to 14, 2027, at TPC Scottsdale. Scottsdale Airport (SDL) is the usual first choice for private flights, with Phoenix Sky Harbor, Deer Valley, Mesa Gateway and Goodyear as alternatives when its ramp fills.",
     "cluster": "Events and seasons",
     "sources": [
@@ -21823,7 +21823,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET Membership comes as a $40,000 1 year membership or a 3 year plan at $25,000 a year, with no prepaid hours and no flight fund to draw down. For each flight a member gets the operator's wholesale rate. The quote is a point to point total that shows occupied and non occupied legs, and it notes that U.S. flights are subject to the 7.5 percent federal excise tax. Members pay the operator directly. EXJET charges only the membership, not a margin on each trip."
+        "text": "EXJET Membership comes as a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing, with no prepaid hours and no flight fund to draw down. For each flight a member gets the operator's wholesale rate. The quote is a point to point total that shows occupied and non occupied legs, and it notes that U.S. flights are subject to the 7.5 percent federal excise tax. Members pay the operator directly. EXJET charges only the membership, not a margin on each trip."
       },
       {
         "type": "p",
@@ -21897,7 +21897,7 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "How does EXJET Membership pricing work?",
-        "a": "Members choose a $40,000 1 year membership or a 3 year plan at $25,000 a year, with no prepaid hours. For each flight they get the operator's wholesale rate and pay the operator directly; EXJET charges only the membership."
+        "a": "Members choose a $40,000 1 year membership or a 3 year plan at $25,000 a year, paid as $75,000 at signing, with no prepaid hours. For each flight they get the operator's wholesale rate and pay the operator directly; EXJET charges only the membership."
       },
       {
         "q": "Do wholesale rates include tax?",
@@ -21908,7 +21908,7 @@ export const importedArticles: Article[] = [
         "a": "Only once you fly enough for the hourly savings to exceed the fee. Below that point, paying as you go or a small jet card block can cost less."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-24",
     "summary": "A wholesale charter rate is the operator's own price for the aircraft and crew. A retail charter price is what a client pays when a reseller adds its margin on top. EXJET Membership gives members wholesale operator rates: members pay the operator directly for each flight, and EXJET charges only the membership.",
     "cluster": "Membership",
     "sources": [
