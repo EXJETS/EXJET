@@ -42,9 +42,32 @@ export default async function SalesHub({ searchParams }: { searchParams: Promise
   return (
     <>
       <XHead cap="Aircraft sales & acquisitions" title="Acquire. Sell. In confidence." intro="Private sales and acquisition searches. Records reviewed before any aircraft is shown."
-        actions={<><Link href="/jets-for-sale/acquisitions" className="x-btn x-lt">Start a buyer brief</Link><Link href="/jets-for-sale/sell" className="x-btn x-ol">Sell your aircraft</Link></>}
+        crumbs={[["Home", "/"], ["Aircraft sales"]]} photo={{ src: "/images/gulfstream-g550-hills.webp", alt: "Gulfstream G550 over the hills" }}
+        actions={<><Link href="/jets-for-sale/acquisitions" className="e-btn e-lt">Start a buyer brief</Link><Link href="/jets-for-sale/sell" className="e-btn e-gh">Sell your aircraft</Link></>}
         facts={[{ k: SALES_FEE.flatLabel, v: "Flat fee" }, { k: SALES_FEE.pctLabel, v: "Of the price, whichever is greater" }, { k: "Under NDA", v: "Records and price" }]} />
       <SalesNav at="/jets-for-sale" />
+
+      {/* Dec 24 2026 rebuild: the two ways a client comes to the sales desk, first. */}
+      <section className="e-sec"><div className="e-wrap">
+        <div className="e-sh"><div><div className="e-cap">Sales desk</div><h2>Buy or sell, in confidence.</h2></div></div>
+        <div className="e-paths">
+          <div className="e-path">
+            <span className="e-ic"><XI n="search" /></span>
+            <h3 style={{ marginTop: 20 }}>Acquire an aircraft</h3>
+            <p>Type, budget and timeline. Searched on and off market, in confidence.</p>
+            <ul><li><XI n="check" />Listed, private and pre market aircraft</li><li><XI n="check" />Records reviewed before you see a name</li><li><XI n="check" />Pre buy and closing managed</li></ul>
+            <Link href="/jets-for-sale/acquisitions" className="e-btn" style={{ marginTop: "auto" }}>Start a buyer brief</Link>
+          </div>
+          <div className="e-path">
+            <span className="e-ic"><XI n="swap" /></span>
+            <h3 style={{ marginTop: 20 }}>Sell your aircraft</h3>
+            <p>Private sale to qualified buyers. Records reviewed before anything is shown.</p>
+            <ul><li><XI n="check" />Shown under NDA only</li><li><XI n="check" />Qualified buyers only</li><li><XI n="check" />{SALES_FEE.short}</li></ul>
+            <Link href="/jets-for-sale/sell" className="e-btn e-ol" style={{ marginTop: "auto" }}>Sell your aircraft</Link>
+          </div>
+        </div>
+        {m2 && <p className="e-fine"><Link href="/jets-for-sale/results" className="underline">{`${m2.year} ${m2.type.replace(/^Cessna /, "")} sold`}</Link>. Closed sales with the record at the time of sale.</p>}
+      </div></section>
 
       {AUCTIONS_ON && (
         <XSection cap="Live auctions" title={`${lots.length} lots`}>
@@ -57,39 +80,12 @@ export default async function SalesHub({ searchParams }: { searchParams: Promise
         </XSection>
       )}
 
-      <XSection cap="Private sales" title="Off market, for qualified buyers" intro="Specifications, records and price after an NDA." href="/jets-for-sale/private" label="View">
-        <div className="x-cards x-c3">
+      <XSection cap="Private sales" title="Off market, for qualified buyers" intro="Specifications, records and price after an NDA." href="/jets-for-sale/private" label="View" mist>
+        <div className="e-rows e-rows3">
           {OFF_MARKET.map((a) => (
-            <Link key={a.type} href="/jets-for-sale/private" className="x-card">
-              <span className="x-ic"><XI n="shield" /></span>
-              <h3>{a.year} {a.type}</h3>
-              <p>{categoryName(a.category)} · Details under NDA</p>
-              <span className="x-lnk">Request details<XI n="cr" style={{ width: 16, height: 16 }} /></span>
-            </Link>
+            <Link key={a.type} href="/jets-for-sale/private" className="e-row1"><span className="e-ic"><XI n="shield" /></span><span className="e-tx"><b>{a.year} {a.type}</b><span className="e-sub">{categoryName(a.category)} · Details under NDA</span></span><XI n="cr" /></Link>
           ))}
-        </div>
-      </XSection>
-
-      <XSection cap="Sales desk" title="Buy or sell">
-        <div className="x-cards x-c3">
-          <Link href="/jets-for-sale/acquisitions" className="x-card">
-            <span className="x-ic"><XI n="search" /></span>
-            <h3>Acquisitions</h3>
-            <p>Type, budget and timeline. Searched on and off market, in confidence.</p>
-            <span className="x-lnk">Start a buyer brief<XI n="cr" style={{ width: 16, height: 16 }} /></span>
-          </Link>
-          <Link href="/jets-for-sale/sell" className="x-card">
-            <span className="x-ic"><XI n="swap" /></span>
-            <h3>Sell your aircraft</h3>
-            <p>Private sale or timed auction. Records reviewed before anything is shown.</p>
-            <span className="x-lnk">Submit an aircraft<XI n="cr" style={{ width: 16, height: 16 }} /></span>
-          </Link>
-          <Link href="/jets-for-sale/results" className="x-card">
-            <span className="x-ic"><XI n="check" /></span>
-            <h3>{m2 ? `${m2.year} ${m2.type.replace(/^Cessna /, "")} sold` : "Closed sales"}</h3>
-            <p>Closed sales with the record at the time of sale.</p>
-            <span className="x-lnk">See results<XI n="cr" style={{ width: 16, height: 16 }} /></span>
-          </Link>
+          <Link href="/jets-for-sale/acquisitions" className="e-row1"><span className="e-ic"><XI n="search" /></span><span className="e-tx"><b>Looking for a type?</b><span className="e-sub">Start a buyer brief and the desk searches for you.</span></span><XI n="cr" /></Link>
         </div>
       </XSection>
 

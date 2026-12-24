@@ -14,6 +14,7 @@ import "./xd9.css";
 import "./xd10.css";
 import "./xd11.css";
 import "./xd12.css";
+import "./ex.css";
 import { GeistMono } from "geist/font/mono";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";

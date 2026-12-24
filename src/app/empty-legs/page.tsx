@@ -45,20 +45,21 @@ export default async function OneWays({ searchParams }: { searchParams: Promise<
   return (
     <>
       <XHead cap="Confirmed one ways" title="Set departures. Firm prices." intro="Aircraft already flying your way. Book the whole cabin."
-        actions={<><a href="#flights" className="x-btn x-lt">See this week</a><a href="#request" className="x-btn x-ol">Register your routes</a></>}
+        crumbs={[["Home", "/"], ["Confirmed one ways"]]} photo={{ src: "/images/gulfstream-g700-water.webp", alt: "Gulfstream G700 over open water" }}
+        actions={<><a href="#flights" className="e-btn e-lt">See this week</a><a href="#request" className="e-btn e-gh">Register your routes</a></>}
         facts={[{ k: "Whole aircraft", v: "The cabin is yours." }, { k: "Operator named", v: "In writing, before you pay." }, { k: "Confirmed first", v: "Then you pay. Full refund if the operator cancels." }]} />
 
-      <section className="x-sec" id="flights"><div className="x-wrap">
-        <div className="x-sh"><div><div className="x-cap">This week</div><h2>One ways by region</h2><p className="x-shp">{all.length ? `${all.length} ${all.length === 1 ? "flight" : "flights"} listed. Each is confirmed with the operator before you pay.` : "New flights post here as operators release them."}</p></div></div>
-        <nav className="x-chips" aria-label="Region">
-          <Link href="/empty-legs#flights" className={!r ? "x-on" : undefined}>All</Link>
-          {REGIONS.map(([k, l]) => <Link key={k} href={`/empty-legs?r=${k}#flights`} className={r === k ? "x-on" : undefined}>{l}</Link>)}
+      <section className="e-sec" id="flights"><div className="e-wrap">
+        <div className="e-sh"><div><div className="e-cap">This week</div><h2>One ways by region</h2><p>{all.length ? `${all.length} ${all.length === 1 ? "flight" : "flights"} listed. Each is confirmed with the operator before you pay.` : "New flights post here as operators release them."}</p></div></div>
+        <nav className="e-pills" aria-label="Region">
+          <Link href="/empty-legs#flights" className={!r ? "e-on" : undefined}>All</Link>
+          {REGIONS.map(([k, l]) => <Link key={k} href={`/empty-legs?r=${k}#flights`} className={r === k ? "e-on" : undefined}>{l}</Link>)}
         </nav>
         {legs.length ? <div className="x-owl">{legs.map((l) => <OneWayPost key={l.ref} l={l} cta />)}</div>
           : <p className="x-note"><XI n="info" />{all.length ? "No one ways in this region right now." : "No one ways are listed right now."} Register your routes below to hear first.</p>}
       </div></section>
 
-      <XSection cap="Confirmed one ways" title="How it works">
+      <XSection cap="Confirmed one ways" title="How it works" mist>
         <Steps steps={[
           { icon: "tko", title: "Pick a flight", body: "Fixed route and date, on the operator's schedule." },
           { icon: "mail", title: "Request it", body: "Travelers and contact. No charge yet." },
@@ -85,6 +86,7 @@ export default async function OneWays({ searchParams }: { searchParams: Promise<
 
       <XSection cap="Questions" title="Before you book"><XFaq items={FAQ} /></XSection>
 
+      <div className="e-sticky"><a href="#request" className="e-btn">{pick ? "Request this flight" : "Register your routes"}</a></div>
       <OneDesk exclude="empty-legs" fine={<>{BROKER_SHORT} One ways follow the operator&apos;s schedule and are offered until the operator confirms them for you.</>} />
     </>
   );

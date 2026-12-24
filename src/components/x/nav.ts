@@ -1,21 +1,28 @@
-// One list of the EXJET traveler screens, shared by the header, tab bar and footer.
-// Website wireframe Dec 20 2026: the top bar is the chevron, four services, Sign in and
-// Request a quote. Phones get a menu, not an app tab bar.
-// Dec 21 2026 ("Focus heavily on Exjet membership"): Membership leads the bar.
-// Services set Dec 21 2026: Membership, Jet charter, One ways (empty legs); Dec 23 2026 adds
-// Concierge and Aircraft sales, then Trips. Group and Cargo charter are hidden. Fleet sits under Charter.
-// Passengers (check in) and Flight status live under Trips and in the footer.
-export const XNAV: { href: string; label: string; tab: string; icon: string; match: (p: string) => boolean }[] = [
+// One list of the EXJET services, shared by the header, the phone menu and the footer.
+// Rebuilt Dec 24 2026 (EXJET: "Need the best wireframe based on the services provided"): the
+// services set the nav. Charter, One ways, Membership, Concierge (a menu: Trip bundle, Hotels,
+// Rental cars, Chauffeur) and Aircraft sales. Sign in, My trips and Become a member sit at the
+// right. Group and Cargo charter stay hidden.
+type Item = { href: string; label: string; tab: string; icon: string; match: (p: string) => boolean };
+const charterMatch = (p: string) => p === "/" || p.startsWith("/search") || p.startsWith("/book") || p.startsWith("/routes") || p.startsWith("/private-jet-charter") || p.startsWith("/find-a-flight") || p.startsWith("/fleet") || p.startsWith("/jets/") || p.startsWith("/categories") || p.startsWith("/destinations") || p.startsWith("/aircraft") || p.startsWith("/range-map");
+export const XNAV: Item[] = [
+  { href: "/private-jet-charter", label: "Charter", tab: "Charter", icon: "plane", match: charterMatch },
+  { href: "/empty-legs", label: "One ways", tab: "One ways", icon: "tko", match: (p) => p.startsWith("/empty-legs") },
   { href: "/membership", label: "Membership", tab: "Membership", icon: "gem", match: (p) => p.startsWith("/membership") },
-  { href: "/", label: "Jet charter", tab: "Charter", icon: "plane", match: (p) => p === "/" || p.startsWith("/search") || p.startsWith("/book") || p.startsWith("/routes") || p.startsWith("/private-jet-charter") || p.startsWith("/find-a-flight") || p.startsWith("/fleet") || p.startsWith("/jets/") || p.startsWith("/categories") || p.startsWith("/destinations") || p.startsWith("/aircraft") },
-  { href: "/empty-legs", label: "Confirmed one ways", tab: "One ways", icon: "tko", match: (p) => p.startsWith("/empty-legs") },
   // Dec 23 2026 (EXJET): "EXJET is like an OTA but for uhnwi", "Think of it like a consierge", "And jet sales and acquisition".
-  { href: "/concierge", label: "Concierge", tab: "Concierge", icon: "bed", match: (p) => p.startsWith("/concierge") || p.startsWith("/trip-bundle") || p.startsWith("/hotels") || p.startsWith("/rental-cars") || p.startsWith("/chauffeur") },
+  { href: "/concierge", label: "Concierge", tab: "Concierge", icon: "bell", match: (p) => p.startsWith("/concierge") || p.startsWith("/trip-bundle") || p.startsWith("/hotels") || p.startsWith("/rental-cars") || p.startsWith("/chauffeur") },
   { href: "/jets-for-sale", label: "Aircraft sales", tab: "Sales", icon: "swap", match: (p) => p.startsWith("/jets-for-sale") },
 ];
-/** Account places: in the phone menu, the account menu and the footer, not the top bar. */
-export const XMORE: { href: string; label: string; tab: string; icon: string; match: (p: string) => boolean }[] = [
+/** The Concierge menu, the trip bundle first. */
+export const XCONC: { href: string; label: string; line: string; icon: string }[] = [
+  { href: "/trip-bundle", label: "Trip bundle", line: "Jet, hotel, rental car and chauffeur in one request.", icon: "bell" },
+  { href: "/hotels", label: "Hotels", line: "Suites, resorts and villas, held for your dates.", icon: "bed" },
+  { href: "/rental-cars", label: "Rental cars", line: "The car you choose, waiting at the FBO.", icon: "car" },
+  { href: "/chauffeur", label: "Chauffeur", line: "Planeside to the door, by the hour or point to point.", icon: "user" },
+];
+/** Account places: the header's right side, the phone menu and the footer. */
+export const XMORE: Item[] = [
   { href: "/trips", label: "My trips", tab: "Trips", icon: "tix", match: (p) => p.startsWith("/trips") || p.startsWith("/inbox") || p.startsWith("/check-in") || p.startsWith("/flight-status") },
 ];
-/** Kept for older imports: the website has no app tab bar (Dec 20 2026). */
+/** Kept for older imports. */
 export const XTABS = [...XNAV, ...XMORE];

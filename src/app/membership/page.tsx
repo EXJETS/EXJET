@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { MEMBERSHIP, PLANS, PLANS_LINE } from "@/lib/membership";
-import { SAVINGS, SAVINGS_BASIS, breakEvenHours, saved, usd0 } from "@/lib/member-savings";
+import { SAVINGS, SAVINGS_BASIS, saved, usd0 } from "@/lib/member-savings";
 import { SITE_URL } from "@/lib/content-helpers";
 import { currentUser } from "@/lib/session";
 import Link from "next/link";
 import { XI } from "@/components/x/icons";
-import { MemberCardArt, MemberSavings, OneDesk, OperatorProof, XFaq, XHead, XRequest, XSection } from "@/components/x/page";
+import { MemberSavings, OneDesk, OperatorProof, XFaq, XRequest, XSection } from "@/components/x/page";
 import { Steps } from "@/components/brand/Editorial";
 
 export const dynamic = "force-dynamic";
@@ -33,14 +33,14 @@ const INCLUDED: [string, string, string, string[]][] = [
   ["shield", "Rated operators", "285 ARGUS rated operators, 2,600+ jets.", ["ARGUS rated operators only", "Approved aircraft types only", "Light to ultra long range"]],
 ];
 
-const COMPARE: [string, string, string][] = [
-  ["Trip pricing", "Wholesale operator rate", "Charter quote"],
-  [`${SAVINGS.aircraft}, an hour`, `${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)}`, `${usd0(SAVINGS.jetCard)} on a jet card`],
-  ["Confirmed one ways", "Member access", "Listed one ways"],
-  ["Aircraft data", "On and off market", "Public market"],
-  ["Flight payment", "Direct to the operator", "Per quote"],
-  ["Hour cap", "None", "None"],
-  ["Fee", PLANS_LINE, "None"],
+// Dec 24 2026 rebuild: member against a jet card and on demand, the three ways a client buys flying.
+const COMPARE: [string, string, string, string][] = [
+  [`${SAVINGS.aircraft}, an hour`, `${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)}`, usd0(SAVINGS.jetCard), "Quoted per trip"],
+  ["Trip pricing", "Wholesale operator rate", "Fixed card rate", "Charter quote"],
+  ["Confirmed one ways", "Member access", "Not included", "Listed one ways"],
+  ["Aircraft data", "On and off market", "Not included", "Public market"],
+  ["Flight payment", "Direct to the operator", "Card balance", "Per quote"],
+  ["Fee", PLANS_LINE, "Card deposit", "None"],
 ];
 
 const FAQ = [
@@ -67,57 +67,51 @@ export default async function MembershipPage() {
   ];
   return (
     <>
-      <XHead cap="EXJET Membership" title="Fly at wholesale operator rates." intro="Two plans, the same benefits. Operator rates on every trip, every confirmed one way, and on and off market aircraft intelligence."
-        actions={<><a href="#apply" className="x-btn x-lt">Apply for membership</a><a href="#savings" className="x-btn x-ol">See your savings</a></>}
-        facts={[{ k: `Up to ${usd0(saved(100, SAVINGS.wholesaleLow))}`, v: "Saved on 100 hours" }, { k: `${Math.ceil(breakEvenHours(SAVINGS.wholesaleLow)!)} to ${Math.ceil(breakEvenHours(SAVINGS.wholesaleHigh)!)} hours`, v: "To pay back the fee" }, { k: "No hour cap", v: "Billed per trip" }]}
-        aside={<MemberCardArt />} />
+      {/* Dec 24 2026 rebuild: navy head with both plans and one action, the jet on the right. */}
+      <section className="e-mhero">
+        <div className="e-bt">
+          <nav aria-label="Breadcrumb" className="e-crumbs"><Link href="/">Home</Link><span aria-hidden> / </span><span aria-current="page">Membership</span></nav>
+          <div className="e-cap">EXJET Membership</div>
+          <h1>Fly at wholesale operator rates.</h1>
+          <p>Operator rates on every trip, every confirmed one way, and on and off market aircraft intelligence. No hour cap. Billed per trip.</p>
+          <div className="e-mplans">
+            {PLANS.map((p) => (
+              <div key={p.key} className="e-mplan"><div className="e-cap">{p.period === "1 year" ? "1 year" : "3 years"}</div><b className="x-num">{p.feeLabel}</b><span>{p.termLine}</span></div>
+            ))}
+          </div>
+          <div className="e-acts">
+            <a href="#apply" className="e-btn e-lt">Apply for membership</a>
+            <a href="#savings" className="e-btn e-gh">See your savings</a>
+          </div>
+        </div>
+        <div className="e-ph"><img src="/images/bombardier-challenger-3500-water.webp" alt="Bombardier Challenger 3500 over open water" fetchPriority="high" /></div>
+      </section>
 
       <MemberSavings />
 
-      <OperatorProof mist />
-
-      <XSection id="plan" cap="The plans" title="Two plans. Same benefits.">
-        <div className="x-plan">
-          <div>
-            {PLANS.map((p, i) => (
-              <div key={p.key} className="x-pl" style={i ? { marginTop: 24, paddingTop: 24, borderTop: "1px solid var(--hair)" } : undefined}>
-                <div className="x-cap" style={{ color: "var(--ink2)" }}>{p.period === "1 year" ? "Annual" : "3 year term"}</div>
-                <p className="x-pp x-num" style={{ marginTop: 12 }}>{p.feeLabel}</p>
-                <p className="x-pt">{p.termLine} No automatic renewal.</p>
-              </div>
-            ))}
-            <a href="#apply" className="x-btn x-w" style={{ marginTop: 24 }}>Apply for membership</a>
-            <p className="x-pt" style={{ marginTop: 14 }}>Prefer to fly on demand? <Link href="/#quote">Request a quote</Link>, no membership needed.</p>
-          </div>
-          <ul>
-            {INCLUDED.map(([, t, d]) => <li key={t}><XI n="check" /><span><b>{t}.</b> {d}</span></li>)}
-            <li><XI n="check" /><span><b>No hour cap.</b> Fly as often as you like, billed per trip.</span></li>
-            <li><XI n="check" /><span><b>One desk.</b> Charter, one ways and concierge from {MEMBERSHIP.inbox}. Aircraft sales from sales@exjet.com.</span></li>
-          </ul>
-        </div>
-      </XSection>
-
-      <XSection cap="Included" title="What members get" mist>
-        <div className="x-cards x-c2">
+      <XSection cap="Included" title="What members get">
+        <div className="e-feat e-feat4">
           {INCLUDED.map(([i, t, d, pts]) => (
-            <div key={t} className="x-card"><span className="x-ic"><XI n={i} /></span><h3>{t}</h3><p>{d}</p>
-              <ul className="x-mlist">{pts.map((x) => <li key={x}>{x}</li>)}</ul>
+            <div key={t}><span className="e-ic"><XI n={i} /></span><h3>{t}</h3><p>{d}</p>
+              <ul className="e-tick">{pts.map((x) => <li key={x}><XI n="check" />{x}</li>)}</ul>
             </div>
           ))}
         </div>
       </XSection>
 
-      <XSection cap="Compare" title="Member, jet card and on demand">
-        <div className="x-tw">
-          <table className="x-cmp">
-            <thead><tr><th scope="col"><span className="sr-only">Feature</span></th><th scope="col" className="x-me">Member</th><th scope="col">On demand</th></tr></thead>
-            <tbody>{COMPARE.map(([k, a, b]) => <tr key={k}><td>{k}</td><td className="x-me" data-label="Member">{a}</td><td data-label="On demand">{b}</td></tr>)}</tbody>
+      <XSection cap="Compare" title="Membership, jet card and on demand" mist>
+        <div className="e-cmpw">
+          <table className="e-cmp">
+            <thead><tr><th scope="col"><span className="sr-only">Feature</span></th><th scope="col" className="e-us">Membership</th><th scope="col">Jet card</th><th scope="col">On demand</th></tr></thead>
+            <tbody>{COMPARE.map(([k, a, b, c]) => <tr key={k}><td>{k}</td><td className="e-us">{a}</td><td>{b}</td><td>{c}</td></tr>)}</tbody>
           </table>
-          <p className="x-note">{SAVINGS_BASIS}</p>
         </div>
+        <p className="e-fine">{SAVINGS_BASIS} Prefer to fly on demand? <Link href="/#quote" className="underline">Search jets</Link>, no membership needed.</p>
       </XSection>
 
-      <XSection cap="Membership" title="How it works">
+      <OperatorProof />
+
+      <XSection cap="Membership" title="How it works" mist>
         <Steps steps={[
           { icon: "user", title: "Apply", body: "A short application on this page." },
           { icon: "mail", title: "Agreement", body: `The desk replies from ${MEMBERSHIP.inbox} with the terms.` },
@@ -146,6 +140,7 @@ export default async function MembershipPage() {
       <XSection cap="Questions" title="Before you apply"><XFaq items={FAQ} /></XSection>
 
       <OneDesk exclude="membership" />
+      <div className="e-sticky"><a href="#apply" className="e-btn">Apply for membership</a></div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

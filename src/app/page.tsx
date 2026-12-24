@@ -1,81 +1,67 @@
 import { XBookBox } from "@/components/x/XBookBox";
 import { XSvcTabs } from "@/components/x/SvcTabs";
-import { FleetRail, HowCharter, OneWayRail, RouteRows, SecHead, Services, TravelInfo } from "@/components/x/cards";
+import { OneWayRail } from "@/components/x/cards";
 import { XI } from "@/components/x/icons";
-import Link from "next/link";
-import { POINT_TO_POINT_SHORT } from "@/lib/member-savings";
-import { MemberBand, OperatorProof } from "@/components/x/page";
+import { ClassCards, ConciergeBlock, MemberSplit, More, Proof, Reading, RouteList, SalesBand, SecHead } from "@/components/e/home";
 
 export const dynamic = "force-dynamic";
 export const metadata = { alternates: { canonical: "/" } };
 
-// Home (EXJET, a jet charter company, Dec 17 2026): G700 hero, charter
-// search first. Dec 21 2026: membership leads ("Focus heavily on Exjet
-// membership"). Dec 22 2026 layout pass: the three offers, membership, how it
-// works, operator proof, one ways, fleet, routes, reading.
+// Home, rebuilt Dec 24 2026 (EXJET: "Fix the graphic design and wireframe from scratch", "Need the
+// best wireframe based on the services provided"). The services set the order: the G700 and one
+// search for every service, proof, membership, the concierge, one ways, aircraft, aircraft sales,
+// routes and reading.
 export default function Home() {
   return (
     <>
-      <div className="x-hero">
-        <div className="x-ph">
-          <picture>
-            <source media="(min-width:960px)" srcSet="/images/hero-g700-1280.webp 1280w, /images/hero-g700-2000.webp 2000w" sizes="100vw" />
-            <img src="/images/hero-g700-mobile.webp" alt="Gulfstream G700 in flight over open water" fetchPriority="high" />
-          </picture>
-          <div className="x-copy x-wrap">
-            <div className="x-cap">Global Access, On-Demand.</div>
-            <h1>Private jet charter, <span style={{ whiteSpace: "nowrap" }}>on your time.</span></h1>
-            <p>Book on demand: search your route, choose a category, and Part 135 operators quote you.</p>
-            <Link href="/membership" className="x-hl-mb"><XI n="gem" />Or join: members fly at wholesale operator rates</Link>
-          </div>
+      <section className="e-hero">
+        <picture>
+          <source media="(min-width:960px)" srcSet="/images/hero-g700-1280.webp 1280w, /images/hero-g700-2000.webp 2000w" sizes="100vw" />
+          <img src="/images/hero-g700-mobile.webp" alt="Gulfstream G700 in flight over open water" fetchPriority="high" />
+        </picture>
+        <div className="e-wrap e-copy">
+          <div className="e-cap">Global Access, On-Demand.</div>
+          <h1>Private jet charter, on your time.</h1>
+          <p>Search your route and Part 135 operators quote you. Add the hotel, car and driver in the same request.</p>
         </div>
-      </div>
+      </section>
 
-      <div className="x-bk" id="quote"><div className="x-wrap">
+      <div className="e-sc" id="quote"><div className="e-wrap"><div className="e-card">
         <XSvcTabs on="jets" />
         <XBookBox />
-        <div className="x-trust">
+        <div className="e-trust">
           <span><XI n="shield" />Part 135 operators only</span>
-          <span><XI n="tix" />{POINT_TO_POINT_SHORT}</span>
-          <span className="x-dsk"><XI n="user" />Operator named before you pay</span>
+          <span><XI n="tix" />Point to point total, positioning included</span>
+          <span><XI n="user" />Operator named before you pay</span>
         </div>
-      </div></div>
+      </div></div></div>
 
-      {/* Layout pass, Dec 22 2026: what EXJET offers first, then membership,
-          how it works and proof, then inventory and reading. */}
-      <div className="x-sec"><div className="x-wrap">
-        <SecHead cap="EXJET" title="One desk for the whole trip" />
-        <Services />
-      </div></div>
+      <Proof />
+      <MemberSplit />
+      <ConciergeBlock />
 
-      <MemberBand full />
-
-      <div className="x-sec"><div className="x-wrap">
-        <SecHead cap="Jet charter" title="How charter works" />
-        <HowCharter />
-      </div></div>
-
-      <OperatorProof mist />
-
-      <div className="x-sec"><div className="x-wrap">
-        <SecHead cap="This week" title="Confirmed one ways" href="/empty-legs" />
+      <section className="e-sec"><div className="e-wrap">
+        <SecHead cap="This week" title="Confirmed one ways." intro="Set departures at a firm price. Request one and the operator confirms." href="/empty-legs" label="All one ways" />
         <OneWayRail />
-      </div></div>
+        <More href="/empty-legs" label="All one ways" />
+      </div></section>
 
-      <div className="x-sec"><div className="x-wrap">
-        <SecHead cap="The fleet" title="Aircraft categories" href="/fleet" />
-        <FleetRail />
-      </div></div>
+      <section className="e-sec"><div className="e-wrap">
+        <SecHead cap="The fleet" title="Choose your aircraft." href="/fleet" label="All aircraft" />
+        <ClassCards />
+      </div></section>
 
-      <div className="x-sec"><div className="x-wrap">
-        <SecHead cap="From Dallas" title="Popular routes" href="/routes" />
-        <RouteRows />
-      </div></div>
+      <SalesBand />
 
-      <div className="x-sec x-last"><div className="x-wrap">
-        <SecHead cap="Before you fly" title="Travel information" href="/insights" label="All articles" />
-        <TravelInfo />
-      </div></div>
+      <section className="e-sec"><div className="e-wrap">
+        <SecHead cap="From Dallas" title="Popular routes." href="/routes" label="All routes" />
+        <RouteList />
+      </div></section>
+
+      <section className="e-sec e-last"><div className="e-wrap">
+        <SecHead cap="Insights" title="Before you fly." href="/insights" label="All articles" />
+        <Reading />
+      </div></section>
     </>
   );
 }

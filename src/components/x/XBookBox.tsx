@@ -137,7 +137,7 @@ export function XBookBox({ initial }: { initial?: Partial<{ trip: Trip; legs: Le
           {i === shown.length - 1 && (
             <div className="x-go">
               {trip === "multi_leg" && legs.length < 6 && <button type="button" className="x-ebtn x-add" onClick={() => setLegs([...legs, { ...blank(), from: legs[legs.length - 1].to }])}>Add a flight</button>}
-              <button type="submit" className="x-btn x-w">Choose a category</button>
+              <button type="submit" className="x-btn x-w">Search jets</button>
             </div>
           )}
         </div>

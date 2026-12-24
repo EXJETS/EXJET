@@ -21,34 +21,33 @@ export function XHead({ cap, title, intro, crumbs, photo, aside, facts, children
   aside?: React.ReactNode; facts?: Fact[];
   children?: React.ReactNode; actions?: React.ReactNode;
 }) {
-  const side = photo || aside;
+  // Dec 24 2026 rebuild: a photo head runs the jet full bleed with the copy over a navy fade;
+  // without a photo the head is a quiet canvas band.
   const copy = (
     <div>
       {crumbs && (
-        <nav aria-label="Breadcrumb" className="x-crumb">
-          {crumbs.map(([l, h], i) => <span key={l}>{i > 0 && <span aria-hidden>/</span>}{h ? <Link href={h}>{l}</Link> : <span aria-current="page">{l}</span>}</span>)}
+        <nav aria-label="Breadcrumb" className="e-crumbs">
+          {crumbs.map(([l, h], i) => <span key={l}>{i > 0 && <span aria-hidden> / </span>}{h ? <Link href={h}>{l}</Link> : <span aria-current="page">{l}</span>}</span>)}
         </nav>
       )}
-      {cap && <div className="x-cap">{cap}</div>}
+      {cap && <div className="e-cap">{cap}</div>}
       <h1>{title}</h1>
-      {intro && <p className="x-lede">{intro}</p>}
-      {actions && <div className="x-hact">{actions}</div>}
+      {intro && <p>{intro}</p>}
+      {actions && <div className="e-acts">{actions}</div>}
     </div>
   );
   return (
-    <div className={`x-mh x-head${side ? " x-hs" : ""}`}>
-      <div className={`x-wrap${side ? " x-g" : ""}`}>
+    <div className={`e-ph1${photo ? "" : " e-plain"}`}>
+      {photo && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={photo.src} srcSet={photo.srcSet} sizes="100vw" alt={photo.alt} fetchPriority="high" style={photo.position ? { objectPosition: photo.position } : undefined} />
+      )}
+      <div className={`e-wrap e-copy${aside && !photo ? " e-g" : ""}`}>
         {copy}
-        {aside && !photo && <div className="x-hside">{aside}</div>}
-        {photo && (
-          <div className="x-hph">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo.src} srcSet={photo.srcSet} sizes="(min-width:960px) 45vw, 100vw" alt={photo.alt} fetchPriority="high" style={photo.position ? { objectPosition: photo.position } : undefined} />
-          </div>
-        )}
+        {aside && !photo && <div className="e-side">{aside}</div>}
       </div>
-      {facts && <div className="x-wrap x-hkids"><XFacts items={facts} dark /></div>}
-      {children && <div className="x-wrap x-hkids">{children}</div>}
+      {facts && <div className="e-wrap e-kids"><XFacts items={facts} dark={!!photo} /></div>}
+      {children && <div className="e-wrap e-kids">{children}</div>}
     </div>
   );
 }
@@ -65,15 +64,16 @@ export function XRequest({ id = "request", cap, title, lead, points, fine, child
   id?: string; cap?: string; title: string; lead?: React.ReactNode; points?: [string, string, string][]; fine?: React.ReactNode; children: React.ReactNode;
 }) {
   return (
-    <section className="x-sec" id={id}><div className="x-wrap x-mgrid">
-      <div>
-        {cap && <div className="x-cap x-capd">{cap}</div>}
-        <h2 className="x-h2">{title}</h2>
-        {lead && <p className="x-shp">{lead}</p>}
-        {points && <ul className="x-ul" style={{ marginTop: 20 }}>{points.map(([i, b, t]) => <li key={b}><XI n={i} /><span><b>{b}</b> {t}</span></li>)}</ul>}
-        {fine && <p className="x-fine">{fine}</p>}
+    <section className="e-sec" id={id}><div className="e-wrap">
+      <div className="e-sh"><div>{cap && <div className="e-cap">{cap}</div>}<h2>{title}</h2>{lead && <p>{lead}</p>}</div></div>
+      <div className="e-req">
+        <div className="x-apply">{children}</div>
+        <aside className="e-sum">
+          <h3>What happens next</h3>
+          {points && <ul>{points.map(([i, b, t]) => <li key={b}><XI n={i} /><span><b>{b}</b> {t}</span></li>)}</ul>}
+          {fine && <p className="e-fine">{fine}</p>}
+        </aside>
       </div>
-      <div className="x-apply">{children}</div>
     </div></section>
   );
 }
@@ -99,30 +99,21 @@ export function MemberCardArt({ since = "2027" }: { since?: string }) {
 // with figures and benefits shows once, on the home page. Every other page
 // closes with the compact band: title, one line, two actions.
 export function MemberBand({ title = `Save up to ${usd0(saved(100, SAVINGS.wholesaleLow))} on 100 hours.`, cap = "EXJET Membership", full = false }: { title?: string; cap?: string; full?: boolean }) {
+  // Dec 24 2026 rebuild: one navy band with the photo, the two plans and one action.
   return (
-    <section className="x-sec" aria-label="EXJET Membership"><div className="x-wrap">
-      <div className={`x-mband${full ? "" : " x-mb-c"}`}>
-        <div className="x-mb-copy">
-          <div className="x-cap">{cap}</div>
-          <h2>{title}</h2>
-          <p className="x-mb-price">{SAVINGS.aircraft} at wholesale operator rates plus the <span className="x-num">{usd0(SAVINGS.fee)}</span> membership, against a {usd0(SAVINGS.jetCard)} an hour jet card.</p>
-          {full && <><div className="x-mb-stats">
-            {[50, 100].map((h) => <div key={h}><span className="x-num">{usd0(saved(h, SAVINGS.wholesaleLow))}</span><span>saved over {h} hours</span></div>)}
-            <div><span className="x-num">{Math.ceil(breakEvenHours(SAVINGS.wholesaleLow)!)} to {Math.ceil(breakEvenHours(SAVINGS.wholesaleHigh)!)} h</span><span>to pay back the fee</span></div>
-          </div>
-          <ul className="x-mb-list">
-            {MEMBER_BENEFITS.map(([i, t, d]) => <li key={t}><XI n={i} /><span><b>{t}.</b> {d}</span></li>)}
-          </ul></>}
-          <div className="x-actb">
-            <Link href="/membership#apply" className="x-btn x-lt">Apply for membership</Link>
-            <Link href="/membership#savings" className="x-btn x-ol">See your savings</Link>
-          </div>
-          {/* Dec 21 2026: "Need Exjet heavily focused on the membership but we do offer on demand charters". */}
-          {full && <p className="x-mb-od">Not a member? <Link href="/#quote">Book on demand</Link>. Any jet, quoted per trip by Part 135 operators.</p>}
+    <section className="e-band" aria-label="EXJET Membership">
+      <div className="e-ph"><img src="/images/bombardier-challenger-3500-water.webp" alt="Bombardier Challenger 3500 over open water" loading="lazy" /></div>
+      <div className="e-bt">
+        <div className="e-cap">{cap}</div>
+        <h2>{title}</h2>
+        <p>{SAVINGS.aircraft} at wholesale operator rates plus the {usd0(SAVINGS.fee)} membership, against a {usd0(SAVINGS.jetCard)} an hour jet card. {usd0(SAVINGS.fee)} a year, or {usd0(SAVINGS.fee3)} a year on 3 years, paid as {usd0(SAVINGS.fee3 * 3)} at signing.</p>
+        {full && <ul className="e-bl">{MEMBER_BENEFITS.map(([i, t, d]) => <li key={t}><XI n={i} /><span><b>{t}.</b> {d}</span></li>)}</ul>}
+        <div className="e-acts">
+          <Link href="/membership#apply" className="e-btn e-lt">Apply for membership</Link>
+          <Link href="/membership#savings" className="e-btn e-gh">See your savings</Link>
         </div>
-        <div className="x-mb-card x-dsk"><MemberCardArt /></div>
       </div>
-    </div></section>
+    </section>
   );
 }
 
@@ -181,10 +172,10 @@ export function OneDesk({ exclude, fine }: { exclude: SiteServiceKey | string; f
   return (
     <>
     {exclude !== "membership" && <MemberBand />}
-    <section className="x-sec x-mist"><div className="x-wrap">
-      <div className="x-sh"><div><div className="x-cap">EXJET</div><h2>One desk for all of it</h2></div></div>
+    <section className="e-sec e-last"><div className="e-wrap">
+      <div className="e-sh"><div><div className="e-cap">EXJET</div><h2>One desk for all of it.</h2></div></div>
       <ServiceCards exclude={exclude} />
-      {fine && <p className="x-fine">{fine}</p>}
+      {fine && <p className="e-fine">{fine}</p>}
     </div></section>
     </>
   );
@@ -195,11 +186,11 @@ export function XSection({ cap, title, intro, href, label = "All", mist = false,
   cap?: string; title: string; intro?: string; href?: string; label?: string; mist?: boolean; id?: string; children: React.ReactNode;
 }) {
   return (
-    <section id={id} className={`x-sec${mist ? " x-mist" : ""}`}>
-      <div className="x-wrap">
-        <div className="x-sh">
-          <div>{cap && <div className="x-cap">{cap}</div>}<h2>{title}</h2>{intro && <p className="x-shp">{intro}</p>}</div>
-          {href && <Link href={href} className="x-lnk">{label}<XI n="cr" style={{ width: 16, height: 16 }} /></Link>}
+    <section id={id} className={`e-sec${mist ? " e-mist" : ""}`}>
+      <div className="e-wrap">
+        <div className="e-sh">
+          <div>{cap && <div className="e-cap">{cap}</div>}<h2>{title}</h2>{intro && <p>{intro}</p>}</div>
+          {href && <Link href={href} className="e-lnk">{label}<XI n="cr" style={{ width: 16, height: 16 }} /></Link>}
         </div>
         {children}
       </div>
@@ -213,9 +204,9 @@ const SVC_ICON: Record<string, string> = { charter: "plane", "empty-legs": "tko"
 export function ServiceCards({ exclude }: { exclude?: SiteServiceKey | string }) {
   const list = SITE_SERVICES.filter((s) => s.key !== exclude);
   return (
-    <div className={`x-svc ${list.length >= 6 ? "x-s6" : list.length === 5 ? "x-s5" : list.length === 4 ? "x-s4" : "x-s3"}`}>
+    <div className="e-rows e-rows3">
       {list.map((s) => (
-        <Link key={s.key} href={s.href} className="x-sv"><span className="x-ic"><XI n={SVC_ICON[s.key] ?? "plane"} /></span><h3>{s.label}</h3><p>{s.line}</p></Link>
+        <Link key={s.key} href={s.href} className="e-row1"><span className="e-ic"><XI n={SVC_ICON[s.key] ?? "plane"} /></span><span className="e-tx"><b>{s.label}</b><span className="e-sub">{s.line}</span></span><XI n="cr" /></Link>
       ))}
     </div>
   );
@@ -226,20 +217,18 @@ export function CharterBand({ title = "Where are you flying next?", line = "Any 
   return (
     <>
     <MemberBand />
-    <section className="x-bk x-band" aria-label="Charter a jet">
-      <div className="x-wrap">
-        <div className="x-cap">Jet charter</div>
-        <h2>{title}</h2>
-        <p className="x-bl">{line}</p>
+    <section className="e-sec e-last" aria-label="Charter a jet"><div className="e-wrap">
+      <div className="e-sh"><div><div className="e-cap">Jet charter</div><h2>{title}</h2><p>{line}</p></div></div>
+      <div className="e-sc e-in"><div className="e-card">
         <XSvcTabs on="jets" />
         <XBookBox />
-        <div className="x-trust">
+        <div className="e-trust">
           <span><XI n="shield" />Part 135 operators only</span>
           <span><XI n="tix" />{POINT_TO_POINT_SHORT}</span>
-          <span className="x-dsk"><XI n="user" />Operator named before you pay</span>
+          <span><XI n="user" />Operator named before you pay</span>
         </div>
-      </div>
-    </section>
+      </div></div>
+    </div></section>
     </>
   );
 }
@@ -247,12 +236,12 @@ export function CharterBand({ title = "Where are you flying next?", line = "Any 
 /** A navy action band for non charter pages (sales). */
 export function XActionBand({ cap, title, line, primary, secondary }: { cap?: string; title: string; line?: string; primary: [string, string]; secondary?: [string, string] }) {
   return (
-    <section className="x-sec"><div className="x-wrap">
-      <div className="x-act">
-        <div>{cap && <div className="x-cap">{cap}</div>}<h2>{title}</h2>{line && <p>{line}</p>}</div>
-        <div className="x-actb">
-          <Link href={primary[0]} className="x-btn x-lt">{primary[1]}</Link>
-          {secondary && <Link href={secondary[0]} className="x-btn x-ol">{secondary[1]}</Link>}
+    <section className="e-sec"><div className="e-wrap">
+      <div className="e-cta">
+        <div>{cap && <div className="e-cap">{cap}</div>}<h2>{title}</h2>{line && <p>{line}</p>}</div>
+        <div className="e-acts">
+          <Link href={primary[0]} className="e-btn e-lt">{primary[1]}</Link>
+          {secondary && <Link href={secondary[0]} className="e-btn e-gh">{secondary[1]}</Link>}
         </div>
       </div>
     </div></section>
@@ -261,5 +250,5 @@ export function XActionBand({ cap, title, line, primary, secondary }: { cap?: st
 
 /** Short FAQ in the x style. */
 export function XFaq({ items }: { items: { q: string; a: string }[] }) {
-  return <div className="x-faq">{items.map((f) => <details key={f.q}><summary>{f.q}<XI n="cd" className="x-i x-cd" /></summary><p>{f.a}</p></details>)}</div>;
+  return <div className="e-faq">{items.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>;
 }

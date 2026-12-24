@@ -24,20 +24,27 @@ export default function Concierge() {
   return (
     <>
       <JsonLd data={[breadcrumbs([["Concierge", "/concierge"]])]} />
-      <XHead cap="Concierge" title="Everything after wheels down." intro="Hotels, rental cars and chauffeurs, arranged around your flight. Tell us what you want. The desk comes back with options." crumbs={[["Home", "/"], ["Concierge"]]} />
-      <div className="x-bk x-cq"><div className="x-wrap">
-        <div className="x-bkf x-cqpick">
-          <Link href={`${BUNDLE.href}#request`} className="x-cqrow x-cqb"><span className="x-ic"><XI n="plane" /></span><span><b>Trip bundle</b><small>{BUNDLE.line} One request, one desk.</small></span><XI n="cr" className="x-i x-ch" /></Link>
-          {CONCIERGE.map((c) => (
-            <Link key={c.key} href={`${c.href}#request`} className="x-cqrow"><span className="x-ic"><XI n={c.icon} /></span><span><b>{c.label}</b><small>{c.line}</small></span><XI n="cr" className="x-i x-ch" /></Link>
-          ))}
-          <Link href="/#quote" className="x-cqrow"><span className="x-ic"><XI n="plane" /></span><span><b>Jet charter</b><small>Search your route first. Add the rest to the trip.</small></span><XI n="cr" className="x-i x-ch" /></Link>
+      <XHead cap="Concierge" title="Everything after wheels down." intro="Hotels, rental cars and chauffeurs, arranged around your flight. Tell us what you want. The desk comes back with options." crumbs={[["Home", "/"], ["Concierge"]]}
+        photo={{ src: "/images/bombardier-global-8000-coast.webp", alt: "Bombardier Global 8000 over the coast" }} />
+      {/* Dec 24 2026 rebuild: the bundle leads, each service one row under it, the jet last. */}
+      <section className="e-sec"><div className="e-wrap">
+        <div className="e-conc">
+          <Link href={`${BUNDLE.href}#request`} className="e-bun">
+            <div className="e-bt"><span className="e-ic"><XI n="bell" /></span><h3>Trip bundle</h3><p>{BUNDLE.line} One request, one desk.</p><span className="e-lnk e-wh">Build a bundle<XI n="cr" style={{ width: 16, height: 16 }} /></span></div>
+            <div className="e-bimg"><img src="/images/gulfstream-g700-water.webp" alt="" loading="lazy" /></div>
+          </Link>
+          <div className="e-rows">
+            {CONCIERGE.map((c) => (
+              <Link key={c.key} href={`${c.href}#request`} className="e-row1"><span className="e-ic"><XI n={c.icon} /></span><span className="e-tx"><b>{c.label}</b><span className="e-sub">{c.line}</span></span><XI n="cr" /></Link>
+            ))}
+            <Link href="/#quote" className="e-row1"><span className="e-ic"><XI n="plane" /></span><span className="e-tx"><b>Jet charter</b><span className="e-sub">Search your route first. Add the rest to the trip.</span></span><XI n="cr" /></Link>
+          </div>
         </div>
-      </div></div>
-      <XSection cap="How it works" title="Say what you want. We arrange it."><Steps steps={CONCIERGE_STEPS} /></XSection>
-      <XSection cap="Questions" title="Concierge, answered" mist>
+      </div></section>
+      <XSection cap="How it works" title="Say what you want. We arrange it." mist><Steps steps={CONCIERGE_STEPS} /></XSection>
+      <XSection cap="Questions" title="Concierge, answered">
         <XFaq items={FAQ} />
-        <p className="x-fine">{CONCIERGE_FINE}</p>
+        <p className="e-fine">{CONCIERGE_FINE}</p>
       </XSection>
       <OneDesk exclude="concierge" />
     </>
