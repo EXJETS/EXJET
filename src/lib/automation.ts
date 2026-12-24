@@ -5,6 +5,7 @@ import { ADDON_LABEL, SERVICE_LABEL, cargoSummary, parseService, serviceClassNam
 import { sendEmail } from "./mail";
 import { logEvent } from "./events";
 import { inboxAddress, categoryName, getService, deskFor } from "./catalog";
+import { CONCIERGE_TOPICS } from "./concierge";
 import { TRIP_TYPES, money, type Leg } from "./format";
 import { displayName, type User } from "./session";
 
@@ -96,11 +97,15 @@ export async function onInquiryCreated(inquiryId: string) {
     "select * from inquiries where id = $1", [inquiryId]);
   if (!inq) return;
   const svc = getService(inq.service);
+  const label = svc?.name ?? CONCIERGE_TOPICS[inq.service] ?? (inq.service === "membership" ? "Membership" : inq.service);
+  const concierge = !!CONCIERGE_TOPICS[inq.service];
   const lines = Object.entries(inq.details).filter(([k, v]) => v && !k.startsWith("_")).map(([k, v]) => `  ${k}: ${v}`).join("\n");
-  await sendEmail(inq.inbox, `${svc?.name ?? (inq.service === "membership" ? "Membership" : inq.service)} inquiry ${inq.ref}: ${inq.name}`,
+  await sendEmail(inq.inbox, `${concierge ? `Concierge, ${label.toLowerCase()}` : `${label} inquiry`} ${inq.ref}: ${inq.name}${inq.details.trip ? ` (trip ${inq.details.trip})` : ""}`,
     `${inq.name}${inq.company ? `, ${inq.company}` : ""}\n${inq.email}${inq.phone ? `, ${inq.phone}` : ""}\n\n${lines}\n\n${SITE}/admin/inquiries`, inq.ref);
-  await sendEmail(inq.email, `We received your ${svc?.name ?? ""} inquiry`,
-    `Thank you. Your reference is ${inq.ref}. A member of the EXJET team will reply from ${inq.inbox}.`, inq.ref);
+  await sendEmail(inq.email, concierge ? `Your ${label.toLowerCase()} request, ${inq.ref}` : `We received your ${svc?.name ?? ""} inquiry`,
+    concierge
+      ? `Thank you. Your reference is ${inq.ref}. The EXJET desk is arranging this and will reply from ${inq.inbox} with options, each with its price and terms. Nothing is held or charged until you confirm.`
+      : `Thank you. Your reference is ${inq.ref}. A member of the EXJET team will reply from ${inq.inbox}.`, inq.ref);
   await logEvent("inquiry.created", inq.ref, inq.email, { service: inq.service, inbox: inq.inbox });
 }
 

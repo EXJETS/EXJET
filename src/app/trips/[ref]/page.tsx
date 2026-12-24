@@ -14,6 +14,7 @@ import { Notice } from "@/components/Section";
 import { acceptQuote, sendMessage, cancelRequest } from "./actions";
 import { NativeTrip } from "./NativeTrip";
 import { RoutePair } from "@/components/Iata";
+import { TripConcierge } from "@/components/x/TripConcierge";
 
 export const metadata: Metadata = { title: "Trip", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -166,6 +167,7 @@ export default async function TripPage({ params, searchParams }: { params: Promi
               {rfq.notes && <p className="muted">Notes: {rfq.notes}</p>}
             </div>
           </div>
+          {rfq.status !== "cancelled" && svc === "jet" && <TripConcierge tripRef={rfq.ref} legs={rfq.legs} pax={rfq.passengers} userId={user.id} email={user.email} />}
           <div className="card p-5 text-[13px] leading-relaxed text-charcoal">
             <p className="flex items-center gap-2 font-semibold text-ink"><Check size={15} /> What happens next</p>
             <p className="mt-2">When you accept a quote, the operator issues its charter agreement naming you as the client. Payment and cancellation terms are in that contract. EXJET arranges the booking and does not operate the flight.</p>

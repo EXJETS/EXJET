@@ -13,7 +13,7 @@ import { invalid } from "@/lib/mkt/core";
 const MODES: RideMode[] = ["airport_transfer", "city_to_city", "hourly", "round_trip"];
 
 export async function bookRideAction(f: FormData) {
-  const back = `/chauffeur?${new URLSearchParams({ airport: str(f, "airport"), pax: str(f, "passengers"), bags: str(f, "luggage") })}`;
+  const back = `/rides?${new URLSearchParams({ airport: str(f, "airport"), pax: str(f, "passengers"), bags: str(f, "luggage") })}`;
   const actor = await actionActor(back);
   await run(back, "", async () => {
     const mode = str(f, "mode") as RideMode;

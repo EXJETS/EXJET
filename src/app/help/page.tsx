@@ -50,6 +50,22 @@ const GROUPS: { id: string; title: string; faqs: [string, string][] }[] = [
     ],
   },
   {
+    id: "concierge", title: "Hotels, cars and chauffeur",
+    faqs: [
+      ["Can EXJET arrange my hotel, car or driver?", "Yes. Choose Hotels, Cars or Chauffeur above the search, or Around this trip on your trip, and say what you want. The desk comes back with options."],
+      ["How are they priced?", "Each option shows the provider's own price and terms before you confirm. Nothing is held or charged by sending a request."],
+      ["Which cars and chauffeur vehicles?", "Model year 2022 or newer. Rental cars are luxury, performance and exotic only. Chauffeur vehicles come from an accepted list of executive sedans, SUVs and vans."],
+      ["Who replies?", "The charter desk, from charter@exjet.com, so the flight and everything around it sit with one team."],
+    ],
+  },
+  {
+    id: "sales", title: "Aircraft sales",
+    faqs: [
+      ["Does EXJET sell aircraft?", "Yes. Private sales and buyer searches, handled in confidence by the sales desk at sales@exjet.com."],
+      ["What is the fee?", "$150,000 flat or 2% of the price, whichever is greater, due only if the sale closes."],
+    ],
+  },
+  {
     id: "payment", title: "Payment and cancellation",
     faqs: [
       ["How do I pay?", "The total is shown before you pay, taxes included. The test version of this site does not take payments."],

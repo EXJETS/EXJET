@@ -12,6 +12,7 @@ import "./xd7.css";
 import "./xd8.css";
 import "./xd9.css";
 import "./xd10.css";
+import "./xd11.css";
 import { GeistMono } from "geist/font/mono";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -22,7 +23,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://exjet.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: "EXJET | Business aviation charter for executives", template: "%s | EXJET" },
-  description: "Private jet charter booked like a flight. Confirmed one ways and membership. Global Access, On-Demand.",
+  description: "Private jet charter booked like a flight. Confirmed one ways, membership, concierge and aircraft sales. Global Access, On-Demand.",
   applicationName: "EXJET",
   openGraph: { type: "website", siteName: "EXJET", images: [{ url: "/brand/exjet-og.jpg", width: 1200, height: 630, alt: "EXJET. Global Access, On-Demand." }] },
   twitter: { card: "summary_large_image" },
@@ -46,12 +47,13 @@ const orgJsonLd = {
   slogan: "Global Access, On-Demand.",
   url: SITE,
   logo: `${SITE}/brand/exjet-logo.png`,
-  description: "Business aviation company based in Dallas Fort Worth, Texas: private jet charter, confirmed one way flights and membership.",
-  knowsAbout: ["Private jet charter", "One way private jet flights", "Private jet membership", "Business aviation"],
+  description: "Business aviation company based in Dallas Fort Worth, Texas: private jet charter, confirmed one way flights, membership, concierge, and aircraft sales and acquisitions.",
+  knowsAbout: ["Private jet charter", "One way private jet flights", "Private jet membership", "Travel concierge", "Aircraft sales and acquisitions", "Business aviation"],
   areaServed: "Worldwide",
   address: { "@type": "PostalAddress", addressLocality: "Dallas", addressRegion: "TX", addressCountry: "US" },
   contactPoint: [
     { "@type": "ContactPoint", contactType: "charter", email: "charter@exjet.com" },
+    { "@type": "ContactPoint", contactType: "sales", email: "sales@exjet.com" },
   ],
 };
 

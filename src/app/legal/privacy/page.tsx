@@ -29,7 +29,7 @@ const SECTIONS: LegalSection[] = [
     "We do not use your trip details to train third party models.",
   ]] },
   { title: "Who receives it", body: [
-    "Operators: the FAA certificated air carrier that quotes or operates your flight receives the trip and passenger details it needs to plan and fly the flight. Service providers: hosting, email, text messaging, identity checks and payment processing, under contracts that limit their use of your data to serving EXJET. Authorities: when the law requires it or to protect people and property. Buyers of the business: in a merger or sale, under this policy.",
+    "Operators: the FAA certificated air carrier that quotes or operates your flight receives the trip and passenger details it needs to plan and fly the flight. Concierge providers: the hotel, rental car or chauffeur company that you ask EXJET to arrange receives the name, contact, dates, places and passenger details it needs. Service providers: hosting, email, text messaging, identity checks and payment processing, under contracts that limit their use of your data to serving EXJET. Authorities: when the law requires it or to protect people and property. Buyers of the business: in a merger or sale, under this policy.",
     "EXJET has not sold personal information or shared it for cross context behavioral advertising in the past 12 months, and does not do so. We do not knowingly sell or share the personal information of anyone under 16. We use sensitive personal information only for the purposes the law allows without a right to limit, so no limit request is needed.",
   ] },
   { id: "your-choices", title: "Your rights in U.S. states", body: [

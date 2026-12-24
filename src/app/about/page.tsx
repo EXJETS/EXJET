@@ -8,7 +8,7 @@ import { DESKS, inboxAddress } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "About EXJET",
-  description: "EXJET is a private jet charter company based in Dallas Fort Worth, Texas: jet charter, confirmed one ways and membership.",
+  description: "EXJET is a private jet charter company based in Dallas Fort Worth, Texas: jet charter, confirmed one ways, membership, concierge, and aircraft sales and acquisitions.",
   alternates: { canonical: "/about" },
 };
 

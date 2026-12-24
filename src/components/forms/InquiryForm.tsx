@@ -4,11 +4,15 @@ import { useActionState } from "react";
 import { CheckCircle2 } from "@/components/icons";
 import { submitInquiry, type FormState } from "./actions";
 
-export type InquiryField = { name: string; label: string; type?: "text" | "number" | "date" | "select" | "textarea"; options?: string[] };
+export type InquiryField = { name: string; label: string; type?: "text" | "number" | "date" | "time" | "select" | "textarea"; options?: string[]; required?: boolean; defaultValue?: string; wide?: boolean };
 
 export function InquiryForm({
-  service, fields = [], hidden = {}, topics, submitLabel = "Send inquiry", inboxLabel, defaults = {},
+  service, fields = [], hidden = {}, topics, submitLabel = "Send inquiry", inboxLabel, defaults = {}, doneLine, messageLabel, detailsFirst = false, bare = false,
 }: {
+  doneLine?: string;
+  messageLabel?: string;
+  detailsFirst?: boolean;
+  bare?: boolean;
   service?: string;
   fields?: InquiryField[];
   hidden?: Record<string, string>;
@@ -25,12 +29,41 @@ export function InquiryForm({
         <CheckCircle2 className="text-ok" size={20} />
         <h3 className="h3 mt-3">Request received</h3>
         <p className="muted mt-1 text-[15px]">Your reference is <span className="font-semibold text-ink">{state.ref}</span>. We sent a copy to your email{inboxLabel ? ` and a member of the team will reply from ${inboxLabel}` : ""}.</p>
+        {doneLine && <p className="muted mt-2 text-[15px]">{doneLine}</p>}
       </div>
     );
   }
 
+  const contactBlock = (
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="block"><span className="label">Full name</span><input name="name" className="field" required autoComplete="name" defaultValue={defaults.name} /></label>
+        <label className="block"><span className="label">Email</span><input name="email" type="email" className="field" required autoComplete="email" defaultValue={defaults.email} /></label>
+        <label className="block"><span className="label">Phone (optional)</span><input name="phone" type="tel" className="field" autoComplete="tel" defaultValue={defaults.phone} /></label>
+        <label className="block"><span className="label">Company (optional)</span><input name="company" className="field" autoComplete="organization" defaultValue={defaults.company} /></label>
+      </div>
+  );
+  const detailBlock = fields.length > 0 ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {fields.map((f) => (
+            <label key={f.name} className={`block ${f.type === "textarea" || f.wide ? "sm:col-span-2" : ""}`}>
+              <span className="label">{f.label}</span>
+              {f.type === "select" ? (
+                <select name={`d_${f.name}`} className="field" defaultValue={f.defaultValue ?? ""} required={f.required}>
+                  <option value="">Select</option>
+                  {f.options?.map((o) => <option key={o}>{o}</option>)}
+                </select>
+              ) : f.type === "textarea" ? (
+                <textarea name={`d_${f.name}`} className="field" rows={4} required={f.required} defaultValue={f.defaultValue} />
+              ) : (
+                <input name={`d_${f.name}`} type={f.type ?? "text"} className="field" min={f.type === "number" ? 0 : undefined} required={f.required} defaultValue={f.defaultValue} />
+              )}
+            </label>
+          ))}
+        </div>
+  ) : null;
+
   return (
-    <form action={action} className="card space-y-4 p-5 sm:p-6">
+    <form action={action} className={bare ? "space-y-4 p-5 sm:p-6" : "card space-y-4 p-5 sm:p-6"}>
       {service && <input type="hidden" name="service" value={service} />}
       {Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={`d_${k}`} value={v} />)}
       <div className="hidden" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
@@ -45,35 +78,11 @@ export function InquiryForm({
         </label>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block"><span className="label">Full name</span><input name="name" className="field" required autoComplete="name" defaultValue={defaults.name} /></label>
-        <label className="block"><span className="label">Email</span><input name="email" type="email" className="field" required autoComplete="email" defaultValue={defaults.email} /></label>
-        <label className="block"><span className="label">Phone (optional)</span><input name="phone" type="tel" className="field" autoComplete="tel" defaultValue={defaults.phone} /></label>
-        <label className="block"><span className="label">Company (optional)</span><input name="company" className="field" autoComplete="organization" defaultValue={defaults.company} /></label>
-      </div>
+      {detailsFirst ? <>{detailBlock}{contactBlock}</> : <>{contactBlock}{detailBlock}</>}
 
-      {fields.length > 0 && (
-        <div className="grid gap-4 sm:grid-cols-2">
-          {fields.map((f) => (
-            <label key={f.name} className={`block ${f.type === "textarea" ? "sm:col-span-2" : ""}`}>
-              <span className="label">{f.label}</span>
-              {f.type === "select" ? (
-                <select name={`d_${f.name}`} className="field" defaultValue="">
-                  <option value="">Select</option>
-                  {f.options?.map((o) => <option key={o}>{o}</option>)}
-                </select>
-              ) : f.type === "textarea" ? (
-                <textarea name={`d_${f.name}`} className="field" rows={4} />
-              ) : (
-                <input name={`d_${f.name}`} type={f.type ?? "text"} className="field" min={f.type === "number" ? 0 : undefined} />
-              )}
-            </label>
-          ))}
-        </div>
-      )}
 
       <label className="block">
-        <span className="label">Message{topics ? "" : " (optional)"}</span>
+        <span className="label">{messageLabel ?? `Message${topics ? "" : " (optional)"}`}</span>
         <textarea name="d_message" className="field" rows={4} required={!!topics} maxLength={2000} />
       </label>
 

@@ -56,10 +56,12 @@ export function TravelInfo() {
 
 export function Services() {
   return (
-    <div className="x-svc x-s3">
+    <div className="x-svc x-s5">
       <Link href="/#quote" className="x-sv"><span className="x-ic"><XI n="plane" /></span><h3>Jet charter</h3><p>The whole aircraft. Your schedule, any airport.</p></Link>
       <Link href="/empty-legs" className="x-sv"><span className="x-ic"><XI n="tko" /></span><h3>Confirmed one ways</h3><p>Set departures. Firm prices.</p></Link>
       <Link href="/membership" className="x-sv"><span className="x-ic"><XI n="gem" /></span><h3>Membership</h3><p>$40,000 a year, or $25,000 a year on a 3 year term. Wholesale operator rates and every confirmed one way.</p></Link>
+      <Link href="/concierge" className="x-sv"><span className="x-ic"><XI n="bed" /></span><h3>Concierge</h3><p>Hotels, rental cars and chauffeurs, arranged around your flight.</p></Link>
+      <Link href="/jets-for-sale" className="x-sv"><span className="x-ic"><XI n="swap" /></span><h3>Aircraft sales &amp; acquisitions</h3><p>Private sales and searches. $150,000 or 2%, whichever is greater.</p></Link>
     </div>
   );
 }

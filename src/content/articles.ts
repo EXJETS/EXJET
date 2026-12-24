@@ -1188,9 +1188,8 @@ articles.push(...moreArticles);
 // Articles written to the EXJET articles folder, imported by scripts/import-articles.py. Slugs already used above are skipped there.
 articles.push(...importedArticles.filter((a) => !articles.some((x) => x.slug === a.slug)));
 
-/** Hidden, not deleted (Dec 21 2026): outside Charter, Empty legs and Membership. */
+/** Hidden, not deleted (Dec 21 2026): outside the services shown. Aircraft buying shown again Dec 23 2026. */
 export const HIDDEN_ARTICLE_SLUGS = [
-  "buying-a-pre-owned-business-jet",
   "how-fractional-jet-ownership-works",
   "what-is-a-dry-lease",
   "what-is-acmi-wet-lease",

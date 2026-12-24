@@ -6,11 +6,12 @@ import { Lockup } from "./x/icons";
 // Travel information, Flight desk) and the legal line. Services shown: Charter, Confirmed
 // one ways and Membership (Aircraft sales hidden Dec 21 2026).
 const COLS: { title: string; links: [string, string][] }[] = [
-  { title: "Services", links: [["/private-jet-charter", "Jet charter"], ["/empty-legs", "Confirmed one ways"], ["/membership", "Membership"], ["/fleet", "The fleet"], ["/aircraft", "Aircraft guide"], ["/range-map", "Range map"]] },
+  { title: "Services", links: [["/private-jet-charter", "Jet charter"], ["/empty-legs", "Confirmed one ways"], ["/membership", "Membership"], ["/concierge", "Concierge"], ["/jets-for-sale", "Aircraft sales"], ["/fleet", "The fleet"], ["/aircraft", "Aircraft guide"], ["/range-map", "Range map"]] },
+  { title: "Concierge", links: [["/hotels", "Hotels"], ["/rental-cars", "Rental cars"], ["/chauffeur", "Chauffeur"], ["/jets-for-sale/acquisitions", "Aircraft search"], ["/jets-for-sale/sell", "Sell an aircraft"]] },
   { title: "Destinations", links: [["/private-jet-charter/dallas", "Dallas"], ["/private-jet-charter/new-york", "New York"], ["/private-jet-charter/los-angeles", "Los Angeles"], ["/private-jet-charter/miami", "Miami"], ["/private-jet-charter/aspen", "Aspen"], ["/private-jet-charter/palm-beach", "Palm Beach"], ["/routes", "Popular routes"], ["/destinations", "All destinations"]] },
   { title: "Manage", links: [["/trips", "My trips"], ["/check-in", "Passengers"], ["/flight-status", "Flight status"], ["/account", "Account"]] },
   { title: "Travel information", links: [["/help#bags", "Bags"], ["/help#pets", "Pets"], ["/help#id", "ID and safety"], ["/how-it-works", "How it works"]] },
-  { title: "Flight desk", links: [["mailto:charter@exjet.com", "charter@exjet.com"], ["/contact", "Contact"], ["/about", "About EXJET"], ["/insights", "Insights"]] },
+  { title: "Flight desk", links: [["mailto:charter@exjet.com", "charter@exjet.com"], ["mailto:sales@exjet.com", "sales@exjet.com"], ["/contact", "Contact"], ["/about", "About EXJET"], ["/insights", "Insights"]] },
 ];
 const LEGAL: [string, string][] = [["/legal/terms", "Terms"], ["/legal/privacy", "Privacy"], ["/legal/privacy-choices", "Do Not Sell or Share My Personal Information"], ["/legal/membership", "Membership terms"], ["/legal/cookies", "Cookies"], ["/legal/marketplace", "Broker disclosure"], ["/legal/refunds", "Refunds"], ["/legal/accessibility", "Accessibility"]];
 

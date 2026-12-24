@@ -2,7 +2,8 @@ import { POINT_TO_POINT_SHORT } from "@/lib/member-savings";
 import { MemberBand } from "@/components/x/page";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { XBookBox, XFTabs } from "@/components/x/XBookBox";
+import { XBookBox } from "@/components/x/XBookBox";
+import { XSvcTabs } from "@/components/x/SvcTabs";
 import { XI } from "@/components/x/icons";
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default function FindAFlightPage() {
   return (
     <>
       <div className="x-bk"><div className="x-wrap">
-        <XFTabs on="book" />
+        <XSvcTabs on="jets" />
         <XBookBox />
         <div className="x-trust">
           <span><XI n="shield" />Part 135 operators only</span>

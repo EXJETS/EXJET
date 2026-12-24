@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { XBookBox, XFTabs } from "@/components/x/XBookBox";
+import { XBookBox } from "@/components/x/XBookBox";
+import { XSvcTabs } from "@/components/x/SvcTabs";
 import { XI } from "@/components/x/icons";
 import { SITE_SERVICES, type SiteServiceKey } from "@/lib/site-services";
 import { MEMBERS_PAY_DIRECT, POINT_TO_POINT, POINT_TO_POINT_SHORT, SAVINGS, breakEvenHours, jetCardCost, memberCost, saved, usd0 } from "@/lib/member-savings";
@@ -206,13 +207,13 @@ export function XSection({ cap, title, intro, href, label = "All", mist = false,
   );
 }
 
-const SVC_ICON: Record<string, string> = { charter: "plane", "empty-legs": "tko", membership: "gem", sale: "swap", group: "users", cargo: "box" };
+const SVC_ICON: Record<string, string> = { charter: "plane", "empty-legs": "tko", membership: "gem", concierge: "bed", sale: "swap", group: "users", cargo: "box" };
 
 /** The four services as hairline cards. */
 export function ServiceCards({ exclude }: { exclude?: SiteServiceKey | string }) {
   const list = SITE_SERVICES.filter((s) => s.key !== exclude);
   return (
-    <div className={`x-svc ${list.length >= 4 ? "x-s4" : "x-s3"}`}>
+    <div className={`x-svc ${list.length >= 5 ? "x-s5" : list.length === 4 ? "x-s4" : "x-s3"}`}>
       {list.map((s) => (
         <Link key={s.key} href={s.href} className="x-sv"><span className="x-ic"><XI n={SVC_ICON[s.key] ?? "plane"} /></span><h3>{s.label}</h3><p>{s.line}</p></Link>
       ))}
@@ -230,7 +231,7 @@ export function CharterBand({ title = "Where are you flying next?", line = "Any 
         <div className="x-cap">Jet charter</div>
         <h2>{title}</h2>
         <p className="x-bl">{line}</p>
-        <XFTabs on="book" />
+        <XSvcTabs on="jets" />
         <XBookBox />
         <div className="x-trust">
           <span><XI n="shield" />Part 135 operators only</span>

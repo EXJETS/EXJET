@@ -63,4 +63,28 @@ describe("launch request forms", () => {
     expect(r.ok).toBe(true);
     expect((await one<{ inbox: string }>("select inbox from inquiries where ref = $1", [r.ref]))?.inbox).toBe("charter@exjet.com");
   });
+  it("concierge requests (hotel, rental car, chauffeur) reach charter@exjet.com with the trip and options wording", async () => {
+    const { submitInquiry } = await import("@/components/forms/actions");
+    for (const [service, extra] of [["hotel", { d_destination: "Aspen (KASE)", d_check_in: "2027-01-08" }], ["car-rental", { d_pickup: "KASE", d_car_class: "Exotic" }], ["chauffeur", { d_pickup: "KTEB", d_ride: "Airport or FBO transfer" }]] as const) {
+      await q("update inquiries set details = details - '_ip'"); // the hourly limit is per network address; this test sends many
+      const email = `${service}.test@example.com`;
+      const r = await submitInquiry({ ok: false }, form({ service, name: "Launch Test", email, d_trip: "EXJ-ABC123", ...extra }));
+      expect(r.ok).toBe(true);
+      const row = await one<{ inbox: string; details: Record<string, string> }>("select inbox, details from inquiries where ref = $1", [r.ref]);
+      expect(row?.inbox).toBe("charter@exjet.com");
+      expect(row?.details.trip).toBe("EXJ-ABC123");
+      const mail = await q<{ to_addr: string; subject: string; body: string }>("select to_addr, subject, body from outbox where related = $1", [r.ref]);
+      expect(mail.map((m) => m.to_addr).sort()).toEqual(["charter@exjet.com", email].sort());
+      expect(mail.find((m) => m.to_addr === "charter@exjet.com")?.subject).toMatch(/^Concierge, .* \(trip EXJ-ABC123\)$/);
+      expect(mail.find((m) => m.to_addr === email)?.body).toMatch(/Nothing is held or charged until you confirm/);
+    }
+  });
+
+  it("aircraft sales requests reach sales@exjet.com", async () => {
+    const { submitInquiry } = await import("@/components/forms/actions");
+    await q("update inquiries set details = details - '_ip'");
+    const r = await submitInquiry({ ok: false }, form({ service: "sales-acquisition", name: "Launch Test", email: "sales.test@example.com", d_message: "Looking for a G650ER" }));
+    expect(r.ok).toBe(true);
+    expect((await one<{ inbox: string }>("select inbox from inquiries where ref = $1", [r.ref]))?.inbox).toBe("sales@exjet.com");
+  });
 });

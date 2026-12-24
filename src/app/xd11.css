@@ -1,0 +1,57 @@
+/* Concierge and aircraft sales back on the site (Dec 23 2026: "EXJET is like an OTA but for
+   uhnwi", "Think of it like a consierge", "And jet sales and acquisition"). */
+
+/* Five service cards: one, two, three, then five across. */
+.x-svc.x-s5{grid-template-columns:1fr}
+@media (min-width:640px){.x-svc.x-s5{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:960px){.x-svc.x-s5{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1200px){.x-svc.x-s5{grid-template-columns:repeat(5,1fr)}}
+
+/* Service tabs over the search: Jets, Hotels, Cars, Chauffeur. */
+.x-svt{margin-top:0}
+@media (min-width:960px){.x-svt{display:flex;gap:2px;margin:0;padding:0}
+.x-svt a{min-width:132px;justify-content:center}}
+
+/* Concierge request in the white box. */
+.x-cq .x-bkf .card{box-shadow:none;border:0}
+.x-cqtrip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;padding:14px 20px;border-bottom:1px solid var(--hair);font-size:14px;color:var(--ink2)}
+.x-cqtrip .x-i{width:16px;height:16px;color:var(--navy)}
+.x-cqtrip a{margin-left:auto;font-weight:600;color:var(--navy);text-decoration:underline}
+.x-cq .x-bkf form .label{color:var(--ink2)}
+
+/* Concierge hub: one row per service. */
+.x-cqpick{border-radius:4px;display:grid}
+.x-cqrow{display:flex;align-items:center;gap:16px;padding:18px 20px;border-bottom:1px solid var(--hair);color:var(--ink)}
+.x-cqrow:last-child{border-bottom:0}
+.x-cqrow .x-ic{width:40px;height:40px;flex:none;border-radius:3px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.x-cqrow b{display:block;font-size:15px;font-weight:600}
+.x-cqrow small{display:block;font-size:13px;color:var(--ink2);line-height:1.45;margin-top:2px}
+.x-cqrow .x-ch{margin-left:auto;flex:none;width:18px;height:18px;color:var(--ink2)}
+.x-cqrow:hover b{text-decoration:underline}
+@media (min-width:960px){.x-cqpick{grid-template-columns:1fr 1fr}
+.x-cqrow{border-right:1px solid var(--hair);padding:22px 24px}
+.x-cqrow:nth-child(2n){border-right:0}
+.x-cqrow:nth-last-child(-n+2){border-bottom:0}}
+
+/* Plain chips for what the desk arranges. */
+.x-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.x-chips li{font-size:13px;line-height:1;padding:10px 14px;border:1px solid var(--hair);border-radius:999px;background:#fff;color:var(--ink)}
+
+/* Trip page: add a hotel, car or chauffeur. */
+.x-tcq{display:grid;gap:8px;margin-top:12px}
+.x-tcq a{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--hair);border-radius:4px;font-size:14px;font-weight:600;color:var(--ink);background:#fff}
+.x-tcq a .x-i{width:18px;height:18px;color:var(--navy)}
+.x-tcq a .x-ch{margin-left:auto;color:var(--ink2)}
+.x-tcqr{margin-top:12px;display:grid;gap:6px;font-size:13px;color:var(--ink2)}
+.x-tcqr b{color:var(--ink);font-weight:600}
+
+/* Five places in the top bar: short labels until there is room for the full ones. */
+.x-hd .x-wrap>nav .x-nl{display:none}
+@media (min-width:960px) and (max-width:1199px){.x-hd .x-wrap>nav{gap:18px}.x-hd .x-wrap>nav a{letter-spacing:.14em}.x-hd .x-qt{display:none!important}}
+@media (min-width:1200px) and (max-width:1439px){.x-hd .x-wrap>nav{gap:22px}.x-hd .x-qt{display:none!important}}
+@media (min-width:1440px){.x-hd .x-wrap>nav .x-nl{display:inline}.x-hd .x-wrap>nav .x-ns{display:none}}
+
+/* Footer: six columns on wide screens, three on tablets. */
+@media (min-width:640px) and (max-width:959px){.x-ft .x-cols{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:960px){.x-ft .x-cols{grid-template-columns:repeat(6,1fr)}}
+.x-rfqcq{margin-top:20px;padding-top:16px;border-top:1px solid var(--hair);font-size:14px}

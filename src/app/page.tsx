@@ -1,4 +1,5 @@
 import { XBookBox } from "@/components/x/XBookBox";
+import { XSvcTabs } from "@/components/x/SvcTabs";
 import { FleetRail, HowCharter, OneWayRail, RouteRows, SecHead, Services, TravelInfo } from "@/components/x/cards";
 import { XI } from "@/components/x/icons";
 import Link from "next/link";
@@ -31,6 +32,7 @@ export default function Home() {
       </div>
 
       <div className="x-bk" id="quote"><div className="x-wrap">
+        <XSvcTabs on="jets" />
         <XBookBox />
         <div className="x-trust">
           <span><XI n="shield" />Part 135 operators only</span>
@@ -42,7 +44,7 @@ export default function Home() {
       {/* Layout pass, Dec 22 2026: what EXJET offers first, then membership,
           how it works and proof, then inventory and reading. */}
       <div className="x-sec"><div className="x-wrap">
-        <SecHead cap="EXJET" title="Three ways to fly" />
+        <SecHead cap="EXJET" title="One desk for the whole trip" />
         <Services />
       </div></div>
 
