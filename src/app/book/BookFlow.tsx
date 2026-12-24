@@ -246,7 +246,8 @@ export function BookFlow({ initial, aircraft, account, resume }: {
   );
 
   const summary = (
-    <div className="card overflow-hidden">
+    <div className="card overflow-hidden e-bksum">
+      <p className="e-bkst">Your trip</p>
       <RouteMap legs={d.legs.filter((l) => l.from && l.to)} className="h-44 w-full border-b border-line" />
       <div className="p-4">
         <ol className="space-y-3">
@@ -299,31 +300,31 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
   return (
     <div className="pb-28 lg:pb-0">
-      {/* Progress: the design's navy step bar, Back or Close on the left. */}
-      <div className="x-prog x-progb">
-        <div className="x-wrap">
+      {/* Progress: a white step bar with Back or Close on the left. */}
+      <div className="e-steps">
+        <div className="e-wrap" role="list" aria-label="Request steps">
           {step > 0 ? (
-            <button type="button" className="x-pb" onClick={() => { setError(""); setStep(step - 1); }} aria-label="Back"><ChevronLeft size={18} /></button>
-          ) : <Link href="/" className="x-pb" aria-label="Close"><X size={18} /></Link>}
+            <button type="button" className="e-stb" onClick={() => { setError(""); setStep(step - 1); }} aria-label="Back"><ChevronLeft size={18} /></button>
+          ) : <Link href="/" className="e-stb" aria-label="Close"><X size={18} /></Link>}
           {STEPS.map((s2, k) => (
-            <span key={s2} className={k < step ? "x-done" : k === step ? "x-on" : undefined} aria-current={k === step ? "step" : undefined}><b>{k + 1}</b><i className="x-t">{s2}</i></span>
+            <span key={s2} role="listitem" className={k < step ? "e-done" : k === step ? "e-on" : undefined} aria-current={k === step ? "step" : undefined}><b>{k < step ? "✓" : k + 1}</b><i>{s2}</i></span>
           ))}
         </div>
       </div>
 
       {/* Mobile summary */}
-      <div className="border-b border-line lg:hidden">
-        <button type="button" onClick={() => setSummaryOpen(!summaryOpen)} className="wrap flex w-full items-center justify-between py-3 text-left">
+      <div className="e-bkm lg:hidden">
+        <button type="button" onClick={() => setSummaryOpen(!summaryOpen)} className="e-wrap flex w-full items-center justify-between py-3 text-left">
           <span className="min-w-0">
             <span className="block truncate text-[14px] font-medium">{d.legs.some((l) => l.from || l.to) ? d.legs.map((l) => `${l.from || "Where from"} → ${l.to || "Where to"}`).join(" · ") : "Your trip"}</span>
             <span className="muted block text-[12px]">{svc === "cargo" ? cargoLine : `${d.pax} ${d.pax === 1 ? "passenger" : "passengers"}`}{className === "Not chosen" ? "" : ` · ${className}`}{est.total ? ` · est. ${usd(est.total)}` : ""}</span>
           </span>
           <ChevronDown size={16} className={`transition ${summaryOpen ? "rotate-180" : ""}`} />
         </button>
-        {summaryOpen && <div className="wrap pb-4">{summary}</div>}
+        {summaryOpen && <div className="e-wrap pb-4">{summary}</div>}
       </div>
 
-      <div className="wrap grid gap-8 py-5 lg:grid-cols-[1fr_360px] lg:py-8">
+      <div className="e-wrap e-bk">
         <div className="min-w-0">
           {step === 0 && (
             <section>
@@ -640,23 +641,26 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
           {error && <p role="alert" className="mt-4 rounded-md border border-bad/20 bg-[#fdf2f1] px-3 py-2 text-[13px] font-medium text-bad">{error}</p>}
 
-          <div className="mt-6 hidden items-center justify-between lg:flex">
-            {step > 0 ? <button type="button" className="btn-ghost" onClick={() => { setError(""); setStep(step - 1); }}><ChevronLeft size={16} /> Back</button> : <span />}
-            <button type="button" className="btn-primary btn-lg" disabled={pending || (step === last && held)} onClick={step < last ? next : send}>{cta}</button>
+          <div className="e-bknav">
+            {step > 0 ? <button type="button" className="e-btn e-ol" onClick={() => { setError(""); setStep(step - 1); }}><ChevronLeft size={16} /> Back</button> : <span />}
+            <button type="button" className="e-btn" disabled={pending || (step === last && held)} onClick={step < last ? next : send}>{cta}</button>
           </div>
         </div>
 
-        <aside className="hidden lg:block"><div className="sticky top-24">{summary}</div></aside>
+        <aside className="e-bkside"><div className="e-bkstick">{summary}
+          <button type="button" className="e-btn e-bkgo" disabled={pending || (step === last && held)} onClick={step < last ? next : send}>{cta}</button>
+          <p className="e-fine">{svc === "jet" ? "Point to point total, positioning included. Subject to FET on U.S. flights. " : ""}No charge until you accept a quote.</p>
+        </div></aside>
       </div>
 
       {/* Mobile action bar */}
-      <div className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white lg:hidden">
-        <div className="wrap flex items-center justify-between gap-3 py-3">
+      <div className="pb-safe e-bkbar lg:hidden">
+        <div className="e-wrap flex items-center justify-between gap-3 py-3">
           <div className="min-w-0">
             <p className="text-[15px] font-semibold">{est.total ? usd(est.total) : "Free to request"}</p>
             <p className="muted text-[12px]">{est.total ? "Estimate. Operators quote the final price" : "Operators reply with jets and prices"}</p>
           </div>
-          <button type="button" className="btn-primary" disabled={pending || (step === last && held)} onClick={step < last ? next : send}>{cta}</button>
+          <button type="button" className="e-btn" disabled={pending || (step === last && held)} onClick={step < last ? next : send}>{cta}</button>
         </div>
       </div>
     </div>

@@ -20,6 +20,9 @@ const dur = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, 
 const dayShort = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
 const shift = (iso: string, n: number) => { const x = new Date(`${iso}T12:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 
+const city = (c: string) => findAirport(c)?.city?.split(",")[0] ?? c;
+const TRIP_LABEL: Record<string, string> = { one_way: "One way", round_trip: "Round trip", multi_leg: "Multi city" };
+
 export function ResultsHead({ t, cab }: { t: TripParams; cab: string }) {
   const l0 = t.legs[0];
   const bags = parseBags(t.bags);
@@ -28,23 +31,24 @@ export function ResultsHead({ t, cab }: { t: TripParams; cab: string }) {
   const best = fitClasses(t.pax, bagTotal(bags), t.legs).best;
   const low = best ? tripEstimate(t.legs, best).total ?? Infinity : Infinity;
   const href = (n: number) => `/search?${tripQuery({ ...t, legs: t.legs.map((l) => ({ ...l, date: l.date ? shift(l.date, n) : l.date })) })}${cab ? `&cab=${cab}` : ""}`;
+  const last = t.legs[t.legs.length - 1];
   return (
-    <div className="x-rhead">
-      <div className="x-wrap">
-        <div className="x-rs">
-          <div className="x-p">{t.legs.map((l, i) => <span key={i} style={{ display: "contents" }}>{i === 0 && <span className="x-pill">{short(l.from)}</span>}<XI n="plane" /><span className="x-pill">{short(l.to)}</span></span>)}</div>
-          <small>{l0?.date ? dayShort(l0.date) : "Date needed"} · {t.pax} {t.pax === 1 ? "traveler" : "travelers"}{bags ? ` · ${bagsText(bags) || "no bags"}` : ""}</small>
+    <div className="e-rhead">
+      <div className="e-wrap e-rhw">
+        <div className="e-rroute" data-x="route">
+          <p className="e-rt">{city(l0.from)} ({short(l0.from)}) <span aria-hidden>→</span> {city(last.to)} ({short(last.to)})</p>
+          <small>{l0?.date ? dayShort(l0.date) : "Date needed"} · {TRIP_LABEL[t.trip] ?? "One way"} · {t.pax} {t.pax === 1 ? "traveler" : "travelers"}{bags ? ` · ${bagsText(bags) || "no bags"}` : ""}</small>
         </div>
-        <details className="x-edit">
-          <summary className="x-ebtn">Edit</summary>
-          <div className="x-editp"><XBookBox initial={{ trip: t.trip, pax: t.pax, bags: t.bags, category: t.category, legs: t.legs.map((l) => ({ ...l, time: l.time ?? "" })) }} /></div>
+        <details className="e-redit">
+          <summary className="e-btn e-ol">Edit</summary>
+          <div className="e-reditp"><XBookBox initial={{ trip: t.trip, pax: t.pax, bags: t.bags, category: t.category, legs: t.legs.map((l) => ({ ...l, time: l.time ?? "" })) }} /></div>
         </details>
       </div>
       {strip.length > 1 && (
-        <nav className="x-days x-wrap" style={{ padding: 0 }} aria-label="Change date">
+        <nav className="e-wrap e-rdays" aria-label="Change date">
           {strip.map(({ n, d }) => (
-            <Link key={d} href={href(n)} className={n === 0 ? "x-on" : undefined} aria-current={n === 0 ? "date" : undefined}>
-              <span>{dayShort(d).replace(/^(\w+), /, "$1 ")}</span><b>{Number.isFinite(low) ? usd(low) : "Request"}</b>
+            <Link key={d} href={href(n)} className={n === 0 ? "e-on" : undefined} aria-current={n === 0 ? "date" : undefined}>
+              <span>{dayShort(d).replace(/^(\w+), /, "$1 ")}</span><b>{Number.isFinite(low) ? `from ${usd(low)}` : "Request"}</b>
             </Link>
           ))}
         </nav>
@@ -65,44 +69,72 @@ export function Departures({ t, cab }: { t: TripParams; cab: string }) {
     return Math.round(h * 60);
   };
   const book = (c: CategorySlug) => `/book?${tripQuery({ ...t, category: c })}`;
-  const who = `${t.pax} ${t.pax === 1 ? "traveler" : "travelers"}, ${party} ${party === 1 ? "bag" : "bags"}`;
-  const match = fit.tooBig ? "" : fit.longest == null ? `Matched to ${who}.`
-    : fit.fuelStop ? `Matched to ${who}. No business jet flies ${fit.longest.toLocaleString("en-US")} nm nonstop, so the operator plans a fuel stop.`
-    : `Matched to ${who} and ${fit.longest.toLocaleString("en-US")} nm nonstop.`;
+  const who = `${t.pax} ${t.pax === 1 ? "traveler" : "travelers"} and ${party} ${party === 1 ? "bag" : "bags"}`;
+  const n = fit.classes.length;
+  const count = fit.tooBig ? `No single jet carries ${who}` : `${n} ${n === 1 ? "class fits" : "classes fit"} ${who}`;
+  const match = fit.tooBig ? "" : fit.longest == null ? "" : fit.fuelStop ? `No business jet flies ${fit.longest.toLocaleString("en-US")} nm nonstop, so the operator plans a fuel stop.`
+    : `Every class shown flies ${fit.longest.toLocaleString("en-US")} nm nonstop.`;
   return (
-    <div className="x-wrap" id="flights">
-      <div className="x-rtop"><h1>Choose a category</h1><p>The whole jet, one point to point total, positioning included, subject to FET on U.S. flights. Operators quote specific aircraft next · {t.legs.length > 1 ? `${t.legs.length} flights · ` : ""}<span className="x-smp">Estimate</span></p><p className="x-match" data-x="match">{match}</p></div>
-      <div className="x-air">
-        {FLEET.map((c) => {
-          const cat = CATEGORIES.find((k) => k.slug === c)!;
-          const s = CLASS_SPECS[c];
-          const ok = fit.classes.includes(c);
-          const total = ok ? tripEstimate(t.legs, c).total : null;
-          return (
-            <article key={c} data-cat={c} data-seats={s.maxSeats} data-bags={s.bags} data-range={s.rangeNm} hidden={!ok} className={`x-airc${c === pick ? " x-on" : ""}`}>
-              <div className="x-airp"><FitImg src={s.photo ?? "/images/jet-placeholder.svg"} alt={`${cat.short}, ${cat.types[0]}`} frame={16 / 10} loading="lazy" /><span className={`x-airt${c === rec ? "" : " x-off"}`}>Best fit</span></div>
-              <div className="x-airb">
-                <div className="x-airh"><h2>{cat.name}</h2><span>{cat.types.slice(0, 3).join(" · ")}</span></div>
-                <ul className="x-airs">
-                  <li><XI n="users" />{s.maxSeats} seats</li>
-                  <li><XI n="lug" />{s.bags} bags</li>
-                  <li><XI n="ruler" />{s.rangeNm.toLocaleString("en-US")} nm</li>
-                  <li><XI n="clock" />{dur(mins(c))}</li>
-                </ul>
-                <div className="x-airf">
-                  <div><b>{total ? usd(total) : "On request"}</b><span>{total ? "Point to point total, taxes included" : "Priced by the operator"}</span></div>
-                  <Link className="x-btn" href={book(c)}>Choose</Link>
+    <div className="e-wrap e-res" id="flights">
+      <div className="e-rmain">
+        <div className="e-rtop">
+          <p className="e-cap">Step 2 · Choose a category</p>
+          <h1 data-x="count">{count}</h1>
+          <p data-x="match">{match}</p>
+          <p className="e-rest"><span className="x-smp">Estimate</span> Operators quote the total.</p>
+        </div>
+        <div className="e-rlist">
+          {FLEET.map((c) => {
+            const cat = CATEGORIES.find((k) => k.slug === c)!;
+            const s = CLASS_SPECS[c];
+            const ok = fit.classes.includes(c);
+            const total = ok ? tripEstimate(t.legs, c).total : null;
+            return (
+              <article key={c} data-cat={c} data-seats={s.maxSeats} data-bags={s.bags} data-range={s.rangeNm} hidden={!ok} className={`e-rc${c === pick ? " e-on" : ""}`}>
+                <div className="e-rph"><FitImg src={s.photo ?? "/images/jet-placeholder.svg"} alt={`${cat.short}, ${cat.types[0]}`} frame={16 / 10} loading="lazy" /><span className={`e-rtag${c === rec ? "" : " e-off"}`}>Best fit</span></div>
+                <div className="e-rbd">
+                  <h2>{cat.name}</h2>
+                  <p className="e-rty">{cat.types.slice(0, 3).join(", ")}</p>
+                  <ul className="e-rspec">
+                    <li><XI n="users" />{s.maxSeats} seats · {s.bags} bags</li>
+                    <li><XI n="ruler" />{s.rangeNm.toLocaleString("en-US")} nm range</li>
+                    <li><XI n="clock" />{dur(mins(c))} flight time</li>
+                  </ul>
                 </div>
-              </div>
-            </article>
-          );
-        })}
+                <div className="e-rbuy">
+                  <div><b>{total ? usd(total) : "On request"}</b><span>{total ? "est. total, point to point" : "Priced by the operator"}</span></div>
+                  <Link className={`e-btn${c === pick ? "" : " e-ol"}`} href={book(c)}>Select</Link>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <div className="e-rbig" data-x="toobig" hidden={!fit.tooBig}>
+          <p><b>More than one business jet carries this group.</b> The largest jets seat 16 with 18 bags. Request the trip and the desk plans it across more than one aircraft.</p>
+          <Link className="e-btn" href={`/book?${tripQuery(t)}`}>Request this trip</Link>
+        </div>
+        <p className="e-rfoot" data-x="note"><XI n="info" />Passenger details come next. Times are local at {findAirport(t.legs[0].from)?.name ?? t.legs[0].from}, and the operator confirms aircraft, crew and price before you pay.</p>
+        <div className="e-cta e-cta-lt e-rbun">
+          <div><h2>Need the hotel, car and driver too?</h2><p>Add them to this trip at the next step, or send the whole trip as one bundle request.</p></div>
+          <div className="e-acts"><Link className="e-btn e-ol" href="/trip-bundle#request">Trip bundle</Link></div>
+        </div>
       </div>
-      <div className="x-big" data-x="toobig" hidden={!fit.tooBig}>
-        <p><b>More than one business jet carries</b>The largest jets seat 16 with 18 bags. Request the trip and the desk plans it across more than one aircraft.</p>
-        <div><Link className="x-btn" href={`/book?${tripQuery(t)}`}>Request this trip</Link></div>
-      </div>
-      <p className="x-note" style={{ marginTop: 16 }}><XI n="info" />Passenger details come next. Your jet waits for you: times are local at {findAirport(t.legs[0].from)?.name ?? t.legs[0].from}, and the operator confirms aircraft, crew and price before you pay.</p>
+      <aside className="e-rside" aria-label="What every total includes">
+        <div className="e-rbox">
+          <p className="e-cap">Every total includes</p>
+          <ul className="e-tick">
+            <li>Whole jet, crew and positioning</li>
+            <li>Point to point pricing for {t.legs.length > 1 ? `all ${t.legs.length} flights` : "your flight"}</li>
+            <li>Subject to FET on U.S. flights</li>
+            <li>No charge until the operator confirms</li>
+          </ul>
+        </div>
+        <div className="e-rbox">
+          <p className="e-cap">Members</p>
+          <p>Members pay wholesale operator rates and get first access to one ways.</p>
+          <Link className="e-lnk" href="/membership">See membership</Link>
+        </div>
+      </aside>
     </div>
   );
 }

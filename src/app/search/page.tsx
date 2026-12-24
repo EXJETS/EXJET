@@ -115,7 +115,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <FlowSteps at={1} />
           <ResultsHead t={t} cab={cab} />
           <Departures t={t} cab={cab} />
-          <div className="x-wrap"><p className="x-note">{BROKER_SHORT} {SINGLE_ENTITY}</p></div>
+          <div className="e-wrap"><p className="e-fine e-rlegal">{BROKER_SHORT} {SINGLE_ENTITY}</p></div>
         </>
       ) : (<>
       <div className="border-b border-line bg-white">
@@ -145,7 +145,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         )}
       </div>
       </>)}
-      <div className="wrap py-6 lg:py-8">
+      {(fleetLive || !hasTrip) && <div className="wrap py-6 lg:py-8">
         {fleetLive && <>
         {hasTrip && <div className="x-jets"><h2>Or choose a specific jet</h2><p>Aircraft available from {t.legs[0].from}, each confirmed by its operator with your quote.</p></div>}
         {/* One row: class chips, one Filters sheet for everything else, and sort. */}
@@ -193,14 +193,14 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <Link href={bookAny} className="btn-primary">Request by class</Link>
         </div>}
 
-        <div className="mt-4 flex flex-col items-stretch justify-between gap-4 rounded-xl border border-line p-6 lg:flex-row lg:items-center">
+        {!hasTrip && <div className="mt-4 flex flex-col items-stretch justify-between gap-4 rounded-xl border border-line p-6 lg:flex-row lg:items-center">
           <div>
             <p className="text-[17px] font-medium">Need the hotel, car and driver too?</p>
             <p className="mt-1 text-[15px] text-graphite">Pick your jet, then add them under Add to this trip. Or send the whole trip as one bundle request.</p>
           </div>
           <Link href="/trip-bundle#request" className="btn-secondary">Trip bundle</Link>
-        </div>
-      </div>
+        </div>}
+      </div>}
     </>
   );
 }
