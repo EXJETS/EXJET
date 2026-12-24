@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { articles } from "@/content/articles";
-import { PageHead } from "@/components/Section";
-import { CharterBand } from "@/components/x/page";
+import { CharterBand, XHead } from "@/components/x/page";
 import { XI } from "@/components/x/icons";
 import { dateShort } from "@/lib/format";
 import { JsonLd, absUrl, breadcrumbs } from "@/components/JsonLd";
@@ -30,28 +29,28 @@ export default function InsightsPage() {
   return (
     <>
       <JsonLd data={[blog, breadcrumbs([["Insights", "/insights"]])]} />
-      <PageHead eyebrow="Insights" title="Guides for flying private." intro="Plain answers on charter, aircraft and ownership." />
+      <XHead crumbs={[["Home", "/"], ["Insights"]]} cap="Insights" title="Guides for flying private." intro="Plain answers on charter, aircraft and ownership." />
       <div className="x-wrap x-body">
         {lead && (
           <Link href={`/insights/${lead.slug}`} className="x-card x-feat">
             <div className="x-cap">{lead.category} · {lead.readMinutes} min read</div>
-            <h2 style={{ fontFamily: "Michroma, Inter Variable", fontWeight: 400, fontSize: 19, lineHeight: 1.3, color: "var(--navy)" }}>{lead.title}</h2>
+            <h2>{lead.title}</h2>
             <p>{lead.description}</p>
             <span className="x-lnk">Read the guide<XI n="cr" style={{ width: 16, height: 16 }} /></span>
           </Link>
         )}
-        <nav className="x-chips" aria-label="Topics" style={{ marginTop: 24 }}>
+        <nav className="x-chips" aria-label="Topics">
           {groups.map(([cat, list]) => <a key={cat} href={`#${slug(cat)}`} className="x-chip">{cat} <span>{list.length}</span></a>)}
         </nav>
         {groups.map(([cat, list]) => (
-          <section key={cat} id={slug(cat)} aria-labelledby={`${slug(cat)}-h`} style={{ marginTop: 40, scrollMarginTop: 96 }}>
-            <h2 id={`${slug(cat)}-h`} className="x-cap" style={{ marginBottom: 12 }}>{cat}</h2>
+          <section key={cat} id={slug(cat)} aria-labelledby={`${slug(cat)}-h`} className="x-grp">
+            <h2 id={`${slug(cat)}-h`}>{cat}<span>{list.length} guides</span></h2>
             <div className="x-cards">
               {list.map((a) => (
                 <Link key={a.slug} href={`/insights/${a.slug}`} className="x-card">
                   <h3>{a.title}</h3>
-                  <p style={{ flex: 1 }}>{a.description}</p>
-                  <p style={{ fontSize: 12 }}>{dateShort(a.publishedAt)} · {a.readMinutes} min read</p>
+                  <p>{a.description}</p>
+                  <p className="x-meta">{dateShort(a.publishedAt)} · {a.readMinutes} min read</p>
                 </Link>
               ))}
             </div>

@@ -11,9 +11,9 @@ export function AircraftCard({ a, query = "" }: { a: Aircraft; query?: string })
   const href = `/jets/${a.slug}${query ? `?${query}` : ""}`;
   const wifi = a.amenities.some((x) => x === "Wi-Fi" || x === "Starlink");
   return (
-    <article className="group">
+    <article className="group e-ac">
       <Link href={href} className="block">
-        <div className="relative overflow-hidden">
+        <div className="e-acph relative overflow-hidden">
           <PhotoSlider photos={a.photos} alt={`${a.manufacturer} ${a.type}`} category={a.category as CategorySlug} />
           <div className="absolute left-3 top-3 flex gap-1.5">
             {a.featured && <span className="pill bg-navy text-white ring-1 ring-metal/70">Featured</span>}
@@ -26,7 +26,7 @@ export function AircraftCard({ a, query = "" }: { a: Aircraft; query?: string })
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="caption">{categoryName(a.category)}</p>
-              <h3 className="mt-2.5 truncate text-[24px] font-light leading-[1.1] tracking-[-0.025em]">{a.year ? `${a.year} ` : ""}{a.manufacturer} {a.type}</h3>
+              <h3 className="mt-2 truncate text-[20px] font-semibold leading-[1.2] tracking-[-0.01em]">{a.year ? `${a.year} ` : ""}{a.manufacturer} {a.type}</h3>
             </div>
             <ArrowUpRight size={18} className="mt-1 shrink-0 text-palladium transition group-hover:text-ink" />
           </div>
@@ -36,7 +36,7 @@ export function AircraftCard({ a, query = "" }: { a: Aircraft; query?: string })
             {a.base_icao ? <span className="inline-flex items-center gap-1"><Runway size={13} /> <span className="code">{a.base_icao}</span></span> : null}
             {wifi && <span className="inline-flex items-center gap-1"><Wifi size={13} /> Wi-Fi</span>}
           </div>
-          <p className="code mt-3 text-[15px] font-medium">{rateLabel(a.category as CategorySlug)}</p>
+          <p className="code mt-3 text-[16px] font-semibold text-navy">{rateLabel(a.category as CategorySlug)}</p>
         </div>
       </Link>
     </article>
