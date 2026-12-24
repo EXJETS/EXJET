@@ -20,7 +20,7 @@ export function RfqSubmitted({ refCode, desk }: { refCode: string; desk?: { name
       <ol className="x-nx">
         {next.map(([i, t, d], k) => <li key={t}><span><XI n={i} /></span><div><b>{k + 1}. {t}</b><p>{d}</p></div></li>)}
       </ol>
-      <p className="x-lead x-rfqcq">Need a hotel, a car or a chauffeur at the other end? Add it on this trip, under Around this trip. The same desk arranges it.</p>
+      <p className="x-lead x-rfqcq">Need a hotel, a car or a chauffeur at the other end? Add one, or the full bundle, under Around this trip. The same desk arranges it.</p>
     </section>
   );
 }

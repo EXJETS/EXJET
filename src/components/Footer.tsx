@@ -7,7 +7,7 @@ import { Lockup } from "./x/icons";
 // one ways and Membership (Aircraft sales hidden Dec 21 2026).
 const COLS: { title: string; links: [string, string][] }[] = [
   { title: "Services", links: [["/private-jet-charter", "Jet charter"], ["/empty-legs", "Confirmed one ways"], ["/membership", "Membership"], ["/concierge", "Concierge"], ["/jets-for-sale", "Aircraft sales"], ["/fleet", "The fleet"], ["/aircraft", "Aircraft guide"], ["/range-map", "Range map"]] },
-  { title: "Concierge", links: [["/hotels", "Hotels"], ["/rental-cars", "Rental cars"], ["/chauffeur", "Chauffeur"], ["/jets-for-sale/acquisitions", "Aircraft search"], ["/jets-for-sale/sell", "Sell an aircraft"]] },
+  { title: "Concierge", links: [["/trip-bundle", "Trip bundle"], ["/hotels", "Hotels"], ["/rental-cars", "Rental cars"], ["/chauffeur", "Chauffeur"], ["/jets-for-sale/acquisitions", "Aircraft search"], ["/jets-for-sale/sell", "Sell an aircraft"]] },
   { title: "Destinations", links: [["/private-jet-charter/dallas", "Dallas"], ["/private-jet-charter/new-york", "New York"], ["/private-jet-charter/los-angeles", "Los Angeles"], ["/private-jet-charter/miami", "Miami"], ["/private-jet-charter/aspen", "Aspen"], ["/private-jet-charter/palm-beach", "Palm Beach"], ["/routes", "Popular routes"], ["/destinations", "All destinations"]] },
   { title: "Manage", links: [["/trips", "My trips"], ["/check-in", "Passengers"], ["/flight-status", "Flight status"], ["/account", "Account"]] },
   { title: "Travel information", links: [["/help#bags", "Bags"], ["/help#pets", "Pets"], ["/help#id", "ID and safety"], ["/how-it-works", "How it works"]] },

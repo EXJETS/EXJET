@@ -19,13 +19,15 @@ import { submitRfq } from "./actions";
 import { Iata, RoutePair } from "@/components/Iata";
 import { BROKER_SHORT, SINGLE_ENTITY } from "@/lib/legal";
 import { usToday } from "@/lib/today";
+import { BUNDLE_PARTS } from "@/lib/concierge";
+import { BedDouble, KeyRound } from "@/components/icons";
 
 type TripType = "one_way" | "round_trip" | "multi_leg";
 type Leg = { from: string; to: string; date: string; time: string };
 type Cargo = { weightLb: number; pieces: number; length: number; width: number; height: number; commodity: string; dg: boolean; temp: boolean };
 type Draft = {
   service: ServiceKind; trip: TripType; legs: Leg[]; pax: number; category: string; types: string[]; aircraft: string;
-  bags: Record<string, number>; pets: boolean; addons: string[]; notes: string; cargo: Cargo;
+  bags: Record<string, number>; pets: boolean; addons: string[]; bundle?: string[]; notes: string; cargo: Cargo;
 };
 const blankCargo = (): Cargo => ({ weightLb: 0, pieces: 1, length: 0, width: 0, height: 0, commodity: "", dg: false, temp: false });
 type AircraftInfo = { slug: string; name: string; seats: number; category: string; photo: string | null; sample: boolean } | null;
@@ -218,6 +220,31 @@ export function BookFlow({ initial, aircraft, account, resume }: {
     </div>
   );
 
+  // Trip bundle (Dec 24 2026, EXJET: "add bundle"): the hotel, rental car and chauffeur ride on the
+  // same request. The desk arranges each part and quotes it with its own price and terms.
+  const BUNDLE_ICONS: Record<string, typeof Check> = { hotel: BedDouble, car: KeyRound, chauffeur: JetChauffeur };
+  const bundle = d.bundle ?? [];
+  const Bundle = () => (
+    <div className="card p-4 x-bdl">
+      <p className="font-medium">Add to this trip</p>
+      <p className="muted text-[13px]">Trip bundle. Arranged by the same desk, timed to the flight, each part quoted on its own.</p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-3">
+        {BUNDLE_PARTS.map(({ id, label, note }) => {
+          const sel = bundle.includes(id);
+          const Icon = BUNDLE_ICONS[id] ?? Check;
+          return (
+            <button key={id} type="button" onClick={() => up({ bundle: sel ? bundle.filter((x) => x !== id) : [...bundle, id] })}
+              className={`flex items-start gap-3 rounded-lg border p-3 text-left transition ${sel ? "border-ink bg-mist" : "border-line hover:border-silver"}`}>
+              <Icon size={16} className="mt-0.5" />
+              <span className="flex-1"><span className="block text-[14px] font-medium">{label}</span><span className="muted block text-[12px]">{note}</span></span>
+              <span className={`grid h-4 w-4 place-items-center rounded border ${sel ? "border-ink bg-ink text-white" : "border-silver"}`}>{sel && <Check size={11} />}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   const summary = (
     <div className="card overflow-hidden">
       <RouteMap legs={d.legs.filter((l) => l.from && l.to)} className="h-44 w-full border-b border-line" />
@@ -244,6 +271,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
           <Row k={svc === "cargo" ? "Freighter" : "Aircraft"} v={className} />
           {d.types.length > 0 && <Row k="Preferred types" v={d.types.join(", ")} />}
           {d.addons.length > 0 && <Row k="Add ons" v={`${d.addons.length} selected`} />}
+          {bundle.length > 0 && <Row k="Trip bundle" v={bundle.map((b) => BUNDLE_PARTS.find((x) => x.id === b)?.label ?? b).join(", ")} />}
           <Row k="Sent to" v={deskFor(svc).email} />
         </dl>
         <div className="mt-4 rounded-lg bg-mist p-3">
@@ -569,6 +597,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
               </div>
 
               <AddOns />
+              {svc === "jet" && <Bundle />}
 
               <label className="card block p-4"><span className="font-medium">Notes for the trip desk</span> <span className="muted text-[13px]">(optional)</span>
                 <textarea className="field mt-2" rows={3} maxLength={2000} placeholder={svc === "airliner" ? "Group name, special seating, equipment, ground handling" : "Dietary needs, FBO preference, special requests"} value={d.notes} onChange={(e) => up({ notes: e.target.value })} />
@@ -603,6 +632,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
                   </>
                 )}
                 {d.addons.length > 0 && <ReviewRow k="Add ons" v={d.addons.map((a) => addonList.find((x) => x.id === a)?.label ?? a).join(", ")} onEdit={() => setStep(2)} />}
+                {bundle.length > 0 && <ReviewRow k="Trip bundle" v={bundle.map((b) => BUNDLE_PARTS.find((x) => x.id === b)?.label ?? b).join(", ")} onEdit={() => setStep(2)} />}
               </div>
               {sendNotes}
             </section>

@@ -38,6 +38,19 @@ describe("launch request forms", () => {
     expect(mail.map((m) => m.to_addr)).toContain("charter@exjet.com");
   });
 
+  it("charter RFQ with a trip bundle: the bundle is on the request and each part is a linked request on the trip", async () => {
+    const { submitRfq } = await import("@/app/book/actions");
+    const day = new Date(Date.now() + 12 * 86_400_000).toISOString().slice(0, 10);
+    const err = await submitRfq({ service: "jet", trip: "one_way", legs: [{ from: "KDAL", to: "KASE", date: day, time: "10:00" }], pax: 3, category: "", bags: {}, pets: false, bundle: ["hotel", "chauffeur"] })
+      .then((r) => r, (e: { url?: string }) => e);
+    const ref = (err as { url?: string }).url?.match(/EXJ-[A-Z0-9]+/)?.[0];
+    expect(ref).toBeTruthy();
+    expect((await one<{ notes: string }>("select notes from rfqs where ref = $1", [ref]))?.notes).toMatch(/Trip bundle: Hotel, Chauffeur/);
+    const parts = await q<{ service: string; inbox: string; details: Record<string, string> }>("select service, inbox, details from inquiries where details->>'trip' = $1 order by service", [ref]);
+    expect(parts.map((p) => p.service)).toEqual(["chauffeur", "hotel"]);
+    expect(parts.every((p) => p.inbox === "charter@exjet.com" && p.details.in === day && p.details.pax === "3")).toBe(true);
+  });
+
   it("confirmed one way request: routed to charter@exjet.com", async () => {
     const { submitInquiry } = await import("@/components/forms/actions");
     const r = await submitInquiry({ ok: false }, form({ service: "empty-legs", name: "Launch Test", email: "oneway.test@example.com", phone: "2145550101", d_route: "KDAL to KMIA" }));
@@ -78,6 +91,22 @@ describe("launch request forms", () => {
       expect(mail.find((m) => m.to_addr === "charter@exjet.com")?.subject).toMatch(/^Concierge, .* \(trip EXJ-ABC123\)$/);
       expect(mail.find((m) => m.to_addr === email)?.body).toMatch(/Nothing is held or charged until you confirm/);
     }
+  });
+
+  it("a trip bundle needs the flight and reaches charter@exjet.com as one concierge request", async () => {
+    const { submitInquiry } = await import("@/components/forms/actions");
+    await q("update inquiries set details = details - '_ip'");
+    const bad = await submitInquiry({ ok: false }, form({ service: "bundle", name: "Launch Test", email: "bundle.test@example.com", d_hotel: "Yes" }));
+    expect(bad.ok).toBe(false);
+    const r = await submitInquiry({ ok: false }, form({ service: "bundle", name: "Launch Test", email: "bundle.test@example.com", d_from: "KDAL", d_to: "Aspen (KASE)", d_depart: "2027-01-08", d_passengers: "4", d_hotel: "Yes", d_chauffeur: "Yes" }));
+    expect(r.ok).toBe(true);
+    const row = await one<{ inbox: string; details: Record<string, string> }>("select inbox, details from inquiries where ref = $1", [r.ref]);
+    expect(row?.inbox).toBe("charter@exjet.com");
+    expect(row?.details.hotel).toBe("Yes");
+    expect(row?.details.car).toBeUndefined();
+    const mail = await q<{ to_addr: string; subject: string; body: string }>("select to_addr, subject, body from outbox where related = $1", [r.ref]);
+    expect(mail.find((m) => m.to_addr === "charter@exjet.com")?.subject).toMatch(/^Concierge, trip bundle /);
+    expect(mail.find((m) => m.to_addr === "bundle.test@example.com")?.body).toMatch(/Nothing is held or charged until you confirm/);
   });
 
   it("aircraft sales requests reach sales@exjet.com", async () => {

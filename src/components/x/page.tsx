@@ -207,13 +207,13 @@ export function XSection({ cap, title, intro, href, label = "All", mist = false,
   );
 }
 
-const SVC_ICON: Record<string, string> = { charter: "plane", "empty-legs": "tko", membership: "gem", concierge: "bed", sale: "swap", group: "users", cargo: "box" };
+const SVC_ICON: Record<string, string> = { charter: "plane", "empty-legs": "tko", membership: "gem", concierge: "bed", bundle: "bell", sale: "swap", group: "users", cargo: "box" };
 
-/** The four services as hairline cards. */
+/** The services as hairline cards. */
 export function ServiceCards({ exclude }: { exclude?: SiteServiceKey | string }) {
   const list = SITE_SERVICES.filter((s) => s.key !== exclude);
   return (
-    <div className={`x-svc ${list.length >= 5 ? "x-s5" : list.length === 4 ? "x-s4" : "x-s3"}`}>
+    <div className={`x-svc ${list.length >= 6 ? "x-s6" : list.length === 5 ? "x-s5" : list.length === 4 ? "x-s4" : "x-s3"}`}>
       {list.map((s) => (
         <Link key={s.key} href={s.href} className="x-sv"><span className="x-ic"><XI n={SVC_ICON[s.key] ?? "plane"} /></span><h3>{s.label}</h3><p>{s.line}</p></Link>
       ))}

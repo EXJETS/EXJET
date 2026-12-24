@@ -12,6 +12,9 @@ import { airportByCode } from "@/lib/mkt/airports";
 import { createCharterRequest } from "@/lib/mkt/requests";
 import { tailLabel } from "@/lib/tails";
 import { showSamples, type Aircraft } from "@/lib/data";
+import { BUNDLE_PARTS } from "@/lib/concierge";
+import { inboxAddress } from "@/lib/catalog";
+import { findAirport } from "@/lib/airports";
 
 const Leg = z.object({
   from: z.string().regex(/^[A-Z0-9]{3,4}$/, "Use a 3 or 4 letter airport code"),
@@ -43,6 +46,7 @@ const Rfq = z.object({
   notes: z.string().max(2000).optional().default(""),
   types: z.array(z.string().max(40)).max(12).optional().default([]),
   addons: z.array(z.string().max(40)).max(8).optional().default([]),
+  bundle: z.array(z.enum(["hotel", "car", "chauffeur"])).max(3).optional().default([]),
   cargo: Cargo.optional(),
 }).superRefine((d, ctx) => {
   const svc = d.service;
@@ -103,18 +107,37 @@ export async function submitRfq(input: unknown): Promise<BookResult> {
   if (marketplaceEnabled() && d.service === "jet") {
     const native = await nativeRequest(user, d);
     if ("error" in native) return { ok: false, error: native.error };
-    if (native.tripRef) redirect(`/trips/${native.tripRef}?new=1`);
+    if (native.tripRef) { await addBundle(user, d, native.tripRef); redirect(`/trips/${native.tripRef}?new=1`); }
   }
 
   const ref = refCode("EXJ");
+  const bundleLine = d.service === "jet" && d.bundle.length ? `Trip bundle: ${[...new Set(d.bundle)].map((b) => BUNDLE_PARTS.find((x) => x.id === b)!.label).join(", ")}` : "";
+  if (bundleLine) d.notes = d.notes ? `${d.notes}\n${bundleLine}` : bundleLine;
   const bags = Object.fromEntries(Object.entries(d.bags).filter(([, n]) => n > 0));
   const [row] = await q<{ id: string }>(
     `insert into rfqs (ref, user_id, trip_type, legs, passengers, category, aircraft_id, bags, pets, notes, inbox, types, addons, service, cargo)
      values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$15,$11,$12,$13,$14) returning id`,
     [ref, user.id, d.trip, JSON.stringify(d.legs), d.service === "cargo" ? 0 : d.pax, category, aircraftId, JSON.stringify(d.service === "cargo" ? {} : bags), d.pets, d.notes || null,
       JSON.stringify(d.types), JSON.stringify([...new Set(d.addons)]), d.service, d.service === "cargo" && d.cargo ? JSON.stringify(d.cargo) : null, deskFor(d.service).inbox]);
+  await addBundle(user, d, ref);
   await onRfqCreated(row.id, user);
   redirect(`/trips/${ref}?new=1`);
+}
+
+// One linked request per bundle part, on the trip, so Around this trip lists it and the desk
+// sees it in the inquiries list. The flight request's own email already names the bundle.
+async function addBundle(user: NonNullable<Awaited<ReturnType<typeof currentUser>>>, d: Parsed, tripRef: string) {
+  if (d.service !== "jet") return;
+  const first = d.legs[0], last = d.legs.at(-1)!;
+  const back = d.legs.length > 1 && last.to === first.from;
+  const a = findAirport(first.to);
+  const base = { trip: tripRef, near: a ? `${a.city} (${first.to})` : first.to, in: first.date, ...(back ? { out: last.date } : {}), pax: String(d.pax), source: "Trip bundle, booking" };
+  const name = [user.first_name, user.last_name].filter(Boolean).join(" ") || user.email;
+  for (const id of [...new Set(d.bundle)]) {
+    const part = BUNDLE_PARTS.find((x) => x.id === id)!;
+    await q(`insert into inquiries (ref, service, user_id, name, email, phone, company, details, inbox) values ($1,$2,$3,$4,$5,$6,$7,$8::jsonb,$9)`,
+      [refCode("EXI"), part.topic, user.id, name, user.email, user.phone ?? null, user.company_name ?? null, JSON.stringify(base), inboxAddress("charter")]);
+  }
 }
 
 type Parsed = z.infer<typeof Rfq>;

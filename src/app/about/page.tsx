@@ -52,7 +52,7 @@ export default function AboutPage() {
         </div>
       </XSection>
 
-      <XSection cap="Services" title="Four services. One desk."><ServiceTiles /></XSection>
+      <XSection cap="Services" title="Every service. One desk."><ServiceTiles /></XSection>
       <ClosingCta />
     </>
   );

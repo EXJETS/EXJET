@@ -18,6 +18,7 @@ export default async function ContactPage() {
     { value: "private-jet-charter", label: "Jet charter" },
     { value: "empty-legs", label: "Confirmed one ways" },
     { value: "membership", label: "Membership" },
+    { value: "bundle", label: "Concierge: trip bundle" },
     { value: "hotel", label: "Concierge: hotel" },
     { value: "car-rental", label: "Concierge: rental car" },
     { value: "chauffeur", label: "Concierge: chauffeur" },

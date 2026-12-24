@@ -55,6 +55,8 @@ const GROUPS: { id: string; title: string; faqs: [string, string][] }[] = [
       ["Can EXJET arrange my hotel, car or driver?", "Yes. Choose Hotels, Cars or Chauffeur above the search, or Around this trip on your trip, and say what you want. The desk comes back with options."],
       ["How are they priced?", "Each option shows the provider's own price and terms before you confirm. Nothing is held or charged by sending a request."],
       ["Which cars and chauffeur vehicles?", "Model year 2022 or newer. Rental cars are luxury, performance and exotic only. Chauffeur vehicles come from an accepted list of executive sedans, SUVs and vans."],
+      ["What is a trip bundle?", "The jet plus any of a hotel, rental car and chauffeur, sent as one request. Choose Bundle above the search, Add to this trip when you book, or Add the full bundle on your trip."],
+      ["Is a bundle priced as a package?", "No package price is set. Each part comes back with its own price and terms, and you confirm any part on its own."],
       ["Who replies?", "The charter desk, from charter@exjet.com, so the flight and everything around it sit with one team."],
     ],
   },

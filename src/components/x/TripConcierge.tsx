@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { XI } from "./icons";
 import { q } from "@/lib/db";
-import { CONCIERGE, CONCIERGE_TOPICS, prefillHref } from "@/lib/concierge";
+import { BUNDLE, CONCIERGE, CONCIERGE_TOPICS, prefillHref } from "@/lib/concierge";
 import { findAirport } from "@/lib/airports";
 import type { Leg } from "@/lib/format";
 
@@ -24,6 +24,7 @@ export async function TripConcierge({ tripRef, legs, pax, userId, email }: { tri
       <h2 className="font-semibold">Around this trip</h2>
       <p className="muted mt-1 text-[13px]">Hotel, car and driver, arranged by the same desk. Options come back with the provider&apos;s price and terms.</p>
       <div className="x-tcq">
+        <Link href={prefillHref(BUNDLE, prefill)} className="x-tcqb"><XI n={BUNDLE.icon} />Add the full bundle<small>Hotel, car and driver in one request</small><XI n="cr" className="x-i x-ch" /></Link>
         {CONCIERGE.map((c) => <Link key={c.key} href={prefillHref(c, prefill)}><XI n={c.icon} />Add {c.key === "hotels" ? "a hotel" : c.key === "cars" ? "a rental car" : "a chauffeur"}<XI n="cr" className="x-i x-ch" /></Link>)}
       </div>
       {reqs.length > 0 && (

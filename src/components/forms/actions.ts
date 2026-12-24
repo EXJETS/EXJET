@@ -22,7 +22,7 @@ const contactSchema = z.object({
 // shown again from Dec 23 2026. Operator and partner inquiries go to the charter desk.
 // Concierge requests (hotels, rental cars, chauffeur, Dec 23 2026) go to the charter desk, the
 // one desk that holds the client's trip, until EXJET names a concierge inbox.
-const EXTRA_TOPICS: Record<string, Inbox> = { hotel: "charter", "car-rental": "charter", chauffeur: "charter", membership: "charter", "empty-legs": "charter", management: "sales", "dry-lease": "sales", fractional: "sales", general: "charter", "jet-for-sale": "sales", "sales-acquisition": "sales", "sell-aircraft": "sales", partnership: "charter" };
+const EXTRA_TOPICS: Record<string, Inbox> = { bundle: "charter", hotel: "charter", "car-rental": "charter", chauffeur: "charter", membership: "charter", "empty-legs": "charter", management: "sales", "dry-lease": "sales", fractional: "sales", general: "charter", "jet-for-sale": "sales", "sales-acquisition": "sales", "sell-aircraft": "sales", partnership: "charter" };
 const NEEDS_MESSAGE = new Set(["general", "partnership", "jet-for-sale"]);
 
 export async function submitInquiry(_prev: FormState, fd: FormData): Promise<FormState> {
@@ -42,6 +42,7 @@ export async function submitInquiry(_prev: FormState, fd: FormData): Promise<For
     if (k.startsWith("d_") && typeof v === "string" && v.trim()) details[k.slice(2)] = v.trim().slice(0, 2000);
   }
   if (NEEDS_MESSAGE.has(service) && !details.message) return { ok: false, error: "Add a short message." };
+  if (service === "bundle" && !details.trip && !(details.from && details.to && details.depart)) return { ok: false, error: "Add the flight: from, to and the date." };
 
   // Public form: at most 5 requests an hour per email address and per network address,
   // so it cannot be used to flood the desk or a third party's inbox with acknowledgements.

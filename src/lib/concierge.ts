@@ -8,7 +8,7 @@ import type { InquiryField } from "@/components/forms/InquiryForm";
 // Vehicle rules from EXJET (Nov 20 2026): chauffeur and rental cars 2022 or newer; rental cars
 // premium, luxury, performance and exotic only; chauffeur from the accepted list below.
 
-export type ConciergeKey = "hotels" | "cars" | "chauffeur";
+export type ConciergeKey = "hotels" | "cars" | "chauffeur" | "bundle";
 export type Concierge = {
   key: ConciergeKey;
   /** Inquiry topic: routes the request to the desk (see forms/actions.ts). */
@@ -117,8 +117,57 @@ export const CONCIERGE: Concierge[] = [
   },
 ];
 
-export const CONCIERGE_TOPICS = Object.fromEntries(CONCIERGE.map((c) => [c.topic, c.label])) as Record<string, string>;
-export const conciergeByKey = (k: ConciergeKey) => CONCIERGE.find((c) => c.key === k)!;
+// Trip bundle (Dec 24 2026, EXJET: "add bundle"): the jet plus a hotel, rental car and chauffeur
+// in one request, the way travel sites sell packages. No bundle price or discount is set, so none
+// is shown; the desk quotes each part with its own price and terms.
+const CLASS_CHOICE = ["Any jet that fits", "Light", "Midsize", "Super midsize", "Heavy", "Ultra long range"];
+export const BUNDLE: Concierge = {
+  key: "bundle", topic: "bundle", label: "Trip bundle", tab: "Bundle", href: "/trip-bundle", icon: "bell",
+  line: "Jet, hotel, rental car and chauffeur in one request.",
+  title: "The whole trip, in one request.",
+  intro: "The jet, the suite, the car and the driver. Tell us once. The desk arranges every part and sends one set of options.",
+  points: [
+    ["plane", "Jet first.", "Quoted by rated operators, as always."],
+    ["bell", "One request, one desk.", "Hotel, car and driver timed to the flight."],
+    ["check", "You choose each part.", "Every option shows its own price and terms."],
+  ],
+  fields: (p) => [
+    ...(p.trip ? [
+      { name: "destination", label: "Destination", required: true, defaultValue: p.near, wide: true, section: "Your trip" },
+      { name: "arrive", label: "Arriving", type: "date" as const, required: true, defaultValue: p.in },
+      { name: "leave", label: "Leaving", type: "date" as const, defaultValue: p.out },
+    ] : [
+      { name: "from", label: "From (city or airport)", required: true, section: "The flight" },
+      { name: "to", label: "To (city or airport)", required: true, defaultValue: p.near },
+      { name: "depart", label: "Depart", type: "date" as const, required: true, defaultValue: p.in },
+      { name: "return", label: "Return (optional)", type: "date" as const, defaultValue: p.out },
+      { name: "passengers", label: "Passengers", type: "number" as const, required: true, defaultValue: p.pax || "2" },
+      { name: "jet", label: "Jet", type: "select" as const, options: CLASS_CHOICE },
+    ]),
+    { name: "hotel", label: "Hotel", type: "checkbox", defaultValue: "Yes", section: "Add to the trip" },
+    { name: "car", label: "Rental car", type: "checkbox", defaultValue: "Yes" },
+    { name: "chauffeur", label: "Chauffeur", type: "checkbox", defaultValue: "Yes" },
+    { name: "stay", label: "Kind of stay", type: "select", options: ["Hotel suite", "Resort", "Private villa or residence", "No preference"], section: "How you like it" },
+    { name: "car_class", label: "Car", type: "select", options: ["Luxury sedan", "Luxury SUV", "Performance", "Exotic", "Convertible", "No preference"] },
+    { name: "vehicle", label: "Chauffeur vehicle", type: "select", options: VEHICLE_CHOICE },
+    { name: "rooms", label: "Rooms or suites", type: "number", defaultValue: "1" },
+  ],
+  faq: [
+    { q: "What is in a trip bundle?", a: "Your jet plus any of a hotel, a rental car and a chauffeur, sent as one request to one desk." },
+    { q: "Is a bundle cheaper?", a: "Each part is quoted at its own price and terms, shown before you confirm. Nothing is charged by sending a request." },
+    { q: "Can I bundle a flight I already requested?", a: "Yes. Open the trip and choose Add the full bundle. The city and dates come from the flight." },
+    { q: "Can I confirm only some parts?", a: "Yes. Confirm the jet alone, or any part with it. Each part stands on its own terms." },
+  ],
+};
+
+export const CONCIERGE_TOPICS = Object.fromEntries([...CONCIERGE, BUNDLE].map((c) => [c.topic, c.label])) as Record<string, string>;
+export const conciergeByKey = (k: ConciergeKey) => [...CONCIERGE, BUNDLE].find((c) => c.key === k)!;
+/** Parts of a bundle sent from the jet booking flow (Passenger step). */
+export const BUNDLE_PARTS = [
+  { id: "hotel", label: "Hotel", note: "Suite or villa at the destination", icon: "bed", topic: "hotel" },
+  { id: "car", label: "Rental car", note: "Delivered to the aircraft", icon: "key", topic: "car-rental" },
+  { id: "chauffeur", label: "Chauffeur", note: "Planeside pickup and drop off", icon: "car", topic: "chauffeur" },
+] as const;
 
 /** How a concierge request works: shown on every concierge page. */
 export const CONCIERGE_STEPS = [

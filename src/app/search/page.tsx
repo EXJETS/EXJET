@@ -192,6 +192,14 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           </div>
           <Link href={bookAny} className="btn-primary">Request by class</Link>
         </div>}
+
+        <div className="mt-4 flex flex-col items-stretch justify-between gap-4 rounded-xl border border-line p-6 lg:flex-row lg:items-center">
+          <div>
+            <p className="text-[17px] font-medium">Need the hotel, car and driver too?</p>
+            <p className="mt-1 text-[15px] text-graphite">Pick your jet, then add them under Add to this trip. Or send the whole trip as one bundle request.</p>
+          </div>
+          <Link href="/trip-bundle#request" className="btn-secondary">Trip bundle</Link>
+        </div>
       </div>
     </>
   );

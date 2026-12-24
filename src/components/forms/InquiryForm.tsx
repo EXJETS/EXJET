@@ -1,10 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { Fragment, useActionState } from "react";
 import { CheckCircle2 } from "@/components/icons";
 import { submitInquiry, type FormState } from "./actions";
 
-export type InquiryField = { name: string; label: string; type?: "text" | "number" | "date" | "time" | "select" | "textarea"; options?: string[]; required?: boolean; defaultValue?: string; wide?: boolean };
+export type InquiryField = { name: string; label: string; type?: "text" | "number" | "date" | "time" | "select" | "textarea" | "checkbox"; options?: string[]; required?: boolean; defaultValue?: string; wide?: boolean; section?: string };
 
 export function InquiryForm({
   service, fields = [], hidden = {}, topics, submitLabel = "Send inquiry", inboxLabel, defaults = {}, doneLine, messageLabel, detailsFirst = false, bare = false,
@@ -44,8 +44,17 @@ export function InquiryForm({
   );
   const detailBlock = fields.length > 0 ? (
         <div className="grid gap-4 sm:grid-cols-2">
-          {fields.map((f) => (
-            <label key={f.name} className={`block ${f.type === "textarea" || f.wide ? "sm:col-span-2" : ""}`}>
+          {fields.map((f, i) => f.type === "checkbox" && fields[i - 1]?.type === "checkbox" ? null : (
+            <Fragment key={f.name}>
+            {f.section && <p className="x-fsec sm:col-span-2">{f.section}</p>}
+            {f.type === "checkbox" ? (
+              <div className="x-chks sm:col-span-2">
+                {fields.slice(i).filter((_, j, a) => a.slice(0, j + 1).every((x) => x.type === "checkbox")).map((c) => (
+                  <label key={c.name} className="x-chk"><input type="checkbox" name={`d_${c.name}`} value="Yes" defaultChecked={c.defaultValue === "Yes"} /><span>{c.label}</span></label>
+                ))}
+              </div>
+            ) : (
+            <label className={`block ${f.type === "textarea" || f.wide ? "sm:col-span-2" : ""}`}>
               <span className="label">{f.label}</span>
               {f.type === "select" ? (
                 <select name={`d_${f.name}`} className="field" defaultValue={f.defaultValue ?? ""} required={f.required}>
@@ -58,6 +67,8 @@ export function InquiryForm({
                 <input name={`d_${f.name}`} type={f.type ?? "text"} className="field" min={f.type === "number" ? 0 : undefined} required={f.required} defaultValue={f.defaultValue} />
               )}
             </label>
+            )}
+            </Fragment>
           ))}
         </div>
   ) : null;
@@ -78,7 +89,7 @@ export function InquiryForm({
         </label>
       )}
 
-      {detailsFirst ? <>{detailBlock}{contactBlock}</> : <>{contactBlock}{detailBlock}</>}
+      {detailsFirst ? <>{detailBlock}{fields.some((f) => f.section) && <p className="x-fsec">Your details</p>}{contactBlock}</> : <>{contactBlock}{detailBlock}</>}
 
 
       <label className="block">
@@ -88,8 +99,7 @@ export function InquiryForm({
 
       <p className="text-[12px] leading-relaxed text-graphite">If you give a phone number, EXJET may call or text you about this request only. Message and data rates may apply; reply STOP to opt out. By sending you agree to the <a href="/legal/terms" className="underline">Terms</a> and <a href="/legal/privacy" className="underline">Privacy policy</a>.</p>
       {state.error && <p className="text-[14px] font-medium text-bad" role="alert">{state.error}</p>}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[12px] text-palladium">By sending, you agree to our <a href="/legal/terms" className="underline">Terms</a> and <a href="/legal/privacy" className="underline">Privacy policy</a>.</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
         <button className="btn-primary" disabled={pending}>{pending ? "Sending" : submitLabel}</button>
       </div>
     </form>

@@ -88,14 +88,13 @@ export default async function Trips() {
         <div className="mt-8 rounded-3xl bg-mist p-8 text-center">
           <JetProfile size={22} className="mx-auto" aria-hidden />
           <p className="mt-3 text-[18px] font-semibold">No trips yet</p>
-          <p className="mt-1 text-[14px] text-graphite">Enter your route and choose an aircraft class. Quotes appear here.</p>
-          <div className="mt-5 grid gap-2 sm:flex sm:justify-center"><Link href="/book" className="btn-primary h-12! rounded-lg!">Book a jet</Link><Link href="/aircraft" className="btn-secondary h-12! rounded-lg!">Aircraft guide</Link></div>
+          <p className="mt-1 text-[14px] text-graphite">Enter your route and choose an aircraft class. Quotes appear here, with any hotel, car or chauffeur you add.</p>
+          <div className="mt-5 grid gap-2 sm:flex sm:justify-center"><Link href="/book" className="btn-primary h-12! rounded-lg!">Book a jet</Link><Link href="/trip-bundle" className="btn-secondary h-12! rounded-lg!">Trip bundle</Link></div>
         </div>
       ) : rows.length === 0 ? null : (
         <>
-          <SectionHead title="Earlier requests" />
-          {upcoming.length ? <ul className="space-y-2">{upcoming.map((r) => <Card key={r.ref} r={r} />)}</ul> : null}
-          {past.length > 0 && <ul className="mt-2 space-y-2">{past.map((r) => <Card key={r.ref} r={r} />)}</ul>}
+          {upcoming.length > 0 && <><SectionHead title={native.length ? "Requests" : "Upcoming"} /><ul className="space-y-2">{upcoming.map((r) => <Card key={r.ref} r={r} />)}</ul></>}
+          {past.length > 0 && <><SectionHead title="Past" /><ul className="space-y-2">{past.map((r) => <Card key={r.ref} r={r} />)}</ul></>}
         </>
       )}
     </AppPage>

@@ -127,3 +127,6 @@ export const CheckCircle2 = CircleCheck;
 export type JetIcon = typeof JetProfile;
 /** Any EXJET icon component. */
 export type IconType = import("react").ComponentType<JetIconProps>;
+// Trip bundle parts (Dec 24 2026).
+export const BedDouble = make("bed", "<path d=\"M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8\"/><path d=\"M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4\"/><path d=\"M12 4v6\"/><path d=\"M2 18h20\"/>");
+export const KeyRound = make("key", "<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>");
