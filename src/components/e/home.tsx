@@ -98,7 +98,7 @@ export function SalesBand() {
         <div className="e-cap">Aircraft sales and acquisitions</div>
         <h2>Buy or sell, on and off market.</h2>
         <p>Private searches and private sales of approved types. $150,000 or 2%, whichever is greater.</p>
-        <div className="e-acts"><Link href="/jets-for-sale/acquisitions" className="e-btn e-lt">Start an acquisition</Link><Link href="/jets-for-sale/sell" className="e-btn e-gh">Sell your aircraft</Link></div>
+        <div className="e-acts"><Link href="/jets-for-sale/acquisitions" className="e-btn e-lt">Start a buyer brief</Link><Link href="/jets-for-sale/sell" className="e-btn e-gh">Sell your aircraft</Link></div>
       </div>
     </section>
   );
