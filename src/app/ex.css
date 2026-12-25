@@ -111,21 +111,33 @@ h3{font-size:var(--t-h3);line-height:1.3;letter-spacing:-.005em}
 .e-more{margin-top:24px}
 @media (min-width:960px){.e-more{display:none}}
 
-/* ---------- Home hero ---------- */
+/* ---------- Home hero ----------
+   Dec 25 2026 (EXJET: "the jets must fit in the photo card even the g700 all of it must show for
+   mobile and desktop"). No text or gradient over the jet. Phone: the 16:10 G700 card crop, then the
+   copy on navy. Desktop: copy on navy at left, the G700 photo in a right panel. The panel is 55% wide
+   and 480px tall from 960px (aspect 1.10 to 1.39) and 60% wide and 600px tall from 1200px (1.20 and
+   up). Positioned right and top, the whole G700 (x 0.40 to 0.965, y 0.09 to 0.48 of the photo) stays
+   in view for any panel aspect from 1.03 to 3.33. The left fade starts at 1200px, where the nose sits
+   at 17% or more of the panel width, past the 12% fade. */
 .e-hero{position:relative;background:var(--night);color:#fff;overflow:hidden}
-.e-hero picture,.e-hero img.e-bg{position:absolute;inset:0;width:100%;height:100%}
-.e-hero img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.e-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,49,0) 30%,rgba(4,26,49,.9) 100%)}
-.e-hero .e-copy{position:relative;z-index:1;padding-top:240px;padding-bottom:40px}
+.e-hph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--night)}
+.e-hph picture{display:block;width:100%;height:100%}
+.e-hph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.e-hero .e-copy{position:relative;z-index:1;padding-top:28px;padding-bottom:36px}
 .e-hero .e-cap{color:#D7DDE4}
-.e-hero h1{margin-top:16px;max-width:15ch;color:#fff}
-.e-hero p{margin-top:16px;max-width:34rem;color:#E3E8EE;font-size:var(--t-body)}
+.e-hero h1{margin-top:14px;max-width:15ch;color:#fff}
+.e-hero p{margin-top:14px;max-width:34rem;color:#E3E8EE;font-size:var(--t-body)}
 @media (min-width:960px){
+  .e-hero{height:480px}
+  .e-hph{position:absolute;top:0;right:0;bottom:0;width:55%;aspect-ratio:auto}
+  .e-hph img{object-position:100% 0%}
+  .e-hero .e-copy{height:100%;display:flex;flex-direction:column;justify-content:center;margin:0;max-width:none;width:45%;padding:0 32px 96px max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)))}
+  .e-hero h1{max-width:12ch;font-size:clamp(40px,4.2vw,60px)}
+}
+@media (min-width:1200px){
   .e-hero{height:600px}
-  .e-hero::after{background:linear-gradient(90deg,rgba(4,26,49,.82) 0%,rgba(4,26,49,.18) 62%,rgba(4,26,49,0) 100%)}
-  .e-hero img{object-position:center}
-  .e-hero .e-copy{padding-top:150px}
-  .e-hero h1{max-width:12.5ch}
+  .e-hph{width:60%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%);mask-image:linear-gradient(90deg,transparent 0,#000 12%)}
+  .e-hero .e-copy{width:40%;padding-bottom:112px}
 }
 
 /* ---------- Search card ---------- */
@@ -283,14 +295,13 @@ h3{font-size:var(--t-h3);line-height:1.3;letter-spacing:-.005em}
 /* The old footer and header are not used any more; keep their space from showing if cached. */
 .x-hd,.x-ft{display:none}
 
-/* ---------- Page head for service pages ---------- */
-.e-ph1{position:relative;background:var(--night);color:#fff;overflow:hidden}
-.e-ph1 picture,.e-ph1>img{position:absolute;inset:0;width:100%;height:100%}
-.e-ph1 img{width:100%;height:100%;object-fit:cover}
-.e-ph1::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,26,49,.15) 0%,rgba(4,26,49,.88) 100%)}
-.e-ph1 .e-copy{position:relative;z-index:1;padding-top:180px;padding-bottom:44px}
+/* ---------- Page head for service pages ----------
+   Dec 25 2026: with a photo, the copy and a 16:10 jet frame sit side by side on navy (stacked on
+   phones, copy first). No text or gradient over the jet. Without a photo, a quiet canvas band. */
+.e-ph1{position:relative;background:var(--navy);color:#fff;overflow:hidden}
+.e-ph1 .e-copy{position:relative;z-index:1;padding-top:40px;padding-bottom:40px}
+.e-ph1 .e-copy.e-g2{display:grid;gap:28px}
 .e-ph1.e-plain{background:var(--mist);color:var(--ink)}
-.e-ph1.e-plain::after{display:none}
 .e-ph1.e-plain .e-copy{padding-top:72px}
 .e-ph1 .e-cap{color:#D7DDE4}
 .e-ph1.e-plain .e-cap{color:var(--muted)}
@@ -299,8 +310,8 @@ h3{font-size:var(--t-h3);line-height:1.3;letter-spacing:-.005em}
 .e-ph1.e-plain p{color:var(--ink2)}
 .e-ph1 .e-acts{margin-top:24px}
 @media (min-width:960px){
-  .e-ph1::after{background:linear-gradient(90deg,rgba(4,26,49,.84) 0%,rgba(4,26,49,.2) 64%,rgba(4,26,49,0) 100%)}
-  .e-ph1 .e-copy{padding-top:120px;padding-bottom:96px;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end}
+  .e-ph1 .e-copy{padding-top:72px;padding-bottom:72px}
+  .e-ph1 .e-copy.e-g2{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:64px}
   .e-ph1.e-plain .e-copy{min-height:0;padding-top:96px;padding-bottom:72px}
 }
 /* Crumbs */
@@ -789,3 +800,24 @@ body:has(.e-sticky) .e-ft{padding-bottom:calc(104px + env(safe-area-inset-bottom
 .e-s4 p{font-size:14px;line-height:1.5;color:var(--muted);margin:0;flex:1}
 .e-s4 .e-lnk{margin-top:8px}
 .x-svc.x-s4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+/* ---------- One jet frame (Dec 25 2026) ----------
+   Every jet photo on the site: 16:10, the card crop, cover, centered. The whole aircraft shows at
+   every width because the frame and the crop share one aspect. Nothing is laid over it. */
+.e-jet{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:var(--r-lg);background:var(--night)}
+.e-jet.e-sq{border-radius:0}
+.e-jet img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.e-split .e-jet{border-radius:var(--r-lg)}
+.e-cl .e-jet{border-radius:0}
+.e-cl:hover .e-jet img{transform:none}
+.e-band .e-jet{border-radius:0}
+@media (min-width:960px){
+  .e-band{align-items:center;min-height:0}
+  .e-band .e-jet{order:2;border-radius:var(--r-lg);margin:72px max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad))) 72px 0}
+}
+.e-art .e-jet{border-radius:10px}
+@media (min-width:960px){.e-art .e-jet{border-radius:var(--r-card);margin-bottom:18px}}
+.e-mhero .e-ph{display:block;padding:0 var(--pad) 48px}
+@media (min-width:960px){.e-mhero{align-items:center}.e-mhero .e-ph{padding:72px max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad))) 72px 0}}
+.e-rtag{position:static;display:inline-block;margin-bottom:10px;padding:4px 10px;background:var(--mist);box-shadow:none}
+@media (min-width:720px){.e-rph{aspect-ratio:16/10;min-height:0;align-self:center;margin:16px 0 16px 16px;border-radius:8px}}

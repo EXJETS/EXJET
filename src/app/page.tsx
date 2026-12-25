@@ -19,10 +19,11 @@ export default function Home() {
   return (
     <>
       <section className="e-hero">
-        <picture>
-          <source media="(min-width:960px)" srcSet="/images/hero-g700-1280.webp 1280w, /images/hero-g700-2000.webp 2000w" sizes="100vw" />
-          <img src="/images/hero-g700-mobile.webp" alt="Gulfstream G700 in flight over open water" fetchPriority="high" />
-        </picture>
+        {/* Dec 25 2026: the whole G700 shows on every screen; no text or gradient over it (see ex.css). */}
+        <div className="e-hph"><picture>
+          <source media="(min-width:960px)" srcSet="/images/hero-g700-2000.webp" />
+          <img src="/images/card/gulfstream-g700-water-800.webp" srcSet="/images/card/gulfstream-g700-water-800.webp 800w, /images/card/gulfstream-g700-water-1200.webp 1200w" sizes="100vw" alt="Gulfstream G700 in flight over open water" fetchPriority="high" />
+        </picture></div>
         <div className="e-wrap e-copy">
           <div className="e-cap">Global Access, On-Demand.</div>
           <h1>Private jet charter, on your time.</h1>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Jet } from "@/components/e/Jet";
 import { CATEGORIES } from "@/lib/catalog";
 import { CLASS_SPECS, usd } from "@/lib/pricing";
 import { routes } from "@/content/routes";
@@ -68,7 +69,7 @@ export function MemberSplit() {
   const top = saved(100, SAVINGS.wholesaleLow);
   return (
     <section className="e-sec"><div className="e-wrap e-split">
-      <div className="e-ph"><img src="/images/bombardier-challenger-3500-water.webp" alt="Bombardier Challenger 3500 over open water" loading="lazy" /></div>
+      <Jet src="/images/bombardier-challenger-3500-water.webp" alt="Bombardier Challenger 3500 over open water" />
       <div>
         <div className="e-cap">Membership</div>
         <h2>Fly at wholesale operator rates.</h2>
@@ -112,7 +113,7 @@ export function ClassCards() {
         const s = CLASS_SPECS[slug];
         return (
           <Link key={slug} href={`/categories/${slug}`} className="e-cl">
-            <div className="e-im"><img src={s.photo ?? "/images/cessna-citation-xls-mountains.webp"} alt={`${cat.short}, ${cat.types[0]}`} loading="lazy" /></div>
+            <Jet src={s.photo ?? "/images/cessna-citation-xls-mountains.webp"} alt={`${cat.short}, ${cat.types[0]}`} round={false} />
             <div className="e-bd"><h3>{cat.short}</h3><span>{s.maxSeats} seats · {s.rangeNm.toLocaleString("en-US")} nm</span><b>{s.ratePerHour ? `From ${usd(s.ratePerHour)} an hour` : "Priced per trip"}</b></div>
           </Link>
         );
@@ -124,7 +125,7 @@ export function ClassCards() {
 export function SalesBand() {
   return (
     <section className="e-band">
-      <div className="e-ph"><img src="/images/gulfstream-g550-hills.webp" alt="Gulfstream G550 over green hills" loading="lazy" /></div>
+      <Jet src="/images/gulfstream-g550-hills.webp" alt="Gulfstream G550 over green hills" />
       <div className="e-bt">
         <div className="e-cap">Aircraft sales and acquisitions</div>
         <h2>Buy or sell, on and off market.</h2>
@@ -155,7 +156,7 @@ export function RouteList({ n = 6 }: { n?: number }) {
 
 const ART_PHOTO: Record<string, string> = {
   Costs: "gulfstream-g700-water", Membership: "bombardier-challenger-3500-water", Guides: "cessna-citation-xls-mountains",
-  Aircraft: "dassault-falcon-2000-mountains", Destinations: "gulfstream-g450-coast", Safety: "bombardier-global-8000-coast", Industry: "gulfstream-g550-hills", Ownership: "gulfstream-g550-hills",
+  Aircraft: "dassault-falcon-2000-mountains", Destinations: "gulfstream-g450-coast", Safety: "bombardier-challenger-3500-water", Industry: "gulfstream-g550-hills", Ownership: "gulfstream-g550-hills",
 };
 export function Reading() {
   const want = ["private-jet-charter-cost-per-hour", "is-a-private-jet-membership-worth-it", "confirmed-one-ways-vs-empty-legs"];
@@ -165,7 +166,7 @@ export function Reading() {
     <div className="e-arts">
       {list.map((a) => (
         <Link key={a.slug} href={`/insights/${a.slug}`} className="e-art">
-          <div className="e-im"><img src={`/images/${ART_PHOTO[a.category] ?? "gulfstream-g450-coast"}.webp`} alt="" loading="lazy" /></div>
+          <Jet src={`/images/${ART_PHOTO[a.category] ?? "gulfstream-g450-coast"}.webp`} alt="" />
           <div><div className="e-cap">{a.category}</div><h3>{a.title}</h3></div>
         </Link>
       ))}

@@ -5,6 +5,7 @@ import { SAVINGS, SAVINGS_BASIS, saved, usd0 } from "@/lib/member-savings";
 import { SITE_URL } from "@/lib/content-helpers";
 import { currentUser } from "@/lib/session";
 import Link from "next/link";
+import { Jet } from "@/components/e/Jet";
 import { XI } from "@/components/x/icons";
 import { MemberSavings, OneDesk, OperatorProof, XFaq, XRequest, XSection } from "@/components/x/page";
 import { Steps } from "@/components/brand/Editorial";
@@ -84,7 +85,7 @@ export default async function MembershipPage() {
             <a href="#savings" className="e-btn e-gh">See your savings</a>
           </div>
         </div>
-        <div className="e-ph"><img src="/images/bombardier-challenger-3500-water.webp" alt="Bombardier Challenger 3500 over open water" fetchPriority="high" /></div>
+        <div className="e-ph"><Jet src="/images/bombardier-challenger-3500-water.webp" alt="Bombardier Challenger 3500 over open water" eager /></div>
       </section>
 
       <MemberSavings />

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ExjetLockup } from "@/components/BrandMark";
+import { Jet } from "@/components/e/Jet";
 
 // Sign in and account pages share one frame: the aircraft and the promise on
 // the left on desktop, a short navy band on phones, the form on white.
@@ -7,10 +8,9 @@ export function AuthShell({ eyebrow, title, intro, children, aside }: { eyebrow:
   return (
     <div className="lg:grid lg:min-h-[calc(100svh-84px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <div className="relative hidden overflow-hidden bg-night lg:block">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/hero-g700-1280.webp" alt="Gulfstream G700 in flight" className="absolute inset-0 h-full w-full object-cover object-[60%_50%] opacity-80" />
-        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-night/10" />
-        <div className="relative flex h-full flex-col justify-end p-12 text-white xl:p-16">
+        {/* Dec 25 2026: the whole G700 in one 16:10 frame, the promise below it. */}
+        <div className="relative flex h-full flex-col justify-center gap-10 p-12 text-white xl:p-16">
+          <Jet src="/images/gulfstream-g700-water.webp" alt="Gulfstream G700 in flight" />
           <ExjetLockup width={300} />
           <p className="mt-8 max-w-sm text-[14px] leading-relaxed text-white/70">Jet charter, confirmed one ways, membership and aircraft sales for executives. One desk, Dallas Fort Worth.</p>
         </div>

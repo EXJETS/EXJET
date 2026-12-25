@@ -17,7 +17,7 @@ export const SERVICE_VISUALS: Record<SiteServiceKey, ServiceVisual> = {
   membership: { kind: "card" },
   concierge: { kind: "photo", src: "/images/gulfstream-g450-coast.webp", alt: "Gulfstream G450 in flight along the coast" },
   bundle: { kind: "photo", src: "/images/gulfstream-g450-coast.webp", alt: "Gulfstream G450 in flight along the coast" },
-  sale: { kind: "photo", src: "/images/bombardier-global-8000-coast.webp", alt: "Bombardier Global 8000 over the coast" },
+  sale: { kind: "photo", src: "/images/gulfstream-g550-hills.webp", alt: "Gulfstream G550 in flight over hills" },
   management: { kind: "photo", src: "/images/gulfstream-g550-hills.webp", alt: "Gulfstream G550 in flight over hills" },
   group: { kind: "card" },
   cargo: { kind: "art", category: "heavy" },
@@ -42,6 +42,29 @@ export const PHOTO_META: Record<string, PhotoMeta> = {
   "/images/dassault-falcon-2000-mountains.webp": { w: 900, h: 616, box: [0.03, 0.08, 0.97, 0.8] },
   "/images/bombardier-global-8000-coast.webp": { w: 1800, h: 804, box: [0.05, 0.25, 0.73, 0.7] },
 };
+
+// Dec 25 2026 (EXJET: "the jets must fit in the photo card even the g700 all of it must show for mobile
+// and desktop"): every jet photo has a 16:10 card crop in /images/card, made from the full photo with
+// the whole aircraft centered at about 84% of the width (Falcon 2000 94%, the photo is tight). Shown in
+// a 16:10 frame with object-fit cover, nothing of the aircraft is cut at any screen width.
+const CARD_OF: Record<string, string> = {
+  "/images/hero-g700-2000.webp": "gulfstream-g700-water",
+  "/images/hero-g700-1280.webp": "gulfstream-g700-water",
+  "/images/hero-g700-800.webp": "gulfstream-g700-water",
+  "/images/hero-g700-mobile.webp": "gulfstream-g700-water",
+  "/images/gulfstream-g700-water.webp": "gulfstream-g700-water",
+  "/images/bombardier-challenger-3500-water.webp": "bombardier-challenger-3500-water",
+  "/images/cessna-citation-xls-mountains.webp": "cessna-citation-xls-mountains",
+  "/images/gulfstream-g550-hills.webp": "gulfstream-g550-hills",
+  "/images/gulfstream-g450-coast.webp": "gulfstream-g450-coast",
+  "/images/dassault-falcon-2000-mountains.webp": "dassault-falcon-2000-mountains",
+};
+export const CARD_RATIO = 16 / 10;
+/** The 16:10 card crop of a jet photo: src and srcSet, or null when the photo has none. */
+export function cardPhoto(src: string): { src: string; srcSet: string } | null {
+  const n = CARD_OF[src];
+  return n ? { src: `/images/card/${n}-800.webp`, srcSet: `/images/card/${n}-800.webp 800w, /images/card/${n}-1200.webp 1200w` } : null;
+}
 
 export const G700_SRCSET = "/images/hero-g700-800.webp 800w, /images/hero-g700-1280.webp 1280w, /images/hero-g700-2000.webp 2000w";
 

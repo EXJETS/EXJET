@@ -92,8 +92,9 @@ export function Departures({ t, cab }: { t: TripParams; cab: string }) {
             const total = ok ? tripEstimate(t.legs, c).total : null;
             return (
               <article key={c} data-cat={c} data-seats={s.maxSeats} data-bags={s.bags} data-range={s.rangeNm} hidden={!ok} className={`e-rc${c === pick ? " e-on" : ""}`}>
-                <div className="e-rph"><FitImg src={s.photo ?? "/images/jet-placeholder.svg"} alt={`${cat.short}, ${cat.types[0]}`} frame={16 / 10} loading="lazy" /><span className={`e-rtag${c === rec ? "" : " e-off"}`}>Best fit</span></div>
+                <div className="e-rph"><FitImg src={s.photo ?? "/images/jet-placeholder.svg"} alt={`${cat.short}, ${cat.types[0]}`} frame={16 / 10} loading="lazy" /></div>
                 <div className="e-rbd">
+                  <span className={`e-rtag${c === rec ? "" : " e-off"}`}>Best fit</span>
                   <h2>{cat.name}</h2>
                   <p className="e-rty">{cat.types.slice(0, 3).join(", ")}</p>
                   <ul className="e-rspec">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Jet } from "@/components/e/Jet";
 import { XBookBox } from "@/components/x/XBookBox";
 import { XSvcTabs } from "@/components/x/SvcTabs";
 import { XI } from "@/components/x/icons";
@@ -21,8 +22,8 @@ export function XHead({ cap, title, intro, crumbs, photo, aside, facts, children
   aside?: React.ReactNode; facts?: Fact[];
   children?: React.ReactNode; actions?: React.ReactNode;
 }) {
-  // Dec 24 2026 rebuild: a photo head runs the jet full bleed with the copy over a navy fade;
-  // without a photo the head is a quiet canvas band.
+  // Dec 25 2026: a photo head puts the copy and a 16:10 jet frame side by side on navy (copy first
+  // on phones); without a photo the head is a quiet canvas band.
   const copy = (
     <div>
       {crumbs && (
@@ -38,13 +39,10 @@ export function XHead({ cap, title, intro, crumbs, photo, aside, facts, children
   );
   return (
     <div className={`e-ph1${photo ? "" : " e-plain"}`}>
-      {photo && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={photo.src} srcSet={photo.srcSet} sizes="100vw" alt={photo.alt} fetchPriority="high" style={photo.position ? { objectPosition: photo.position } : undefined} />
-      )}
-      <div className={`e-wrap e-copy${aside && !photo ? " e-g" : ""}`}>
+      {/* Dec 25 2026: the photo sits beside the copy in one 16:10 jet frame, never under the text. */}
+      <div className={`e-wrap e-copy${photo ? " e-g2" : aside ? " e-g" : ""}`}>
         {copy}
-        {aside && !photo && <div className="e-side">{aside}</div>}
+        {photo ? <Jet src={photo.src} alt={photo.alt} eager /> : aside && <div className="e-side">{aside}</div>}
       </div>
       {facts && <div className="e-wrap e-kids"><XFacts items={facts} dark={!!photo} /></div>}
       {children && <div className="e-wrap e-kids">{children}</div>}
@@ -102,7 +100,7 @@ export function MemberBand({ title = `Save up to ${usd0(saved(100, SAVINGS.whole
   // Dec 24 2026 rebuild: one navy band with the photo, the two plans and one action.
   return (
     <section className="e-band" aria-label="EXJET Membership">
-      <div className="e-ph"><img src="/images/bombardier-challenger-3500-water.webp" alt="Bombardier Challenger 3500 over open water" loading="lazy" /></div>
+      <Jet src="/images/bombardier-challenger-3500-water.webp" alt="Bombardier Challenger 3500 over open water" />
       <div className="e-bt">
         <div className="e-cap">{cap}</div>
         <h2>{title}</h2>
