@@ -2,6 +2,8 @@
 // booking path and its own aircraft classes. Private jet classes live in
 // catalog.ts (CATEGORIES) because listings and pricing use them.
 
+import { CLASS_SPECS, usd } from "./pricing";
+import { CONCIERGE_SHOWN } from "./site-flags";
 export type ServiceKind = "jet" | "airliner" | "cargo";
 
 export type ServiceClass = {
@@ -9,8 +11,11 @@ export type ServiceClass = {
   name: string;
   short: string;
   examples: string[];
+  types: string[];         // types the client can pick as preferred
   seats?: number;          // airliner: typical maximum seats
   payloadLb?: number;      // cargo: typical maximum payload
+  volumeCuft?: number;     // cargo: typical usable volume, main and lower deck
+  piece?: { l: number; w: number; h: number }; // cargo: largest single piece, inches
   rangeNm: number;
   cruiseKts: number;
   scale: number;           // drawing size on the class card
@@ -18,20 +23,15 @@ export type ServiceClass = {
 };
 
 export const AIRLINER_CLASSES: ServiceClass[] = [
-  { slug: "regional", name: "Regional jet", short: "Regional", examples: ["Embraer E175", "CRJ900", "Embraer E190"], seats: 100, rangeNm: 2000, cruiseKts: 430, scale: 0.7, bestFor: "Teams, wedding parties and short hops into smaller airports" },
-  { slug: "narrowbody", name: "Narrowbody airliner", short: "Narrowbody", examples: ["Airbus A320", "Boeing 737-800", "Airbus A321"], seats: 220, rangeNm: 3000, cruiseKts: 450, scale: 0.8, bestFor: "Sports teams, tours and corporate groups up to about 220" },
-  { slug: "long-range-narrowbody", name: "Long range narrowbody", short: "Long range narrowbody", examples: ["Boeing 757-200", "Airbus A321LR", "Boeing 737 MAX 8"], seats: 220, rangeNm: 3900, cruiseKts: 460, scale: 0.85, bestFor: "Transatlantic groups and longer domestic trips" },
-  { slug: "widebody", name: "Widebody airliner", short: "Widebody", examples: ["Boeing 767-300ER", "Airbus A330", "Boeing 787"], seats: 330, rangeNm: 6000, cruiseKts: 470, scale: 0.92, bestFor: "Large groups, events and long haul programs" },
-  { slug: "large-widebody", name: "Large widebody", short: "Large widebody", examples: ["Boeing 777-300ER", "Airbus A350", "Boeing 747-8"], seats: 450, rangeNm: 7300, cruiseKts: 485, scale: 1, bestFor: "Pilgrimages, tours and evacuations at the largest scale" },
+  { slug: "regional", name: "Regional", short: "Regional", types: ["CRJ200", "CRJ550", "CRJ700", "CRJ900", "CRJ1000", "ERJ135", "ERJ145", "ERJ170", "ERJ190", "ERJ195"], examples: ["CRJ900", "ERJ145", "ERJ190"], seats: 130, rangeNm: 1800, cruiseKts: 430, scale: 0.7, bestFor: "Teams, wedding parties and short hops into smaller airports" },
+  { slug: "narrowbody", name: "Narrow body", short: "Narrow body", types: ["A220", "A320", "B737", "B757"], examples: ["A320", "B737", "B757"], seats: 240, rangeNm: 3500, cruiseKts: 450, scale: 0.82, bestFor: "Sports teams, tours and corporate groups" },
+  { slug: "widebody", name: "Wide body", short: "Wide body", types: ["A330", "A340", "A350", "A380", "B747", "B767", "B777", "B787"], examples: ["B767", "B777", "A330"], seats: 500, rangeNm: 7500, cruiseKts: 480, scale: 1, bestFor: "Large groups, events and long haul programs" },
 ];
 
 export const CARGO_CLASSES: ServiceClass[] = [
-  { slug: "express", name: "Express freighter", short: "Express", examples: ["Cessna Caravan", "Pilatus PC-12", "Learjet 35 freighter"], payloadLb: 3000, rangeNm: 1000, cruiseKts: 260, scale: 0.6, bestFor: "Urgent parts, AOG spares and time critical documents" },
-  { slug: "turboprop", name: "Turboprop freighter", short: "Turboprop", examples: ["ATR 72F", "Saab 340F", "Dash 8 freighter"], payloadLb: 16000, rangeNm: 900, cruiseKts: 270, scale: 0.72, bestFor: "Regional pallets and island or short runway deliveries" },
-  { slug: "narrowbody-freighter", name: "Narrowbody freighter", short: "Narrowbody", examples: ["Boeing 737-800BCF", "Boeing 757-200F", "Airbus A321P2F"], payloadLb: 85000, rangeNm: 2500, cruiseKts: 450, scale: 0.82, bestFor: "Full pallet loads, e-commerce and automotive parts" },
-  { slug: "widebody-freighter", name: "Widebody freighter", short: "Widebody", examples: ["Boeing 767-300F", "Airbus A330-200F"], payloadLb: 125000, rangeNm: 3200, cruiseKts: 465, scale: 0.92, bestFor: "Main deck pallets, perishables and project cargo" },
-  { slug: "heavy-freighter", name: "Heavy freighter", short: "Heavy", examples: ["Boeing 777F", "Boeing 747-400F", "Boeing 747-8F"], payloadLb: 230000, rangeNm: 4400, cruiseKts: 480, scale: 1, bestFor: "Intercontinental volume, livestock and humanitarian lift" },
-  { slug: "outsize", name: "Outsize freighter", short: "Outsize", examples: ["Antonov An-124", "Boeing 747 nose loader"], payloadLb: 260000, rangeNm: 2900, cruiseKts: 430, scale: 1, bestFor: "Oversize machinery, energy equipment and heavy vehicles" },
+  { slug: "narrowbody-freighter", name: "Narrow body freighter", short: "Narrow body", types: ["B737-400F", "B737-800BCF", "B757-200F", "A321P2F"], examples: ["B737-800BCF", "B757-200F", "A321P2F"], payloadLb: 87000, volumeCuft: 6600, piece: { l: 238, w: 125, h: 80 }, rangeNm: 2500, cruiseKts: 450, scale: 0.82, bestFor: "Full pallet loads, e-commerce and automotive parts" },
+  { slug: "widebody-freighter", name: "Wide body freighter", short: "Wide body", types: ["B767-300F", "A330-200F", "A330P2F", "MD-11F", "B777F", "B747-400F", "B747-8F"], examples: ["B767-300F", "B777F", "B747-8F"], payloadLb: 300000, volumeCuft: 30000, piece: { l: 480, w: 125, h: 118 }, rangeNm: 4400, cruiseKts: 470, scale: 1, bestFor: "Main deck pallets, perishables, livestock and project cargo" },
+  { slug: "outsize", name: "Outsize freighter", short: "Outsize", types: ["An-124"], examples: ["An-124"], payloadLb: 260000, volumeCuft: 35000, piece: { l: 1400, w: 252, h: 170 }, rangeNm: 2900, cruiseKts: 430, scale: 1, bestFor: "Oversize machinery, energy equipment and heavy vehicles" },
 ];
 
 export function classesFor(kind: ServiceKind): ServiceClass[] {
@@ -43,7 +43,7 @@ export function serviceClassName(kind: ServiceKind, slug: string | null | undefi
   return classesFor(kind).find((c) => c.slug === slug)?.name ?? null;
 }
 
-export const ADDONS_BY_SERVICE: Record<ServiceKind, { id: string; label: string; note: string }[]> = {
+const ALL_ADDONS: Record<ServiceKind, { id: string; label: string; note: string }[]> = {
   jet: [
     { id: "catering", label: "Catering", note: "Menu shared after booking" },
     { id: "car_departure", label: "Car to the departure FBO", note: "Chauffeur pickup" },
@@ -67,8 +67,18 @@ export const ADDONS_BY_SERVICE: Record<ServiceKind, { id: string; label: string;
   ],
 };
 
+// Dec 25 2026 (EXJET: "Leave the website just for jet charter empty legs and membership and aircraft
+// sales and acquisitions for now"): the two car add ons on a charter request are hidden, not deleted,
+// with the concierge. They come back with CONCIERGE_SHOWN.
+const CAR_ADDONS = new Set(["car_departure", "car_arrival"]);
+export const ADDONS_BY_SERVICE: Record<ServiceKind, { id: string; label: string; note: string }[]> = {
+  ...ALL_ADDONS,
+  jet: ALL_ADDONS.jet.filter((a) => CONCIERGE_SHOWN || !CAR_ADDONS.has(a.id)),
+};
+
+// Labels cover every add on, hidden ones too, so older requests still read correctly.
 export const ADDON_LABEL: Record<string, string> = Object.fromEntries(
-  Object.values(ADDONS_BY_SERVICE).flat().map((a) => [a.id, a.label]),
+  Object.values(ALL_ADDONS).flat().map((a) => [a.id, a.label]),
 );
 
 export type Faq = { q: string; a: string };
@@ -85,6 +95,7 @@ export type ServiceLine = {
   headline: string;
   intro: string;
   heroImage: string | null;
+  heroAlt?: string;
   points: { title: string; body: string }[];
   uses: string[];
   faqs: Faq[];
@@ -101,73 +112,74 @@ export const SERVICE_LINES: ServiceLine[] = [
     keywords: ["private jet charter", "charter a private jet", "private jet rental", "Dallas private jet charter", "on demand private jet"],
     eyebrow: "Private jet charter",
     headline: "Book a private jet on demand.",
-    intro: "Light jets to ultra long range. Choose a class, see an estimate for your route and get quotes from certificated operators, usually within hours.",
+    intro: "Light jets to ultra long range. Quoted within hours.",
     heroImage: "/images/hero-g700-1280.webp",
+    heroAlt: "Gulfstream G700 in flight over turquoise water",
     points: [
-      { title: "Six classes", body: "Light, midsize, super midsize, heavy, ultra long range and VIP airliners." },
-      { title: "Estimates up front", body: "Flight time and a starting price for every class before you send a request." },
-      { title: "Part 135 operators only", body: "Every quote names the certificated operator holding operational control." },
-      { title: "One trip page", body: "Quotes, chat, manifest and documents in one place." },
+      { title: "Six classes", body: "Light to VIP airliner." },
+      { title: "Estimates up front", body: "Flight time and price before you ask." },
+      { title: "Part 135 only", body: "Every quote names the operator." },
+      { title: "One trip page", body: "Quotes, manifest and documents." },
     ],
     uses: ["Business trips with same day returns", "Family travel and holidays", "Multi city roadshows", "Last minute and one way flights"],
     faqs: [
-      { q: "How much does it cost to charter a private jet?", a: "Pricing depends on the aircraft class and flight time. EXJET shows an estimate for each class from starting hourly rates, for example from $6,500 an hour for midsize and super midsize jets before 7.5% federal excise tax. Operators then quote the final all in price." },
-      { q: "How fast can I get a quote?", a: "Our desk targets a first quote within 2 hours of a complete request. Simple domestic trips are often quoted sooner." },
-      { q: "Who operates my flight?", a: "An FAA Part 135 certificated operator named on your quote and contract. EXJET is the booking platform and does not operate aircraft." },
-      { q: "Can I book one way?", a: "Yes. Choose one way, round trip or multi leg on the booking form. One way pricing can include positioning, which the quote shows." },
-      { q: "Can I bring my pet?", a: "Most operators allow pets in the cabin. Tell us on the trip details step and the quote confirms the aircraft accepts them." },
+      { q: "How much does it cost to charter a private jet?", a: `By class and flight time. Midsize from ${usd(CLASS_SPECS.midsize.ratePerHour)} an hour before 7.5% FET.` },
+      { q: "How fast can I get a quote?", a: "Within 2 hours of a complete request." },
+      { q: "Who operates my flight?", a: "The FAA Part 135 operator named on your quote." },
+      { q: "Can I book one way?", a: "Yes. One way, round trip or multi leg." },
+      { q: "Can I bring my pet?", a: "Most aircraft accept pets. Note it in trip details." },
     ],
   },
   {
     kind: "airliner",
-    slug: "airliner-charter",
-    name: "Airliner charter",
-    nav: "Airliners",
-    seoTitle: "Airliner Charter | Group Charter Flights for 50 to 450 Passengers",
-    seoDescription: "Charter a full airliner for teams, tours, events and corporate groups. Regional jets to Boeing 777s, quoted by certificated airlines and charter operators.",
+    slug: "group-charter",
+    name: "Group charter",
+    nav: "Group charter",
+    seoTitle: "Group Charter | Airliner Charter Flights for 50 to 450 Passengers",
+    seoDescription: "Charter a full airliner for teams, tours, events and corporate groups. Regional jets to the Boeing 777 and Airbus A380, quoted by certificated airlines and charter operators.",
     keywords: ["airliner charter", "group charter flight", "charter a Boeing 737", "sports team charter", "corporate group charter"],
-    eyebrow: "Airliner charter",
+    eyebrow: "Group charter",
     headline: "Charter an airliner for your whole group.",
-    intro: "Regional jets to large widebodies for sports teams, tours, events and corporate travel. One request, quotes from certificated carriers.",
+    intro: "Regional, narrow body and wide body. 50 to 450 seats.",
     heroImage: null,
     points: [
-      { title: "50 to 450 seats", body: "Regional, narrowbody, long range narrowbody, widebody and large widebody." },
-      { title: "Your schedule", body: "Fly when the group is ready, from the airports that suit you." },
-      { title: "Certificated carriers", body: "Part 121 and Part 135 carriers and foreign air carriers with the right authority." },
-      { title: "Group details handled", body: "Manifest, catering, ground transport and cabin branding on one request." },
+      { title: "50 to 450 seats", body: "Regional to wide body." },
+      { title: "Your schedule", body: "Your times, your airports." },
+      { title: "Certificated carriers", body: "Part 121 and Part 135." },
+      { title: "One request", body: "Manifest, catering, ground, branding." },
     ],
     uses: ["Sports teams and fans", "Tours, cruises and incentive trips", "Conferences and corporate events", "Government and humanitarian moves"],
     faqs: [
-      { q: "How many passengers can an airliner charter carry?", a: "From about 50 on a regional jet to more than 400 on a large widebody such as a Boeing 777 or 747. Pick a class and the booking form checks your group fits." },
-      { q: "How far ahead should I book?", a: "Large aircraft book out early around big events. Four to eight weeks gives the widest choice, though short notice requests are quoted when aircraft are available." },
-      { q: "Who operates the flight?", a: "A certificated air carrier with authority for the route, named on your quote and contract. EXJET arranges the booking and does not operate aircraft." },
-      { q: "How is an airliner charter priced?", a: "By aircraft, flight time, positioning and ground costs such as handling and landing fees. Quotes are all in and list taxes and fees before you accept." },
+      { q: "How many passengers can an airliner charter carry?", a: "About 50 on a CRJ200 to about 500 on a wide body." },
+      { q: "How far ahead should I book?", a: "Four to eight weeks. Short notice on request." },
+      { q: "Who operates the flight?", a: "The certificated carrier named on your quote." },
+      { q: "How is an airliner charter priced?", a: "All in: aircraft, positioning, fees and taxes." },
     ],
   },
   {
     kind: "cargo",
-    slug: "air-cargo-charter",
-    name: "Air cargo charter",
-    nav: "Air cargo",
-    seoTitle: "Air Cargo Charter | Dedicated Freighter Flights Worldwide",
-    seoDescription: "Charter a dedicated freighter for urgent, oversize or high value cargo. Express aircraft to Boeing 747s and An-124s, with pickup, customs and delivery.",
+    slug: "cargo-charter",
+    name: "Cargo charter",
+    nav: "Cargo charter",
+    seoTitle: "Cargo Charter | Dedicated Freighter Flights Worldwide",
+    seoDescription: "Charter a dedicated freighter for urgent, oversize or high value cargo. Boeing 737 to 747 and 777 freighters, and the An-124, with pickup, customs and delivery.",
     keywords: ["air cargo charter", "cargo charter flight", "freighter charter", "AOG charter", "outsize cargo charter"],
-    eyebrow: "Air cargo charter",
+    eyebrow: "Cargo charter",
     headline: "A whole freighter for your shipment.",
-    intro: "Express aircraft for urgent parts to 747s and An-124s for outsize loads. Send the route, weight and dimensions and get quotes from cargo operators.",
+    intro: "B737 to B747 freighters. Door to door.",
     heroImage: null,
     points: [
-      { title: "3,000 to 260,000 lb", body: "Express, turboprop, narrowbody, widebody, heavy and outsize freighters." },
-      { title: "Door to door", body: "Pickup, customs brokerage and delivery on the same request." },
-      { title: "Dangerous goods", body: "Declare DG and temperature needs up front so only qualified operators quote." },
-      { title: "Fast first quotes", body: "Urgent AOG and production line moves are worked first." },
+      { title: "To 300,000 lb", body: "Narrow body to outsize." },
+      { title: "Door to door", body: "Pickup, customs, delivery." },
+      { title: "Dangerous goods", body: "Qualified operators only." },
+      { title: "AOG first", body: "Urgent moves worked first." },
     ],
     uses: ["AOG and urgent spare parts", "Automotive and production line moves", "Oversize and energy equipment", "Perishables, pharma and humanitarian aid"],
     faqs: [
-      { q: "What does an air cargo charter cost?", a: "It depends on the aircraft, distance, positioning and handling at both ends. Send weight, pieces and dimensions with your route and operators quote the full price." },
-      { q: "What information do you need to quote?", a: "Origin and destination, ready date, total weight, number of pieces, the largest piece's dimensions, what the cargo is and whether it is dangerous goods or temperature controlled." },
-      { q: "Can you handle customs?", a: "Yes. Add customs brokerage on the shipment details step and the quote includes clearance at origin and destination where needed." },
-      { q: "Who operates the flight?", a: "A certificated cargo operator with authority for the route, named on your quote and contract. EXJET arranges the charter and does not operate aircraft." },
+      { q: "What does an air cargo charter cost?", a: "By aircraft, distance and handling. Quoted all in." },
+      { q: "What information do you need to quote?", a: "Route, ready date, weight, pieces, dimensions, commodity." },
+      { q: "Can you handle customs?", a: "Yes. Add customs brokerage to the request." },
+      { q: "Who operates the flight?", a: "The certificated operator named on your quote." },
     ],
   },
 ];
@@ -182,7 +194,7 @@ export function parseService(v: unknown): ServiceKind {
 
 export type CargoDetails = { weightLb: number; pieces: number; length: number; width: number; height: number; commodity: string; dg: boolean; temp: boolean };
 
-export const SERVICE_LABEL: Record<ServiceKind, string> = { jet: "Private jet charter", airliner: "Airliner charter", cargo: "Air cargo charter" };
+export const SERVICE_LABEL: Record<ServiceKind, string> = { jet: "Private jet charter", airliner: "Group charter", cargo: "Air cargo charter" };
 
 export function cargoSummary(c: CargoDetails | null | undefined) {
   if (!c) return "";

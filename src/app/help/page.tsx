@@ -1,54 +1,90 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PageHead } from "@/components/Section";
+import { XI } from "@/components/x/icons";
+import { CharterBand } from "@/components/x/page";
+import { CONCIERGE_SHOWN } from "@/lib/site-services";
 
 export const metadata: Metadata = {
   title: "Help center",
-  description: "Answers about booking private jets on EXJET: quotes, verification, payment, cancellation, safety ratings, pets, baggage and listing an aircraft for sale.",
+  description: "Answers about flying with EXJET: booking, bags, pets, ID and safety, FBOs, payment and cancellation.",
   alternates: { canonical: "/help" },
 };
 
-const GROUPS: { title: string; faqs: [string, string][] }[] = [
+const ALL_GROUPS: { id: string; title: string; faqs: [string, string][] }[] = [
   {
-    title: "Booking",
+    id: "booking", title: "Booking",
     faqs: [
-      ["How do I book a jet?", "Search your route, pick an aircraft or a category, and send a request. Quotes from certificated operators appear in your trip. Accept the one you want and sign the operator's charter agreement."],
-      ["How fast do quotes arrive?", "The charter desk aims to send quotes within two hours during business hours. You can follow the status in your trip at any time."],
-      ["Can I book one way, round trip or multi leg?", "Yes. All three trip types are available in search and in the request form."],
-      ["Who operates my flight?", "The FAA certificated Part 135 operator, or foreign equivalent, named in your quote and contract. EXJET does not operate aircraft or hold operational control."],
+      ["How do I book a jet?", "Enter your route, date, travelers and bags, then choose a departure and cabin. Pick the aircraft, add traveler details and send the request. The operator confirms and you pay the total shown."],
+      ["Can I book one way, round trip or multi city?", "Yes. All three are in the booking box."],
+      ["Who operates my flight?", "The FAA certificated Part 135 operator, or foreign equivalent, named on your quote. EXJET does not operate aircraft or hold operational control."],
+      ["What is a confirmed one way?", "An aircraft already flying a set route on a set date. You book the whole cabin at a firm price once the operator confirms."],
     ],
   },
   {
-    title: "Account and verification",
+    id: "bags", title: "Bags",
     faqs: [
-      ["Why do I need to confirm my email and phone?", "We send a one time code to your email and to your phone. A request can only be sent once both are confirmed. This protects clients and operators. A driver's license is only needed to list an aircraft for sale."],
+      ["How many bags can I bring?", "It depends on the aircraft's hold. Set carry on, checked, ski gear, golf bags and oversize items when you search, and only aircraft that fit are offered."],
+      ["What counts as oversize?", "Bikes, instrument cases, crates and anything longer than a golf bag. Add them so the operator can confirm space."],
+      ["Are there weight limits?", "Checked bags up to 50 lb each are planned by default. Heavier bags are confirmed by the operator before departure."],
+    ],
+  },
+  {
+    id: "pets", title: "Pets",
+    faqs: [
+      ["Can my pet fly in the cabin?", "Most operators accept pets in the cabin. Add pets to your request and the operator confirms on your quote."],
+      ["What do pets need?", "A health certificate for international trips and some states. The trip desk tells you what your route needs."],
+    ],
+  },
+  {
+    id: "id", title: "ID and safety",
+    faqs: [
+      ["What ID do I need?", "Government photo ID for every adult. Names must match the ID exactly: TSA Secure Flight checks them. Passports for international flights."],
+      ["Who flies me?", "A Part 135 certificated operator, named before you pay. Its third party safety audit is shown when the operator shares it."],
+      ["Why do I confirm my email and phone?", "A request is sent only once both codes are confirmed. This protects travelers and operators."],
+    ],
+  },
+  {
+    id: "fbos", title: "FBOs",
+    faqs: [
+      ["Where do I go on the day?", "The private terminal (FBO) named on your trip confirmation. No security lines. Arrive 15 minutes before departure."],
+      ["Can I drive to the aircraft?", "At most FBOs, yes. The operator confirms on your trip."],
+    ],
+  },
+  {
+    id: "concierge", title: "Hotels, cars and chauffeur",
+    faqs: [
+      ["Can EXJET arrange my hotel, car or driver?", "Yes. Choose Hotels, Cars or Chauffeur above the search, or Around this trip on your trip, and say what you want. The desk comes back with options."],
+      ["How are they priced?", "Each option shows the provider's own price and terms before you confirm. Nothing is held or charged by sending a request."],
+      ["Which cars and chauffeur vehicles?", "Model year 2022 or newer. Rental cars are luxury, performance and exotic only. Chauffeur vehicles come from an accepted list of executive sedans, SUVs and vans."],
+      ["What is a trip bundle?", "The jet plus any of a hotel, rental car and chauffeur, sent as one request. Choose Bundle above the search, Add to this trip when you book, or Add the full bundle on your trip."],
+      ["Is a bundle priced as a package?", "No package price is set. Each part comes back with its own price and terms, and you confirm any part on its own."],
+      ["Who replies?", "The charter desk, from charter@exjet.com, so the flight and everything around it sit with one team."],
+    ],
+  },
+  {
+    id: "sales", title: "Aircraft sales",
+    faqs: [
+      ["Does EXJET sell aircraft?", "Yes. Private sales and buyer searches, handled in confidence by the sales desk at sales@exjet.com."],
+      ["What is the fee?", "$150,000 flat or 2% of the price, whichever is greater, due only if the sale closes."],
+    ],
+  },
+  {
+    id: "payment", title: "Payment and cancellation",
+    faqs: [
+      ["How do I pay?", "The total is shown before you pay, taxes included. The test version of this site does not take payments."],
+      ["What is the cancellation policy?", "Cancellation follows the operator's terms for your trip, shown with each quote before you accept."],
+    ],
+  },
+  {
+    id: "account", title: "Account",
+    faqs: [
       ["Do I need to be 18?", "Yes. You must be 18 or older to create an account."],
       ["How do I delete my account?", "Go to Account, then Privacy, and request deletion. Some records are kept as the law requires."],
     ],
   },
-  {
-    title: "Payment and cancellation",
-    faqs: [
-      ["How do I pay?", "Payment terms are set in the operator's charter agreement. The test version of this site does not take payments."],
-      ["What is the cancellation policy?", "Cancellation follows the operator's contract for your trip. The terms are shown with each quote before you accept."],
-    ],
-  },
-  {
-    title: "On board",
-    faqs: [
-      ["Can I bring my pet?", "Many operators accept pets. Add pets to your request and the quote confirms the operator's policy."],
-      ["How much baggage can I bring?", "It depends on the aircraft. Add bag counts and sizes to your request so the operator can confirm space."],
-      ["What do the safety ratings mean?", "Ratings show the operator's third party audit level when the operator shares it. Not rated means no rating was supplied, not that the operator is unsafe."],
-    ],
-  },
-  {
-    title: "Aircraft sales",
-    faqs: [
-      ["How do I list a jet for sale?", "Create an account, complete verification and submit the listing with proof of ownership, a sales mandate and maintenance records. Approved types only."],
-      ["When does a listing go live?", "After the team checks the documents. You will hear from sales@exjet.com."],
-    ],
-  },
 ];
+// Dec 25 2026: the hotels, cars and chauffeur answers are hidden with the concierge.
+const GROUPS = ALL_GROUPS.filter((g) => CONCIERGE_SHOWN || g.id !== "concierge");
 
 export default function HelpPage() {
   const jsonLd = {
@@ -57,34 +93,20 @@ export default function HelpPage() {
   };
   return (
     <>
-      <PageHead eyebrow="Help center" title="How can we help?" intro="Quick answers about booking, verification, payment and listings." />
-      <div className="wrap grid gap-10 py-12 lg:grid-cols-[220px_1fr]">
-        <nav aria-label="Help topics" className="hidden lg:block">
-          <ul className="sticky top-24 space-y-1">
-            {GROUPS.map((g) => <li key={g.title}><a href={`#${g.title.toLowerCase().replace(/[^a-z]+/g, "-")}`} className="block rounded-lg px-3 py-2 text-[14px] font-medium hover:bg-mist">{g.title}</a></li>)}
-          </ul>
-        </nav>
-        <div className="space-y-10">
+      <div className="x-wrap x-pg">
+        <div className="x-ph2"><div className="x-cap">Help</div><h1>Before you fly</h1><p>Bags, pets, ID, FBOs, booking and payment.</p></div>
+        <nav className="x-chips" aria-label="Help topics">{GROUPS.map((g) => <a key={g.id} href={`#${g.id}`}>{g.title}</a>)}</nav>
+        <div className="x-help">
           {GROUPS.map((g) => (
-            <section key={g.title} id={g.title.toLowerCase().replace(/[^a-z]+/g, "-")} className="scroll-mt-24">
-              <h2 className="h2">{g.title}</h2>
-              <div className="mt-4 divide-y divide-platinum border-y border-platinum">
-                {g.faqs.map(([q, a]) => (
-                  <details key={q} className="py-4">
-                    <summary className="cursor-pointer text-[16px] font-semibold">{q}</summary>
-                    <p className="muted mt-2 text-[15px] leading-relaxed">{a}</p>
-                  </details>
-                ))}
-              </div>
+            <section key={g.id} id={g.id} className="x-blk" style={{ scrollMarginTop: 80 }}>
+              <h2>{g.title}</h2>
+              <div className="x-faq">{g.faqs.map(([q, a]) => <details key={q}><summary>{q}<XI n="cd" className="x-i x-cd" /></summary><p>{a}</p></details>)}</div>
             </section>
           ))}
-          <div className="rounded-xl bg-mist p-6">
-            <p className="font-semibold">Still need help?</p>
-            <p className="muted mt-1 text-[15px]">Send us a message and we will reply by email.</p>
-            <Link href="/contact" className="btn-primary mt-4">Contact EXJET</Link>
-          </div>
+          <p className="x-note"><XI n="mail" />Still need help? <Link href="/contact" className="x-lnk">Contact the trip desk</Link></p>
         </div>
       </div>
+      <CharterBand />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

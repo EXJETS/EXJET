@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronLeft, Clock, Ruler, Plane } from "lucide-react";
+import { XHead, XSection, MemberBand } from "@/components/x/page";
 import { routes, getRoute } from "@/content/routes";
 import { bookHref } from "@/lib/content-helpers";
 import { RouteMap } from "@/components/RouteMap";
 import { hoursLabel, tripEstimate, usd } from "@/lib/pricing";
 import { CATEGORIES } from "@/lib/catalog";
+import { RoutePair } from "@/components/Iata";
+import { JsonLd, breadcrumbs } from "@/components/JsonLd";
+import { XFaq } from "@/components/x/page";
+import { RouteGrid } from "@/components/x/RouteCard";
+import { cityForAirport } from "@/content/cities";
+import { aircraftTypes } from "@/content/aircraft-types";
+import { fromPrice, className } from "@/lib/destinations";
+import { pageMeta, faqLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return routes.map((r) => ({ slug: r.slug }));
@@ -15,11 +23,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const r = getRoute((await params).slug);
   if (!r) return {};
-  return {
-    title: `Private jet ${r.from.city} to ${r.to.city}`,
-    description: `Charter a private jet from ${r.from.city} (${r.from.code}) to ${r.to.city} (${r.to.code}). About ${r.flightTime}, ${r.distanceNm.toLocaleString()} nm. Compare aircraft on EXJET.`,
-    alternates: { canonical: `/routes/${r.slug}` },
-  };
+  const p = fromPrice(r.from.code, r.to.code);
+  return pageMeta({
+    title: `Private Jet ${r.from.city} to ${r.to.city} | ${r.from.code} to ${r.to.code}`,
+    description: `Private jet charter from ${r.from.city} to ${r.to.city}: ${r.flightTime}, ${r.distanceNm.toLocaleString()} nm.${p.total ? ` One way estimates from ${usd(p.total)} with tax.` : ""} Compare aircraft and request quotes on EXJET.`,
+    path: `/routes/${r.slug}`,
+    keywords: [`private jet ${r.from.city} to ${r.to.city}`, `private jet charter ${r.from.city} to ${r.to.city}`, `${r.from.city} to ${r.to.city} private jet cost`, `${r.from.code} to ${r.to.code} private jet`].map((k) => k.toLowerCase()),
+  });
 }
 
 function categorySlug(label: string) {
@@ -29,54 +39,75 @@ function categorySlug(label: string) {
 export default async function RoutePage({ params }: { params: Promise<{ slug: string }> }) {
   const r = getRoute((await params).slug);
   if (!r) notFound();
-  const others = routes.filter((x) => x.slug !== r.slug).slice(0, 6);
+  const others = [...routes.filter((x) => x.slug !== r.slug && (x.from.code === r.from.code || x.to.code === r.to.code)), ...routes.filter((x) => x.slug !== r.slug && x.from.code !== r.from.code && x.to.code !== r.to.code)].slice(0, 6);
+  const fromCity = cityForAirport(r.from.code), toCity = cityForAirport(r.to.code);
+  const p = fromPrice(r.from.code, r.to.code);
+  const fitTypes = aircraftTypes.filter((t) => r.typicalCategories.some((c) => categorySlug(c) === t.category)).slice(0, 6);
+  const faq = [
+    { q: `How long is a private jet flight from ${r.from.city} to ${r.to.city}?`, a: `${r.flightTime[0].toUpperCase()}${r.flightTime.slice(1)} in a super midsize jet over about ${r.distanceNm.toLocaleString()} nm. Winds and routing change it on the day.` },
+    { q: `How much does a private jet from ${r.from.city} to ${r.to.city} cost?`, a: p.total ? `EXJET's one way estimate starts at about ${usd(p.total)} in a ${className(p.cls).toLowerCase()}, including the 7.5% federal excise tax. The operator's quote is final and lists every fee before you sign.` : `This route is quoted on request. The operator's quote lists the total with tax before you sign.` },
+    { q: `Which private jets fly ${r.from.city} to ${r.to.city} nonstop?`, a: `${r.typicalCategories.join(", ")} jets fly it nonstop with normal loads.${fitTypes.length ? ` Common choices include the ${fitTypes.slice(0, 3).map((t) => t.name).join(", ")}.` : ""}` },
+    { q: `Which airports does this route use?`, a: `${r.from.airport} (${r.from.code}) to ${r.to.airport} (${r.to.code}). Other airports in either city can be quoted on request.` },
+  ];
+  const ests = CATEGORIES.map((c) => ({ c, e: tripEstimate([{ from: r.from.code, to: r.to.code }], c.slug) }));
+  // Layout pass, Dec 23 2026 ("fix the popular routes wire frame and design"): the page now uses the
+  // site's own header, facts, panel and route cards instead of the older generic layout.
   return (
-    <div className="wrap py-10">
-      <Link href="/routes" className="inline-flex items-center gap-1 text-[14px] font-medium text-graphite hover:text-ink"><ChevronLeft size={16} /> Routes</Link>
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_360px]">
+    <>
+      <JsonLd data={[breadcrumbs([["Routes", "/routes"], [`${r.from.city} to ${r.to.city}`, `/routes/${r.slug}`]]), faqLd(faq)]} />
+      <XHead crumbs={[["Routes", "/routes"], [`${r.from.city} to ${r.to.city}`]]} cap="Private jet charter" title={`${r.from.city} to ${r.to.city}`}
+        intro={`${r.from.airport} (${r.from.code}) to ${r.to.airport} (${r.to.code})`}
+        actions={<><Link href={bookHref(r.from.code, r.to.code)} className="x-btn x-lt">Book this route</Link><Link href={bookHref(r.to.code, r.from.code)} className="x-btn x-ol">Book the return</Link></>}
+        facts={[
+          { k: p.total ? usd(p.total) : "Quote", v: p.total ? `One way from, ${className(p.cls).toLowerCase()}` : "One way" },
+          { k: r.flightTime.replace(/^about /, ""), v: "Typical, super midsize" },
+          { k: `${r.distanceNm.toLocaleString()} nm`, v: "Distance" },
+          { k: r.typicalCategories.join(", "), v: "Classes that fit" },
+        ]} />
+      <div className="x-wrap x-rtp">
         <div>
-          <p className="eyebrow">Private jet charter</p>
-          <h1 className="mt-2 text-[32px] font-semibold leading-tight tracking-[-0.02em] lg:text-[44px]">{r.from.city} to {r.to.city}</h1>
-          <p className="muted mt-2 text-[15px]">{r.from.airport} ({r.from.code}) to {r.to.airport} ({r.to.code})</p>
-          <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-charcoal">{r.blurb}</p>
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-lg border border-platinum p-4"><Ruler size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.distanceNm.toLocaleString()} nm</p><p className="muted text-[13px]">Approximate distance</p></div>
-            <div className="rounded-lg border border-platinum p-4"><Clock size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.flightTime}</p><p className="muted text-[13px]">Typical in a super midsize</p></div>
-            <div className="rounded-lg border border-platinum p-4"><Plane size={16} /><p className="code mt-2 text-[18px] font-semibold">{r.typicalCategories.length}</p><p className="muted text-[13px]">Categories that fit</p></div>
-          </div>
-          <h2 className="h2 mt-12">Aircraft that fit this trip</h2>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="x-prose"><p>{r.blurb}</p></div>
+          <h2>Aircraft that fit this trip</h2>
+          <div className="x-chips x-rchips" style={{ paddingTop: 0 }}>
             {r.typicalCategories.map((c) => {
               const slug = categorySlug(c);
               return slug ? <Link key={c} href={`/categories/${slug}`} className="chip">{c}</Link> : <span key={c} className="chip">{c}</span>;
             })}
           </div>
-          <p className="muted mt-6 text-[13px]">Flight times are typical estimates and change with winds, aircraft and routing. The operator confirms the schedule in your quote.</p>
+          {fitTypes.length > 0 && (<>
+            <h2>Jets often flown on this route</h2>
+            <div className="x-chips x-rchips" style={{ paddingTop: 0 }}>{fitTypes.map((t) => <Link key={t.slug} href={`/aircraft/${t.slug}`} className="chip">{t.name}</Link>)}</div>
+          </>)}
+          {(fromCity || toCity) && (<>
+            <h2>Airports and destinations</h2>
+            <div className="x-chips x-rchips" style={{ paddingTop: 0 }}>
+              {fromCity && <Link href={`/private-jet-charter/${fromCity.slug}`} className="chip">Private jet charter {fromCity.name}</Link>}
+              {toCity && toCity.slug !== fromCity?.slug && <Link href={`/private-jet-charter/${toCity.slug}`} className="chip">Private jet charter {toCity.name}</Link>}
+            </div>
+          </>)}
+          <h2>Questions</h2>
+          <XFaq items={faq} />
         </div>
-        <aside className="card self-start overflow-hidden lg:sticky lg:top-24">
-          <RouteMap legs={[{ from: r.from.code, to: r.to.code }]} className="h-40 w-full border-b border-platinum" />
-          <div className="p-5">
-          <p className="code text-[16px] font-semibold">{r.from.code} → {r.to.code}</p>
-          <p className="muted mt-1 text-[13px]">One way estimates by class, with 7.5% FET.</p>
-          <ul className="mt-4 divide-y divide-platinum rounded-lg border border-platinum text-[13px]">
-            {CATEGORIES.map((c) => {
-              const e = tripEstimate([{ from: r.from.code, to: r.to.code }], c.slug);
-              return <li key={c.slug} className="flex items-center justify-between gap-3 px-3 py-2"><span>{c.short}</span><span className="code text-right">{e.total ? `${usd(e.total)} · ${hoursLabel(e.hours)}` : "Quote"}</span></li>;
-            })}
-          </ul>
-          <Link href={bookHref(r.from.code, r.to.code)} className="btn-primary mt-5 w-full">Book this route <ArrowRight size={16} /></Link>
-          <Link href={bookHref(r.to.code, r.from.code)} className="btn-secondary mt-3 w-full">Book the return</Link>
+        <aside aria-label="One way estimates">
+          <RouteMap legs={[{ from: r.from.code, to: r.to.code }]} className="h-40 w-full border-b border-line" />
+          <div className="x-rtp-in">
+            <RoutePair from={r.from.code} to={r.to.code} />
+            <h3 style={{ marginTop: 12 }}>One way estimates</h3>
+            <p>By class, with 7.5% FET. Typical times; the operator confirms the schedule and the final price.</p>
+            <ul className="x-est">
+              {ests.map(({ c, e }) => (
+                <li key={c.slug} className={c.slug === p.cls ? "x-lo" : undefined}><span>{c.short}</span><span className="x-num">{e.total ? `${usd(e.total)} · ${hoursLabel(e.hours)}` : "Quote"}</span></li>
+              ))}
+            </ul>
+            <Link href={bookHref(r.from.code, r.to.code)} className="x-btn" style={{ marginTop: 16 }}>Book this route</Link>
+            <Link href={bookHref(r.to.code, r.from.code)} className="x-btn x-ghost">Book the return</Link>
           </div>
         </aside>
       </div>
-      <h2 className="h3 mt-16">More routes</h2>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {others.map((o) => (
-          <Link key={o.slug} href={`/routes/${o.slug}`} className="flex items-center justify-between rounded-lg border border-platinum px-4 py-3 hover:border-ink">
-            <span className="font-medium">{o.from.city} to {o.to.city}</span><span className="code muted text-[13px]">{o.from.code} → {o.to.code}</span>
-          </Link>
-        ))}
-      </div>
-    </div>
+      <XSection cap="Routes" title="More routes" href="/routes">
+        <RouteGrid list={others} />
+      </XSection>
+      <MemberBand />
+    </>
   );
 }

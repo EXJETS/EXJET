@@ -2,7 +2,7 @@
 
 import { useActionState, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, FileCheck2, Upload } from "lucide-react";
+import { CheckCircle2, FileCheck2, Upload } from "@/components/icons";
 import { submitListing, type FormState } from "./actions";
 
 type Doc = { kind: "ownership" | "mandate" | "maintenance"; file: string; size: number; sha256: string };
@@ -91,7 +91,7 @@ export function ListingForm({ groups }: { groups: { category: string; types: str
         {DOC_SLOTS.map((s) => {
           const mine = docs.filter((d) => d.kind === s.kind);
           return (
-            <div key={s.kind} className="rounded-xl p-4 ring-1 ring-platinum">
+            <div key={s.kind} className="rounded-lg p-4 ring-1 ring-line">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="font-semibold">{s.label}</p>

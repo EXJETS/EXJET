@@ -3,8 +3,10 @@ import { AIRCRAFT_COLUMNS, OPERATOR_COLUMNS } from "@/lib/importer";
 import { CATEGORIES, AMENITIES, SAFETY_TIERS } from "@/lib/catalog";
 import { AdminTitle } from "../_ui/Table";
 import { ImportForm, ClearSamplesForm } from "./ImportForms";
+import { requireAdmin } from "@/lib/session";
 
 export default async function AdminImport() {
+  await requireAdmin();
   const counts = await one<{ aircraft: number; listings: number; operators: number }>(`select
     (select count(*)::int from aircraft where sample) as aircraft,
     (select count(*)::int from sale_listings where sample) as listings,

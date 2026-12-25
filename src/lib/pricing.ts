@@ -1,10 +1,21 @@
-// Estimates shown during booking, before operators quote. Rates are EXJET's
-// own published starting rates (Dec 2026, before FET). A class with a null
-// rate shows "Quote on request". Change the numbers here; every page reads
-// them from this file. Estimates never replace an operator's quote.
+// Estimates shown during booking, before operators quote. RETAIL_RATES are
+// public on demand starting rates per hour, before 7.5% FET, from a published
+// retail source (low end of each class, reviewed Nov 2026, FET removed and
+// rounded to $100). They already cover repositioning, so nothing is added for it.
+// A class with a null rate shows "Quote on request". Change the numbers here;
+// every page reads them from this file. Estimates never replace an operator's quote.
 import type { CategorySlug } from "./catalog";
 import { findAirport } from "./airports";
 import type { Leg } from "./format";
+
+export const RETAIL_RATES: Record<CategorySlug, number | null> = {
+  light: 7100,
+  midsize: 7700,
+  "super-midsize": 9000,
+  heavy: 11500,
+  "ultra-long-range": 17400,
+  vip: null,
+};
 
 export type ClassSpec = {
   slug: CategorySlug;
@@ -17,12 +28,12 @@ export type ClassSpec = {
 };
 
 export const CLASS_SPECS: Record<CategorySlug, ClassSpec> = {
-  light: { slug: "light", maxSeats: 7, bags: 6, rangeNm: 1900, cruiseKts: 420, ratePerHour: null, photo: null },
-  midsize: { slug: "midsize", maxSeats: 9, bags: 8, rangeNm: 2500, cruiseKts: 440, ratePerHour: 6500, photo: null },
-  "super-midsize": { slug: "super-midsize", maxSeats: 10, bags: 10, rangeNm: 3200, cruiseKts: 465, ratePerHour: 6500, photo: "/images/bombardier-challenger-3500-water.webp" },
-  heavy: { slug: "heavy", maxSeats: 14, bags: 14, rangeNm: 4000, cruiseKts: 470, ratePerHour: 7500, photo: null },
-  "ultra-long-range": { slug: "ultra-long-range", maxSeats: 16, bags: 18, rangeNm: 6500, cruiseKts: 488, ratePerHour: 10000, photo: "/images/gulfstream-g700-water.webp" },
-  vip: { slug: "vip", maxSeats: 50, bags: 30, rangeNm: 5500, cruiseKts: 460, ratePerHour: null, photo: null },
+  light: { slug: "light", maxSeats: 7, bags: 6, rangeNm: 1900, cruiseKts: 420, ratePerHour: RETAIL_RATES["light"], photo: null },
+  midsize: { slug: "midsize", maxSeats: 9, bags: 8, rangeNm: 2500, cruiseKts: 440, ratePerHour: RETAIL_RATES["midsize"], photo: "/images/cessna-citation-xls-mountains.webp" },
+  "super-midsize": { slug: "super-midsize", maxSeats: 10, bags: 10, rangeNm: 3200, cruiseKts: 465, ratePerHour: RETAIL_RATES["super-midsize"], photo: "/images/bombardier-challenger-3500-water.webp" },
+  heavy: { slug: "heavy", maxSeats: 14, bags: 14, rangeNm: 4000, cruiseKts: 470, ratePerHour: RETAIL_RATES["heavy"], photo: "/images/gulfstream-g450-coast.webp" },
+  "ultra-long-range": { slug: "ultra-long-range", maxSeats: 16, bags: 18, rangeNm: 6500, cruiseKts: 488, ratePerHour: RETAIL_RATES["ultra-long-range"], photo: "/images/gulfstream-g550-hills.webp" },
+  vip: { slug: "vip", maxSeats: 50, bags: 30, rangeNm: 5500, cruiseKts: 460, ratePerHour: RETAIL_RATES["vip"], photo: null },
 };
 
 export const FET_RATE = 0.075;

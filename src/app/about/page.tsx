@@ -1,50 +1,59 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { PageHead } from "@/components/Section";
+import { EditorialHero, ServiceTiles, ClosingCta, Ledger } from "@/components/brand/Editorial";
+import { XSection } from "@/components/x/page";
+import { XI } from "@/components/x/icons";
+import { SERVICE_VISUALS } from "@/lib/service-visuals";
+import { DESKS, inboxAddress } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "About EXJET",
-  description: "EXJET is a private jet charter marketplace and business aviation services company based in Dallas Fort Worth, Texas.",
+  description: "EXJET is a private jet charter company based in Dallas Fort Worth, Texas: jet charter, confirmed one ways, membership, and aircraft sales and acquisitions.",
   alternates: { canonical: "/about" },
 };
 
-const PRINCIPLES = [
-  ["Marketplace first", "Clients search, compare and book aircraft from certificated operators in one place, with every step tracked."],
-  ["Clear roles", "EXJET runs the platform. The operator named in your contract flies the aircraft and holds operational control."],
-  ["Automation", "Requests, quotes, messages and documents move automatically, so the team spends its time on the trip, not the inbox."],
-  ["Verified participants", "Clients confirm their email and phone with a code before any request is sent, and aircraft for sale need proof of ownership, a mandate and records."],
+const PRINCIPLES: [string, string, string][] = [
+  ["search", "Book online", "Search, compare and book in one place."],
+  ["shield", "Verified operators", "Every operator checked before it quotes."],
+  ["user", "Clear roles", "The named operator holds operational control."],
+  ["mail", "One desk", "Charter, membership and sales, worked by the same team."],
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHead eyebrow="About" title="Global Access, On-Demand." intro="EXJET is a private jet charter marketplace based in Dallas Fort Worth. We connect travelers and companies with certificated operators, and support owners with leasing, fractional, sales, parts and insurance." />
-      <div className="wrap py-12">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {PRINCIPLES.map(([t, d]) => (
-            <div key={t} className="card p-6">
-              <h2 className="h3">{t}</h2>
-              <p className="muted mt-2 text-[15px] leading-relaxed">{d}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+      <EditorialHero eyebrow="About EXJET" title="Private jet charter for executives." intro="Any jet, any airport, one total price. From Dallas Fort Worth." visual={SERVICE_VISUALS.charter} />
+
+      <XSection cap="How we work" title="Four principles">
+        <ol className="x-how x-h4">
+          {PRINCIPLES.map(([i, t, d], n) => <li key={t}><span className="x-ic"><XI n={i} /></span><small>{String(n + 1).padStart(2, "0")}</small><h3>{t}</h3><p>{d}</p></li>)}
+        </ol>
+      </XSection>
+
+      <XSection cap="Jet charter" title="By the numbers">
+        <Ledger items={[
+          { figure: "5", label: "Aircraft classes, light to ultra long range" },
+          { figure: "4", label: "Services, one desk" },
+          { figure: "1", label: "Total price, taxes included" },
+          { figure: "$0", label: "To request a quote" },
+        ]} />
+      </XSection>
+
+      <XSection cap="Operational control" title="EXJET is not an air carrier" mist>
+        <div className="x-mgrid">
           <div>
-            <h2 className="h2">What EXJET is, and is not</h2>
-            <p className="mt-3 text-[16px] leading-relaxed text-charcoal">EXJET is a marketplace booking platform. EXJET is not an air carrier and does not operate aircraft. Each flight is operated by the FAA certificated Part 135 operator, or foreign equivalent, named in your quote and contract.</p>
-            <Link href="/legal/marketplace" className="mt-4 inline-flex items-center gap-1 text-[15px] font-semibold">Read the marketplace disclosure <ArrowRight size={15} /></Link>
+            <p style={{ fontSize: 15, lineHeight: 1.6, maxWidth: 560 }}>The Part 135 operator named on your quote operates each flight and holds operational control. EXJET arranges the charter as broker and runs the desk.</p>
+            <Link href="/legal/marketplace" className="x-lnk" style={{ marginTop: 16 }}>Broker disclosure<XI n="cr" style={{ width: 16, height: 16 }} /></Link>
           </div>
-          <div className="rounded-xl bg-mist p-6">
-            <h2 className="h3">Contact</h2>
-            <dl className="mt-4 space-y-3 text-[15px]">
-              <div><dt className="muted text-[13px]">Charter</dt><dd><a href="mailto:charter@exjet.com" className="font-medium underline">charter@exjet.com</a></dd></div>
-              <div><dt className="muted text-[13px]">Sales, leasing, fractional, parts, insurance and AI</dt><dd><a href="mailto:sales@exjet.com" className="font-medium underline">sales@exjet.com</a></dd></div>
-              <div><dt className="muted text-[13px]">Based in</dt><dd className="font-medium">Dallas Fort Worth, Texas</dd></div>
-            </dl>
-          </div>
+          <dl className="x-apply x-kv" style={{ position: "static" }}>
+            {DESKS.map((d) => <div key={d.label}><dt>{d.label}</dt><dd><a href={`mailto:${inboxAddress(d.inbox)}`}>{inboxAddress(d.inbox)}</a></dd></div>)}
+            <div><dt>Based in</dt><dd>Dallas Fort Worth, Texas</dd></div>
+          </dl>
         </div>
-      </div>
+      </XSection>
+
+      <XSection cap="Services" title="Every service. One desk."><ServiceTiles /></XSection>
+      <ClosingCta />
     </>
   );
 }

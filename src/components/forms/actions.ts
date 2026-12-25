@@ -2,8 +2,9 @@
 
 import { z } from "zod";
 import { one } from "@/lib/db";
-import { getService, inboxAddress, APPROVED_TYPES, categoryForType } from "@/lib/catalog";
-import { refCode } from "@/lib/security";
+import { getService, inboxAddress, type Inbox, APPROVED_TYPES, categoryForType } from "@/lib/catalog";
+import { refCode, sha256 } from "@/lib/security";
+import { headers } from "next/headers";
 import { currentUser, verificationState } from "@/lib/session";
 import { onInquiryCreated, onListingSubmitted } from "@/lib/automation";
 
@@ -17,8 +18,11 @@ const contactSchema = z.object({
 });
 
 // Topics that are not one of the three charter services. General questions go to the charter desk;
-// aircraft sales requests (including "Request details" on a listing) go to the sales desk.
-const EXTRA_TOPICS: Record<string, "charter" | "sales"> = { membership: "charter", general: "charter", "jet-for-sale": "sales", "sales-acquisition": "sales", partnership: "sales" };
+// aircraft sales requests (including "Request details" on a listing) go to the sales desk, which is
+// shown again from Dec 23 2026. Operator and partner inquiries go to the charter desk.
+// Concierge requests (hotels, rental cars, chauffeur, Dec 23 2026) go to the charter desk, the
+// one desk that holds the client's trip, until EXJET names a concierge inbox.
+const EXTRA_TOPICS: Record<string, Inbox> = { bundle: "charter", hotel: "charter", "car-rental": "charter", chauffeur: "charter", membership: "charter", "empty-legs": "charter", management: "sales", "dry-lease": "sales", fractional: "sales", general: "charter", "jet-for-sale": "sales", "sales-acquisition": "sales", "sell-aircraft": "sales", partnership: "charter" };
 const NEEDS_MESSAGE = new Set(["general", "partnership", "jet-for-sale"]);
 
 export async function submitInquiry(_prev: FormState, fd: FormData): Promise<FormState> {
@@ -38,6 +42,18 @@ export async function submitInquiry(_prev: FormState, fd: FormData): Promise<For
     if (k.startsWith("d_") && typeof v === "string" && v.trim()) details[k.slice(2)] = v.trim().slice(0, 2000);
   }
   if (NEEDS_MESSAGE.has(service) && !details.message) return { ok: false, error: "Add a short message." };
+  if (service === "bundle" && !details.trip && !(details.from && details.to && details.depart)) return { ok: false, error: "Add the flight: from, to and the date." };
+
+  // Public form: at most 5 requests an hour per email address and per network address,
+  // so it cannot be used to flood the desk or a third party's inbox with acknowledgements.
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "";
+  const ipHash = ip ? sha256(`inq:${ip}`).slice(0, 24) : "";
+  const recent = await one<{ n: number }>(
+    `select count(*)::int as n from inquiries where created_at > now() - interval '1 hour'
+       and (lower(email) = $1 or ($2 <> '' and details->>'_ip' = $2))`,
+    [parsed.data.email, ipHash]);
+  if ((recent?.n ?? 0) >= 5) return { ok: false, error: "We have your recent requests. Our desk will reply shortly; please try again in an hour." };
+  if (ipHash) details._ip = ipHash;
 
   const user = await currentUser();
   const ref = refCode("EXI");
