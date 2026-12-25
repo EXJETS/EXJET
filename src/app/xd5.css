@@ -1,10 +1,4 @@
-/* Website wireframe, Dec 20 2026: website top bar with a phone menu (no app tab bar),
-   the four charter steps, Request a quote, and the RFQ submitted page. */
 .x-tb{display:none!important}
-.x-ft{padding-bottom:calc(36px + env(safe-area-inset-bottom))}
-
-/* Top bar: Request a quote, desktop only; Menu on phones. */
-.x-hd .x-rq{display:none}
 .x-mm{position:static}
 .x-mm>summary{list-style:none;width:40px;height:40px;display:grid;place-items:center;border-radius:3px;color:#fff;cursor:pointer}
 .x-mm>summary::-webkit-details-marker{display:none}
@@ -20,25 +14,13 @@
 .x-mmp>.x-btn{margin-top:24px;height:52px;display:flex;align-items:center;justify-content:center}
 @media (min-width:960px){
   .x-mm{display:none}
-  .x-hd span.x-dsk{display:contents}
-  .x-hd .x-rq{display:inline-flex;align-items:center;height:36px;padding:0 18px;margin-left:8px;border-radius:3px;background:#fff;color:var(--navy);font-size:13px;font-weight:600;white-space:nowrap}
-  .x-hd .x-rq:hover{background:var(--plat)}
-  .x-hd .x-wrap>nav{gap:28px;white-space:nowrap}
 }
-
-/* Search bar: From/To, Date, Wheels up, Travelers and bags, Choose a category. */
 @media (min-width:960px){
   .x-bkg{grid-template-columns:2.2fr 1fr .9fr 1.4fr auto}
   .x-bkg.x-g6{grid-template-columns:2.2fr 1fr .9fr 1fr 1.4fr auto}
   .x-bkg .x-go .x-btn{padding:0 24px;white-space:nowrap}
 }
 .x-bkg input[type=time]{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:0;padding:0;min-width:0;width:100%}
-
-/* The four steps bar on the Category page: not sticky, it sits under the top bar. */
-.x-flowst{position:static}
-.x-flowst span b{font-size:10px}
-
-/* Step 4: RFQ submitted. */
 .x-rfqok{background:#fff;border:1px solid var(--hair);border-radius:6px;padding:24px}
 .x-flowl{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--hair);font-size:12px;font-weight:600;color:var(--ink2)}
 .x-flowl li{display:flex;align-items:center;gap:8px}
@@ -54,24 +36,12 @@
 .x-nx b{font-size:15px;font-weight:600;color:var(--ink)}
 .x-nx p{font-size:14px;color:var(--ink2);line-height:1.45;margin-top:2px}
 @media (min-width:960px){.x-rfqok{padding:32px}.x-nx{grid-template-columns:repeat(2,1fr)}.x-rfqok h2{font-size:26px}}
-
-/* Code review fixes, Dec 20 2026. */
-/* Sticky bars sit under the sticky top bar instead of sliding beneath it. The top bar is
-   52px on phones, 64px from 960px; on booking pages it shows from 1024px only. */
-.x-rhead{top:calc(52px + env(safe-area-inset-top))}
-.x-progb{top:0;z-index:35}
-@media (min-width:960px){.x-rhead{top:calc(64px + env(safe-area-inset-top))}}
-@media (min-width:1024px){.x-progb:not(.x-flowst){top:calc(64px + env(safe-area-inset-top))}}
-/* Keyboard focus shows on navy surfaces too. */
-.x-hd :focus-visible,.x-ft :focus-visible,.x-bk :focus-visible,.x-post :focus-visible,.x-progb :focus-visible,.x-nx li>span:focus-visible{outline-color:#fff}
+.x-bk :focus-visible,.x-post :focus-visible,.x-nx li>span:focus-visible{outline-color:#fff}
 .x-mmp :focus-visible{outline-color:var(--navy)}
-/* Inputs focus in brand navy, not blue. */
 .x-inp:focus{outline-color:var(--navy)}
-/* Readable small grey text (4.5:1 or better on white). */
 label.x-lb i{color:var(--ink2)}
 #quote{scroll-margin-top:calc(52px + env(safe-area-inset-top))}
 @media (min-width:960px){#quote{scroll-margin-top:calc(64px + env(safe-area-inset-top))}}
-/* SEO data tables: destinations, routes, aircraft (Dec 21 2026). Scroll sideways on phones. */
 .x-dtw{overflow-x:auto;border:1px solid var(--hair);border-radius:6px;background:#fff}
 .x-dt{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
 .x-dt th{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:12px 16px;border-bottom:1px solid var(--hair);background:#fafbfc}
@@ -83,46 +53,16 @@ label.x-lb i{color:var(--ink2)}
 .x-note{font-size:13px;color:var(--ink2);margin-top:12px;line-height:1.5}
 .x-chips{display:flex;flex-wrap:wrap;gap:8px}
 .x-prose{max-width:720px;font-size:17px;line-height:1.6;color:var(--ink)}
-/* EXJET Membership band (Dec 21 2026) */
-.x-mband{background:linear-gradient(150deg,#0b2c50 0%,var(--navy) 55%,var(--night) 100%);color:#fff;border-radius:8px;padding:28px 20px;display:grid;gap:28px;align-items:center}
-.x-mband .x-cap{color:#C7CCD2}
-.x-mband h2{font-family:Michroma,"Inter Variable";font-weight:400;font-size:var(--t-h2,22px);line-height:1.25;margin-top:10px}
-.x-mb-price{margin-top:10px;font-size:15px;color:#C7CCD2}
-.x-mb-price .x-num{font-family:Michroma,"Inter Variable";color:#fff;font-size:17px;letter-spacing:.02em}
-.x-mb-list{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:12px}
-.x-mb-list li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:#C7CCD2}
-.x-mb-list li b{color:#fff;font-weight:600}
-.x-mb-list .x-i{color:#D5D9DF;margin-top:1px}
-.x-mb-card .x-mcard{margin-left:auto;width:100%}
-.x-plan{border:1px solid var(--hair);border-radius:8px;background:#fff;padding:24px 20px;display:grid;gap:20px}
-.x-plan .x-pp{font-family:Michroma,"Inter Variable";font-size:34px;line-height:1.1;color:var(--ink);letter-spacing:.01em}
-.x-plan .x-pt{font-size:14px;color:var(--ink2);margin-top:6px}
-.x-plan ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.x-plan li{display:flex;gap:12px;font-size:15px;line-height:1.5;color:var(--ink)}
-.x-plan li .x-i{color:var(--ok);margin-top:2px}
 .x-cmp{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--hair);border-radius:8px;overflow:hidden}
 .x-cmp th,.x-cmp td{text-align:left;padding:14px 16px;border-top:1px solid var(--hair);vertical-align:top;line-height:1.45}
 .x-cmp thead th{border-top:0;background:var(--mist);font-family:Michroma,"Inter Variable";font-weight:400;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2)}
 .x-cmp thead th.x-me{background:var(--navy);color:#fff}
 .x-cmp td.x-me{font-weight:600;color:var(--ink)}
 .x-cmp td:first-child{color:var(--ink2);width:34%}
-.x-hl-mb{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#fff;font-size:14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 14px;background:rgba(4,26,49,.35)}
-.x-hl-mb .x-i{width:16px;height:16px}
 @media (min-width:960px){
-  .x-mband{grid-template-columns:minmax(0,1fr) 380px;padding:48px 52px;gap:48px}
-  .x-plan{grid-template-columns:300px minmax(0,1fr);padding:36px 40px;gap:48px;align-items:start}
   .x-cmp{font-size:15px}
   .x-cmp th,.x-cmp td{padding:16px 24px}
 }
-@media (min-width:960px){.x-hd .x-r .x-acct.x-qt{box-shadow:none;padding:0 6px}.x-hd .x-r .x-acct.x-qt:hover{text-decoration:underline}}
-.x-mlist{list-style:none;padding:12px 0 0;margin:4px 0 0;border-top:1px solid var(--hair);display:grid;gap:8px}
-.x-mlist li{font-size:14px;color:var(--ink2);line-height:1.45;padding-left:16px;position:relative}
-.x-mlist li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--silver)}
-/* Membership savings (Dec 21 2026) */
-.x-mb-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px;padding:16px 0;border-top:1px solid rgba(199,204,210,.2);border-bottom:1px solid rgba(199,204,210,.2)}
-.x-mb-stats div{display:flex;flex-direction:column;gap:4px}
-.x-mb-stats .x-num{font-family:Michroma,"Inter Variable";font-size:16px;color:#fff;letter-spacing:.01em}
-.x-mb-stats span:last-child{font-size:12px;color:#C7CCD2;line-height:1.35}
 .x-savs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
 .x-savc{border:1px solid var(--hair);border-radius:8px;background:#fff;padding:18px 16px;display:flex;flex-direction:column;gap:6px}
 .x-savn{font-family:Michroma,"Inter Variable";font-size:22px;color:var(--ok);letter-spacing:.01em}
@@ -145,10 +85,4 @@ label.x-lb i{color:var(--ink2)}
   .x-savn{font-size:26px}
   .x-savbox{padding:32px 36px}
   .x-sav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-  .x-mb-stats .x-num{font-size:20px}
 }
-/* Dec 21 2026: on demand charter stays a clear second path beside membership. */
-.x-mb-od { margin-top: 18px; font-size: 14px; color: rgba(255,255,255,.72); }
-.x-mb-od a { color: #fff; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
-.x-plan .x-pt a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
-.x-hd .x-r .x-acct.x-qt { border: 1px solid currentColor; border-radius: 999px; padding: 8px 16px; }

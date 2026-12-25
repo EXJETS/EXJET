@@ -1,40 +1,18 @@
-/* EXJET layout system (Dec 21 2026): one grid, one spacing scale and one type scale on every page.
-   Phone below 640px, tablet 640 to 959px, desktop 960px and up. Loaded last, so it wins. */
-
-/* 1. Grid and spacing: gutters 20 / 24 / 40, content max 1180, sections 48 / 64 / 88. */
 :root{--max:1180px;--pad:20px;--sec:48px;--gap:12px;--r:8px;
   --t-h1:clamp(24px,1.6vw + 18px,38px);--t-h2:clamp(19px,.8vw + 16px,26px);--t-h3:16px;--t-body:15px;--t-sm:13px}
 @media (min-width:640px){:root{--pad:24px;--sec:64px;--gap:16px}}
 @media (min-width:960px){:root{--pad:40px;--sec:88px;--gap:16px}}
 .x-wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
 .x-sec{padding-top:var(--sec);padding-bottom:0}
-.x-sec.x-mist{margin-top:var(--sec);padding-bottom:var(--sec)}
-
-/* 2. Nothing spills sideways at any width. */
 html,body{overflow-x:clip}
 img,video,svg,canvas,iframe{max-width:100%}
 h1,h2,h3,p,li,dd,dt,td,th,label,a,span,b{overflow-wrap:break-word}
-.x-card,.x-savc,.x-plan,.x-mband,.x-sav-out>div,.x-sav-l,.x-fld,.x-led div{min-width:0}
-
-/* 3. Type scale: every title and big figure sizes with the screen instead of jumping. */
-.x-hero h1{font-size:clamp(24px,2vw + 17px,42px)}
-.x-jt h1{font-size:clamp(22px,.9vw + 19px,30px)}
-.x-mh h1,.x-head h1,.x-ph2 h1{font-size:var(--t-h1)}
-.x-memb .x-px{font-size:clamp(32px,1.4vw + 26px,44px)}
-.x-mh .x-px{font-size:clamp(30px,1.2vw + 25px,40px)}
-.x-plan .x-pp{font-size:clamp(28px,.8vw + 25px,36px)}
+.x-card,.x-savc,.x-sav-out>div,.x-sav-l,.x-fld,.x-led div{min-width:0}
+.x-ph2 h1{font-size:var(--t-h1)}
 .x-led b{font-size:clamp(22px,.9vw + 19px,32px)}
 .x-savn{font-size:clamp(16px,4.2vw,26px)}
 .x-sav-big .x-num{font-size:clamp(20px,1vw + 17px,26px)}
 @media (min-width:960px){.x-savn{font-size:clamp(20px,1.9vw,26px)}}
-
-/* 4. Membership band figures: two across, the payback line full width, so long amounts never clip. */
-.x-mb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-.x-mb-stats div:nth-child(3){grid-column:1/-1}
-.x-mb-stats .x-num{font-size:16px}
-@media (min-width:960px){.x-mb-stats .x-num{font-size:20px}}
-
-/* 5. Tables: full grids on tablet and desktop, labeled cards on phones (no sideways scrolling). */
 .x-tw{overflow-x:auto}
 @media (max-width:639px){
   .x-cmp,.x-cmp tbody,.x-cmp tr,.x-cmp td,.x-dt,.x-dt tbody,.x-dt tr,.x-dt td{display:block;width:100%}
@@ -48,23 +26,14 @@ h1,h2,h3,p,li,dd,dt,td,th,label,a,span,b{overflow-wrap:break-word}
   .x-cmp td:first-child[data-label]::before{content:none}
   .x-dt tr:last-child td{border-bottom:0}
 }
-
-/* 6. Short labels may wrap on phones instead of clipping. */
-@media (max-width:639px){
-  .x-flx,.x-seg2 button,.x-rc .x-pr{white-space:normal}
+@media (max-width:639px){.x-seg2 button{white-space:normal}
   .x-seg2 button{height:auto;min-height:34px;padding:6px 10px;line-height:1.25}
 }
-
-/* 7. Cards and forms keep one rhythm: 8px corners, 16px phone padding, 24px desktop padding. */
-.x-savc,.x-savbox,.x-plan,.x-mband{border-radius:var(--r)}
+.x-savc,.x-savbox{border-radius:var(--r)}
 @media (max-width:639px){
-  .x-mband{padding:24px 20px}
-  .x-plan,.x-savbox{padding:20px 16px}
+  .x-savbox{padding:20px 16px}
   .x-btn{max-width:100%}
-  .x-mband .x-btn,.x-plan .x-btn{width:100%}
 }
-
-/* Article body (Insights): subheads, inline links, tables and sources. */
 .prose-exjet h3{margin:28px 0 8px;font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
 .prose-exjet a,.x-src a{color:var(--navy);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .prose-exjet a:hover,.x-src a:hover{text-decoration-thickness:2px}
@@ -73,41 +42,12 @@ h1,h2,h3,p,li,dd,dt,td,th,label,a,span,b{overflow-wrap:break-word}
 .prose-exjet .x-dt td{vertical-align:top;font-size:14px;line-height:1.5}
 .x-src ol{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.5;color:var(--ink2);list-style:decimal}
 @media (max-width:639px){.prose-exjet .x-tw{border:0}}
-/* Insights topic chips (links) */
 .x-chips a.x-chip{flex:none;height:36px;padding:0 16px;border-radius:3px;border:1px solid var(--plat);font-size:13px;font-weight:500;color:var(--ink);display:flex;align-items:center;gap:8px;text-decoration:none;width:auto;background:none;opacity:1}
 .x-chips a.x-chip span{color:var(--ink2);font-weight:400}
 .x-chips a.x-chip:hover{border-color:var(--navy)}
-
-/* Dec 21: "the text is blocking the g700 hero image". The whole G700 stays clear of the copy.
-   Phones: the photo shows the full aircraft and the copy sits under it on navy.
-   Desktop: the photo is anchored to the top so the tail is never cut, and the copy keeps
-   to the lower left, below the aircraft. */
-.x-hero .x-ph picture{display:block;height:100%}
-.x-hero .x-ph img{object-position:50% 0}
-@media (max-width:959.98px){
-  .x-hero .x-ph{height:auto;overflow:visible}
-  .x-hero .x-ph picture{position:relative;height:clamp(240px,70vw,560px);overflow:hidden}
-  .x-hero .x-ph picture:after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(180deg,rgba(6,33,62,0),#06213E)}
-  .x-hero .x-ph:after{display:none}
-  .x-hero .x-copy{position:static;padding-top:14px;padding-bottom:8px}
-}
-@media (min-width:960px){
-  .x-hero .x-ph{height:clamp(540px,58vw,820px)}
-  .x-hero .x-ph:after{background:linear-gradient(180deg,rgba(6,33,62,0) 52%,rgba(6,33,62,.7) 80%,#06213E 100%)}
-  .x-hero .x-copy{bottom:32px}
-  .x-hero .x-copy>*{max-width:560px}
-  .x-hero .x-copy h1{max-width:620px}
-}
-
-/* Dec 21 polish: "Remember the page need to look professional".
-   Every section title on one scale, balanced headline breaks, even paragraph measure,
-   aligned figures, and buttons that never run off a narrow phone. */
 .x-sh h2,.x-airh h2,.x-rfqok h2{font-size:var(--t-h2);line-height:1.25;letter-spacing:.01em}
-.x-bh h1,.x-rtop h1{font-size:var(--t-h1);line-height:1.2}
-h1,h2,h3,.x-h2,.x-cap{text-wrap:balance}
-p,li,dd,blockquote{text-wrap:pretty}
-.x-head .x-lede,.x-sec .x-shp,.x-prose p{max-width:68ch}
-.x-px,.x-pp,.x-num,.x-savn,.x-led b,.x-fx dd,td,th{font-variant-numeric:tabular-nums lining-nums}
+h1,h2,h3,.x-cap{text-wrap:balance}
+p,li,dd,blockquote{text-wrap:pretty}.x-prose p{max-width:68ch}.x-num,.x-savn,.x-led b,.x-fx dd,td,th{font-variant-numeric:tabular-nums lining-nums}
 .x-btn{text-align:center}
 @media (max-width:479.98px){
   .x-btn{white-space:normal;height:auto;min-height:48px;padding-block:12px;line-height:1.25}

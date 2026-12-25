@@ -1,40 +1,20 @@
-/* Copied from the live preview, where another session added it on Dec 23 2026, so later preview builds keep it. */
-/* ==== Spacing pass, Dec 23 2026: one rhythm for every page ==== */
 :root{--sp-head:20px;--band:40px}
 @media (min-width:960px){:root{--sp-head:28px;--band:56px}}
-
-/* page rhythm: sections are --sec apart, every page ends --sec above the footer */
-.x-ft{margin-top:0;border-top:1px solid rgba(255,255,255,.12);padding-top:48px}
-.x-ft .x-lk{margin-bottom:32px}
 main:after{content:"";display:block;height:var(--sec)}
 main:has(>:is(.x-mist,.x-bk,.x-et,.bg-mist,[class*=min-h-]):last-child):after{display:none}
-main:not(:has(>:is(.x-sec,.x-pg,.x-body,.x-wrap):last-child)):after{height:calc(var(--sec) - 40px)}
-main>.x-sec.x-last:last-child,.x-pg,.x-body{padding-bottom:0}
+main:not(:has(>:is(.x-sec,.x-pg,.x-body,.x-wrap):last-child)):after{height:calc(var(--sec) - 40px)}.x-pg,.x-body{padding-bottom:0}
 .x-pg,.x-body{padding-top:var(--sec)}
 .x-pg .x-ph2{padding:0;margin-bottom:var(--sp-head)}
-.x-bk.x-band{margin-top:var(--sec);padding:var(--band) 0}
-.x-head{padding:40px 0}
-@media (min-width:960px){.x-head,.x-head.x-hs{padding:56px 0}
-.x-head .x-hkids{margin-top:32px}
-}
-
-/* inside a section */
 .x-sh{margin-bottom:var(--sp-head)}
-.x-note,.x-fine{margin-top:16px}
+.x-note{margin-top:16px}
 .x-note:has(>.x-i){display:block;position:relative;padding-left:24px}
 .x-note>.x-i{position:absolute;left:0;top:2px;margin:0}
 .x-chips,.x-chips.x-jump,.x-chips.x-rchips{margin:0;padding:0}
 *+.x-chips.x-chips,.x-chips.x-chips+:not(.x-grp){margin-top:24px}
-.x-mb-c .x-mcard .x-nm{font-size:11px;white-space:nowrap}
-
-/* home hero and booking bar */
-.x-hero+.x-bk{padding-top:12px}
 .x-bk{padding-bottom:32px}
 .x-trust{margin-top:16px}
 .x-fld small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (min-width:960px){.x-hero h1{margin:16px 0 12px}
-.x-hl-mb{margin-top:20px}
-.x-hero+.x-bk{padding-top:8px}
+@media (min-width:960px){
 .x-bk{padding-bottom:40px}
 .x-bkg .x-fld{gap:10px;padding-inline:14px}
 .x-bkg .x-fld small{letter-spacing:.14em}
@@ -51,8 +31,6 @@ main>.x-sec.x-last:last-child,.x-pg,.x-body{padding-bottom:0}
 .x-bkg:not(:has(>.x-go))>.x-popw{grid-column:1/-1}
 .x-bkg:not(:has(>.x-go))>.x-popw>.x-fld{width:50%}
 }
-
-/* components */
 .x-how li{grid-template-rows:auto auto 1fr}
 @media (min-width:960px){.x-fleet .x-airs{margin-top:auto}
 .x-fleet .x-airf{margin-top:0}
@@ -60,10 +38,3 @@ main>.x-sec.x-last:last-child,.x-pg,.x-body{padding-bottom:0}
 .x-apply form.card{border:0;padding:0;background:none}
 .x-apply form .grid{grid-template-columns:1fr}
 .x-apply form>.flex{flex-direction:column;align-items:stretch}
-@media (min-width:640px){.x-mb-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
-.x-mb-stats div:nth-child(3){grid-column:auto}
-}
-@media (min-width:960px){.x-ft .x-cols{gap:32px 24px}
-.x-ft h4{letter-spacing:.16em}
-.x-ft .x-lk{margin-bottom:40px}
-}

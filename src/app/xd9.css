@@ -1,4 +1,3 @@
-/* Popular routes, Dec 23 2026: one boarding pass card everywhere a route is listed. */
 .x-rpg{display:grid;grid-template-columns:1fr;gap:12px}
 @media (min-width:640px){.x-rpg{grid-template-columns:1fr 1fr;gap:16px}}
 @media (min-width:960px){.x-rpg{grid-template-columns:repeat(3,1fr);gap:20px}}
@@ -19,7 +18,6 @@ a.x-rp:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .x-rp-price small{font-size:11px;color:var(--ink2)}
 .x-rp-price b{font-size:17px;font-weight:600;color:var(--ink)}
 @media (max-width:359px){.x-rp-line{width:44px}.x-rp-end b{font-size:17px}}
-/* Route page: estimate list and actions in the side panel. */
 .x-rtp{display:grid;gap:32px;padding-top:32px;padding-bottom:16px}
 @media (min-width:960px){.x-rtp{grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:start}.x-rtp aside{position:sticky;top:96px}}
 .x-rtp aside{background:#fff;border:1px solid var(--hair);border-radius:6px;overflow:hidden}

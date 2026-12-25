@@ -1,37 +1,5 @@
-/* Charter first modernization (EXJET, Dec 20 2026). Inner pages share the
-   booking app's look: navy head band, Michroma titles, hairline cards,
-   4 px radius, and a charter search before the footer. */
-
-/* Head band */
-.x-head .x-crumb{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:#9BA6B3;margin-bottom:16px}
-.x-head .x-crumb span{display:inline-flex;gap:6px}
-.x-head .x-crumb a:hover{color:#fff}
-.x-head .x-crumb [aria-current]{color:#C7CCD2}
-.x-head h1{margin-bottom:16px}
-.x-head .x-lede{color:#C7CCD2;font-size:15px;line-height:1.55;max-width:560px}
-.x-head .x-hact{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.x-head .x-hph{margin-top:24px;border-radius:6px;overflow:hidden;background:var(--night);aspect-ratio:16/10;box-shadow:0 24px 48px rgba(0,0,0,.25)}
-.x-head .x-hph img{display:block;width:100%;height:100%;object-fit:cover}
-.x-head .x-hkids{margin-top:24px;color:var(--ink)}
 .x-btn.x-ol{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
 .x-btn.x-ol:hover{background:rgba(255,255,255,.08)}
-
-/* Section head line */
-.x-sh .x-shp{font-size:14px;color:var(--ink2);margin-top:8px;max-width:560px;line-height:1.5}
-
-/* Charter search band before the footer */
-.x-bk.x-band{margin-top:56px;padding:32px 0 36px}
-.x-band h2{font-family:Michroma,"Inter Variable";font-weight:400;font-size:19px;line-height:1.3;color:#fff;margin-top:10px}
-.x-band .x-bl{color:#C7CCD2;font-size:14px;margin:8px 0 20px}
-
-/* Action band (sales) */
-.x-act{background:var(--navy);color:#fff;border-radius:6px;padding:28px 20px;display:grid;gap:20px}
-.x-act .x-cap{color:#C7CCD2}
-.x-act h2{font-family:Michroma,"Inter Variable";font-weight:400;font-size:19px;line-height:1.3;margin-top:10px}
-.x-act p{color:#C7CCD2;font-size:14px;margin-top:8px}
-.x-actb{display:grid;gap:10px}
-
-/* Figures and steps */
 .x-led{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .x-led div{background:#fff;border:1px solid var(--hair);border-radius:6px;padding:18px}
 .x-led b{display:block;font-size:26px;font-weight:300;letter-spacing:-.02em;color:var(--navy)}
@@ -40,8 +8,6 @@
 .x-led.x-dk b{color:#fff}
 .x-led.x-dk span{color:#C7CCD2}
 .x-how.x-h4 small{display:block}
-
-/* Content cards and lists */
 .x-cards{display:grid;gap:12px}
 .x-card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--hair);border-radius:6px;padding:20px;transition:border-color .2s,box-shadow .2s}
 a.x-card:hover{border-color:var(--plat);box-shadow:0 8px 24px rgba(6,33,62,.08)}
@@ -57,9 +23,6 @@ a.x-card:hover{border-color:var(--plat);box-shadow:0 8px 24px rgba(6,33,62,.08)}
 .x-call{border-left:2px solid var(--navy);background:var(--mist);padding:16px 20px;border-radius:0 4px 4px 0}
 .x-call .x-cap{color:var(--ink2)}
 .x-call p{font-size:15px;line-height:1.55;margin-top:6px;color:var(--ink)}
-.x-fine{font-size:12px;color:var(--ink2);line-height:1.5;margin-top:20px}
-
-/* Inner page body */
 .x-body{padding-top:32px;padding-bottom:16px}
 .x-read{max-width:720px}
 .x-read .x-meta{font-size:13px;color:var(--ink2)}
@@ -67,25 +30,13 @@ a.x-card:hover{border-color:var(--plat);box-shadow:0 8px 24px rgba(6,33,62,.08)}
 .x-tabsl::-webkit-scrollbar{display:none}
 .x-tabsl a{flex:none;height:36px;display:inline-flex;align-items:center;padding:0 14px;border-radius:18px;border:1px solid var(--hair);background:#fff;font-size:13px;font-weight:500;color:var(--ink)}
 .x-tabsl a[aria-current]{background:var(--navy);border-color:var(--navy);color:#fff}
-
 @media (min-width:640px){
   .x-cards{grid-template-columns:1fr 1fr}
-  .x-actb{grid-auto-flow:column;justify-content:start}
 }
 @media (min-width:960px){
-  .x-head .x-lede{font-size:17px}
-  .x-head .x-hph{margin-top:0}
-  .x-head.x-hs{padding:48px 0 52px}
-  .x-head{padding:48px 0 44px}
-  .x-head .x-hkids{margin-top:32px}
-  .x-bk.x-band{margin-top:80px;padding:56px 0 56px}
-  .x-band h2{font-size:26px}
-  .x-act{grid-template-columns:1fr auto;align-items:end;padding:40px 44px}
-  .x-act h2{font-size:26px}
   .x-led{grid-template-columns:repeat(4,1fr);gap:16px}
   .x-led b{font-size:32px}
   .x-cards{grid-template-columns:repeat(3,1fr);gap:16px}
-  .x-cards.x-c2{grid-template-columns:1fr 1fr}
   .x-how.x-h4{grid-template-columns:repeat(4,1fr)}
   .x-body{padding-top:48px}
   .x-tabsl{flex-direction:column;gap:4px;overflow:visible}

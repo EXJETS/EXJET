@@ -3,6 +3,271 @@ import type { Article } from "./articles";
 
 export const importedArticles: Article[] = [
   {
+    "slug": "aircraft-management-explained",
+    "title": "Aircraft Management Explained: Services, Fees and Charter",
+    "description": "What an aircraft management company does, Part 91 vs Part 135 management, how fees and charter revenue work, and what owners should check before signing.",
+    "category": "Ownership",
+    "readMinutes": 6,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "aircraft management",
+      "private jet management company",
+      "aircraft management fees",
+      "aircraft charter management",
+      "Part 91 vs Part 135 management",
+      "charter revenue private jet owner",
+      "aircraft management agreement"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "An aircraft management company runs a private jet on its owner's behalf: it hires and trains the crew, tracks maintenance and airworthiness, arranges insurance and hangar space, plans flights and handles the bills. The owner can fly privately under Part 91, or let a manager that holds a Part 135 certificate charter the aircraft to others. Charter revenue offsets part of the cost of ownership, but industry sources say it rarely covers it."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Management takes over the work of ownership, not the cost. The owner still pays crew salaries, fuel, maintenance, insurance and hangar.",
+          "Under Part 91 the owner flies privately and must hold operational control of those flights.",
+          "Charter requires the manager to be a certificated Part 135 air carrier, which then holds operational control of charter flights.",
+          "Fees are usually a fixed monthly management fee plus pass through costs. Markups on those costs are where disputes start.",
+          "Ask for line item billing, the right to audit, independent safety audits and insurance that names you properly."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What does an aircraft management company do?"
+      },
+      {
+        "type": "p",
+        "text": "Flycraft, a charter and jet card company, lists the baseline services most managers provide:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Flight planning and booking",
+          "Crew sourcing, hiring, training, management and payroll",
+          "Hangar sourcing",
+          "Airworthiness, certification, maintenance and repairs",
+          "Invoice management",
+          "Cleaning, restocking and ground transportation",
+          "Charter operation, if the owner wants it"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A 2013 Holland & Knight article describes a range from turnkey management, including pilots, hangar and insurance, to narrower arrangements. In either case the owner generally pays the aircraft's costs, including pilot salaries when the manager employs the pilots. The manager's value lies in expertise, scale and buying power on fuel, insurance and maintenance."
+      },
+      {
+        "type": "h2",
+        "text": "Part 91 or Part 135: who is in control?"
+      },
+      {
+        "type": "p",
+        "text": "The most important question in any management agreement is who holds operational control, which the FAA defines as authority over initiating, conducting or terminating a flight. The party with operational control carries legal responsibility for the crew, the aircraft's airworthiness and how the flight is run."
+      },
+      {
+        "type": "p",
+        "text": "The NBAA's operating and leasing guide sets out the basic split:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Owner flights under Part 91.** If the owner wants its own flights flown under Part 91, the owner must be eligible and willing to exercise operational control of those flights. The guide says a management provider may not exercise operational control of a passenger carrying Part 91 flight.",
+          "**Charter under Part 135.** If the aircraft is to be chartered to others, the provider must be an air carrier. Placing the aircraft on its certificate lets the carrier control those operations and sell charter flights, typically paying the owner a fixed fee or a share of the revenue."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Holland & Knight described the combined model, owner flights under Part 91 and third party charter under Part 135, as the most common. The guide recommends the agreement spell out which party has operational control of each type of flight."
+      },
+      {
+        "type": "h2",
+        "text": "Management only vs charter management"
+      },
+      {
+        "type": "table",
+        "head": [
+          "",
+          "Management only (Part 91)",
+          "Charter management (Part 91 and Part 135)"
+        ],
+        "rows": [
+          [
+            "Who flies the aircraft",
+            "Owner's own trips only",
+            "Owner's trips plus third party charter"
+          ],
+          [
+            "Operational control of owner flights",
+            "Owner",
+            "Owner"
+          ],
+          [
+            "Operational control of charter flights",
+            "Not applicable",
+            "Manager, as Part 135 certificate holder"
+          ],
+          [
+            "Revenue to owner",
+            "None",
+            "Fixed fee or share of charter revenue"
+          ],
+          [
+            "Wear and availability",
+            "Hours flown only for you",
+            "More hours and possible scheduling conflicts"
+          ],
+          [
+            "Typical concerns",
+            "Cost control, crew quality",
+            "Revenue split, scheduling priority, wear, insurance"
+          ]
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How management fees are structured"
+      },
+      {
+        "type": "p",
+        "text": "There is no standard price sheet. These are the common pieces, with figures only where a named source published them:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Monthly management fee.** Flycraft says the base fee typically ranges from $5,000 to $15,000 per month, varying by region, company and aircraft type, with variable costs billed separately.",
+          "**Pass through costs.** Fuel, crew travel, catering, handling, maintenance and hangar are billed to the owner. Philip Rushton of Aviatrade, writing in November 2026, warns that crew hotel, meal and transport costs are easy to inflate or duplicate when crews fly for several clients.",
+          "**Markups and supervision fees.** Rushton reports managers adding a supervision fee of 5 to 15 percent to third party maintenance invoices in his experience, and describes fuel volume discounts sometimes kept as undisclosed rebates. Holland & Knight noted managers may keep management fees low and earn more on fuel, hangar and parts handling. Neither source calls these improper; both say they should be disclosed.",
+          "**Charter revenue share.** In 2013 Holland & Knight described a common arrangement in which the manager paid or credited the owner 85 percent of third party charter revenue. Current splits vary by contract, and ancillary charges such as cleaning or international handling can reduce what reaches the owner."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Will charter revenue pay for the jet?"
+      },
+      {
+        "type": "p",
+        "text": "Plan as if it will not. Flycraft states that, with very few exceptions, charter revenue will not exceed the cost of ownership. Writing in BJT in July 2026, David G. Mayer advises being skeptical of any manager who claims you will profit from chartering your aircraft. Charter can reduce the net cost, but it adds hours, wear and scheduling conflicts."
+      },
+      {
+        "type": "p",
+        "text": "On tax: since December 23, 2017, federal law has exempted certain amounts an aircraft owner pays for management services, such as crew, maintenance, storage, insurance and flight planning, from the air transportation excise tax. The details depend on how the aircraft is owned and flown. Ask your tax advisor and aviation attorney before you sign."
+      },
+      {
+        "type": "h2",
+        "text": "What to look for in a management company"
+      },
+      {
+        "type": "p",
+        "text": "Mayer's BJT checklist and Rushton's audit advice point to the same questions:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Certificate.** If you plan to charter, confirm a valid Part 135 certificate in the FAA's database.",
+          "**Independent audits.** Ask whether outside auditors such as ARGUS, Wyvern or IS-BAO have reviewed the operation.",
+          "**Safety management system.** The FAA's 2024 rule requires Part 135 operators to have one, with existing operators given 36 months from the rule's May 28, 2024 effective date.",
+          "**History.** Accident, incident, litigation and insurance claims history, plus client, pilot and staff retention.",
+          "**Financial strength.** Can the manager meet its obligations, including paying vendors on your behalf?",
+          "**Billing.** Line item monthly statements, costs passed through without padding, and a contractual right to audit.",
+          "**Insurance.** Holland & Knight warns that being only an additional insured may leave the owner's own flights uncovered.",
+          "**Contract terms.** Willingness to negotiate rather than insist on boilerplate."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For what to consider before buying the aircraft in the first place, read [how business jet acquisition works](/insights/how-business-jet-acquisition-works) and [charter vs fractional vs dry lease vs ownership](/insights/charter-vs-fractional-vs-dry-lease-vs-ownership)."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET does not own, operate or manage aircraft. We help buyers find the right aircraft, on or off market, and think through how it will be flown and managed before they commit. Browse [jets for sale](/jets-for-sale), or if you are between aircraft, [EXJET Membership](/membership) gives wholesale operator rates on charter from 285 ARGUS rated operators with 2,600+ jets. As of December 2026, our aircraft sales and acquisition fee is $150,000 flat or 2 percent of the price, whichever is greater."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does an aircraft management company do?",
+        "a": "It handles the work of owning a jet: hiring and training crew, maintenance and airworthiness, insurance, hangar, flight planning, invoices and, if the owner wants, charter. The owner still pays the aircraft's costs."
+      },
+      {
+        "q": "How much does aircraft management cost?",
+        "a": "Flycraft puts typical base management fees at $5,000 to $15,000 per month, with fuel, crew travel, handling and other variable costs billed on top. Actual fees depend on the aircraft, region and company."
+      },
+      {
+        "q": "Can charter revenue pay for my private jet?",
+        "a": "Usually not. Industry sources say charter revenue offsets part of the cost but rarely exceeds the cost of ownership, so treat it as a reduction, not a profit."
+      },
+      {
+        "q": "What is the difference between Part 91 and Part 135 management?",
+        "a": "Under Part 91 the owner flies privately and must hold operational control of those flights. Under Part 135 the manager, as a certificated air carrier, holds operational control and can sell charter flights on the aircraft."
+      },
+      {
+        "q": "Do management fees carry the federal excise tax?",
+        "a": "Since December 23, 2017, federal law has exempted certain amounts an owner pays for aircraft management services from the air transportation excise tax. How it applies to your structure is a question for your tax advisor."
+      },
+      {
+        "q": "What should I look for in an aircraft management company?",
+        "a": "A valid Part 135 certificate if you plan to charter, independent safety audits, transparent line item billing with audit rights, clear operational control terms and insurance that fully covers you as owner."
+      }
+    ],
+    "updatedAt": "2026-12-24",
+    "summary": "An aircraft management company runs a private jet for its owner: crew, maintenance oversight, insurance, hangar, scheduling and billing. Owners can fly privately under Part 91, or let a manager with a Part 135 certificate charter the aircraft to others for revenue that offsets, but rarely covers, the cost of ownership.",
+    "cluster": "Ownership",
+    "sources": [
+      {
+        "title": "Flycraft, Private jet management (published May 2021, updated July 28, 2025)",
+        "url": "https://www.flycraft.com/ownership/private-jet-management"
+      },
+      {
+        "title": "NBAA, Aircraft Operating and Leasing Guide",
+        "url": "https://nbaa.org/wp-content/uploads/2018/02/Aircraft-Operating-And-Leasing-Guide.pdf"
+      },
+      {
+        "title": "Holland & Knight, Placing your aircraft with an aircraft charter management company (September 2013)",
+        "url": "https://hklaw.com/en/insights/publications/2013/09/placing-your-aircraft-with-an-aircraft-chartermana"
+      },
+      {
+        "title": "BJT, David G. Mayer, Can you trust aircraft management companies? (July 20, 2026)",
+        "url": "https://www.bjtonline.com/business-jet-news/can-you-trust-aircraft-management-companies"
+      },
+      {
+        "title": "GlobalAir.com, Philip Rushton (Aviatrade), Your management company is a for profit business: audit it like one (November 25, 2026)",
+        "url": "https://www.globalair.com/articles/your-management-company-is-a-for-profit-business-audit-it-like-one/12889"
+      },
+      {
+        "title": "IRS, Exemption for amounts paid for aircraft management services",
+        "url": "https://www.irs.gov/node/57246"
+      },
+      {
+        "title": "26 U.S. Code 4261, Imposition of tax",
+        "url": "https://uscode.house.gov/us/usc/119-118/t26/s4261/"
+      },
+      {
+        "title": "FAA, Safety Management Systems final rule",
+        "url": "https://www.faa.gov/newsroom/sms_final_rule.pdf"
+      },
+      {
+        "title": "Federal Register, Safety Management Systems final rule (April 26, 2024)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-04-26/html/2024-08669.htm"
+      },
+      {
+        "title": "FAA Advisory Circular 91-37B, Truth in Leasing",
+        "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-37B.pdf"
+      }
+    ]
+  },
+  {
     "slug": "art-basel-miami-beach-private-jet",
     "title": "Private Jet to Art Basel Miami Beach: Airports and Timing",
     "description": "Flying private to Art Basel Miami Beach: when the fair is held, how Opa Locka, Miami Executive, Fort Lauderdale Executive, FLL and MIA compare, and timing.",
@@ -1152,6 +1417,548 @@ export const importedArticles: Article[] = [
       {
         "title": "Private Jet Rental Cost (rates last reviewed December 3, 2026), Paramount Business Jets",
         "url": "https://www.paramountbusinessjets.com/private-jet-rental-cost"
+      }
+    ]
+  },
+  {
+    "slug": "business-jet-depreciation-basics",
+    "title": "Business Jet Depreciation Basics: Market Value and Tax",
+    "description": "How business jets lose market value, how MACRS and 100 percent bonus depreciation treat aircraft, and the business use and entertainment rules owners face.",
+    "category": "Ownership",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "business jet depreciation",
+      "private jet depreciation",
+      "aircraft bonus depreciation 2026",
+      "MACRS aircraft recovery period",
+      "business aircraft listed property",
+      "aircraft 280F qualified business use",
+      "private jet residual value"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "A business jet loses value in two separate ways that rarely move together. Market value is what a buyer will pay, and it falls at a pace set by age, hours flown, new models and the resale cycle. Tax depreciation is a deduction schedule set by law: most noncommercial aircraft are five year MACRS property, and as of December 2026 qualifying aircraft acquired after January 19, 2025 can be eligible for 100 percent bonus depreciation. How either applies to you depends on your aircraft and your facts, so your CPA or aviation tax advisor has the final word."
+      },
+      {
+        "type": "h3",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Market value and tax depreciation are different numbers. A jet can be fully written off for tax and still sell for millions.",
+          "Guardian Jet's analysis of more than 3,000 resale transactions found similar jets losing value at different speeds, such as 4.6 versus 6.2 percent a year in one example.",
+          "An IRS Chief Counsel memo restates that airplanes outside commercial carrying are five year property; aircraft used in commercial carrying are seven year property.",
+          "Aircraft are listed property: business use must exceed 50 percent each year to keep accelerated depreciation.",
+          "Entertainment flights by certain insiders can cut deductions, and the rules reach chartered aircraft too."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Market value vs tax depreciation"
+      },
+      {
+        "type": "table",
+        "head": [
+          "",
+          "Market value",
+          "Tax depreciation"
+        ],
+        "rows": [
+          [
+            "What it measures",
+            "Price a buyer pays today",
+            "Deductions allowed against income"
+          ],
+          [
+            "Who sets it",
+            "Buyers, sellers, appraisers",
+            "Internal Revenue Code and IRS guidance"
+          ],
+          [
+            "Pace",
+            "Varies by model and market cycle",
+            "Fixed schedule, plus bonus elections"
+          ],
+          [
+            "Main drivers",
+            "Age, hours, new models, liquidity, maintenance status",
+            "Asset class, business use, acquisition date"
+          ],
+          [
+            "When it matters",
+            "Purchase price, financing, resale",
+            "Annual tax returns, and on sale"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The two meet when you sell: the sale price is a market number, but the tax result depends on how much depreciation you have already taken. That is one reason owners plan the exit with their advisor before they buy."
+      },
+      {
+        "type": "h2",
+        "text": "How business jets lose market value"
+      },
+      {
+        "type": "p",
+        "text": "There is no single depreciation rate for business jets. A consultant at Guardian Jet analyzed more than 3,000 secondary market transactions in midsize and super midsize families. In one example, two $12 million super midsize jets bought in 2022 lose value at 4.6 and 6.2 percent a year; after seven years, the slower one is worth about $1 million more."
+      },
+      {
+        "type": "p",
+        "text": "The drivers it names are practical:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**New models.** When a successor variant arrives, demand shifts and the older generation tends to fall faster.",
+          "**Utilization.** Every hour flown adds maintenance exposure and logbook hours, which compress resale value.",
+          "**Fleet size and liquidity.** Larger fleets have more maintenance shops, more parts and more buyers.",
+          "**Operating costs.** Fuel burn and maintenance program costs shape resale demand.",
+          "**Pricing at exit.** A listing priced above fair value falls further behind each quarter."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The market cycle sits on top of all this. Guardian Jet notes that 2020 to 2022 compressed the spread between fast and slow depreciators as demand surged. In its September 2, 2025 newsletter, the appraisal firm VREF reported that aircraft values had declined between 4 and 15 percent. In October 2025, Aviation Week reported Jefferies data showing used jet inventory at 4.8 percent of the active fleet in October 2025, with average list prices up 2 percent year over year. Values can fall, hold or rise depending on when you look."
+      },
+      {
+        "type": "p",
+        "text": "For buyers, the useful takeaways are to compare models on resale history, not only on price, and to weigh a pre owned aircraft's maintenance status. Our guides on [buying a pre owned business jet](/insights/buying-a-pre-owned-business-jet) and the [pre buy inspection](/insights/business-jet-pre-buy-inspection) cover the checks."
+      },
+      {
+        "type": "h2",
+        "text": "How tax depreciation works for aircraft"
+      },
+      {
+        "type": "p",
+        "text": "U.S. tax depreciation for most business assets runs under MACRS. The statute sets the default method as 200 percent declining balance, switching to straight line when that gives a larger deduction, with a half year convention. A mid quarter convention applies instead when more than 40 percent of the year's property is placed in service in the last three months."
+      },
+      {
+        "type": "p",
+        "text": "The recovery period depends on the asset class. An IRS Chief Counsel Advice memorandum (CCA 201228036, released in 2012) sets out the two classes that matter for aircraft:"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Asset class",
+          "What it covers",
+          "Class life",
+          "MACRS (GDS)",
+          "ADS"
+        ],
+        "rows": [
+          [
+            "00.21",
+            "Airplanes, except those used in commercial or contract carrying of passengers or freight",
+            "6 years",
+            "5 years",
+            "6 years"
+          ],
+          [
+            "45.0",
+            "Assets used in commercial and contract carrying of passengers and freight by air",
+            "12 years",
+            "7 years",
+            "12 years"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The same memo concluded that an airplane whose primary use was leasing to a charter operator moved from five year to seven year property. Memos like this cannot be cited as precedent, but it shows why placing an owned aircraft on a Part 135 certificate is a tax question as much as an operating one. Our article on [aircraft management](/insights/aircraft-management-explained) covers the operating side."
+      },
+      {
+        "type": "h2",
+        "text": "Bonus depreciation as of December 2026"
+      },
+      {
+        "type": "p",
+        "text": "P.L. 119-21, the 2025 law often called the One Big Beautiful Bill Act, reinstated 100 percent bonus depreciation. The IRS describes it as a permanent 100 percent first year deduction for qualified property acquired after January 19, 2025, and issued interim guidance in Notice 2026-11 on January 14, 2026."
+      },
+      {
+        "type": "p",
+        "text": "Two details matter for aircraft. Taxpayers may elect a lower rate for the first tax year ending after January 19, 2025: 40 percent, or 60 percent for certain aircraft and longer production period property. And NBAA notes that aircraft under contracts signed on or before January 19, 2025 need separate analysis. Publication 946 also lists specific requirements for noncommercial aircraft to count as qualified property, which your advisor should check."
+      },
+      {
+        "type": "h2",
+        "text": "Business use and the listed property rules"
+      },
+      {
+        "type": "p",
+        "text": "Section 280F treats any property used as a means of transportation as listed property, and the IRS's Form 4562 instructions name aircraft as an example. The key test is simple to state and demanding to document: qualified business use must exceed 50 percent in the year."
+      },
+      {
+        "type": "p",
+        "text": "If it does not, depreciation for that year and later years must use the alternative depreciation system, which for class 00.21 means a six year recovery period instead of five. If an aircraft passes the test in its first year and fails later, excess depreciation already taken is recaptured into income."
+      },
+      {
+        "type": "p",
+        "text": "Not every business flight counts. Leasing the aircraft to a 5 percent owner or related person, or providing it as compensation to one, generally does not count as qualified business use. The statute carves out an exception for aircraft when at least 25 percent of total use is other qualified business use. NBAA describes this as a detailed annual analysis, which is why owners keep flight by flight records."
+      },
+      {
+        "type": "h2",
+        "text": "Entertainment flights and Section 274"
+      },
+      {
+        "type": "p",
+        "text": "Treasury regulations limit deductions for entertainment flights on business aircraft by specified individuals: people subject to section 16(a) of the Securities Exchange Act of 1934 in relation to the company, or who would be if it were public. The disallowed amount is the cost allocated to those flights, less anything treated as compensation to the passenger or reimbursed by them."
+      },
+      {
+        "type": "p",
+        "text": "Depreciation is included in that cost, which is why the rule matters so much after a large bonus deduction. The regulation offers an election to use straight line depreciation over the class life for this calculation. It also defines a taxpayer provided aircraft as one owned, leased or chartered by the taxpayer or a related party, so companies that charter can be covered too. Costs are allocated by occupied seat hours or miles, or flight by flight, and empty positioning legs are allocated to the occupied flights they serve."
+      },
+      {
+        "type": "h2",
+        "text": "Why your advisor makes the call"
+      },
+      {
+        "type": "p",
+        "text": "Every rule above turns on facts: who owns the aircraft, which entity uses it, how it is flown and how each flight is logged. A CPA or aviation tax advisor needs to apply them to your situation, ideally before you sign a purchase agreement. This article is general education, not tax advice."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET's aircraft sales and acquisition service helps buyers find and compare on and off market aircraft, including the resale history that drives market value. The fee is $150,000 flat or 2 percent of the price, whichever is greater. We work alongside your tax advisor and attorney rather than replacing them. If you are weighing ownership against flying on demand, [EXJET Membership](/membership) gives wholesale operator rates with no aircraft on your balance sheet. See [jets for sale](/jets-for-sale) or email charter@exjet.com."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How fast does a business jet lose value?",
+        "a": "There is no single rate. Guardian Jet's analysis of secondary market sales shows similar super midsize jets losing value at different speeds, such as 4.6 percent versus 6.2 percent a year in one example, and market cycles can pause or speed up the decline."
+      },
+      {
+        "q": "What is the MACRS recovery period for a private jet?",
+        "a": "An IRS Chief Counsel memorandum explains that airplanes in asset class 00.21, which excludes airplanes used in commercial or contract carrying of passengers or freight, have a six year class life and are five year property. Asset class 45.0 aircraft used in commercial carrying have a 12 year class life and are seven year property."
+      },
+      {
+        "q": "Is 100 percent bonus depreciation available for aircraft in 2026?",
+        "a": "As of December 2026, the IRS describes a permanent 100 percent first year deduction for qualified property acquired after January 19, 2025, under P.L. 119-21, with interim guidance in Notice 2026-11. Whether a given aircraft qualifies depends on its facts, so ask your tax advisor."
+      },
+      {
+        "q": "What happens if business use of my aircraft is 50 percent or less?",
+        "a": "Under Section 280F, aircraft are listed property. If qualified business use is not more than 50 percent in a year, depreciation must use the alternative depreciation system, and excess depreciation from earlier years can be recaptured into income."
+      },
+      {
+        "q": "Do the entertainment rules apply to chartered aircraft?",
+        "a": "Yes, they can. The Treasury regulation on entertainment use of business aircraft defines a taxpayer provided aircraft as one owned, leased or chartered by the taxpayer or a related party."
+      },
+      {
+        "q": "Is this tax advice?",
+        "a": "No. This is general education. A CPA or aviation tax advisor must apply these rules to your aircraft, your entity structure and your actual use."
+      }
+    ],
+    "updatedAt": "2026-12-24",
+    "summary": "A business jet loses market value at a pace set by age, use, new models and the resale market, while tax depreciation follows fixed rules: a five year MACRS life for most noncommercial aircraft and, as of December 2026, 100 percent bonus depreciation for qualifying aircraft acquired after January 19, 2025.",
+    "cluster": "Ownership",
+    "sources": [
+      {
+        "title": "IRS Chief Counsel Advice 201228036, Change in Use of Airplane (released July 13, 2012)",
+        "url": "https://www.irs.gov/pub/irs-wd/1228036.pdf"
+      },
+      {
+        "title": "26 U.S. Code § 168, Accelerated cost recovery system (Cornell LII)",
+        "url": "https://www.law.cornell.edu/uscode/text/26/168"
+      },
+      {
+        "title": "IRS news release IR-2026-06: Treasury, IRS issue guidance on the additional first year depreciation deduction (January 14, 2026)",
+        "url": "https://irs.gov/newsroom/treasury-irs-issue-guidance-on-the-additional-first-year-depreciation-deduction-amended-as-part-of-the-one-big-beautiful-bill"
+      },
+      {
+        "title": "IRS Publication 946 (2025), How To Depreciate Property",
+        "url": "https://www.irs.gov/publications/p946"
+      },
+      {
+        "title": "IRS Instructions for Form 4562 (2025)",
+        "url": "https://www.irs.gov/instructions/i4562"
+      },
+      {
+        "title": "26 U.S. Code § 280F (Cornell LII)",
+        "url": "https://www.law.cornell.edu/uscode/text/26/280F"
+      },
+      {
+        "title": "26 CFR § 1.274-10, Special rules for aircraft used for entertainment (Cornell LII)",
+        "url": "https://www.law.cornell.edu/cfr/text/26/1.274-10"
+      },
+      {
+        "title": "26 CFR § 1.274-9, Entertainment provided to specified individuals (Cornell LII)",
+        "url": "https://www.law.cornell.edu/cfr/text/26/1.274-9"
+      },
+      {
+        "title": "NBAA: Depreciation (page last modified September 10, 2025)",
+        "url": "https://www.nbaa.org/admin/taxes/depreciation"
+      },
+      {
+        "title": "VREF Aircraft Values: Quarterly newsletter by Jason Zilberbrand (September 2, 2025)",
+        "url": "https://vref.com/?p=49821"
+      },
+      {
+        "title": "Guardian Jet (Levente György) via JustHelicopters: What drives business aircraft depreciation",
+        "url": "https://justhelicopters.com/Articles-and-News/Industry-Wide-News/Article/184700/What-drives-business-aircraft-depreciation-and-why-each-model-is-different"
+      },
+      {
+        "title": "Aviation Week: Jefferies, October used business jet inventories down 7 percent year over year (October 21, 2025)",
+        "url": "https://aviationweek.com/business-aviation/aircraft-propulsion/jefferies-october-used-business-jet-inventories-down-7-year"
+      }
+    ]
+  },
+  {
+    "slug": "business-jet-pre-buy-inspection",
+    "title": "Business Jet Pre Buy Inspection: What It Covers",
+    "description": "What a business jet pre buy inspection covers: records, ADs, damage history, engine programs, borescope, avionics, test flight, who pays and how long it takes.",
+    "category": "Ownership",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "pre buy inspection",
+      "pre purchase inspection business jet",
+      "aircraft records review",
+      "airworthiness directive compliance",
+      "engine borescope pre buy",
+      "pre buy test flight"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "A pre buy inspection is the buyer's technical check of one specific jet before closing. It pairs a forensic review of the aircraft's records with a hands on inspection at a facility that knows the model, and the findings decide whether the deal closes, at what price, and with which repairs done first."
+      },
+      {
+        "type": "h3",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The inspection has two halves: records and the physical aircraft. Missing or weak records can matter as much as corrosion.",
+          "The buyer usually pays for the inspection; the seller usually pays to fix airworthiness discrepancies.",
+          "Pick a facility with deep experience on the type, and agree the written scope before any panel comes off.",
+          "Engine borescopes should have a defined purpose, because they can affect engine program coverage.",
+          "Expect weeks, not days, on a large cabin jet once repairs are included.",
+          "The purchase agreement, not goodwill, decides how findings are handled."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "This guide goes deeper than our overview, [Buying a Pre Owned Business Jet](/insights/buying-a-pre-owned-business-jet), and focuses only on the inspection."
+      },
+      {
+        "type": "h2",
+        "text": "What does the records review cover?"
+      },
+      {
+        "type": "p",
+        "text": "Start here, ideally before the aircraft goes into the hangar. One acquisition advisor writing on GlobalAir.com recommends hiring an independent inspector to examine the records first, looking especially for what is missing."
+      },
+      {
+        "type": "p",
+        "text": "Federal rules tell you what must exist. Under 14 CFR 91.417, an owner must keep status records showing total time on the airframe and each engine, the current status of life limited parts, time since overhaul for items overhauled on a fixed schedule, current inspection status, and the status of every applicable airworthiness directive, including how each was complied with. Copies of FAA Form 337 for major alterations belong in the file too. Under 14 CFR 91.419, the seller must hand those status records to the buyer at the sale."
+      },
+      {
+        "type": "p",
+        "text": "A good review also checks component serial numbers against the logs, service bulletin status, and the history behind every repair. Textron Aviation lists the same core items for its pre owned buyers."
+      },
+      {
+        "type": "h2",
+        "text": "Airworthiness directives and damage history"
+      },
+      {
+        "type": "p",
+        "text": "An airworthiness directive (AD) is the FAA's order to fix an unsafe condition found in a type design. Compliance is not optional: 14 CFR 39.7 says operating a product that does not meet an applicable AD is a violation. ADs are published in the FAA's Dynamic Regulatory System at drs.faa.gov, where anyone can search by make and model or subscribe to email alerts. Your inspector should build the applicable AD list independently and compare it with the aircraft's AD status record, line by line, including recurring ADs and when each is next due."
+      },
+      {
+        "type": "p",
+        "text": "Damage history gets the same treatment. Look for the repair data and approvals behind each event, not just a log entry saying it was fixed. Where the records show earlier corrosion or structural repair, AvBuyer reports it is reasonable to ask for non destructive testing of the repaired area."
+      },
+      {
+        "type": "h2",
+        "text": "The physical inspection, engines and avionics"
+      },
+      {
+        "type": "p",
+        "text": "Duncan Aviation describes its evaluation as nose to tail: visual checks of known problem areas, function tests of airframe and avionics systems, engine runs, and a records review, all on a checklist built for the model. Manufacturer service centers offer similar programs. Gulfstream, for example, sells its version at several levels of depth, from a light survey to a premium inspection."
+      },
+      {
+        "type": "p",
+        "text": "Engine program status deserves its own line in the report. If the engines are enrolled in an hourly maintenance program, confirm enrollment, that payments are current, and that the program transfers to you."
+      },
+      {
+        "type": "p",
+        "text": "Borescopes need care. A borescope looks inside the engine with optical equipment. Writing on GlobalAir.com, an engine program specialist notes that programs generally cover normal wear, so the useful targets are foreign object damage and corrosion, which may not be covered. He also reports that Honeywell and Pratt & Whitney Canada issued guidance in 2024 suggesting that inspections going deeper than a check for foreign object damage can put coverage at risk. Agree the purpose and depth of any borescope with the seller, and check with the engine program, before it is done."
+      },
+      {
+        "type": "h2",
+        "text": "The test flight"
+      },
+      {
+        "type": "p",
+        "text": "AOPA recommends a test flight before purchase where possible. A thorough flight climbs to altitude so systems are tested cold soaked, flies an instrument approach and a go around, and checks pressurization, autopilot, avionics, cabin systems and engine performance. Code 7700, a site run by a pilot, suggests noting anything you could not test and adding a clause to the purchase agreement covering testing after delivery."
+      },
+      {
+        "type": "h2",
+        "text": "Who chooses the facility and who pays?"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Item",
+          "Who usually decides or pays",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Inspection facility",
+            "Agreed by buyer and seller",
+            "Choose deep experience on the exact model"
+          ],
+          [
+            "Inspection labor and fees",
+            "Buyer",
+            "Some sellers contribute; it is negotiable"
+          ],
+          [
+            "Airworthiness discrepancies",
+            "Seller",
+            "Corrected before technical acceptance"
+          ],
+          [
+            "Cosmetic or optional items",
+            "Buyer, or negotiated",
+            "Often settled through price"
+          ],
+          [
+            "Scheduled maintenance added to the visit",
+            "Buyer",
+            "Can save downtime later"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Textron Aviation says many buyers choose a manufacturer owned service center because technicians see the model daily and have direct factory support. AOPA reports that the buyer typically pays for the inspection itself. The EBAA acquisition guide describes airworthiness findings as often being the seller's cost, and recommends the facility release its findings report to buyer and seller at the same time."
+      },
+      {
+        "type": "p",
+        "text": "AvBuyer adds two practical ideas: attach the agreed inspection work scope to the contract, and consider rolling maintenance that falls due within about 12 months into the same visit. That work is at the buyer's cost but can save a second trip to the shop."
+      },
+      {
+        "type": "h2",
+        "text": "How discrepancies are handled in the purchase agreement"
+      },
+      {
+        "type": "p",
+        "text": "The agreement should say, in plain terms, what happens to each class of finding. Common structure: airworthiness items are corrected by the seller before the buyer's technical acceptance; non airworthiness items are fixed at the buyer's cost or negotiated through price; and the buyer keeps the right to reject the aircraft within a set acceptance window. AOPA recommends making the purchase contingent on a satisfactory inspection."
+      },
+      {
+        "type": "p",
+        "text": "On newer aircraft, remaining manufacturer warranty may cover some findings, so ask the facility to flag warranty items. And keep your own technical representative on site during rectification, so repairs are verified before you accept."
+      },
+      {
+        "type": "h2",
+        "text": "How long does it take?"
+      },
+      {
+        "type": "p",
+        "text": "It varies by model and depth. For a top level Gulfstream inspection, the GlobalAir.com article cited above estimates about 15 working days, and 21 to 28 days of total downtime including repairs, with parts availability a common cause of delay. AOPA notes jet and turboprop pre buys take longer than piston ones. Build the timeline into your letter of intent, and see [How Business Jet Acquisition Works](/insights/how-business-jet-acquisition-works) for where the inspection sits in the full process."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET's aircraft sales and acquisition team works with you from search through closing, including scoping the pre buy with a facility that knows the model and reading the findings with you. We can share on and off market aircraft data so you compare serial numbers, not just listings. Browse current aircraft at [Jets for Sale](/jets-for-sale), or start with [how membership works](/membership) if you plan to charter while you shop. For flights in the meantime, request a quote at [Find a Flight](/find-a-flight)."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does a business jet pre buy inspection include?",
+        "a": "It combines a records review (logbooks, airworthiness directive status, life limited parts, major repairs and alterations) with a physical inspection, systems and avionics checks, engine runs and usually a test flight. The exact scope is agreed in writing before work starts."
+      },
+      {
+        "q": "Who pays for a pre buy inspection?",
+        "a": "The buyer usually pays for the inspection itself. The seller usually pays to correct airworthiness discrepancies, while cosmetic or optional items are either paid by the buyer or negotiated into the price."
+      },
+      {
+        "q": "How long does a pre buy inspection take on a large business jet?",
+        "a": "It depends on the model and the depth of the inspection. One published estimate for a top level Gulfstream inspection is about 15 working days, with 21 to 28 days of total downtime once repairs are included."
+      },
+      {
+        "q": "Should the engines be borescoped during a pre buy?",
+        "a": "Sometimes. A targeted borescope for foreign object damage or corrosion can be useful, but engine program providers have warned that going deeper without an airworthiness reason can create coverage disputes, so agree the purpose and scope with the seller and the program first."
+      },
+      {
+        "q": "Where should a pre buy inspection be done?",
+        "a": "At a facility with deep experience on the specific model, often a manufacturer owned service center or an authorized independent shop. Many buyers also hire their own technical representative to review records and attend the inspection."
+      },
+      {
+        "q": "What happens if the pre buy finds problems?",
+        "a": "The purchase agreement decides. Airworthiness items are typically corrected by the seller before closing, and other findings lead to repair, a price adjustment, or the buyer walking away within the agreed acceptance window."
+      }
+    ],
+    "updatedAt": "2026-12-24",
+    "summary": "A pre buy inspection is the buyer's technical check of a specific jet before closing: a records review plus a hands on inspection at a facility that knows the model, with findings sorted into items the seller must fix and items that are negotiated.",
+    "cluster": "Aircraft acquisition",
+    "sources": [
+      {
+        "title": "14 CFR 91.417, Maintenance records (Cornell LII)",
+        "url": "https://www.law.cornell.edu/cfr/text/14/91.417"
+      },
+      {
+        "title": "14 CFR 91.419, Transfer of maintenance records (Cornell LII)",
+        "url": "https://www.law.cornell.edu/cfr/text/14/91.419"
+      },
+      {
+        "title": "14 CFR 39.7, What is the legal effect of failing to comply with an airworthiness directive (Cornell LII)",
+        "url": "https://www.law.cornell.edu/cfr/text/14/39.7"
+      },
+      {
+        "title": "FAA, Airworthiness Directives: Issuance and Publication",
+        "url": "https://www.faa.gov/aircraft/air_cert/continued_operation/ad/issue_pub"
+      },
+      {
+        "title": "Textron Aviation, Prebuy inspections vital to pre owned aircraft deals",
+        "url": "https://txtav.com/en/journey/articles/articles/prebuy-inspections-vital-to-preowned-aircraft-deals"
+      },
+      {
+        "title": "GlobalAir.com, Philip Rushton (Aviatrade), The mystery of prepurchase inspection explained and how Gulfstream differs, March 2024",
+        "url": "https://www.globalair.com/articles/the-mystery-of-prepurchase-inspection-explained-and-how-gulfstream-differs/7131"
+      },
+      {
+        "title": "AOPA Finance, Why a pre purchase inspection is essential before buying an aircraft, March 2026",
+        "url": "https://finance.aopa.org/resources/2026/march/27/why-a-pre-purchase-inspection-is-essential-before-buying-an-aircraft/"
+      },
+      {
+        "title": "AvBuyer, Chris Kjelgaard, Pre buy inspections: what do you need to achieve, February 2024",
+        "url": "https://avbuyer.com/articles/aircraft-ownership/pre-buy-inspections-what-do-you-need-to-achieve-113879"
+      },
+      {
+        "title": "GlobalAir.com, Delray Dobbins, Should you borescope engines during an aircraft pre buy inspection, May 2025",
+        "url": "https://www.globalair.com/articles/should-you-borescope-engines-during-an-aircraft-pre-buy-inspection/10619"
+      },
+      {
+        "title": "Duncan Aviation, The value of a pre buy evaluation",
+        "url": "https://duncanaviation.aero/resources/case-study/the-value-of-a-pre-buy-evaluation"
+      },
+      {
+        "title": "Code 7700, Pre buy validation flight",
+        "url": "https://code7700.com/pre-buy_validation_flight.htm"
+      },
+      {
+        "title": "EBAA, Sales and acquisitions guide",
+        "url": "https://www.ebaa.org/app/uploads/2023/03/EBAA-Sales-and-aquisitions-guide.pdf"
       }
     ]
   },
@@ -7374,6 +8181,316 @@ export const importedArticles: Article[] = [
     ]
   },
   {
+    "slug": "how-business-jet-acquisition-works",
+    "title": "How Business Jet Acquisition Works, Step by Step",
+    "description": "The business jet buying process end to end: mission, on and off market search, LOI, purchase agreement, pre buy, escrow, FAA registration and closing.",
+    "category": "Ownership",
+    "readMinutes": 7,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "buying a private jet process",
+      "business jet acquisition",
+      "aircraft purchase agreement",
+      "FAA aircraft registration",
+      "International Registry Cape Town",
+      "aircraft acquisition advisor"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "Buying a business jet follows a predictable order: define the mission, search on and off market, sign a letter of intent with a deposit held in escrow, negotiate the purchase agreement, complete the pre buy inspection, then close through escrow with filings at the FAA Aircraft Registry and, for most jets, the International Registry. Each step protects the next one, so skipping or rushing any of them is where deals go wrong."
+      },
+      {
+        "type": "h3",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The mission decides the model; serial number comparison decides the aircraft.",
+          "The letter of intent is mostly non binding, but deposit and escrow terms in it usually are.",
+          "The purchase agreement replaces the letter of intent and sets how inspection findings are handled.",
+          "Title passes on the FAA bill of sale (AC Form 8050-2); the buyer registers with AC Form 8050-1.",
+          "Most business jets also qualify for the International Registry under the Cape Town Convention.",
+          "Taxes depend on structure and delivery location, so bring in a tax advisor early."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For a shorter overview, see [Buying a Pre Owned Business Jet](/insights/buying-a-pre-owned-business-jet). If you are still deciding whether to own at all, start with [Charter vs Fractional vs Dry Lease vs Ownership](/insights/charter-vs-fractional-vs-dry-lease-vs-ownership)."
+      },
+      {
+        "type": "h2",
+        "text": "The process at a glance"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Step",
+          "What happens",
+          "Who leads"
+        ],
+        "rows": [
+          [
+            "1. Mission",
+            "Trip length, passengers, airports, annual hours, budget",
+            "Buyer and advisor"
+          ],
+          [
+            "2. Search",
+            "Listings, off market owners, recent sales",
+            "Advisor"
+          ],
+          [
+            "3. Letter of intent",
+            "Price, deposit, inspection plan, delivery terms",
+            "Advisor and counsel"
+          ],
+          [
+            "4. Purchase agreement",
+            "Binding terms, acceptance, closing conditions",
+            "Aviation counsel"
+          ],
+          [
+            "5. Pre buy",
+            "Records review and physical inspection",
+            "Facility and technical rep"
+          ],
+          [
+            "6. Technical acceptance",
+            "Buyer accepts or rejects after findings",
+            "Buyer"
+          ],
+          [
+            "7. Closing",
+            "Funds and title move through escrow",
+            "Escrow or title company"
+          ],
+          [
+            "8. Registration",
+            "FAA filings and International Registry entries",
+            "Escrow, title company, counsel"
+          ],
+          [
+            "9. Delivery",
+            "Aircraft, records and insurance handed over",
+            "Buyer, crew, manager"
+          ]
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Mission definition and market search"
+      },
+      {
+        "type": "p",
+        "text": "Start with how you will actually fly: typical stage length, passengers, runways, how often you cross oceans, and what you can spend to operate the aircraft, not just to buy it. The EBAA acquisition guide puts this needs assessment first, before any model is chosen. The mission narrows the field to a few types. Our [category guide](/insights/choosing-the-right-private-jet-category) helps with that first cut."
+      },
+      {
+        "type": "p",
+        "text": "The search has two halves. On market aircraft are listed publicly. Off market aircraft are owned by people who would sell but are not advertising, and they are found by calling owners, managers and operators. The EBAA guide describes building market data from current listings, recent comparable sales and direct calls, then checking it against valuation services."
+      },
+      {
+        "type": "h2",
+        "text": "Letter of intent, deposit and purchase agreement"
+      },
+      {
+        "type": "h3",
+        "text": "The letter of intent"
+      },
+      {
+        "type": "p",
+        "text": "The letter of intent (LOI) is the first written step. According to the EBAA guide, it should name the parties and the aircraft by make, model, registration and serial number, and set out price, deposit and escrow terms, delivery condition and location, the inspection scope, who pays for what, and governing law. Even when the LOI is non binding overall, parts of it, such as whether the deposit is refundable, are usually binding."
+      },
+      {
+        "type": "p",
+        "text": "Duncan Aviation adds that the LOI should set timeframes for the visual inspection, the pre buy, acceptance afterward and delivery. The deposit normally goes to an independent escrow agent, not directly to the seller."
+      },
+      {
+        "type": "h3",
+        "text": "The aircraft purchase agreement"
+      },
+      {
+        "type": "p",
+        "text": "The aircraft purchase agreement (APA) replaces the LOI and is fully binding. The EBAA guide recommends that an aviation attorney draft it, covering the aircraft, engines, auxiliary power unit, spares and records; price and payment; inspection, acceptance and rejection; closing conditions; risk of loss; and remedies on default. It should also say exactly how airworthiness findings are handled and paid for."
+      },
+      {
+        "type": "h2",
+        "text": "Pre buy inspection and technical acceptance"
+      },
+      {
+        "type": "p",
+        "text": "The pre buy is a records review plus a hands on inspection at a facility that knows the model. The facility issues a findings report, and the buyer then accepts or rejects the aircraft under the APA. Airworthiness findings are often corrected at the seller's cost before acceptance. Our [pre buy inspection guide](/insights/business-jet-pre-buy-inspection) covers scope, borescopes, test flights and timelines in detail."
+      },
+      {
+        "type": "h2",
+        "text": "Escrow, title and FAA registration"
+      },
+      {
+        "type": "p",
+        "text": "Before closing, run title searches at both the FAA Registry and the International Registry. Anyone can check an aircraft's registration and the documents filed against it with the FAA's Registration Inquiry tool by N number or serial number."
+      },
+      {
+        "type": "p",
+        "text": "At closing, the escrow agent or title company holds the buyer's funds and the signed documents, then releases both when every condition is met. Two FAA forms carry the transfer:"
+      },
+      {
+        "type": "table",
+        "head": [
+          "Form",
+          "Name",
+          "Signed by",
+          "Purpose"
+        ],
+        "rows": [
+          [
+            "AC Form 8050-2",
+            "Aircraft Bill of Sale",
+            "Seller (all co owners)",
+            "Transfers title; evidence of ownership"
+          ],
+          [
+            "AC Form 8050-1",
+            "Aircraft Registration Application",
+            "Buyer",
+            "Registers the aircraft in the buyer's name"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The FAA requires an original 8050-1, evidence of ownership such as a bill of sale, and a registration fee, listed at $5 as of December 2026. The bill of sale can be mailed to the Aircraft Registration Branch in Oklahoma City or filed online through CARES, and the purchaser's name must match the applicant on the 8050-1. Registration also has citizenship and eligibility rules, which matter if a trust or a non U.S. owner is involved; your attorney should confirm the structure."
+      },
+      {
+        "type": "p",
+        "text": "Under 14 CFR 47.31(c), the second copy of the registration application can serve as temporary authority to operate within the United States while the FAA processes it, with limits set out in the rule. Once issued, a registration certificate is valid for seven years under 14 CFR 47.40. After closing, verify the new registration on faa.gov."
+      },
+      {
+        "type": "h3",
+        "text": "The International Registry and the Cape Town Convention"
+      },
+      {
+        "type": "p",
+        "text": "The Cape Town Convention created an online International Registry for interests in aircraft. It took effect in the United States on March 1, 2006. Airframes qualify if type certificated for at least 8 persons including crew or more than 2,750 kg of goods, and jet engines qualify at 1,750 lb of thrust or more, so most business jets are covered."
+      },
+      {
+        "type": "p",
+        "text": "The registry records international interests and contracts of sale, and priority goes to whoever files first. U.S. filings start at the FAA, which issues an authorization code through AC Form 8050-135. Each party sets up as a transacting user entity and can authorize a professional user entity, such as a title company or attorney, to file for it. Attorney Greg Reigel notes that filing is not mandatory, but lenders usually require it and skipping it can cost you priority."
+      },
+      {
+        "type": "h2",
+        "text": "Delivery and the tax question"
+      },
+      {
+        "type": "p",
+        "text": "Delivery means the aircraft, all records, loose equipment and keys change hands, with insurance and crew in place before the first flight under new ownership. Where the aircraft is delivered can affect sales or use tax, so the EBAA guide recommends negotiating delivery location early. EXJET does not give tax advice: involve your tax advisor and aviation attorney before signing the LOI."
+      },
+      {
+        "type": "h2",
+        "text": "What an acquisition advisor does"
+      },
+      {
+        "type": "p",
+        "text": "A buyer's advisor is the project manager. The EBAA guide describes the role as gathering market data, valuing the aircraft, recommending the rest of the team, managing expectations on price and inspection findings, and keeping the deal moving. The rest of the team usually includes aviation counsel, a tax advisor, an insurance broker, the inspection facility, an escrow or title company and, if needed, a lender and a management company. EBAA also notes that financing can take several weeks, so start that track early."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET acts for buyers from mission definition through delivery, with on and off market aircraft data and a single point of contact for the inspection, counsel and escrow. As of December 2026, our aircraft sales and acquisition fee is $150,000 flat or 2 percent of the purchase price, whichever is greater. See current aircraft at [Jets for Sale](/jets-for-sale), or keep flying on charter while you shop through [EXJET Membership](/membership)."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What are the steps to buy a private jet?",
+        "a": "Define the mission, search the market, sign a letter of intent and place a deposit in escrow, negotiate the aircraft purchase agreement, complete the pre buy inspection and technical acceptance, then close through escrow and file the bill of sale and registration with the FAA."
+      },
+      {
+        "q": "Which FAA forms are used when buying a jet?",
+        "a": "The seller signs AC Form 8050-2, the Aircraft Bill of Sale, and the buyer files AC Form 8050-1, the Aircraft Registration Application. The purchaser's name on the bill of sale must match the applicant on the registration application."
+      },
+      {
+        "q": "What is the International Registry?",
+        "a": "It is the online registry created under the Cape Town Convention that records international interests and contracts of sale in qualifying airframes and engines, with priority set on a first to file basis. Most business jets qualify because the airframe threshold is eight persons including crew."
+      },
+      {
+        "q": "How long is an FAA aircraft registration valid?",
+        "a": "Under 14 CFR 47.40, a Certificate of Aircraft Registration expires seven years after the last day of the month in which it was issued."
+      },
+      {
+        "q": "What does an aircraft acquisition advisor do?",
+        "a": "An advisor acts for the buyer as project manager: market research and valuation, negotiation, coordinating the inspection, counsel, escrow and insurance, and keeping the closing checklist moving."
+      },
+      {
+        "q": "What does EXJET charge for aircraft acquisition?",
+        "a": "As of December 2026, EXJET's aircraft sales and acquisition fee is $150,000 flat or 2 percent of the purchase price, whichever is greater."
+      },
+      {
+        "q": "Does the delivery location of a jet affect taxes?",
+        "a": "It can, which is why delivery location is negotiated in the letter of intent. Involve your tax advisor and aviation attorney before you agree to it."
+      }
+    ],
+    "updatedAt": "2026-12-24",
+    "summary": "Buying a business jet runs in a set order: define the mission, search on and off market, sign a letter of intent with an escrowed deposit, sign a purchase agreement, complete the pre buy, then close through escrow with filings at the FAA Registry and, for most jets, the International Registry.",
+    "cluster": "Aircraft acquisition",
+    "sources": [
+      {
+        "title": "EBAA, Sales and acquisitions guide",
+        "url": "https://www.ebaa.org/app/uploads/2023/03/EBAA-Sales-and-aquisitions-guide.pdf"
+      },
+      {
+        "title": "Duncan Aviation, LOI for an international business aircraft transaction, May 2023",
+        "url": "https://www.duncanaviation.aero/intelligence/2023/May/loi-for-an-international-business-aircraft-transaction"
+      },
+      {
+        "title": "NBAA, Aircraft Transactions Guide (summary page)",
+        "url": "https://nbaa.org/flight-department-administration/aircraft-registration-transactions/aircraft-transactions-guide/"
+      },
+      {
+        "title": "FAA, Aircraft Registration: Register an aircraft",
+        "url": "https://www.faa.gov/licenses_certificates/aircraft_certification/aircraft_registry/register_aircraft"
+      },
+      {
+        "title": "FAA, AC Form 8050-2 Aircraft Bill of Sale (rev. 12/2024)",
+        "url": "https://www.faa.gov/documentLibrary/media/Form/AC_Form_8050-2_12-2024_final.pdf"
+      },
+      {
+        "title": "FAA, Aircraft Registration: Registration Inquiry",
+        "url": "https://www.faa.gov/licenses_certificates/aircraft_certification/aircraft_registry/interactive_aircraft_inquiry"
+      },
+      {
+        "title": "14 CFR 47.31, Application (Cornell LII)",
+        "url": "https://www.law.cornell.edu/cfr/text/14/47.31"
+      },
+      {
+        "title": "14 CFR 47.40, Registration expiration (Cornell LII)",
+        "url": "https://www.law.cornell.edu/cfr/text/14/47.40"
+      },
+      {
+        "title": "FAA, The Cape Town Treaty",
+        "url": "https://www.faa.gov/licenses_certificates/aircraft_certification/aircraft_registry/cape_town_treaty/"
+      },
+      {
+        "title": "FAA, Registering interests with the International Registry",
+        "url": "https://www.faa.gov/licenses_certificates/aircraft_certification/aircraft_registry/registering_interests_international_registry"
+      },
+      {
+        "title": "International Registry of Mobile Assets, FAQ",
+        "url": "https://www.internationalregistry.aero/ir-web/faq"
+      },
+      {
+        "title": "GlobalAir.com, Greg Reigel, Understanding aircraft transactions and the International Registry, October 2024",
+        "url": "https://www.globalair.com/articles/greg-reigel-understanding-aircraft-transactions-and-the-international-registry/8062"
+      }
+    ]
+  },
+  {
     "slug": "how-far-in-advance-to-book-a-private-jet",
     "title": "How Far in Advance Should You Book a Private Jet?",
     "description": "How far ahead to book a private jet: same day can work when a jet and rested crew are nearby, peak dates need weeks, and international trips need extra time.",
@@ -11576,6 +12693,226 @@ export const importedArticles: Article[] = [
       {
         "title": "Current Aviation Excise Tax Structure and Rates 2026, FAA",
         "url": "https://www.faa.gov/about/budget/aatf/Current-Aviation-Excise-Tax-Structure-and-Rates-2026.pdf"
+      }
+    ]
+  },
+  {
+    "slug": "off-market-jets-explained",
+    "title": "Off Market Jets Explained: How Quiet Aircraft Sales Work",
+    "description": "What off market private jets are, why owners sell quietly, the pros and cons for buyers, and how to verify an off market aircraft before you sign.",
+    "category": "Ownership",
+    "readMinutes": 6,
+    "publishedAt": "2026-12-21",
+    "keywords": [
+      "off market private jets",
+      "off market aircraft for sale",
+      "pocket listing aircraft",
+      "private jet for sale not listed",
+      "verify aircraft ownership FAA registry",
+      "buying an off market jet",
+      "discreet aircraft sale"
+    ],
+    "body": [
+      {
+        "type": "p",
+        "text": "An off market jet is an aircraft whose owner would sell but is not advertising it publicly. Owners sell quietly for privacy, to avoid signaling a sale, or to test what the market will pay. For a buyer, off market aircraft widen the choice, but they need the same verification as any listed aircraft, and sometimes more."
+      },
+      {
+        "type": "h2",
+        "text": "Key points"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Off market means not publicly listed, not secret. The aircraft is found through brokers, managers and operators who know the owner.",
+          "Sellers choose it mainly for privacy and control over who knows the aircraft is available.",
+          "A smaller buyer pool can help or hurt price. Do not assume off market means a bargain.",
+          "Verify ownership, liens and records independently: FAA registry, International Registry, records review and a pre buy inspection.",
+          "Use market data from both listed and unlisted aircraft to judge the asking price."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "What does off market mean?"
+      },
+      {
+        "type": "p",
+        "text": "Duncan Aviation describes brokers as having access to a network of off market aircraft that may not be publicly listed, giving buyers options they might not find elsewhere. These are aircraft whose owners have told a broker, manager or operator that they would consider an offer, without putting the aircraft on public listing sites."
+      },
+      {
+        "type": "p",
+        "text": "The term gets stretched. Writing in AIN, aircraft broker Jay Mesinger questioned how an aircraft that is being advertised, even casually, can be called off market, arguing that an aircraft is either for sale or it isn't. He described the older practice of the pocket listing, where a broker floats an aircraft quietly to gauge interest before the owner sets a price, as a trial balloon. In practice, off market covers a range: from owners firmly committed to selling privately to owners only curious about what their aircraft might bring."
+      },
+      {
+        "type": "h2",
+        "text": "Why owners sell quietly"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Privacy.** Many owners would rather not have a sale in public view. A Modern Diplomacy guide to selling aviation assets names privacy as the main reason for an off market approach.",
+          "**Avoiding a public signal.** The same guide notes that a public listing tells the world the aircraft is available, and one that sits too long can look like distress.",
+          "**Testing price.** As Mesinger describes, a quiet approach lets an owner learn what buyers will pay before committing to a sale.",
+          "**Targeted marketing.** Duncan Aviation notes sellers can market discreetly to a targeted audience rather than to everyone."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Off market pros and cons for buyers"
+      },
+      {
+        "type": "table",
+        "head": [
+          "",
+          "Pros",
+          "Cons"
+        ],
+        "rows": [
+          [
+            "Choice",
+            "Aircraft other buyers never see",
+            "You only see what your advisor's network reaches"
+          ],
+          [
+            "Competition",
+            "Fewer competing buyers",
+            "Smaller pool means less price discovery"
+          ],
+          [
+            "Price",
+            "Room to negotiate when the seller values discretion",
+            "Some sellers expect a premium for exclusivity"
+          ],
+          [
+            "Seller motivation",
+            "Often a considered decision",
+            "Some owners are only testing the market"
+          ],
+          [
+            "Information",
+            "Direct access to the owner's team",
+            "No public listing history to compare against"
+          ],
+          [
+            "Process",
+            "Can move quickly and quietly",
+            "Same diligence needed; nothing is skipped"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The Modern Diplomacy guide makes the trade off plain from the seller's side: exclusivity can support a higher price, but it severely limits the buyer pool. Both effects reach the buyer."
+      },
+      {
+        "type": "h2",
+        "text": "How to verify an off market aircraft"
+      },
+      {
+        "type": "p",
+        "text": "An unlisted aircraft has no public trail, so verification matters more, not less."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Confirm who owns it.** Search the N number or serial number in the FAA's Aircraft Registration Inquiry. It shows the current registered owner and the documents filed against the aircraft. The person offering the aircraft should be the owner or able to show written authority to sell for the owner.",
+          "**Search for liens and interests.** Airframes certified to carry at least eight people including crew, or more than 2,750 kg of goods, fall within the Cape Town Convention, and interests in them can be filed with the International Registry, which sets priority on a first to file basis. Anyone can search with a free guest account, and a priority search certificate costs USD 27 per the Registry's FAQ. The EBAA guide notes title searches are carried out at the registry where the aircraft is registered, and that the seller must deliver good and marketable title. A title company or aviation attorney should run both searches.",
+          "**Review the records.** Under 14 CFR 91.417, owners must keep records of total time, life limited parts, time since overhaul, inspection status, airworthiness directive compliance and major alterations. Under 91.419, the seller must transfer those records at sale. Ask for them early.",
+          "**Check engine and maintenance program enrollment.** Ask which programs cover the engines and airframe and whether they transfer to a new owner.",
+          "**Inspect it.** The EBAA guide states that only an independent maintenance organization can verify the records through direct inspection. Make the purchase contingent on a satisfactory pre buy inspection at a facility that knows the model. Our [pre buy inspection guide](/insights/business-jet-pre-buy-inspection) covers the scope.",
+          "**Use escrow.** Move deposits and closing funds through a neutral escrow agent."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How to judge the price"
+      },
+      {
+        "type": "p",
+        "text": "Without a public listing, the asking price has nothing next to it. Duncan Aviation notes that pricing expectations improve when off market data is included alongside listed aircraft. The EBAA guide advises validating market data against primary sources and recognized industry services. Compare the aircraft with similar serial numbers by year, hours, engine program status, maintenance due and interior condition, both listed and unlisted, and with recent reported sales."
+      },
+      {
+        "type": "p",
+        "text": "For the full purchase sequence from mission definition to closing, read [how business jet acquisition works](/insights/how-business-jet-acquisition-works)."
+      },
+      {
+        "type": "h2",
+        "text": "How EXJET helps"
+      },
+      {
+        "type": "p",
+        "text": "EXJET members get on and off market aircraft data, so you can compare quiet opportunities with listed aircraft before you make an offer. Our aircraft sales and acquisition team works for the buyer from search through closing, coordinating the inspection, counsel and escrow. As of December 2026, the aircraft sales and acquisition fee is $150,000 flat or 2 percent of the price, whichever is greater. Browse [jets for sale](/jets-for-sale) or learn about [EXJET Membership](/membership)."
+      },
+      {
+        "type": "p",
+        "text": "EXJET is an air charter broker, not a direct air carrier. Every flight is operated by the FAA certificated Part 135 operator named on your quote, which holds operational control."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What does off market mean for a private jet?",
+        "a": "It means the owner is open to selling but the aircraft is not publicly listed. It is usually found through brokers, managers and operators who know the owner's intentions."
+      },
+      {
+        "q": "Why would an owner sell a jet off market?",
+        "a": "Mainly privacy and control. A quiet sale keeps the transaction out of public view and avoids the signal a long public listing can send, and some owners use it to test price before deciding to sell."
+      },
+      {
+        "q": "Are off market jets cheaper?",
+        "a": "Not necessarily. A smaller buyer pool can cut either way, and some sellers expect a premium for exclusivity. Compare against recent sales and on market listings of similar aircraft."
+      },
+      {
+        "q": "How do I verify who owns an aircraft?",
+        "a": "Search the N number or serial number in the FAA's Aircraft Registration Inquiry, which shows the registered owner and documents filed. For liens and interests, also search the International Registry and use a title company or aviation attorney."
+      },
+      {
+        "q": "Do I still need a pre buy inspection on an off market jet?",
+        "a": "Yes. An independent pre buy inspection and records review protect you whether or not the aircraft was listed."
+      },
+      {
+        "q": "How does EXJET charge for aircraft acquisition?",
+        "a": "As of December 2026, EXJET's aircraft sales and acquisition fee is $150,000 flat or 2 percent of the price, whichever is greater. EXJET members also get on and off market aircraft data."
+      }
+    ],
+    "updatedAt": "2026-12-24",
+    "summary": "An off market jet is an aircraft whose owner would sell but is not advertising it publicly. Owners sell quietly for privacy or to test price without signaling a sale. Buyers can find aircraft others never see, but they must verify ownership, liens and records with extra care.",
+    "cluster": "Aircraft acquisition",
+    "sources": [
+      {
+        "title": "Duncan Aviation, 7 reasons why you need an aircraft broker when buying or selling a private jet (December 2023)",
+        "url": "https://www.duncanaviation.aero/intelligence/7-reasons-why-you-need-an-aircraft-broker-when-buying-or-selling-a-private-jet"
+      },
+      {
+        "title": "AIN, Jay Mesinger, AINsight: What exactly is an off market aircraft? (February 2, 2018)",
+        "url": "https://ainonline.com/aviation-news/business-aviation/2018-02-02/ainsight-what-exactly-market-aircraft"
+      },
+      {
+        "title": "Modern Diplomacy, The art of the exit: a strategic guide to divesting private aviation assets (February 26, 2026)",
+        "url": "https://moderndiplomacy.eu/2026/02/26/the-art-of-the-exit-a-strategic-guide-to-divesting-private-aviation-assets/"
+      },
+      {
+        "title": "EBAA, Sales and acquisitions guide",
+        "url": "https://www.ebaa.org/app/uploads/2023/03/EBAA-Sales-and-aquisitions-guide.pdf"
+      },
+      {
+        "title": "FAA, Aircraft Registration Inquiry",
+        "url": "https://www.faa.gov/licenses_certificates/aircraft_certification/aircraft_registry/interactive_aircraft_inquiry"
+      },
+      {
+        "title": "International Registry of Mobile Assets, FAQ",
+        "url": "https://www.internationalregistry.aero/ir-web/faq"
+      },
+      {
+        "title": "FAA, The Cape Town Treaty",
+        "url": "https://www.faa.gov/licenses_certificates/aircraft_certification/aircraft_registry/cape_town_treaty/"
+      },
+      {
+        "title": "14 CFR 91.417, Maintenance records (Cornell LII)",
+        "url": "https://www.law.cornell.edu/cfr/text/14/91.417"
+      },
+      {
+        "title": "14 CFR 91.419, Transfer of maintenance records (Cornell LII)",
+        "url": "https://www.law.cornell.edu/cfr/text/14/91.419"
       }
     ]
   },

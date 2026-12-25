@@ -1,5 +1,3 @@
-/* Range map (Dec 22 2026). Phone: controls, map, key, picker. Desktop: controls and
-   picker on the left, map and key on the right. */
 .x-rm{display:grid;gap:20px;grid-template-areas:"ctl" "map" "pick" "note"}
 .x-rm-ctl{grid-area:ctl;display:grid;gap:16px}
 .x-rm-map{grid-area:map;min-width:0}
