@@ -6,6 +6,8 @@ import { XI } from "./icons";
 
 // Desktop nav (Dec 24 2026 rebuild): five services; Concierge opens a menu with the trip
 // bundle first, then hotels, rental cars and chauffeur.
+// Dec 25 2026: four services (Charter, One ways, Membership, Aircraft sales); the Concierge menu is
+// hidden with the concierge (XNAV leaves it out).
 export function HeaderNav() {
   const p = usePathname() ?? "/";
   return (

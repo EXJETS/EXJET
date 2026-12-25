@@ -1,3 +1,4 @@
+import { CONCIERGE_SHOWN } from "@/lib/site-services";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "@/components/icons";
@@ -51,8 +52,8 @@ export default async function Trips() {
   return (
     <>
     <div className="x-bk"><div className="x-wrap"><XFTabs on="trips" /></div></div>
-    <XHead cap="Trips" title="My trips" intro="Requests, quotes and booked flights, with any hotel, car or chauffeur you add."
-      actions={<><Link href="/book" className="e-btn">New request</Link><Link href="/trip-bundle" className="e-btn e-ol">Trip bundle</Link></>} />
+    <XHead cap="Trips" title="My trips" intro={CONCIERGE_SHOWN ? "Requests, quotes and booked flights, with any hotel, car or chauffeur you add." : "Requests, quotes and booked flights."}
+      actions={<><Link href="/book" className="e-btn">New request</Link>{CONCIERGE_SHOWN ? <Link href="/trip-bundle" className="e-btn e-ol">Trip bundle</Link> : <Link href="/empty-legs" className="e-btn e-ol">Confirmed one ways</Link>}</>} />
     <div className="e-wrap e-trips">
       {v.nextStep && <Notice tone="warn">Confirm your email and phone codes to send requests. <Link href={v.nextStep} className="font-semibold underline">Continue</Link></Notice>}
       {native.length > 0 && (
@@ -88,8 +89,8 @@ export default async function Trips() {
         <div className="e-tempty">
           <span className="e-tic"><JetProfile size={20} aria-hidden /></span>
           <h2>No trips yet</h2>
-          <p>Enter your route and choose an aircraft class. Quotes appear here, with any hotel, car or chauffeur you add.</p>
-          <div className="e-acts"><Link href="/book" className="e-btn">Book a jet</Link><Link href="/trip-bundle" className="e-btn e-ol">Trip bundle</Link></div>
+          <p>{CONCIERGE_SHOWN ? "Enter your route and choose an aircraft class. Quotes appear here, with any hotel, car or chauffeur you add." : "Enter your route and choose an aircraft class. Quotes appear here."}</p>
+          <div className="e-acts"><Link href="/book" className="e-btn">Book a jet</Link>{CONCIERGE_SHOWN ? <Link href="/trip-bundle" className="e-btn e-ol">Trip bundle</Link> : <Link href="/empty-legs" className="e-btn e-ol">Confirmed one ways</Link>}</div>
         </div>
       ) : rows.length === 0 ? null : (
         <>

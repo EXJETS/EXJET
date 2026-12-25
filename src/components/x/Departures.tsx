@@ -1,3 +1,4 @@
+import { CONCIERGE_SHOWN } from "@/lib/site-services";
 import Link from "next/link";
 import { CLASS_SPECS, flightHoursAt, legEstimates, tripEstimate, usd } from "@/lib/pricing";
 import { findAirport } from "@/lib/airports";
@@ -114,10 +115,10 @@ export function Departures({ t, cab }: { t: TripParams; cab: string }) {
           <Link className="e-btn" href={`/book?${tripQuery(t)}`}>Request this trip</Link>
         </div>
         <p className="e-rfoot" data-x="note"><XI n="info" />Passenger details come next. Times are local at {findAirport(t.legs[0].from)?.name ?? t.legs[0].from}, and the operator confirms aircraft, crew and price before you pay.</p>
-        <div className="e-cta e-cta-lt e-rbun">
+        {CONCIERGE_SHOWN && <div className="e-cta e-cta-lt e-rbun">
           <div><h2>Need the hotel, car and driver too?</h2><p>Add them to this trip at the next step, or send the whole trip as one bundle request.</p></div>
           <div className="e-acts"><Link className="e-btn e-ol" href="/trip-bundle#request">Trip bundle</Link></div>
-        </div>
+        </div>}
       </div>
       <aside className="e-rside" aria-label="What every total includes">
         <div className="e-rbox">

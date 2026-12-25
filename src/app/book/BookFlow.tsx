@@ -1,4 +1,5 @@
 "use client";
+import { CONCIERGE_SHOWN } from "@/lib/site-services";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { parseBags } from "@/lib/bags";
 import { useRouter } from "next/navigation";
@@ -598,7 +599,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
               </div>
 
               <AddOns />
-              {svc === "jet" && <Bundle />}
+              {svc === "jet" && CONCIERGE_SHOWN && <Bundle />}
 
               <label className="card block p-4"><span className="font-medium">Notes for the trip desk</span> <span className="muted text-[13px]">(optional)</span>
                 <textarea className="field mt-2" rows={3} maxLength={2000} placeholder={svc === "airliner" ? "Group name, special seating, equipment, ground handling" : "Dietary needs, FBO preference, special requests"} value={d.notes} onChange={(e) => up({ notes: e.target.value })} />

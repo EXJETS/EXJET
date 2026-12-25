@@ -25,9 +25,14 @@ export const ALL_SERVICES: SiteService[] = [
 ];
 
 /** Shown everywhere services appear: navigation, footer, services page, home and sitemap. */
-export const SHOWN_SERVICE_KEYS: SiteServiceKey[] = ["charter", "empty-legs", "membership", "concierge", "bundle", "sale"];
+// Dec 25 2026 (EXJET: "Leave the website just for jet charter empty legs and membership and aircraft
+// sales and acquisitions for now"): Concierge and Trip bundle hidden, not deleted. Add "concierge" and
+// "bundle" back to show the concierge menu, hotels, rental cars, chauffeur and the trip bundle again.
+export const SHOWN_SERVICE_KEYS: SiteServiceKey[] = ["charter", "empty-legs", "membership", "sale"];
 /** Aircraft sales & acquisitions: hidden Dec 21 2026, shown again Dec 23 2026. Gates sales copy in legal pages, contact and schema. */
 export const SALES_SHOWN = SHOWN_SERVICE_KEYS.includes("sale");
+/** Concierge (hotels, rental cars, chauffeur) and the trip bundle: shown Dec 23 2026, hidden Dec 25 2026. Their pages answer 404 while hidden. */
+export const CONCIERGE_SHOWN = SHOWN_SERVICE_KEYS.includes("concierge");
 /** Confirmed one ways: shown under Charter (hero, charter page, footer), not as a service. */
 export const ONE_WAYS = ALL_SERVICES.find((s) => s.key === "empty-legs")!;
 export const SITE_SERVICES: SiteService[] = ALL_SERVICES.filter((s) => SHOWN_SERVICE_KEYS.includes(s.key));

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CONCIERGE_SHOWN } from "@/lib/site-services";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { XHead, XSection, XFaq, OneDesk } from "@/components/x/page";
 import { Steps } from "@/components/brand/Editorial";
@@ -30,6 +32,8 @@ const PHOTO: Record<ConciergeKey, { src: string; alt: string }> = {
 // the request card over its lower edge, then how it works, what can be asked for, the rest of
 // the trip and the questions. On phones the request button stays in reach at the bottom.
 export async function ConciergePage({ k, prefill }: { k: ConciergeKey; prefill: Prefill }) {
+  // Dec 25 2026: hidden for now (EXJET: "Leave the website just for jet charter empty legs and membership and aircraft sales and acquisitions for now").
+  if (!CONCIERGE_SHOWN) notFound();
   const c = conciergeByKey(k);
   const user = await currentUser();
   const desk = inboxAddress("charter");

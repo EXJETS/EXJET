@@ -8,9 +8,11 @@ import { SAVINGS, saved, breakEvenHours } from "@/lib/member-savings";
 import { XI } from "@/components/x/icons";
 import { XCONC } from "@/components/x/nav";
 import { FLEET } from "@/components/x/cards";
+import { SITE_SERVICES, CONCIERGE_SHOWN } from "@/lib/site-services";
 
 // Home sections of the Dec 24 2026 rebuild ("Fix the graphic design and wireframe from scratch").
 // Order: search, proof, membership, concierge, one ways, aircraft, aircraft sales, routes, reading.
+// Dec 25 2026: search, proof, the four services, membership, one ways, aircraft, aircraft sales, routes, reading.
 
 const usd0 = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 const iata = (c: string) => (c.length === 4 && c.startsWith("K") ? c.slice(1) : c);
@@ -29,8 +31,37 @@ export function More({ href, label }: { href: string; label: string }) {
 }
 
 export function Proof() {
-  const P: [string, string][] = [["285", "ARGUS rated operators"], ["2,600+", "jets in the network"], ["Part 135", "certificated operators only"], ["1 request", "jet, hotel, car and driver"]];
+  const P: [string, string][] = [["285", "ARGUS rated operators"], ["2,600+", "jets in the network"], ["Part 135", "certificated operators only"], CONCIERGE_SHOWN ? ["1 request", "jet, hotel, car and driver"] : ["$40,000", "membership, a year"]];
   return <div className="e-wrap"><div className="e-proof">{P.map(([b, s]) => <div key={s}><b>{b}</b><span>{s}</span></div>)}</div></div>;
+}
+
+const SVC4: Record<string, [string, string, string]> = {
+  charter: ["plane", "/#quote", "Request a quote"],
+  "empty-legs": ["tko", "/empty-legs", "See one ways"],
+  membership: ["gem", "/membership", "See the plans"],
+  sale: ["swap", "/jets-for-sale", "Buy or sell"],
+};
+/** The four services (Dec 25 2026), one tile each, four across on desktop and two on tablet. */
+export function FourServices() {
+  const list = SITE_SERVICES.filter((s) => s.key in SVC4);
+  const short: Record<string, string> = { membership: "Wholesale operator rates and every confirmed one way. From $25,000 a year." };
+  return (
+    <section className="e-sec e-svc4s" aria-label="Services"><div className="e-wrap">
+      <div className="e-svc4">
+        {list.map((s) => {
+          const [icon, href, cta] = SVC4[s.key];
+          return (
+            <Link key={s.key} href={href} className="e-s4">
+              <span className="e-ic"><XI n={icon} /></span>
+              <h3>{s.label}</h3>
+              <p>{short[s.key] ?? s.line}</p>
+              <span className="e-lnk">{cta}<XI n="cr" style={{ width: 16, height: 16 }} /></span>
+            </Link>
+          );
+        })}
+      </div>
+    </div></section>
+  );
 }
 
 export function MemberSplit() {

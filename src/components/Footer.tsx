@@ -1,13 +1,18 @@
 import Link from "next/link";
 import { BROKER_STATEMENT, SINGLE_ENTITY, MARKS_NOTE } from "@/lib/legal";
 import { Lockup } from "./x/icons";
+import { CONCIERGE_SHOWN } from "@/lib/site-services";
 
 // Footer, rebuilt Dec 24 2026: the Michroma lockup, four columns that follow the services
 // (Fly, Membership, Concierge, Company), the broker statement and the legal links.
+// Dec 25 2026: the four services set the columns (Fly, Membership, Aircraft sales, Company); the
+// Concierge column returns when the concierge is shown again.
 const COLS: { title: string; links: [string, string][] }[] = [
   { title: "Fly", links: [["/private-jet-charter", "Jet charter"], ["/empty-legs", "Confirmed one ways"], ["/fleet", "Aircraft"], ["/routes", "Popular routes"], ["/destinations", "Destinations"], ["/range-map", "Range map"]] },
   { title: "Membership", links: [["/membership", "Plans"], ["/membership#savings", "Savings"], ["/membership#apply", "Apply"], ["/legal/membership", "Membership terms"]] },
-  { title: "Concierge", links: [["/trip-bundle", "Trip bundle"], ["/hotels", "Hotels"], ["/rental-cars", "Rental cars"], ["/chauffeur", "Chauffeur"], ["/jets-for-sale", "Aircraft sales"]] },
+  CONCIERGE_SHOWN
+    ? { title: "Concierge", links: [["/trip-bundle", "Trip bundle"], ["/hotels", "Hotels"], ["/rental-cars", "Rental cars"], ["/chauffeur", "Chauffeur"], ["/jets-for-sale", "Aircraft sales"]] }
+    : { title: "Aircraft sales", links: [["/jets-for-sale", "Jets for sale"], ["/jets-for-sale/acquisitions", "Acquisitions"], ["/jets-for-sale/sell", "Sell your aircraft"], ["/insights/how-business-jet-acquisition-works", "How acquisition works"]] },
   { title: "Company", links: [["/trips", "My trips"], ["/about", "About EXJET"], ["/insights", "Insights"], ["/help", "Help"], ["/contact", "Contact"]] },
 ];
 const LEGAL: [string, string][] = [["/legal/terms", "Terms"], ["/legal/privacy", "Privacy"], ["/legal/privacy-choices", "Do Not Sell or Share My Personal Information"], ["/legal/cookies", "Cookies"], ["/legal/marketplace", "Broker disclosure"], ["/legal/refunds", "Refunds"], ["/legal/accessibility", "Accessibility"]];

@@ -1,3 +1,4 @@
+import { CONCIERGE_SHOWN } from "@/lib/site-services";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check, ChevronDown } from "@/components/icons";
@@ -193,7 +194,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           <Link href={bookAny} className="btn-primary">Request by class</Link>
         </div>}
 
-        {!hasTrip && <div className="mt-4 flex flex-col items-stretch justify-between gap-4 rounded-xl border border-line p-6 lg:flex-row lg:items-center">
+        {!hasTrip && CONCIERGE_SHOWN && <div className="mt-4 flex flex-col items-stretch justify-between gap-4 rounded-xl border border-line p-6 lg:flex-row lg:items-center">
           <div>
             <p className="text-[17px] font-medium">Need the hotel, car and driver too?</p>
             <p className="mt-1 text-[15px] text-graphite">Pick your jet, then add them under Add to this trip. Or send the whole trip as one bundle request.</p>

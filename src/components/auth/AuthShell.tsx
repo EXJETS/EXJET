@@ -12,7 +12,7 @@ export function AuthShell({ eyebrow, title, intro, children, aside }: { eyebrow:
         <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-night/10" />
         <div className="relative flex h-full flex-col justify-end p-12 text-white xl:p-16">
           <ExjetLockup width={300} />
-          <p className="mt-8 max-w-sm text-[14px] leading-relaxed text-white/70">Jet charter, confirmed one ways, membership, concierge and aircraft sales for executives. One desk, Dallas Fort Worth.</p>
+          <p className="mt-8 max-w-sm text-[14px] leading-relaxed text-white/70">Jet charter, confirmed one ways, membership and aircraft sales for executives. One desk, Dallas Fort Worth.</p>
         </div>
       </div>
       <div className="bg-navy px-5 py-8 text-white lg:hidden">

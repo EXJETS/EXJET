@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { XI } from "@/components/x/icons";
 import { CharterBand } from "@/components/x/page";
+import { CONCIERGE_SHOWN } from "@/lib/site-services";
 
 export const metadata: Metadata = {
   title: "Help center",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/help" },
 };
 
-const GROUPS: { id: string; title: string; faqs: [string, string][] }[] = [
+const ALL_GROUPS: { id: string; title: string; faqs: [string, string][] }[] = [
   {
     id: "booking", title: "Booking",
     faqs: [
@@ -82,6 +83,8 @@ const GROUPS: { id: string; title: string; faqs: [string, string][] }[] = [
     ],
   },
 ];
+// Dec 25 2026: the hotels, cars and chauffeur answers are hidden with the concierge.
+const GROUPS = ALL_GROUPS.filter((g) => CONCIERGE_SHOWN || g.id !== "concierge");
 
 export default function HelpPage() {
   const jsonLd = {

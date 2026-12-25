@@ -774,3 +774,18 @@ body:has(.e-sticky) .e-ft{padding-bottom:calc(104px + env(safe-area-inset-bottom
 .e-tempty h2{font-size:20px;font-weight:600;color:var(--ink);margin-top:8px}
 .e-tempty p{max-width:440px;font-size:14px;color:var(--muted);line-height:1.5}
 .e-tempty .e-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}
+
+/* Four services on home (Dec 25 2026): charter, confirmed one ways, membership, aircraft sales.
+   One row of four on desktop, two by two on tablet, stacked on phone. */
+.e-svc4s{padding-top:0}
+.e-svc4{display:grid;gap:12px}
+@media (min-width:640px){.e-svc4{grid-template-columns:1fr 1fr;gap:16px}}
+@media (min-width:1080px){.e-svc4{grid-template-columns:repeat(4,1fr)}}
+.e-s4{display:flex;flex-direction:column;gap:8px;padding:24px;border:1px solid var(--hair);border-radius:var(--r-card);background:#fff;color:var(--ink);text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.e-s4:hover{border-color:var(--silver);box-shadow:0 12px 32px -20px rgba(6,33,62,.35)}
+.e-s4 .e-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--mist);color:var(--navy);margin-bottom:4px}
+.e-s4 .e-ic svg{width:20px;height:20px}
+.e-s4 h3{font-size:18px;line-height:1.25;font-weight:600;margin:0}
+.e-s4 p{font-size:14px;line-height:1.5;color:var(--muted);margin:0;flex:1}
+.e-s4 .e-lnk{margin-top:8px}
+.x-svc.x-s4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}

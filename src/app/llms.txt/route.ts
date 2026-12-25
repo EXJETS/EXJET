@@ -1,5 +1,5 @@
 import { CATEGORIES } from "@/lib/catalog";
-import { SITE_SERVICES } from "@/lib/site-services";
+import { SITE_SERVICES, CONCIERGE_SHOWN } from "@/lib/site-services";
 import { articles } from "@/content/articles";
 import { routes } from "@/content/routes";
 import { aircraftTypes } from "@/content/aircraft-types";
@@ -25,7 +25,7 @@ export function GET() {
     "",
     "## Services",
     ...SITE_SERVICES.map((s) => `- [${s.label}](${SITE}${s.href}): ${s.line}`),
-    `- Concierge, arranged on request around a flight: [Hotels](${SITE}/hotels), [Rental cars](${SITE}/rental-cars) (luxury, performance and exotic, 2022 or newer), [Chauffeur](${SITE}/chauffeur) (executive vehicles, 2022 or newer). Requests go to charter@exjet.com; the desk replies with options and the provider's price and terms.`,
+    ...(CONCIERGE_SHOWN ? [`- Concierge, arranged on request around a flight: [Hotels](${SITE}/hotels), [Rental cars](${SITE}/rental-cars) (luxury, performance and exotic, 2022 or newer), [Chauffeur](${SITE}/chauffeur) (executive vehicles, 2022 or newer). Requests go to charter@exjet.com; the desk replies with options and the provider's price and terms.`] : []),
     "- Aircraft sales and acquisitions: sales@exjet.com. Fee $150,000 flat or 2% of the price, whichever is greater.",
     "",
     "## Aircraft categories",

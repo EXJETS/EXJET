@@ -1,8 +1,9 @@
+import { CONCIERGE_SHOWN } from "@/lib/site-services";
 import { XBookBox } from "@/components/x/XBookBox";
 import { XSvcTabs } from "@/components/x/SvcTabs";
 import { OneWayRail } from "@/components/x/cards";
 import { XI } from "@/components/x/icons";
-import { ClassCards, ConciergeBlock, MemberSplit, More, Proof, Reading, RouteList, SalesBand, SecHead } from "@/components/e/home";
+import { ClassCards, ConciergeBlock, FourServices, MemberSplit, More, Proof, Reading, RouteList, SalesBand, SecHead } from "@/components/e/home";
 
 export const dynamic = "force-dynamic";
 export const metadata = { alternates: { canonical: "/" } };
@@ -11,6 +12,9 @@ export const metadata = { alternates: { canonical: "/" } };
 // best wireframe based on the services provided"). The services set the order: the G700 and one
 // search for every service, proof, membership, the concierge, one ways, aircraft, aircraft sales,
 // routes and reading.
+// Dec 25 2026 (EXJET: "Leave the website just for jet charter empty legs and membership and aircraft
+// sales and acquisitions for now"): four services under the search, then membership, one ways,
+// aircraft, aircraft sales, routes and reading. The concierge block returns when it is shown again.
 export default function Home() {
   return (
     <>
@@ -22,7 +26,7 @@ export default function Home() {
         <div className="e-wrap e-copy">
           <div className="e-cap">Global Access, On-Demand.</div>
           <h1>Private jet charter, on your time.</h1>
-          <p>Search your route and Part 135 operators quote you. Add the hotel, car and driver in the same request.</p>
+          <p>{CONCIERGE_SHOWN ? "Search your route and Part 135 operators quote you. Add the hotel, car and driver in the same request." : "Search your route and Part 135 operators quote you. One total, positioning included."}</p>
         </div>
       </section>
 
@@ -37,8 +41,9 @@ export default function Home() {
       </div></div></div>
 
       <Proof />
+      <FourServices />
       <MemberSplit />
-      <ConciergeBlock />
+      {CONCIERGE_SHOWN && <ConciergeBlock />}
 
       <section className="e-sec"><div className="e-wrap">
         <SecHead cap="This week" title="Confirmed one ways." intro="Set departures at a firm price. Request one and the operator confirms." href="/empty-legs" label="All one ways" />

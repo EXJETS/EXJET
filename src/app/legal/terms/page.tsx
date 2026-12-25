@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SALES_SHOWN } from "@/lib/site-services";
+import { SALES_SHOWN, CONCIERGE_SHOWN } from "@/lib/site-services";
 import { LegalDoc, type LegalSection } from "@/components/forms/LegalDoc";
 
 export const metadata: Metadata = { title: "Terms of service", description: "The terms for using exjet.com and EXJET, an air charter broker: accounts, quotes, payments, passenger duties and operator safety ratings.", alternates: { canonical: "/legal/terms" } };
@@ -34,11 +34,12 @@ const SECTIONS: LegalSection[] = [
   { title: SALES_SHOWN ? "Membership and aircraft sales" : "Membership", body: [
     SALES_SHOWN ? "EXJET Membership and aircraft sales and acquisition engagements are governed by the Membership and advisory terms, which form part of these terms, and by the agreement you sign." : "EXJET Membership is governed by the Membership and advisory terms, which form part of these terms, and by the agreement you sign.",
   ] },
-  { id: "concierge", title: "Hotels, rental cars, chauffeur and trip bundles", body: [
+  // Dec 25 2026: shown again with the concierge.
+  ...(CONCIERGE_SHOWN ? [  { id: "concierge", title: "Hotels, rental cars, chauffeur and trip bundles", body: [
     "When you ask EXJET to arrange a hotel, rental car or chauffeur, EXJET acts as your agent and passes your request to independent providers. EXJET does not own or operate hotels, vehicles or chauffeur services. Each provider supplies its service on its own terms, rate, deposit, insurance and cancellation policy, which we show you before you confirm.",
     "A trip bundle is one request that covers a charter flight and any of a hotel, rental car and chauffeur. It is not a package with one price: each part is quoted, confirmed and paid on its own terms, the flight under these Terms and each other part under its provider's terms, and cancelling one part does not cancel the others unless the terms of that part say so.",
       "Sending a request holds nothing and costs nothing. A booking is made only when you confirm an option. Payment goes to the provider, or through EXJET where the option says so. Vehicle availability, model and year are confirmed by the provider; rental cars may require a valid license, minimum age and insurance.",
-  ] },
+  ] }] : []),
   { title: "Electronic records and signatures", body: [
     "You agree that EXJET may give you notices, quotes, agreements and records electronically, and that your electronic signature is binding. You may ask for a paper copy at charter@exjet.com. Keep your email address current so you receive them.",
   ] },

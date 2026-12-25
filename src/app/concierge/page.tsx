@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { CONCIERGE_SHOWN } from "@/lib/site-services";
 import { XHead, XSection, XFaq, OneDesk } from "@/components/x/page";
 import { Steps } from "@/components/brand/Editorial";
 import { XI } from "@/components/x/icons";
@@ -21,6 +23,7 @@ const FAQ = [
 ];
 
 export default function Concierge() {
+  if (!CONCIERGE_SHOWN) notFound();
   return (
     <>
       <JsonLd data={[breadcrumbs([["Concierge", "/concierge"]])]} />
