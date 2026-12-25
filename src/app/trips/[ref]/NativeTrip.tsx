@@ -1,6 +1,7 @@
 // Native EXJET trip page: one next step, the accepted jets while quotes come
 // in, then a single timeline of flights, cars and stays once booked.
 // Price review, signing and payment live in the checkout steps.
+import { CONCIERGE_SHOWN } from "@/lib/site-services";
 import { RfqSubmitted } from "@/components/x/RfqSubmitted";
 import Link from "next/link";
 import { bagsLine } from "@/lib/bags";
@@ -86,7 +87,7 @@ export async function NativeTrip({ tripRef, sp }: { tripRef: string; sp: { ok?: 
           <SectionHead id="itin" title="Your trip" />
           <div className={b ? "" : "max-w-3xl"}><TripTimeline d={d} /></div>
 
-          {b && own && (d.stays.length > 0 || d.perks.length > 0) && (
+          {CONCIERGE_SHOWN && b && own && (d.stays.length > 0 || d.perks.length > 0) && (
             <section id="extras" aria-labelledby="ex" className="scroll-mt-20">
               <SectionHead id="ex" title="Make it a trip" sub="Stays, events and perks near where you land" />
               <ExtrasSection d={d} />

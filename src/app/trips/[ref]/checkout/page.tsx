@@ -1,3 +1,4 @@
+import { CONCIERGE_SHOWN } from "@/lib/site-services";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -136,10 +137,12 @@ export default async function Checkout({ params, searchParams }: { params: Promi
 
           {step === 3 && (<>
             <h1 className="h2">Extras</h1>
-            <p className="text-[15px] text-graphite">Add your car now. Stays and perks are requests to partners and never block your flight.</p>
-            <CarSection d={d} />
-            <h2 className="h3 pt-4">Stays and perks</h2>
-            <ExtrasSection d={d} back={href(3)} />
+            {CONCIERGE_SHOWN ? (<>
+              <p className="text-[15px] text-graphite">Add your car now. Stays and perks are requests to partners and never block your flight.</p>
+              <CarSection d={d} />
+              <h2 className="h3 pt-4">Stays and perks</h2>
+              <ExtrasSection d={d} back={href(3)} />
+            </>) : <p className="text-[15px] text-graphite">Nothing to add on this trip. Continue to the agreement.</p>}
           </>)}
 
           {step === 4 && (<>

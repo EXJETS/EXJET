@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FileText, CreditCard, Landmark, MapPin, Gift, PenLine, MessageSquare, Send, Check } from "@/components/icons";
 import { type IconType, JetChauffeur, JetProfile, JetStay } from "@/components/icons";
 import { formatMoney } from "@/lib/mkt/money";
+import { CONCIERGE_SHOWN } from "@/lib/site-services";
 import { StatusPill } from "@/components/Badges";
 import { Notice } from "@/components/Section";
 import { localDateTime, PAYMENT_LABEL, ts } from "@/components/mkt/status";
@@ -113,6 +114,7 @@ export function PricePanel({ d }: { d: TripData }) {
 
 export function CarSection({ d }: { d: TripData }) {
   const { carChoices, b, trip } = d;
+  if (!CONCIERGE_SHOWN) return null; // Dec 25 2026: cars hidden with the concierge, not deleted.
   if (!b || b.kind !== "charter") return null;
   if (!carChoices.length) {
     const hasCar = (d.view?.rides.length ?? 0) > 0;

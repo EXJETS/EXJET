@@ -3,6 +3,7 @@
 // catalog.ts (CATEGORIES) because listings and pricing use them.
 
 import { CLASS_SPECS, usd } from "./pricing";
+import { CONCIERGE_SHOWN } from "./site-flags";
 export type ServiceKind = "jet" | "airliner" | "cargo";
 
 export type ServiceClass = {
@@ -42,7 +43,7 @@ export function serviceClassName(kind: ServiceKind, slug: string | null | undefi
   return classesFor(kind).find((c) => c.slug === slug)?.name ?? null;
 }
 
-export const ADDONS_BY_SERVICE: Record<ServiceKind, { id: string; label: string; note: string }[]> = {
+const ALL_ADDONS: Record<ServiceKind, { id: string; label: string; note: string }[]> = {
   jet: [
     { id: "catering", label: "Catering", note: "Menu shared after booking" },
     { id: "car_departure", label: "Car to the departure FBO", note: "Chauffeur pickup" },
@@ -66,8 +67,18 @@ export const ADDONS_BY_SERVICE: Record<ServiceKind, { id: string; label: string;
   ],
 };
 
+// Dec 25 2026 (EXJET: "Leave the website just for jet charter empty legs and membership and aircraft
+// sales and acquisitions for now"): the two car add ons on a charter request are hidden, not deleted,
+// with the concierge. They come back with CONCIERGE_SHOWN.
+const CAR_ADDONS = new Set(["car_departure", "car_arrival"]);
+export const ADDONS_BY_SERVICE: Record<ServiceKind, { id: string; label: string; note: string }[]> = {
+  ...ALL_ADDONS,
+  jet: ALL_ADDONS.jet.filter((a) => CONCIERGE_SHOWN || !CAR_ADDONS.has(a.id)),
+};
+
+// Labels cover every add on, hidden ones too, so older requests still read correctly.
 export const ADDON_LABEL: Record<string, string> = Object.fromEntries(
-  Object.values(ADDONS_BY_SERVICE).flat().map((a) => [a.id, a.label]),
+  Object.values(ALL_ADDONS).flat().map((a) => [a.id, a.label]),
 );
 
 export type Faq = { q: string; a: string };

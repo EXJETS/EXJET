@@ -7,7 +7,8 @@ import { type IconType, Building2, JetCargo, JetChauffeur, JetEmptyLeg, JetGroup
 // Dec 23 2026 (EXJET: "EXJET is like an OTA but for uhnwi so there needs to be a hotels rental cars and
 // chauffeur service", "Think of it like a consierge", "And jet sales and acquisition"): Concierge
 // (hotels, rental cars, chauffeur, arranged on request) and Aircraft sales & acquisitions are shown.
-export type SiteServiceKey = "charter" | "empty-legs" | "concierge" | "bundle" | "group" | "cargo" | "dry-lease" | "fractional" | "membership" | "sale" | "management";
+import { type SiteServiceKey, SHOWN_SERVICE_KEYS, SALES_SHOWN, CONCIERGE_SHOWN } from "./site-flags";
+export { type SiteServiceKey, SHOWN_SERVICE_KEYS, SALES_SHOWN, CONCIERGE_SHOWN };
 export type SiteService = { key: SiteServiceKey; label: string; href: string; line: string; icon: IconType };
 
 export const ALL_SERVICES: SiteService[] = [
@@ -28,11 +29,9 @@ export const ALL_SERVICES: SiteService[] = [
 // Dec 25 2026 (EXJET: "Leave the website just for jet charter empty legs and membership and aircraft
 // sales and acquisitions for now"): Concierge and Trip bundle hidden, not deleted. Add "concierge" and
 // "bundle" back to show the concierge menu, hotels, rental cars, chauffeur and the trip bundle again.
-export const SHOWN_SERVICE_KEYS: SiteServiceKey[] = ["charter", "empty-legs", "membership", "sale"];
+// The shown list itself lives in site-flags.ts (no icon imports, so server code and tests can read it).
 /** Aircraft sales & acquisitions: hidden Dec 21 2026, shown again Dec 23 2026. Gates sales copy in legal pages, contact and schema. */
-export const SALES_SHOWN = SHOWN_SERVICE_KEYS.includes("sale");
 /** Concierge (hotels, rental cars, chauffeur) and the trip bundle: shown Dec 23 2026, hidden Dec 25 2026. Their pages answer 404 while hidden. */
-export const CONCIERGE_SHOWN = SHOWN_SERVICE_KEYS.includes("concierge");
 /** Confirmed one ways: shown under Charter (hero, charter page, footer), not as a service. */
 export const ONE_WAYS = ALL_SERVICES.find((s) => s.key === "empty-legs")!;
 export const SITE_SERVICES: SiteService[] = ALL_SERVICES.filter((s) => SHOWN_SERVICE_KEYS.includes(s.key));
