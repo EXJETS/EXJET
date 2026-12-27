@@ -1,3 +1,4 @@
+import { CONCIERGE_SHOWN } from "@/lib/site-flags";
 // Reference data for the marketplace. Aircraft, operators and listings live
 // in the database; this file holds the fixed taxonomy they are filed under.
 
@@ -147,12 +148,15 @@ export function deskFor(kind: string | null | undefined): { inbox: Inbox; name: 
   return { inbox, name: inbox === "group" ? "group desk" : inbox === "cargo" ? "cargo desk" : "charter desk", email: inboxAddress(inbox) };
 }
 
-/** Shown wherever EXJET lists its request inboxes. */
-export const DESKS: { label: string; inbox: Inbox }[] = [
+/** Every request inbox, the hidden concierge desk included. */
+export const ALL_DESKS: { label: string; inbox: Inbox }[] = [
   { label: "Jet charter and confirmed one ways", inbox: "charter" },
   { label: "Membership", inbox: "charter" },
   { label: "Concierge: hotels, rental cars, chauffeur", inbox: "charter" },
   { label: "Aircraft sales and acquisitions", inbox: "sales" },
 ];
+
+/** Shown wherever EXJET lists its request inboxes: the concierge line only while the concierge is shown. */
+export const DESKS = ALL_DESKS.filter((d) => CONCIERGE_SHOWN || !d.label.startsWith("Concierge"));
 
 export const TERMS_VERSION = "2026-12-20";
