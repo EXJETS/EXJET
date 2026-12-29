@@ -4,8 +4,8 @@
 // Fee follows src/lib/membership.ts (Dec 29 2026: $65,000 a year, or $45,000 a year on 5 years).
 import { ANNUAL_FEE, MID_FEE, MID_YEARS, TERM_FEE, TERM_YEARS } from "@/lib/membership";
 import { TAX_SHORT } from "@/lib/pricing";
-/** Dec 21 2026, EXJET: these are the rates he saw on the charter market over the past year. */
-export const SAVINGS_BASIS = "Rates EXJET saw on the charter market over the past year. Not a quote.";
+/** Dec 29 2026: EXJET's own wholesale ranges by cabin (user, Dec 29). The $13,000 jet card is the comparison figure. */
+export const SAVINGS_BASIS = "Member rates are EXJET's wholesale rate ranges by cabin as of December 2026, and $13,000 an hour is the jet card figure used for comparison. Not a quote.";
 export const SAVINGS = {
   aircraft: "Challenger 300",
   // Dec 29 2026, EXJET: "rates 6500-9200 occuipied hour for super midsize" (was 7000-9200).
@@ -33,6 +33,8 @@ export const WHOLESALE_CABINS = [
   { cabin: "Ultra long range", slug: "ultra-long-range", low: 9500, high: 16000, examples: "Gulfstream G550, G650 and G700; Global 6000 and 7500; Falcon 7X and 8X" },
 ] as const;
 /** The jet card comparison bills non occupied hours at the same hourly rate on both sides. */
+/** Dec 29 2026: minimum billed hours per leg, worded as the membership brochure, page 7. */
+export const LEG_MINIMUMS = "Each leg has a minimum billed time: 1 hour for light and midsize, 2 hours for super midsize, 3.5 to 4 hours for heavy and 5 to 6 hours for ultra long range. A leg shorter than the minimum is billed at the minimum. Rates and minimum hours depend on the aircraft, operator, route and date, and the quote confirms both.";
 export const SAME_RATE_NOTE = "Both sides bill occupied and non occupied hours at the same hourly rate.";
 
 export function memberCost(hours: number, rate: number, fee: number = SAVINGS.fee) {

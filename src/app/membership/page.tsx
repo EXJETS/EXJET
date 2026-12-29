@@ -4,7 +4,7 @@ import { TAX_SHORT } from "@/lib/pricing";
 import { NOTICE_FAQ, WIRE_LINE } from "@/lib/booking-terms";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { MEMBERSHIP, PLANS, PLANS_LINE } from "@/lib/membership";
-import { SAVINGS, SAVINGS_BASIS, saved, usd0 } from "@/lib/member-savings";
+import { LEG_MINIMUMS, SAVINGS, SAVINGS_BASIS, saved, usd0 } from "@/lib/member-savings";
 import { SITE_URL } from "@/lib/content-helpers";
 import { currentUser } from "@/lib/session";
 import Link from "next/link";
@@ -54,7 +54,7 @@ const FAQ = [
   { q: "Who do members pay for flights?", a: "The operator, directly, at the wholesale rate on each quote. EXJET charges only the membership." },
   { q: "How do members pay for flights?", a: `Directly to the operator, by card or wire. ${WIRE_LINE}` },
   NOTICE_FAQ,
-  { q: "Is there a cap on hours or a minimum?", a: "No cap and no minimum. Fly as often as you like and pay per trip." },
+  { q: "Is there a cap on hours or a minimum?", a: `No annual cap and no annual minimum. Fly as often as you like and pay per trip. ${LEG_MINIMUMS}` },
   { q: "Does it renew automatically?", a: "No. Your term ends after 1, 3 or 5 years, by plan, unless you choose to renew." },
   { q: "Who operates the flights?", a: "The Part 135 operator named on each quote. EXJET does not operate aircraft." },
   { q: "Can I book without membership?", a: "Yes. Anyone can request a charter quote. Members get operator rates, every one way and aircraft intelligence." },

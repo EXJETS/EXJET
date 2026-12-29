@@ -1205,10 +1205,14 @@ const TERMS: [string, string][] = [
   ["a $65,000 membership with wholesale", "a $65,000 a year membership with wholesale"],
   ["a $65,000 fee with wholesale", "a $65,000 a year fee with wholesale"],
   ["either $65,000 for the membership or", "either $65,000 for a 1 year membership or"],
-  ["In EXJET's illustrative Challenger 300 comparison,", "In EXJET's Challenger 300 comparison, using rates EXJET saw on the charter market over the past year,"],
-  ["In EXJET's illustrative Challenger 300 example,", "In EXJET's Challenger 300 example, using rates EXJET saw on the charter market over the past year,"],
-  ["EXJET's illustrative comparison uses a Challenger 300, a super midsize jet.", "EXJET's comparison uses a Challenger 300, a super midsize jet, at rates EXJET saw on the charter market over the past year."],
-  ["All figures are illustrative.", "Rates are what EXJET saw on the charter market over the past year, not a quote."],
+  ["In EXJET's illustrative Challenger 300 comparison,", "In EXJET's Challenger 300 comparison, using EXJET's super midsize wholesale rate range as of December 2026,"],
+  ["In EXJET's illustrative Challenger 300 example,", "In EXJET's Challenger 300 example, using EXJET's super midsize wholesale rate range as of December 2026,"],
+  ["EXJET's illustrative comparison uses a Challenger 300, a super midsize jet.", "EXJET's comparison uses a Challenger 300, a super midsize jet, at EXJET's super midsize wholesale rate range as of December 2026."],
+  // Dec 29 2026: member rates are EXJET's own wholesale ranges by cabin, not market observations.
+  ["On the Challenger 300 rates EXJET saw on the charter market over the past year,", "On a Challenger 300 at EXJET's super midsize wholesale rate range as of December 2026,"],
+  ["Using the Challenger 300 rates EXJET saw on the charter market over the past year,", "Using a Challenger 300 at EXJET's super midsize wholesale rate range as of December 2026,"],
+  ["and the rates we saw on the charter market over the past year:", "at EXJET's super midsize wholesale rate range as of December 2026:"],
+  ["All figures are illustrative.", "Rates are EXJET's wholesale rate ranges as of December 2026, not a quote."],
 ];
 const terms = (t: string) => TERMS.reduce((x, [a, b]) => x.split(a).join(b), t);
 for (const a of articles) {

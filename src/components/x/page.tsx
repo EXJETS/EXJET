@@ -132,7 +132,7 @@ export function SavingsTable() {
     </div>
   );
 }
-export const SAVINGS_FINE = `What EXJET saw on the charter market over the past year, not a quote: ${SAVINGS.aircraft}, wholesale operator rates of ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a jet card at ${usd0(SAVINGS.jetCard)} an hour. ${SAME_RATE_NOTE} Rates vary by aircraft, route and date; your quote names the actual rate. Hourly rates are subject to ${TAX_SHORT}. Compare like for like: both sides should include FET, fuel and positioning. ${POINT_TO_POINT} ${MEMBERS_PAY_DIRECT}`;
+export const SAVINGS_FINE = `Not a quote: ${SAVINGS.aircraft} at EXJET's super midsize wholesale rate range as of December 2026, ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour, plus the ${usd0(SAVINGS.fee)} membership, against ${usd0(SAVINGS.jetCard)} an hour, the jet card figure used for comparison. ${SAME_RATE_NOTE} Rates vary by aircraft, route and date; your quote names the actual rate. Hourly rates are subject to ${TAX_SHORT}. Compare like for like: both sides should include FET, fuel and positioning. ${POINT_TO_POINT} ${MEMBERS_PAY_DIRECT}`;
 const be3 = (rate: number) => breakEvenHours(rate, SAVINGS.jetCard, SAVINGS.feeMid)!.toFixed(1);
 const be5 = (rate: number) => breakEvenHours(rate, SAVINGS.jetCard, SAVINGS.feeTerm)!.toFixed(1);
 export function MemberSavings({ id = "savings", mist = false }: { id?: string; mist?: boolean }) {
