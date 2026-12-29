@@ -35,6 +35,8 @@ export const WHOLESALE_CABINS = [
 /** The jet card comparison bills non occupied hours at the same hourly rate on both sides. */
 /** Dec 29 2026: minimum billed hours per leg, worded as the membership brochure, page 7. */
 export const LEG_MINIMUMS = "Each leg has a minimum billed time: 1 hour for light and midsize, 2 hours for super midsize, 3.5 to 4 hours for heavy and 5 to 6 hours for ultra long range. A leg shorter than the minimum is billed at the minimum. Rates and minimum hours depend on the aircraft, operator, route and date, and the quote confirms both.";
+// Dec 29 2026, EXJET: "Yes, fuel included" (wholesale rates).
+export const FUEL_INCLUDED = "Fuel is included in the wholesale rate.";
 export const SAME_RATE_NOTE = "Both sides bill occupied and non occupied hours at the same hourly rate.";
 
 export function memberCost(hours: number, rate: number, fee: number = SAVINGS.fee) {

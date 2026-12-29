@@ -5,7 +5,7 @@ import { XBookBox } from "@/components/x/XBookBox";
 import { XSvcTabs } from "@/components/x/SvcTabs";
 import { XI } from "@/components/x/icons";
 import { SITE_SERVICES, type SiteServiceKey } from "@/lib/site-services";
-import { SAME_RATE_NOTE, MEMBERS_PAY_DIRECT, POINT_TO_POINT, POINT_TO_POINT_SHORT, SAVINGS, breakEvenHours, jetCardCost, memberCost, saved, usd0 } from "@/lib/member-savings";
+import { FUEL_INCLUDED, SAME_RATE_NOTE, MEMBERS_PAY_DIRECT, POINT_TO_POINT, POINT_TO_POINT_SHORT, SAVINGS, breakEvenHours, jetCardCost, memberCost, saved, usd0 } from "@/lib/member-savings";
 import { PLANS_LINE } from "@/lib/membership";
 import { SavingsCalc } from "@/components/x/SavingsCalc";
 import { NETWORK_FINE, NETWORK_LINE, OPERATOR_NETWORK } from "@/lib/operator-network";
@@ -132,7 +132,7 @@ export function SavingsTable() {
     </div>
   );
 }
-export const SAVINGS_FINE = `Not a quote: ${SAVINGS.aircraft} at EXJET's super midsize wholesale rate range as of December 2026, ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour, plus the ${usd0(SAVINGS.fee)} membership, against ${usd0(SAVINGS.jetCard)} an hour, the jet card figure used for comparison. ${SAME_RATE_NOTE} Rates vary by aircraft, route and date; your quote names the actual rate. Hourly rates are subject to ${TAX_SHORT}. Compare like for like: both sides should include FET, fuel and positioning. ${POINT_TO_POINT} ${MEMBERS_PAY_DIRECT}`;
+export const SAVINGS_FINE = `Not a quote: ${SAVINGS.aircraft} at EXJET's super midsize wholesale rate range as of December 2026, ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour, plus the ${usd0(SAVINGS.fee)} membership, against ${usd0(SAVINGS.jetCard)} an hour, the jet card figure used for comparison. ${SAME_RATE_NOTE} Rates vary by aircraft, route and date; your quote names the actual rate. Hourly rates are subject to ${TAX_SHORT}. ${FUEL_INCLUDED} Compare like for like: the jet card side should include FET, fuel and positioning too. ${POINT_TO_POINT} ${MEMBERS_PAY_DIRECT}`;
 const be3 = (rate: number) => breakEvenHours(rate, SAVINGS.jetCard, SAVINGS.feeMid)!.toFixed(1);
 const be5 = (rate: number) => breakEvenHours(rate, SAVINGS.jetCard, SAVINGS.feeTerm)!.toFixed(1);
 export function MemberSavings({ id = "savings", mist = false }: { id?: string; mist?: boolean }) {

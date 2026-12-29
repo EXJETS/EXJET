@@ -50,7 +50,7 @@ const COMPARE: [string, string, string, string][] = [
 const FAQ = [
   { q: "What does membership cost?", a: "Three plans: $65,000 for 1 year, $55,000 a year for 3 years ($165,000 at signing), or $45,000 a year for 5 years ($225,000 at signing). Flights are billed per trip at wholesale operator rates." },
   { q: "How much do members save?", a: `On a ${SAVINGS.aircraft} at ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a ${usd0(SAVINGS.jetCard)} an hour jet card: ${usd0(saved(25, SAVINGS.wholesaleHigh))} to ${usd0(saved(25, SAVINGS.wholesaleLow))} at 25 hours and ${usd0(saved(100, SAVINGS.wholesaleHigh))} to ${usd0(saved(100, SAVINGS.wholesaleLow))} at 100 hours. ${SAVINGS_BASIS} Your quote names the actual rate.` },
-  { q: "What are wholesale operator rates?", a: "The rate the operator quotes for the aircraft, passed to members on every trip. Each quote shows one point to point total, taxes included: occupied and non occupied legs, positioning to your departure airport and on to your arrival airport. Subject to " + TAX_SHORT + "." },
+  { q: "What are wholesale operator rates?", a: "The rate the operator quotes for the aircraft, passed to members on every trip. Fuel is included in the wholesale rate. Each quote shows one point to point total, taxes included: occupied and non occupied legs, positioning to your departure airport and on to your arrival airport. Subject to " + TAX_SHORT + "." },
   { q: "Who do members pay for flights?", a: "The operator, directly, at the wholesale rate on each quote. EXJET charges only the membership." },
   { q: "How do members pay for flights?", a: `Directly to the operator, by card or wire. ${WIRE_LINE}` },
   NOTICE_FAQ,
@@ -95,7 +95,7 @@ export default async function MembershipPage() {
 
       <MemberSavings />
 
-      <XSection cap="Wholesale rates" title="Member rates by cabin" intro="Wholesale operator rates per occupied hour, for members. Rates depend on the aircraft, operator, route and date, and each quote confirms the rate. Light jet rates are stated on the quote.">
+      <XSection cap="Wholesale rates" title="Member rates by cabin" intro="Wholesale operator rates per occupied hour, for members. Fuel is included in the wholesale rate. Rates depend on the aircraft, operator, route and date, and each quote confirms the rate. Light jet rates are stated on the quote.">
         <div className="x-tw">
           <table className="x-cmp">
             <thead><tr><th scope="col">Cabin</th><th scope="col" className="x-me">Per occupied hour</th><th scope="col">Example aircraft</th></tr></thead>
