@@ -8,7 +8,8 @@ import { TAX_SHORT } from "@/lib/pricing";
 export const SAVINGS_BASIS = "Rates EXJET saw on the charter market over the past year. Not a quote.";
 export const SAVINGS = {
   aircraft: "Challenger 300",
-  wholesaleLow: 7000,
+  // Dec 29 2026, EXJET: "rates 6500-9200 occuipied hour for super midsize" (was 7000-9200).
+  wholesaleLow: 6500,
   wholesaleHigh: 9200,
   jetCard: 13000,
   fee: ANNUAL_FEE,
@@ -19,6 +20,19 @@ export const SAVINGS = {
   termYears: TERM_YEARS,
   hours: [25, 50, 75, 100],
 } as const;
+
+// Dec 29 2026, EXJET: "rates 6500-9200 occuipied hour for super midsize example Challenger 300/350/3500
+// citation X/X+ G200/280 legacy 500/praetor 600  heavy 7500-10,000/hour ULR 9500-16,000/hour".
+// Wholesale operator rates per occupied hour, members only. No light rate was given.
+export const WHOLESALE_CABINS = [
+  // Dec 29 2026, EXJET: "midsize 5500-7500/hour".
+  { cabin: "Midsize", slug: "midsize", low: 5500, high: 7500, examples: null },
+  { cabin: "Super midsize", slug: "super-midsize", low: 6500, high: 9200, examples: "Challenger 300, 350 and 3500; Citation X and X+; Gulfstream G200 and G280; Legacy 500 and Praetor 600" },
+  { cabin: "Heavy", slug: "heavy", low: 7500, high: 10000, examples: null },
+  { cabin: "Ultra long range", slug: "ultra-long-range", low: 9500, high: 16000, examples: null },
+] as const;
+/** The jet card comparison bills non occupied hours at the same hourly rate on both sides. */
+export const SAME_RATE_NOTE = "Both sides bill occupied and non occupied hours at the same hourly rate.";
 
 export function memberCost(hours: number, rate: number, fee: number = SAVINGS.fee) {
   return hours * rate + fee;

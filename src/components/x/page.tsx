@@ -5,7 +5,7 @@ import { XBookBox } from "@/components/x/XBookBox";
 import { XSvcTabs } from "@/components/x/SvcTabs";
 import { XI } from "@/components/x/icons";
 import { SITE_SERVICES, type SiteServiceKey } from "@/lib/site-services";
-import { MEMBERS_PAY_DIRECT, POINT_TO_POINT, POINT_TO_POINT_SHORT, SAVINGS, breakEvenHours, jetCardCost, memberCost, saved, usd0 } from "@/lib/member-savings";
+import { SAME_RATE_NOTE, MEMBERS_PAY_DIRECT, POINT_TO_POINT, POINT_TO_POINT_SHORT, SAVINGS, breakEvenHours, jetCardCost, memberCost, saved, usd0 } from "@/lib/member-savings";
 import { PLANS_LINE } from "@/lib/membership";
 import { SavingsCalc } from "@/components/x/SavingsCalc";
 import { NETWORK_FINE, NETWORK_LINE, OPERATOR_NETWORK } from "@/lib/operator-network";
@@ -132,11 +132,11 @@ export function SavingsTable() {
     </div>
   );
 }
-export const SAVINGS_FINE = `What EXJET saw on the charter market over the past year, not a quote: ${SAVINGS.aircraft}, wholesale operator rates of ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a jet card at ${usd0(SAVINGS.jetCard)} an hour. Rates vary by aircraft, route and date; your quote names the actual rate. Hourly rates are subject to ${TAX_SHORT}. Compare like for like: both sides should include FET, fuel and positioning. ${POINT_TO_POINT} ${MEMBERS_PAY_DIRECT}`;
+export const SAVINGS_FINE = `What EXJET saw on the charter market over the past year, not a quote: ${SAVINGS.aircraft}, wholesale operator rates of ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a jet card at ${usd0(SAVINGS.jetCard)} an hour. ${SAME_RATE_NOTE} Rates vary by aircraft, route and date; your quote names the actual rate. Hourly rates are subject to ${TAX_SHORT}. Compare like for like: both sides should include FET, fuel and positioning. ${POINT_TO_POINT} ${MEMBERS_PAY_DIRECT}`;
 const be3 = (rate: number) => breakEvenHours(rate, SAVINGS.jetCard, SAVINGS.feeMid)!.toFixed(1);
 const be5 = (rate: number) => breakEvenHours(rate, SAVINGS.jetCard, SAVINGS.feeTerm)!.toFixed(1);
 export function MemberSavings({ id = "savings", mist = false }: { id?: string; mist?: boolean }) {
-  const lo = Math.round(breakEvenHours(SAVINGS.wholesaleLow)!), hi = Math.round(breakEvenHours(SAVINGS.wholesaleHigh)!);
+  const lo = breakEvenHours(SAVINGS.wholesaleLow)!.toFixed(1), hi = breakEvenHours(SAVINGS.wholesaleHigh)!.toFixed(1);
   return (
     <XSection id={id} mist={mist} cap="Savings" title={`Save up to ${usd0(saved(100, SAVINGS.wholesaleLow))} on 100 hours.`}
       intro={`${SAVINGS.aircraft}, member against a ${usd0(SAVINGS.jetCard)} an hour jet card. The 1 year membership pays for itself after ${lo} to ${hi} flight hours. At ${usd0(SAVINGS.feeMid)} a year on the ${SAVINGS.midYears} year plan it takes ${be3(SAVINGS.wholesaleLow)} to ${be3(SAVINGS.wholesaleHigh)} hours a year, and at ${usd0(SAVINGS.feeTerm)} a year on the ${SAVINGS.termYears} year plan, ${be5(SAVINGS.wholesaleLow)} to ${be5(SAVINGS.wholesaleHigh)} hours a year.`}>
