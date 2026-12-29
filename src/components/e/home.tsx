@@ -78,7 +78,7 @@ export function MemberSplit() {
           <div className="e-plan"><div><b>$65,000</b><span>A year, paid at signing</span></div><em>1 year</em></div>
           <div className="e-plan"><div><b>$45,000 a year</b><span>Paid as $225,000 at signing</span></div><em>5 years</em></div>
         </div>
-        <div className="e-save"><b>Save up to {usd0(top)} on 100 hours.</b><span>{SAVINGS.aircraft}, member against a {usd0(SAVINGS.jetCard)} an hour jet card. Break even after {Math.ceil(breakEvenHours(SAVINGS.wholesaleLow) ?? 0)} to {Math.ceil(breakEvenHours(SAVINGS.wholesaleHigh) ?? 0)} hours.</span></div>
+        <div className="e-save"><b>Save up to {usd0(top)} on 100 hours.</b><span>{SAVINGS.aircraft}, member against a {usd0(SAVINGS.jetCard)} an hour jet card. Break even after {Math.round(breakEvenHours(SAVINGS.wholesaleLow) ?? 0)} to {Math.round(breakEvenHours(SAVINGS.wholesaleHigh) ?? 0)} hours.</span></div>
         <div className="e-acts"><Link href="/membership#apply" className="e-btn">Apply for membership</Link><Link href="/membership#savings" className="e-lnk">See the savings<XI n="cr" style={{ width: 16, height: 16 }} /></Link></div>
       </div>
     </div></section>

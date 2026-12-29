@@ -24,7 +24,7 @@ export function SavingsCalc() {
         <div><span className="x-sav-k">Jet card at {usd0(SAVINGS.jetCard)} an hour</span><span className="x-num" data-o="card">{usd0(card)}</span></div>
         <div><span className="x-sav-k">Member, rate plus {usd0(SAVINGS.fee)} membership</span><span className="x-num" data-o="member">{usd0(mem)}</span></div>
         <div className="x-sav-big"><span className="x-sav-k">You save</span><span className="x-num" data-o="save">{usd0(card - mem)}</span></div>
-        <p className="x-sav-be" data-o="be">{be ? `The membership pays for itself after ${Math.ceil(be)} flight hours.` : ""}</p>
+        <p className="x-sav-be" data-o="be">{be ? `The membership pays for itself after ${Math.round(be)} flight hours.` : ""}</p>
       </div>
     </form>
   );
