@@ -95,12 +95,12 @@ export default async function MembershipPage() {
 
       <MemberSavings />
 
-      <XSection cap="Wholesale rates" title="Member rates by cabin" intro="Wholesale operator rates per occupied hour, from what EXJET saw on the charter market over the past year. Not a quote; your quote names the operator, aircraft and rate.">
+      <XSection cap="Wholesale rates" title="Member rates by cabin" intro="Wholesale operator rates per occupied hour, for members. Rates depend on the aircraft, operator, route and date, and each quote confirms the rate. Light jet rates are stated on the quote.">
         <div className="x-tw">
           <table className="x-cmp">
             <thead><tr><th scope="col">Cabin</th><th scope="col" className="x-me">Per occupied hour</th><th scope="col">Example aircraft</th></tr></thead>
             <tbody>{WHOLESALE_CABINS.map((c) => (
-              <tr key={c.cabin}><td data-label="Cabin"><b>{c.cabin}</b></td><td className="x-me x-num" data-label="Per occupied hour">{usd0(c.low)} to {usd0(c.high)}</td><td data-label="Example aircraft">{c.examples ?? <Link href={`/categories/${c.slug}`}>{`${c.cabin} jets`}</Link>}</td></tr>
+              <tr key={c.cabin}><td data-label="Cabin"><b>{c.cabin}</b></td><td className="x-me x-num" data-label="Per occupied hour">{usd0(c.low)} to {usd0(c.high)}</td><td data-label="Example aircraft"><Link href={`/categories/${c.slug}`}>{c.examples}</Link></td></tr>
             ))}</tbody>
           </table>
         </div>

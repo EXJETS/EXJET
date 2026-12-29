@@ -2614,7 +2614,7 @@ export const importedArticles: Article[] = [
           [
             "8",
             "Membership at wholesale rates",
-            "Breaks even at about 11 to 17 hours (EXJET)",
+            "Breaks even at about 10 to 17 hours (EXJET)",
             "Membership fee",
             "People who fly regularly"
           ]
@@ -2746,7 +2746,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Charter pricing is per aircraft, not per seat, so the cost per person falls with every seat you fill. EXJET's starting rates include domestic segment fees, so on a U.S. trip another passenger adds no separate segment charge. The federal domestic segment tax is $5.30 per passenger per segment as of December 2026, according to the FAA."
+        "text": "Charter pricing is per aircraft, not per seat, so the cost per person falls with every seat you fill. EXJET's starting rates include domestic segment fees, so on a U.S. trip another passenger adds no separate segment charge. The federal domestic segment tax is $5.50 per passenger per segment for 2027, under IRS Rev. Proc. 2026-35."
       },
       {
         "type": "p",
@@ -2762,7 +2762,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "On the Challenger 300 rates EXJET saw on the charter market over the past year, wholesale rates of $7,000 to $9,200 per hour against a $13,000 per hour jet card mean the $65,000 1 year membership breaks even at about 11 to 17 flight hours. Below that, paying trip by trip costs less. Run the numbers in [is a private jet membership worth it](/insights/is-a-private-jet-membership-worth-it)."
+        "text": "On the Challenger 300 rates EXJET saw on the charter market over the past year, wholesale rates of $6,500 to $9,200 per occupied hour against a $13,000 per hour jet card mean the $65,000 1 year membership breaks even at about 10 to 17 flight hours, with non occupied hours billed at the same rate on both sides. Below that, paying trip by trip costs less. Run the numbers in [is a private jet membership worth it](/insights/is-a-private-jet-membership-worth-it)."
       },
       {
         "type": "h2",
@@ -2808,7 +2808,7 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "Is a private jet membership cheaper than chartering trip by trip?",
-        "a": "For frequent flyers it can be. On the Challenger 300 rates EXJET saw on the charter market over the past year, a $65,000 1 year membership at wholesale rates breaks even against a $13,000 per hour jet card at about 11 to 17 flight hours."
+        "a": "For frequent flyers it can be. On the Challenger 300 rates EXJET saw on the charter market over the past year, a $65,000 1 year membership at wholesale rates breaks even against a $13,000 per hour jet card at about 10 to 17 flight hours."
       },
       {
         "q": "Can a private jet be too cheap?",
@@ -2846,6 +2846,10 @@ export const importedArticles: Article[] = [
       {
         "title": "26 U.S. Code 4261, Imposition of tax",
         "url": "https://uscode.house.gov/us/usc/119-118/t26/s4261/"
+      },
+      {
+        "title": "Rev. Proc. 2026-35, section 3.48, IRS",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
       }
     ]
   },
@@ -3830,7 +3834,7 @@ export const importedArticles: Article[] = [
         "items": [
           "The operator's name and its Part 135 certificate. See [how to verify a charter operator](/insights/how-to-verify-a-charter-operator).",
           "The aircraft type and seat count, so you know your passengers and bags fit.",
-          "Whether the price includes the 7.5 percent federal excise tax and the per passenger segment fee on U.S. flights. As of December 2026 the domestic segment fee is $5.30 per passenger per segment.",
+          "Whether the price includes the 7.5 percent federal excise tax and the per passenger segment fee on U.S. flights. For 2027 the domestic segment fee is $5.50 per passenger per segment.",
           "What happens if the departure time moves, and by how much it can move.",
           "What happens if the flight does not operate, and when a refund is paid.",
           "Catering, pets and baggage limits, which can be tighter on a one way."
@@ -3875,6 +3879,7 @@ export const importedArticles: Article[] = [
         "a": "Travelers with some flexibility on time, people who fly regular routes such as to a second home, and anyone who needs only one direction. A fixed meeting with no slack is better served by a standard charter."
       }
     ],
+    "updatedAt": "2026-12-29",
     "summary": "An empty leg is an aircraft's repositioning flight offered for sale, and it disappears or moves if the paying trip behind it changes. A confirmed one way is EXJET's term for a one way priced against a flight the aircraft must make anyway, booked in your name with a named operator, aircraft, date and price.",
     "cluster": "How it works",
     "sources": [
@@ -3901,6 +3906,10 @@ export const importedArticles: Article[] = [
       {
         "title": "Rev. Proc. 2025-32, section 4.44, IRS",
         "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+      },
+      {
+        "title": "Rev. Proc. 2026-35, section 3.48, IRS",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
       }
     ]
   },
@@ -5464,7 +5473,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "On taxes, IRS Publication 510 lists, for 2026, a domestic segment tax of $5.30 and a separate $11.70 per person tax for domestic segments that begin or end in Alaska or Hawaii, applied only to departures. These amounts are adjusted for inflation each year, so treat them as current as of December 2026, and check the tax lines on your quote."
+        "text": "On taxes, the IRS sets for 2027 a domestic segment tax of $5.50 and a separate $12.10 per person tax for domestic segments that begin or end in Alaska or Hawaii, applied only to departures (Rev. Proc. 2026-35). These amounts are adjusted for inflation each year, so check the tax lines on your quote."
       },
       {
         "type": "h2",
@@ -5502,9 +5511,10 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "Are there special taxes on flights to Hawaii?",
-        "a": "IRS Publication 510 lists, for 2026, a $5.30 domestic segment tax and an $11.70 per person tax on domestic segments that begin or end in Hawaii, applied only to departures. Your quote should show the taxes that apply."
+        "a": "For 2027 the IRS sets a $5.50 domestic segment tax and a $12.10 per person tax on domestic segments that begin or end in Hawaii, applied only to departures. Your quote should show the taxes that apply."
       }
     ],
+    "updatedAt": "2026-12-29",
     "summary": "The West Coast to Hawaii is about 2,000 to 2,200 nm on a great circle, so a midsize jet or larger is needed to fly nonstop, while Dallas to Honolulu at about 3,300 nm calls for a large cabin jet or a fuel stop. Charter flights carry extended overwater safety equipment, and every arriving traveler must file Hawaii's agriculture declaration.",
     "cluster": "Destinations",
     "sources": [
@@ -5563,6 +5573,10 @@ export const importedArticles: Article[] = [
       {
         "title": "26 U.S.C. 4261 via Cornell LII",
         "url": "https://www.law.cornell.edu/uscode/text/26/4261"
+      },
+      {
+        "title": "Rev. Proc. 2026-35, section 3.48, IRS",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
       }
     ]
   },
@@ -9103,7 +9117,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "The federal per passenger domestic segment tax is $5.30 for 2026 under Rev. Proc. 2025-32 and $5.50 for 2027 under Rev. Proc. 2026-35. EXJET's starting rates include domestic segment fees, so the examples do not add it as a separate line."
+        "text": "The federal per passenger domestic segment tax is $5.50 for 2027 under Rev. Proc. 2026-35, up from $5.30 in 2026. EXJET's starting rates include domestic segment fees, so the examples do not add it as a separate line."
       },
       {
         "type": "h2",
@@ -9273,7 +9287,7 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "What taxes apply to a private jet charter?",
-        "a": "U.S. flights carry the 7.5 percent federal excise tax, shown as its own line. Federal law also sets a per passenger domestic segment tax, $5.30 for 2026 and $5.50 for 2027 under IRS guidance, and EXJET's starting rates already include domestic segment fees. International trips follow different per passenger rules."
+        "a": "U.S. flights carry the 7.5 percent federal excise tax, shown as its own line. Federal law also sets a per passenger domestic segment tax, $5.50 for 2027 under IRS guidance, and EXJET's starting rates already include domestic segment fees. International trips follow different per passenger rules."
       },
       {
         "q": "What costs are usually extra on a charter quote?",
@@ -9288,7 +9302,7 @@ export const importedArticles: Article[] = [
         "a": "No. They are illustrative estimates from EXJET's 2026 starting rates and published flight time estimates. Your quote names the operator, aircraft and final price."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-29",
     "summary": "A private jet charter costs the starting rate times your billable hours, plus the 7.5 percent federal excise tax on U.S. flights. EXJET's starting rates include positioning, standard landing and handling fees and domestic segment fees. On our illustrative examples that comes to about $14,500 for a one way midsize trip from Dallas to Aspen and about $61,800 one way coast to coast in a heavy jet.",
     "cluster": "Cost",
     "sources": [
@@ -9998,7 +10012,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "On taxes: as of December 2026, FAA and IRS guidance list a 7.5 percent tax on domestic air transportation plus a domestic segment tax of $5.30 per passenger per segment for 2026. International flights carry a separate $23.40 per passenger amount for 2026 under the same IRS guidance. See our [federal excise tax guide](/insights/federal-excise-tax-private-jet-charter), and ask your tax advisor how these apply to your trip."
+        "text": "On taxes: FAA and IRS guidance list a 7.5 percent tax on domestic air transportation plus a domestic segment tax of $5.50 per passenger per segment for 2027. International flights carry a separate $24.10 per passenger amount for 2027 under IRS Rev. Proc. 2026-35. See our [federal excise tax guide](/insights/federal-excise-tax-private-jet-charter), and ask your tax advisor how these apply to your trip."
       },
       {
         "type": "h2",
@@ -10076,7 +10090,7 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "What taxes apply to a U.S. private jet charter?",
-        "a": "Domestic charters are generally subject to the 7.5 percent federal excise tax on air transportation plus a per passenger segment tax, which is $5.30 per segment for 2026 under IRS guidance. Ask your tax advisor how they apply to your trip."
+        "a": "Domestic charters are generally subject to the 7.5 percent federal excise tax on air transportation plus a per passenger segment tax, which is $5.50 per segment for 2027 under IRS guidance. Ask your tax advisor how they apply to your trip."
       },
       {
         "q": "Who decides whether a charter flight goes in bad weather?",
@@ -10087,6 +10101,7 @@ export const importedArticles: Article[] = [
         "a": "It is a good idea for any significant commitment. For a large deposit, a multi trip commitment or unusual terms, have your own attorney review it before you sign."
       }
     ],
+    "updatedAt": "2026-12-29",
     "summary": "A charter contract should tell you who is selling the flight, which certificated operator holds operational control, what aircraft you get, what the price includes and what can be added later. Read the cancellation, substitution, fee and liability clauses before you sign, and have your attorney review large or unusual commitments.",
     "cluster": "How it works",
     "sources": [
@@ -10125,6 +10140,10 @@ export const importedArticles: Article[] = [
       {
         "title": "14 CFR 205.5, Minimum coverage (LII, Cornell)",
         "url": "https://www.law.cornell.edu/cfr/text/14/205.5"
+      },
+      {
+        "title": "Rev. Proc. 2026-35, section 3.48, IRS",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
       }
     ]
   },
@@ -10408,7 +10427,7 @@ export const importedArticles: Article[] = [
     "body": [
       {
         "type": "p",
-        "text": "A private jet membership is worth it when the money you save per flight hour adds up to more than the fee. On the Challenger 300 rates EXJET saw on the charter market over the past year, a $65,000 1 year membership with wholesale operator rates of $7,000 to $9,200 per hour breaks even against a $13,000 per hour jet card after about 11 to 17 flight hours. Above that, every hour saves $3,800 to $6,000."
+        "text": "A private jet membership is worth it when the money you save per flight hour adds up to more than the fee. On the Challenger 300 rates EXJET saw on the charter market over the past year, a $65,000 1 year membership with wholesale operator rates of $6,500 to $9,200 per occupied hour breaks even against a $13,000 per hour jet card after about 10 to 17 flight hours. Above that, every hour saves $3,800 to $6,500."
       },
       {
         "type": "h2",
@@ -10418,8 +10437,8 @@ export const importedArticles: Article[] = [
         "type": "ul",
         "items": [
           "Break even hours = membership fee ÷ (alternative hourly rate minus member hourly rate).",
-          "In the example, the membership pays for itself at roughly 11 to 17 hours and saves $30,000 to $535,000 between 25 and 100 hours.",
-          "Below about 11 hours, the fee outweighs the savings and a jet card or on demand charter costs less. Between 11 and 17 hours it depends on your rate.",
+          "In the example, the membership pays for itself at roughly 10 to 17 hours and saves $30,000 to $585,000 between 25 and 100 hours.",
+          "Below about 10 hours, the fee outweighs the savings and a jet card or on demand charter costs less. Between 10 and 17 hours it depends on your rate.",
           "Compare rates on the same basis. If one includes the 7.5 percent federal excise tax and fuel and the other does not, adjust before you decide.",
           "Price is not the only test. Availability, peak days, minimums, prepaid capital and the operator matter as much."
         ]
@@ -10430,17 +10449,17 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET's comparison uses a Challenger 300, a super midsize jet, and the rates we saw on the charter market over the past year: wholesale operator rates of $7,000 to $9,200 per hour, against $13,000 per hour on a jet card. It sets EXJET Membership, a $65,000 fee for 1 year at those wholesale rates, against that card. The $13,000 figure sits within published card pricing for the category: Flycraft's jet card index showed super midsize rates from $9,250 to $13,895 per hour, with a median of $11,895, as of October 2, 2026. One published Challenger 300 and 350 card listed there costs $12,950 per hour on 25 hours."
+        "text": "EXJET's comparison uses a Challenger 300, a super midsize jet, and the rates we saw on the charter market over the past year: wholesale operator rates of $6,500 to $9,200 per occupied hour, against $13,000 per hour on a jet card. It sets EXJET Membership, a $65,000 fee for 1 year at those wholesale rates, against that card. The $13,000 figure sits within published card pricing for the category: Flycraft's jet card index showed super midsize rates from $9,250 to $13,895 per hour, with a median of $11,895, as of October 2, 2026. One published Challenger 300 and 350 card listed there costs $12,950 per hour on 25 hours."
       },
       {
         "type": "p",
-        "text": "The member total is the fee plus hours times the wholesale rate, for hours flown in one membership year. The jet card total is hours times $13,000. Savings are the difference."
+        "text": "The member total is the fee plus hours times the wholesale rate, for hours flown in one membership year. The jet card total is hours times $13,000. Savings are the difference. Hours are billed hours, occupied and non occupied (repositioning), and the comparison bills non occupied hours at the same hourly rate on both sides."
       },
       {
         "type": "table",
         "head": [
           "Hours flown",
-          "Member total, low ($7,000/hr)",
+          "Member total, low ($6,500/hr)",
           "Member total, high ($9,200/hr)",
           "Jet card total ($13,000/hr)",
           "Savings range"
@@ -10448,37 +10467,37 @@ export const importedArticles: Article[] = [
         "rows": [
           [
             "25",
-            "$240,000",
+            "$227,500",
             "$295,000",
             "$325,000",
-            "$30,000 to $85,000"
+            "$30,000 to $97,500"
           ],
           [
             "50",
-            "$415,000",
+            "$390,000",
             "$525,000",
             "$650,000",
-            "$125,000 to $235,000"
+            "$125,000 to $260,000"
           ],
           [
             "75",
-            "$590,000",
+            "$552,500",
             "$755,000",
             "$975,000",
-            "$220,000 to $385,000"
+            "$220,000 to $422,500"
           ],
           [
             "100",
-            "$765,000",
+            "$715,000",
             "$985,000",
             "$1,300,000",
-            "$315,000 to $535,000"
+            "$315,000 to $585,000"
           ]
         ]
       },
       {
         "type": "p",
-        "text": "Rates are what EXJET saw over the past year, not a quote; your rate depends on the aircraft, operator and date. The totals assume both options are priced on the same basis per flight hour and leave out positioning, airport fees and taxes on both sides."
+        "text": "Rates are what EXJET saw over the past year, not a quote; your rate depends on the aircraft, operator and date. The totals assume both options are priced on the same basis per billed hour, with non occupied hours at the same rate, and leave out airport fees and taxes on both sides."
       },
       {
         "type": "h2",
@@ -10491,13 +10510,50 @@ export const importedArticles: Article[] = [
       {
         "type": "ul",
         "items": [
-          "At a $7,000 wholesale rate: $65,000 ÷ ($13,000 minus $7,000) = $65,000 ÷ $6,000 = 10.8 hours.",
+          "At a $6,500 wholesale rate: $65,000 ÷ ($13,000 minus $6,500) = $65,000 ÷ $6,500 = 10.0 hours.",
           "At a $9,200 wholesale rate: $65,000 ÷ ($13,000 minus $9,200) = $65,000 ÷ $3,800 = 17.1 hours."
         ]
       },
       {
         "type": "p",
-        "text": "So the membership in this example recovers its fee somewhere between about 11 and 17 hours of flying. On the 3 year plan, $55,000 a year paid as $165,000 at signing, the same math gives about 9.2 hours a year at $7,000 and 14.5 hours a year at $9,200, or 27.5 to 43.4 hours across the 3 years, and the plan costs $30,000 less than three 1 year memberships. On the 5 year plan, $45,000 a year paid as $225,000 at signing, it gives about 7.5 hours a year at $7,000 and 11.8 hours a year at $9,200, or 37.5 to 59.2 hours across the 5 years, and the plan costs $100,000 less than five 1 year memberships at $65,000. Swap in your own rates and hours; the math holds for any category."
+        "text": "So the membership in this example recovers its fee somewhere between about 10 and 17 hours of flying. On the 3 year plan, $55,000 a year paid as $165,000 at signing, the same math gives about 8.5 hours a year at $6,500 and 14.5 hours a year at $9,200, or 25.4 to 43.4 hours across the 3 years, and the plan costs $30,000 less than three 1 year memberships. On the 5 year plan, $45,000 a year paid as $225,000 at signing, it gives about 6.9 hours a year at $6,500 and 11.8 hours a year at $9,200, or 34.6 to 59.2 hours across the 5 years, and the plan costs $100,000 less than five 1 year memberships at $65,000. Swap in your own rates and hours; the math holds for any category."
+      },
+      {
+        "type": "h3",
+        "text": "Wholesale rates in other cabins"
+      },
+      {
+        "type": "p",
+        "text": "These are EXJET's wholesale operator rate ranges by cabin as of December 2026, per occupied hour, before taxes. They are not a quote; your rate depends on the aircraft, operator and date. To find your break even hours in another cabin, use the same formula with the card or charter rate you would otherwise pay in that cabin."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Cabin",
+          "Wholesale rate per occupied hour"
+        ],
+        "rows": [
+          [
+            "Midsize",
+            "$5,500 to $7,500"
+          ],
+          [
+            "Super midsize",
+            "$6,500 to $9,200"
+          ],
+          [
+            "Heavy",
+            "$7,500 to $10,000"
+          ],
+          [
+            "Ultra long range",
+            "$9,500 to $16,000"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Super midsize examples include the Challenger 300, 350 and 3500, Citation X and X+, Gulfstream G200 and G280, Embraer Legacy 500 and Praetor 600."
       },
       {
         "type": "h2",
@@ -10505,7 +10561,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "If you fly only a few hours, the fee dominates. At 10 hours, the jet card in the example totals $130,000, while the membership totals $135,000 to $157,000, so paying as you go or buying a small block of card hours costs less. At 15 hours the two are close: the jet card totals $195,000 and the membership $170,000 to $203,000."
+        "text": "If you fly only a few hours, the fee dominates. At 8 hours, the jet card in the example totals $104,000, while the membership totals $117,000 to $138,600, so paying as you go or buying a small block of card hours costs less. At 15 hours the two are close: the jet card totals $195,000 and the membership $162,500 to $203,000."
       },
       {
         "type": "p",
@@ -10532,9 +10588,9 @@ export const importedArticles: Article[] = [
         ],
         "rows": [
           [
-            "$7,000",
-            "$7,525",
-            "11.9 hours"
+            "$6,500",
+            "$6,987.50",
+            "10.8 hours"
           ],
           [
             "$9,200",
@@ -10545,7 +10601,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "On that basis the savings at 100 hours are $246,000 to $482,500 rather than $315,000 to $535,000. The conclusion holds for regular flyers, but the break even point moves later. Positioning works the same way: a quote with a long empty leg can erase the hourly gap on a single trip. See [what is included in a private jet charter quote](/insights/what-is-included-in-a-private-jet-charter-quote) for the line items to line up."
+        "text": "On that basis the savings at 100 hours are $246,000 to $536,250 rather than $315,000 to $585,000. The conclusion holds for regular flyers, but the break even point moves later. Positioning works the same way: a quote with a long empty leg can erase the hourly gap on a single trip. See [what is included in a private jet charter quote](/insights/what-is-included-in-a-private-jet-charter-quote) for the line items to line up."
       },
       {
         "type": "h2",
@@ -10578,7 +10634,7 @@ export const importedArticles: Article[] = [
     "faq": [
       {
         "q": "Is a private jet membership worth it?",
-        "a": "It is worth it when the hours you fly multiplied by the hourly saving exceed the fee. On the Challenger 300 rates EXJET saw on the charter market over the past year, that happens at roughly 11 to 17 hours against a $13,000 per hour jet card."
+        "a": "It is worth it when the hours you fly multiplied by the hourly saving exceed the fee. On the Challenger 300 rates EXJET saw on the charter market over the past year, that happens at roughly 10 to 17 hours against a $13,000 per hour jet card."
       },
       {
         "q": "How do you calculate the break even point for a jet membership?",
@@ -10586,11 +10642,11 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "When is a private jet membership not worth it?",
-        "a": "When you fly only a handful of hours. At 10 hours in the example, the jet card totals $130,000 while the membership totals $135,000 to $157,000, so the fee outweighs the savings."
+        "a": "When you fly only a handful of hours. At 8 hours in the example, the jet card totals $104,000 while the membership totals $117,000 to $138,600, so the fee outweighs the savings."
       },
       {
         "q": "Should I compare rates with or without the federal excise tax?",
-        "a": "Compare them on the same basis. Some jet card rates include fuel and the 7.5 percent tax while charter rates usually do not, and adding the tax to the member rate moves the example break even to about 12 to 21 hours."
+        "a": "Compare them on the same basis. Some jet card rates include fuel and the 7.5 percent tax while charter rates usually do not, and adding the tax to the member rate moves the example break even to about 11 to 21 hours."
       },
       {
         "q": "What matters besides price?",
@@ -10602,7 +10658,7 @@ export const importedArticles: Article[] = [
       }
     ],
     "updatedAt": "2026-12-29",
-    "summary": "A membership is worth it once the hourly savings cover the fee. Using the Challenger 300 rates EXJET saw on the charter market over the past year, a $65,000 1 year fee with wholesale rates of $7,000 to $9,200 per hour breaks even against a $13,000 per hour jet card at about 11 to 17 flight hours, and saves $30,000 to $535,000 between 25 and 100 hours.",
+    "summary": "A membership is worth it once the hourly savings cover the fee. Using the Challenger 300 rates EXJET saw on the charter market over the past year, a $65,000 1 year fee with wholesale rates of $6,500 to $9,200 per occupied hour breaks even against a $13,000 per hour jet card at about 10 to 17 flight hours, and saves $30,000 to $585,000 between 25 and 100 hours.",
     "cluster": "Membership",
     "sources": [
       {
@@ -11386,11 +11442,11 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Assumptions for both examples: four passengers in a light jet such as a Phenom 300, based at OPF. Flycraft's 45 minute estimate is 0.75 hours, so the 2.0 hour daily minimum applies to each flying day. The rate is EXJET's 2026 starting rate for a light jet, $7,100 per hour. It includes aircraft, crew, fuel, positioning and standard landing and handling fees, so there are no separate empty leg lines. Taxes and fees use 2026 amounts. International handling, permits and any overtime charges in Nassau are quoted separately and are excluded here."
+        "text": "Assumptions for both examples: four passengers in a light jet such as a Phenom 300, based at OPF. Flycraft's 45 minute estimate is 0.75 hours, so the 2.0 hour daily minimum applies to each flying day. The rate is EXJET's 2026 starting rate for a light jet, $7,100 per hour. It includes aircraft, crew, fuel, positioning and standard landing and handling fees, so there are no separate empty leg lines. U.S. taxes use the 2027 amounts, and Bahamas fees are as published in December 2026. International handling, permits and any overtime charges in Nassau are quoted separately and are excluded here."
       },
       {
         "type": "p",
-        "text": "**How taxes work here.** Under 26 U.S.C. 4262, taxable transportation for the 7.5 percent tax must begin and end in the United States or in the 225 mile zone, which covers only parts of Canada and Mexico. A Miami to Nassau flight falls outside that, so section 4261(c) applies instead: a per passenger tax on travel that begins or ends in the United States. The FAA lists it at $23.40 for 2026, and the IRS has set $24.10 for 2027. Ask your tax advisor how it applies to your trip."
+        "text": "**How taxes work here.** Under 26 U.S.C. 4262, taxable transportation for the 7.5 percent tax must begin and end in the United States or in the 225 mile zone, which covers only parts of Canada and Mexico. A Miami to Nassau flight falls outside that, so section 4261(c) applies instead: a per passenger tax on travel that begins or ends in the United States. The IRS sets it at $24.10 for 2027, up from $23.40 in 2026. Ask your tax advisor how it applies to your trip."
       },
       {
         "type": "h3",
@@ -11421,8 +11477,8 @@ export const importedArticles: Article[] = [
           ],
           [
             "U.S. international departure tax",
-            "4 passengers × $23.40",
-            "$93.60"
+            "4 passengers × $24.10",
+            "$96.40"
           ],
           [
             "Bahamas customs fee, charter over four seats",
@@ -11432,7 +11488,7 @@ export const importedArticles: Article[] = [
           [
             "**Estimated total, from**",
             "",
-            "**$14,593.60**"
+            "**$14,596.40**"
           ]
         ]
       },
@@ -11464,8 +11520,8 @@ export const importedArticles: Article[] = [
           ],
           [
             "U.S. international taxes",
-            "4 passengers × 2 (departure and arrival) × $23.40",
-            "$187.20"
+            "4 passengers × 2 (departure and arrival) × $24.10",
+            "$192.80"
           ],
           [
             "Bahamas customs fees",
@@ -11480,7 +11536,7 @@ export const importedArticles: Article[] = [
           [
             "**Estimated total, from**",
             "",
-            "**$29,303.20**"
+            "**$29,308.80**"
           ]
         ]
       },
@@ -11548,7 +11604,7 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "Does the 7.5 percent federal excise tax apply to a flight to the Bahamas?",
-        "a": "Under 26 U.S.C. 4262, a flight between the United States and the Bahamas is not taxable transportation for the 7.5 percent tax. Instead a per passenger international arrival and departure tax applies, which the FAA lists at $23.40 for 2026. Ask your tax advisor how it applies to your trip."
+        "a": "Under 26 U.S.C. 4262, a flight between the United States and the Bahamas is not taxable transportation for the 7.5 percent tax. Instead a per passenger international arrival and departure tax applies, which the IRS sets at $24.10 for 2027. Ask your tax advisor how it applies to your trip."
       },
       {
         "q": "What documents do I need to fly private to Nassau?",
@@ -15277,7 +15333,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Under 26 U.S.C. 4261, amounts paid for taxable air transportation of persons carry a tax of 7.5 percent. A separate per passenger tax applies to each domestic segment, indexed for inflation each year. As of December 2026 that amount is $5.30 per passenger per segment. EXJET's starting rates include domestic segment fees, so it is not added on top; the 7.5 percent tax is. International trips follow different per passenger rules. Our guide to the federal excise tax on private jet charter covers when each applies. For how the tax applies to your specific arrangement, ask your tax advisor."
+        "text": "Under 26 U.S.C. 4261, amounts paid for taxable air transportation of persons carry a tax of 7.5 percent. A separate per passenger tax applies to each domestic segment, indexed for inflation each year. For 2027 that amount is $5.50 per passenger per segment. EXJET's starting rates include domestic segment fees, so it is not added on top; the 7.5 percent tax is. International trips follow different per passenger rules. Our guide to the federal excise tax on private jet charter covers when each applies. For how the tax applies to your specific arrangement, ask your tax advisor."
       },
       {
         "type": "h2",
@@ -15334,7 +15390,7 @@ export const importedArticles: Article[] = [
         "a": "Not always. Positioning is inside EXJET's starting rate, but the daily minimum of about 2 billable hours means a short flight costs more per hour flown, and the 7.5 percent federal excise tax is added on U.S. flights."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-29",
     "summary": "EXJET's 2026 starting rates, before the 7.5 percent federal excise tax, are $7,100 per hour for a light jet, $7,700 midsize, $9,000 super midsize, $11,500 heavy and $17,400 ultra long range. They include aircraft, crew, fuel, positioning, standard landing and handling fees and domestic segment fees. Peak dates, short notice and newer aircraft price higher.",
     "cluster": "Cost",
     "sources": [
@@ -15369,6 +15425,10 @@ export const importedArticles: Article[] = [
       {
         "title": "Rev. Proc. 2025-32, section 4.44, IRS",
         "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+      },
+      {
+        "title": "Rev. Proc. 2026-35, section 3.48, IRS",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
       }
     ]
   },
@@ -15492,7 +15552,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "**Excise tax.** Amounts paid for taxable air transportation in the U.S. are generally subject to a 7.5 percent federal excise tax under 26 U.S.C. 4261, plus a domestic segment tax. IRS Publication 510 lists the segment tax at $5.30 for 2026, adjusted for inflation each year. EXJET's starting rates already include domestic segment fees, so only the 7.5 percent tax is added on top. Our [federal excise tax guide](/insights/federal-excise-tax-private-jet-charter) goes deeper."
+        "text": "**Excise tax.** Amounts paid for taxable air transportation in the U.S. are generally subject to a 7.5 percent federal excise tax under 26 U.S.C. 4261, plus a domestic segment tax. The IRS sets the segment tax at $5.50 for 2027 (Rev. Proc. 2026-35), adjusted for inflation each year. EXJET's starting rates already include domestic segment fees, so only the 7.5 percent tax is added on top. Our [federal excise tax guide](/insights/federal-excise-tax-private-jet-charter) goes deeper."
       },
       {
         "type": "p",
@@ -15560,7 +15620,7 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "What taxes apply to a business charter flight?",
-        "a": "U.S. charter flights are generally subject to the 7.5 percent federal excise tax on taxable air transportation under 26 U.S.C. 4261, plus a domestic segment tax that IRS Publication 510 lists at $5.30 for 2026. EXJET's starting rates already include domestic segment fees, so the 7.5 percent tax is the line added on top."
+        "a": "U.S. charter flights are generally subject to the 7.5 percent federal excise tax on taxable air transportation under 26 U.S.C. 4261, plus a domestic segment tax that the IRS sets at $5.50 for 2027. EXJET's starting rates already include domestic segment fees, so the 7.5 percent tax is the line added on top."
       },
       {
         "q": "What must a charter broker disclose to a company?",
@@ -15571,7 +15631,7 @@ export const importedArticles: Article[] = [
         "a": "Set who can approve charter, the minimum operator standards such as an FAA Part 135 certificate and a current safety audit, rules for guests and personal legs, and how trips are tracked for duty of care. ISO 31030 offers a framework for travel risk management."
       }
     ],
-    "updatedAt": "2026-12-23",
+    "updatedAt": "2026-12-29",
     "summary": "Charter makes the most sense for business when a trip has several stops in one day, moves a team together, or reaches airports with little airline service. Companies weigh the full charter cost against airline fares, hotels and the value of hours saved, and should get tax advice on excise tax, deductions and personal use.",
     "cluster": "How it works",
     "sources": [
@@ -15606,6 +15666,10 @@ export const importedArticles: Article[] = [
       {
         "title": "EXJET starting hourly rates by category (December 2026)",
         "url": "https://exjet.com/fleet"
+      },
+      {
+        "title": "Rev. Proc. 2026-35, section 3.48, IRS",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
       }
     ]
   },
@@ -16548,7 +16612,7 @@ export const importedArticles: Article[] = [
         "items": [
           "**ICAO code:** The four letter airport identifier used internationally. Airports in the contiguous U.S. use K followed by the three letter FAA identifier, so Dallas Love Field (DAL) is KDAL.",
           "**International Registry:** The electronic registry created under the Cape Town Convention that records interests in aircraft and sets priority on a first to file basis.",
-          "**International segment fee:** A per passenger tax on flights that begin or end in the U.S. The IRS set it at $23.40 for 2026.",
+          "**International segment fee:** A per passenger tax on flights that begin or end in the U.S. The IRS set it at $24.10 for 2027.",
           "**IS-BAO:** The International Standard for Business Aircraft Operations, a voluntary safety standard launched by the International Business Aviation Council in 2002 and built around a safety management system, audited in three stages."
         ]
       },
@@ -16655,7 +16719,7 @@ export const importedArticles: Article[] = [
       {
         "type": "ul",
         "items": [
-          "**Segment fee:** A per passenger tax on each domestic segment, meaning one takeoff and one landing. The IRS set it at $5.30 for 2026.",
+          "**Segment fee:** A per passenger tax on each domestic segment, meaning one takeoff and one landing. The IRS set it at $5.50 for 2027.",
           "**SMS:** Safety management system. The FAA's 2024 rule requires Part 135 operators to have one; existing operators have 36 months from the rule's May 28, 2024 effective date.",
           "**STC:** Supplemental type certificate. FAA approval to modify an aircraft, such as adding a connectivity system, covering the change and its effect on the original design."
         ]
@@ -16727,6 +16791,7 @@ export const importedArticles: Article[] = [
         "a": "It stands for nautical miles. One international nautical mile equals 1,852 meters, about 1.15 statute miles."
       }
     ],
+    "updatedAt": "2026-12-29",
     "summary": "A plain English glossary of the terms you meet when chartering or buying a private jet. Regulatory terms follow the wording of the FAA, DOT and IRS rules that define them.",
     "cluster": "How it works",
     "sources": [
@@ -16869,6 +16934,10 @@ export const importedArticles: Article[] = [
       {
         "title": "Flycraft, Private jet management (updated July 2025)",
         "url": "https://www.flycraft.com/ownership/private-jet-management"
+      },
+      {
+        "title": "Rev. Proc. 2026-35, section 3.48, IRS",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
       }
     ]
   },
@@ -17061,6 +17130,43 @@ export const importedArticles: Article[] = [
       {
         "type": "p",
         "text": "EXJET Membership comes as a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing. There are no prepaid hours and no flight fund to draw down. Members get wholesale operator rates on each trip, and access to confirmed one ways. Members pay the operator directly for each flight, and EXJET charges only the membership."
+      },
+      {
+        "type": "h3",
+        "text": "Wholesale rates by cabin"
+      },
+      {
+        "type": "p",
+        "text": "These are EXJET's wholesale operator rate ranges by cabin as of December 2026, per occupied hour, before taxes. They are not a quote; your rate depends on the aircraft, operator and date."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Cabin",
+          "Wholesale rate per occupied hour"
+        ],
+        "rows": [
+          [
+            "Midsize",
+            "$5,500 to $7,500"
+          ],
+          [
+            "Super midsize",
+            "$6,500 to $9,200"
+          ],
+          [
+            "Heavy",
+            "$7,500 to $10,000"
+          ],
+          [
+            "Ultra long range",
+            "$9,500 to $16,000"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Super midsize examples include the Challenger 300, 350 and 3500, Citation X and X+, Gulfstream G200 and G280, Embraer Legacy 500 and Praetor 600."
       },
       {
         "type": "h2",
@@ -17590,7 +17696,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Across the market, Paramount puts crew overnight costs at $200 to $600 per crew member per night and cites premiums of 10 to 20 percent inside 14 days or around peak dates. The FAA lists the 2026 domestic segment tax at $5.30 per passenger per segment; EXJET's starting rates include domestic segment fees, so it is not a separate line. For a walk through each line on a real quote, read [what is included in a private jet charter quote](/insights/what-is-included-in-a-private-jet-charter-quote)."
+        "text": "Across the market, Paramount puts crew overnight costs at $200 to $600 per crew member per night and cites premiums of 10 to 20 percent inside 14 days or around peak dates. The IRS sets the 2027 domestic segment tax at $5.50 per passenger per segment; EXJET's starting rates include domestic segment fees, so it is not a separate line. For a walk through each line on a real quote, read [what is included in a private jet charter quote](/insights/what-is-included-in-a-private-jet-charter-quote)."
       },
       {
         "type": "h2",
@@ -17716,6 +17822,10 @@ export const importedArticles: Article[] = [
       {
         "title": "26 U.S. Code 4261, Imposition of tax",
         "url": "https://uscode.house.gov/us/usc/119-118/t26/s4261/"
+      },
+      {
+        "title": "Rev. Proc. 2026-35, section 3.48, IRS",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
       }
     ]
   },
@@ -23098,7 +23208,7 @@ export const importedArticles: Article[] = [
         "items": [
           "The operator prices the trip: flight hours, positioning, crew costs, fees.",
           "The broker adds its margin or fee.",
-          "Government taxes are added: the 7.5 percent federal excise tax on U.S. flights and a per passenger segment fee, $5.30 per domestic segment as of December 2026.",
+          "Government taxes are added: the 7.5 percent federal excise tax on U.S. flights and a per passenger segment fee, $5.50 per domestic segment for 2027.",
           "The client sees one total."
         ]
       },
@@ -23169,6 +23279,43 @@ export const importedArticles: Article[] = [
       {
         "type": "p",
         "text": "Because the seller's income is the fee rather than a cut of each flight, the math becomes simple. Your saving per hour is the difference between the retail rate you would otherwise pay and the wholesale rate. Divide the fee by that saving and you have your break even hours. For a worked example with real numbers, read [is a private jet membership worth it](/insights/is-a-private-jet-membership-worth-it)."
+      },
+      {
+        "type": "h2",
+        "text": "Wholesale rates by cabin"
+      },
+      {
+        "type": "p",
+        "text": "These are EXJET's wholesale operator rate ranges by cabin as of December 2026, per occupied hour, before taxes. They are not a quote; your rate depends on the aircraft, operator and date."
+      },
+      {
+        "type": "table",
+        "head": [
+          "Cabin",
+          "Wholesale rate per occupied hour"
+        ],
+        "rows": [
+          [
+            "Midsize",
+            "$5,500 to $7,500"
+          ],
+          [
+            "Super midsize",
+            "$6,500 to $9,200"
+          ],
+          [
+            "Heavy",
+            "$7,500 to $10,000"
+          ],
+          [
+            "Ultra long range",
+            "$9,500 to $16,000"
+          ]
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Super midsize examples include the Challenger 300, 350 and 3500, Citation X and X+, Gulfstream G200 and G280, Embraer Legacy 500 and Praetor 600. Non occupied hours, such as repositioning, are quoted as their own legs on the same point to point total."
       },
       {
         "type": "h2",
@@ -23268,6 +23415,10 @@ export const importedArticles: Article[] = [
       {
         "title": "Rev. Proc. 2025-32, section 4.44, IRS",
         "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
+      },
+      {
+        "title": "Rev. Proc. 2026-35, section 3.48, IRS",
+        "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
       }
     ]
   }

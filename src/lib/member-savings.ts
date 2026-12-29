@@ -24,12 +24,13 @@ export const SAVINGS = {
 // Dec 29 2026, EXJET: "rates 6500-9200 occuipied hour for super midsize example Challenger 300/350/3500
 // citation X/X+ G200/280 legacy 500/praetor 600  heavy 7500-10,000/hour ULR 9500-16,000/hour".
 // Wholesale operator rates per occupied hour, members only. No light rate was given.
+// Example aircraft for midsize, heavy and ULR match the membership brochure, page 7.
 export const WHOLESALE_CABINS = [
   // Dec 29 2026, EXJET: "midsize 5500-7500/hour".
-  { cabin: "Midsize", slug: "midsize", low: 5500, high: 7500, examples: null },
-  { cabin: "Super midsize", slug: "super-midsize", low: 6500, high: 9200, examples: "Challenger 300, 350 and 3500; Citation X and X+; Gulfstream G200 and G280; Legacy 500 and Praetor 600" },
-  { cabin: "Heavy", slug: "heavy", low: 7500, high: 10000, examples: null },
-  { cabin: "Ultra long range", slug: "ultra-long-range", low: 9500, high: 16000, examples: null },
+  { cabin: "Midsize", slug: "midsize", low: 5500, high: 7500, examples: "Citation XLS and XLS+; Hawker 800 and 900; Learjet 60" },
+  { cabin: "Super midsize", slug: "super-midsize", low: 6500, high: 9200, examples: "Challenger 300, 350 and 3500; Citation X and X+; Gulfstream G200 and G280; Legacy 500; Praetor 600" },
+  { cabin: "Heavy", slug: "heavy", low: 7500, high: 10000, examples: "Challenger 605 and 650; Falcon 900 and 2000; Gulfstream G450" },
+  { cabin: "Ultra long range", slug: "ultra-long-range", low: 9500, high: 16000, examples: "Gulfstream G550, G650 and G700; Global 6000 and 7500; Falcon 7X and 8X" },
 ] as const;
 /** The jet card comparison bills non occupied hours at the same hourly rate on both sides. */
 export const SAME_RATE_NOTE = "Both sides bill occupied and non occupied hours at the same hourly rate.";
