@@ -6,7 +6,7 @@ import { TravelInfo } from "@/components/x/cards";
 
 export const metadata: Metadata = {
   title: "How it works",
-  description: "How booking a private jet on EXJET works: search, request quotes, compare certificated operators, accept, sign the operator contract and fly.",
+  description: "How booking a private jet on EXJET works: search, request quotes, compare certificated operators, accept, sign the operator contract, pay by card or wire and fly.",
   alternates: { canonical: "/how-it-works" },
 };
 
@@ -17,6 +17,7 @@ const STEPS = [
   { title: "Compare", text: "Aircraft, rating and price side by side." },
   { title: "Accept", text: "Choose one. Others close." },
   { title: "Sign", text: "The operator's charter agreement." },
+  { title: "Pay", text: "Card, or wire within 6 days after the trip. The operator holds a card 24 hours before departure." },
   { title: "Fly", text: "Manifest and documents in one place." },
 ];
 
@@ -28,7 +29,7 @@ export default function HowItWorksPage() {
   return (
     <>
       <PageHead eyebrow="How it works" title="From search to wheels up." intro="Request, confirm, fly. The operator, tail and crew named before you pay." />
-      <XSection cap="Jet charter" title="Seven steps, one trip page">
+      <XSection cap="Jet charter" title="Eight steps, one trip page">
         <Steps steps={STEPS.map((x) => ({ title: x.title, body: x.text }))} />
       </XSection>
       <XSection cap="Before you fly" title="Travel information" href="/help" label="Questions"><TravelInfo /></XSection>

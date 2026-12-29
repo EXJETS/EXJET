@@ -1,5 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
+import { NOTICE_SHORT } from "@/lib/booking-terms";
 import { useEffect, useRef, useState } from "react";
 import { BAG_KEYS, type Bags, encodeBags, parseBags } from "@/lib/bags";
 import { CATEGORIES, type CategorySlug } from "@/lib/catalog";
@@ -143,6 +144,7 @@ export function XBookBox({ initial }: { initial?: Partial<{ trip: Trip; legs: Le
         </div>
       ))}
       {err && <p className="x-err" role="alert">{err}</p>}
+      <p className="x-bnote">{NOTICE_SHORT}</p>
     </form>
   );
 }

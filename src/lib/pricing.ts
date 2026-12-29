@@ -60,17 +60,33 @@ export function legEstimates(legs: Pick<Leg, "from" | "to">[], cls: CategorySlug
   });
 }
 
-export type TripEstimate = { hours: number | null; base: number | null; fet: number | null; total: number | null; complete: boolean };
+// EXJET Dec 29 2026: "US departures are subject to Segment tax and 7.5% FET within 225Sm from the US border".
+// 26 U.S.C. 4262: the 7.5% tax and the segment tax apply within the US and between the US and points in
+// Canada or Mexico within 225 miles of the border. Other international trips pay a per passenger tax instead.
+// Every non US airport in AIRPORTS today is outside that zone; add zone airports here if any are listed.
+const US_PREFIXES = ["K", "PA", "PH", "PG", "TJ", "TI"];
+const ZONE_225: string[] = [];
+const taxable = (code: string) => { const c = code.toUpperCase(); return US_PREFIXES.some((p) => c.startsWith(p)) || ZONE_225.includes(c); };
+const usAirport = (code: string) => US_PREFIXES.some((p) => code.toUpperCase().startsWith(p));
+/** True when every leg is US domestic or between the US and the 225 mile zone. */
+export function fetApplies(legs: Pick<Leg, "from" | "to">[]): boolean {
+  return legs.length > 0 && legs.every((l) => taxable(l.from) && taxable(l.to) && (usAirport(l.from) || usAirport(l.to)));
+}
+export const TAX_SHORT = "7.5% FET and segment tax on US flights, including Canada and Mexico within 225 miles of the US border";
+export const TAX_LINE = "The 7.5% federal excise tax (FET) and the per passenger segment tax apply to flights within the US and between the US and points in Canada or Mexico within 225 miles of the US border. Other international flights carry a per passenger international tax instead.";
+
+export type TripEstimate = { hours: number | null; base: number | null; fet: number | null; total: number | null; complete: boolean; taxed: boolean };
 
 export function tripEstimate(legs: Pick<Leg, "from" | "to">[], cls: CategorySlug | ""): TripEstimate {
   const spec = cls ? CLASS_SPECS[cls] : undefined;
   const est = legEstimates(legs, cls);
   const complete = est.length > 0 && est.every((e) => e.hours !== null);
   const hours = complete ? est.reduce((s, e) => s + Math.max(MIN_HOURS_PER_LEG, e.hours! + (e.fuelStop ? 0.75 : 0)), 0) : null;
-  if (!spec?.ratePerHour || hours === null) return { hours, base: null, fet: null, total: null, complete };
+  const taxed = fetApplies(legs);
+  if (!spec?.ratePerHour || hours === null) return { hours, base: null, fet: null, total: null, complete, taxed };
   const base = Math.round((hours * spec.ratePerHour) / 100) * 100;
-  const fet = Math.round(base * FET_RATE);
-  return { hours, base, fet, total: base + fet, complete };
+  const fet = taxed ? Math.round(base * FET_RATE) : 0;
+  return { hours, base, fet, total: base + fet, complete, taxed };
 }
 
 export function usd(n: number | null | undefined) {

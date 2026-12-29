@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { fetApplies } from "@/lib/pricing";
+import { NOTICE_LINE } from "@/lib/booking-terms";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { XHead, XSection, XFaq, CharterBand } from "@/components/x/page";
@@ -46,7 +48,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const faq = [
     { q: `Which airport is best for a private jet in ${c.name}?`, a: `${primary.name} (${primary.code}) for most trips. ${c.airports[0].note}${c.airports.length > 1 ? ` Other options: ${c.airports.slice(1).map((a) => `${findAirport(a.code)?.name} (${a.code})`).join(", ")}.` : ""}` },
     ...(top ? [{ q: `How long is a private jet flight from ${c.name} to ${top.toCity}?`, a: `${top.time[0].toUpperCase()}${top.time.slice(1)} in a super midsize jet, ${Math.round(top.nm).toLocaleString()} nm. Winds and routing change it on the day; the operator confirms the schedule.` }] : []),
-    ...(second && second.total ? [{ q: `How much is a private jet from ${c.name} to ${second.toCity}?`, a: `EXJET's one way estimate starts at about ${usd(second.total)} in a ${className(second.cls).toLowerCase()}, including the 7.5% federal excise tax. The operator's quote is final and lists every fee before you sign.` }] : []),
+    ...(second && second.total ? [{ q: `How much is a private jet from ${c.name} to ${second.toCity}?`, a: `EXJET's one way estimate starts at about ${usd(second.total)} in a ${className(second.cls).toLowerCase()}, ${fetApplies([{ from: primary.code, to: second.to }]) ? "including the 7.5% federal excise tax" : "before the per passenger international tax on the quote"}. The operator's quote is final and lists every fee before you sign.` }] : []),
+    { q: `How much notice do I need to fly private from ${c.name}?`, a: NOTICE_LINE },
     { q: `Can I book a one way private jet from ${c.name}?`, a: `Yes. You pay for the trip you request, one way, round trip or multi leg. When an aircraft is already repositioning, it shows on Confirmed one ways at a lower price.` },
     ...(intl ? [{ q: `What do I need to fly private to ${c.name}?`, a: `A valid passport for every passenger and any entry documents ${c.area} requires. The operator files customs and passenger data from the details you give at booking.` }] : []),
   ];
@@ -67,7 +70,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           { k: "Airports", v: String(c.airports.length) },
           { k: "Main airport", v: primary.code },
           { k: "Aircraft", v: "Light to ultra long range" },
-          { k: "Estimates", v: "Include 7.5% FET" },
+          { k: "Estimates", v: "7.5% FET on US flights" },
         ]}
         actions={<><Link href={bookHref(primary.code, "")} className="x-btn x-lt">Fly from {c.name}</Link><Link href={bookHref("", primary.code)} className="x-btn x-ol">Fly to {c.name}</Link></>}
       />
@@ -90,7 +93,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       </XSection>
 
       {flights.length > 0 && (
-        <XSection cap="Flight times" title={`Popular private flights from ${c.name}`} intro="Typical time in a super midsize jet. Estimates are one way, from EXJET's published rates, with 7.5% FET.">
+        <XSection cap="Flight times" title={`Popular private flights from ${c.name}`} intro="Typical time in a super midsize jet. Estimates are one way, from EXJET's published rates, with 7.5% FET on US flights; international taxes on the quote.">
           <div className="x-dtw">
             <table className="x-dt">
               <thead><tr><th>To</th><th>Distance</th><th>Flight time</th><th>Estimate from</th></tr></thead>
@@ -111,7 +114,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       )}
 
       {rts.length > 0 && (
-        <XSection cap="Routes" title={`${c.name} routes`} intro="Flight time and the one way estimate with 7.5% FET. Open a route to compare every class." href="/routes" label="All routes">
+        <XSection cap="Routes" title={`${c.name} routes`} intro="Flight time and the one way estimate, with 7.5% FET on US flights. Open a route to compare every class." href="/routes" label="All routes">
           <RouteGrid list={rts.slice(0, 6)} />
         </XSection>
       )}

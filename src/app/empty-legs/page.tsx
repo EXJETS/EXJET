@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PAY_FAQ } from "@/lib/booking-terms";
 import Link from "next/link";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { liveOneWays, liveOneWay, oneWayWindow, type OneWay } from "@/lib/one-ways";
@@ -26,6 +27,7 @@ const FAQ = [
   { q: "Can the time move?", a: "The flight follows the operator's schedule. The trip desk confirms the time before you pay." },
   { q: "Who operates the flight?", a: "A Part 135 operator, named in writing before you pay. EXJET does not operate aircraft." },
   { q: "What if the operator cancels?", a: "You get a full refund." },
+  PAY_FAQ,
 ];
 const inRegion = (l: OneWay, r: string) => {
   const reg = REGIONS.find(([k]) => k === r);

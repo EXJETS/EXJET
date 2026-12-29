@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { TAX_LINE } from "@/lib/pricing";
+import { NOTICE_FAQ, PAY_LINE } from "@/lib/booking-terms";
 import Link from "next/link";
 import { XI } from "@/components/x/icons";
 import { CharterBand } from "@/components/x/page";
@@ -15,6 +17,7 @@ const ALL_GROUPS: { id: string; title: string; faqs: [string, string][] }[] = [
     id: "booking", title: "Booking",
     faqs: [
       ["How do I book a jet?", "Enter your route, date, travelers and bags, then choose a departure and cabin. Pick the aircraft, add traveler details and send the request. The operator confirms and you pay the total shown."],
+      [NOTICE_FAQ.q, NOTICE_FAQ.a],
       ["Can I book one way, round trip or multi city?", "Yes. All three are in the booking box."],
       ["Who operates my flight?", "The FAA certificated Part 135 operator, or foreign equivalent, named on your quote. EXJET does not operate aircraft or hold operational control."],
       ["What is a confirmed one way?", "An aircraft already flying a set route on a set date. You book the whole cabin at a firm price once the operator confirms."],
@@ -71,7 +74,8 @@ const ALL_GROUPS: { id: string; title: string; faqs: [string, string][] }[] = [
   {
     id: "payment", title: "Payment and cancellation",
     faqs: [
-      ["How do I pay?", "The total is shown before you pay, taxes included. The test version of this site does not take payments."],
+      ["What taxes apply?", TAX_LINE],
+      ["How do I pay?", `${PAY_LINE} The total is shown before you confirm, taxes included. The test version of this site does not take payments.`],
       ["What is the cancellation policy?", "Cancellation follows the operator's terms for your trip, shown with each quote before you accept."],
     ],
   },

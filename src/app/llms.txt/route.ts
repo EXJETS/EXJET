@@ -1,4 +1,6 @@
 import { CATEGORIES } from "@/lib/catalog";
+import { TAX_LINE } from "@/lib/pricing";
+import { NOTICE_LINE, PAY_LINE } from "@/lib/booking-terms";
 import { SITE_SERVICES, CONCIERGE_SHOWN } from "@/lib/site-services";
 import { articles } from "@/content/articles";
 import { routes } from "@/content/routes";
@@ -26,6 +28,9 @@ export function GET() {
     "## Services",
     ...SITE_SERVICES.map((s) => `- [${s.label}](${SITE}${s.href}): ${s.line}`),
     ...(CONCIERGE_SHOWN ? [`- Concierge, arranged on request around a flight: [Hotels](${SITE}/hotels), [Rental cars](${SITE}/rental-cars) (luxury, performance and exotic, 2022 or newer), [Chauffeur](${SITE}/chauffeur) (executive vehicles, 2022 or newer). Requests go to charter@exjet.com; the desk replies with options and the provider's price and terms.`] : []),
+    `- Booking notice: ${NOTICE_LINE}`,
+    `- Payment: ${PAY_LINE}`,
+    `- Taxes: ${TAX_LINE}`,
     "- Aircraft sales and acquisitions: sales@exjet.com. Fee $150,000 flat or 2% of the price, whichever is greater.",
     "",
     "## Aircraft categories",

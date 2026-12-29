@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { TAX_LINE } from "@/lib/pricing";
+import { NOTICE_LINE, WIRE_LINE } from "@/lib/booking-terms";
 import { SALES_SHOWN, CONCIERGE_SHOWN } from "@/lib/site-services";
 import { LegalDoc, type LegalSection } from "@/components/forms/LegalDoc";
 
@@ -19,6 +21,7 @@ const SECTIONS: LegalSection[] = [
     "Keep your credentials private and tell us right away at charter@exjet.com if you think your account was used without permission. You are responsible for activity under your account. We may suspend or close accounts that give false information, fail verification, or break these terms.",
   ] },
   { title: "Requests, quotes and contracts", body: [
+    `Booking notice: ${NOTICE_LINE}`,
     "A request for quote is not a booking. Quotes come from Operators and show the aircraft type, operator name, price and the terms that apply. Prices, availability and aircraft are not guaranteed until the Operator confirms them in writing.",
     "When you accept a quote you enter into a charter agreement directly with the Operator. The Operator's charter agreement names you, or the company you represent, as the client. That agreement, not these terms, governs the flight, including payment, taxes and fees, passenger and baggage limits, delays, substitutions, refunds and cancellation.",
     "Cancellation and refund rights follow the Operator's contract for your trip and the Refund policy, which forms part of these terms. If a flight cannot be performed, EXJET refunds the amounts it collected for that flight as the Refund policy and 14 CFR 295.26 require.",
@@ -26,9 +29,11 @@ const SECTIONS: LegalSection[] = [
   ] },
   { title: "Payments", body: [
     "Where payment is collected through the platform, EXJET or its payment processor collects it as limited payment collection agent for the Operator, and payment to EXJET satisfies your obligation to the Operator for that amount. Applicable federal excise tax, segment fees and international fees are shown in the quote. The test version of this site does not collect payments.",
+    `Trips may be paid by card or by wire. ${WIRE_LINE}`,
     "EXJET members pay the Operator directly for each flight. For member flights EXJET collects only the membership fee, not the flight price.",
   ] },
   { title: "Prices, taxes and fees", body: [
+    TAX_LINE,
     "Prices shown on exjet.com before a quote are estimates for the aircraft category and route. The quote shows the total price, including the 7.5% federal excise tax, segment and international fees and any EXJET fee. Fees you pay others directly, such as de icing or hangar fees, are listed or estimated in the quote. Nothing is charged until you sign.",
   ] },
   { title: SALES_SHOWN ? "Membership and aircraft sales" : "Membership", body: [

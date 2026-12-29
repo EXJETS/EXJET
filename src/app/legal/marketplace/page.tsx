@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TAX_LINE } from "@/lib/pricing";
 import { LegalDoc, type LegalSection } from "@/components/forms/LegalDoc";
 
 export const metadata: Metadata = { title: "Air charter broker disclosure", description: "EXJET is an air charter broker, not a direct air carrier. How operators, operational control and contracts work.", alternates: { canonical: "/legal/marketplace" } };
@@ -23,7 +24,7 @@ const SECTIONS: LegalSection[] = [
     "Each quote states whether EXJET acts as your agent or as the operator's agent on that trip, any business tie with the operator that could affect its selection, and whether EXJET carries liability insurance covering you, your passengers and your property, with its limits.",
   ] },
   { title: "Advertised prices", body: [
-    "Any price EXJET advertises is the total you pay, including the 7.5% federal excise tax and all government taxes and fees. Prices marked as estimates are for the aircraft category and route; the quote sets the final total before you sign.",
+    "Any price EXJET advertises is the total you pay, including all government taxes and fees that apply. " + TAX_LINE + " Prices marked as estimates are for the aircraft category and route; the quote sets the final total before you sign.",
   ] },
   { title: "Aircraft shown on exjet.com", body: [
     "Aircraft shown on exjet.com illustrate types available through operators EXJET works with. The operator's legal name is given on your quote, before you sign. Photos show the aircraft type and may not show the exact aircraft quoted.",

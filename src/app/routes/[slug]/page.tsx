@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { fetApplies } from "@/lib/pricing";
+import { NOTICE_LINE } from "@/lib/booking-terms";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { XHead, XSection, MemberBand } from "@/components/x/page";
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = fromPrice(r.from.code, r.to.code);
   return pageMeta({
     title: `Private Jet ${r.from.city} to ${r.to.city} | ${r.from.code} to ${r.to.code}`,
-    description: `Private jet charter from ${r.from.city} to ${r.to.city}: ${r.flightTime}, ${r.distanceNm.toLocaleString()} nm.${p.total ? ` One way estimates from ${usd(p.total)} with tax.` : ""} Compare aircraft and request quotes on EXJET.`,
+    description: `Private jet charter from ${r.from.city} to ${r.to.city}: ${r.flightTime}, ${r.distanceNm.toLocaleString()} nm.${p.total ? ` One way estimates from ${usd(p.total)} ${fetApplies([{ from: r.from.code, to: r.to.code }]) ? "with tax" : "before international taxes"}.` : ""} Compare aircraft and request quotes on EXJET.`,
     path: `/routes/${r.slug}`,
     keywords: [`private jet ${r.from.city} to ${r.to.city}`, `private jet charter ${r.from.city} to ${r.to.city}`, `${r.from.city} to ${r.to.city} private jet cost`, `${r.from.code} to ${r.to.code} private jet`].map((k) => k.toLowerCase()),
   });
@@ -42,11 +44,13 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
   const others = [...routes.filter((x) => x.slug !== r.slug && (x.from.code === r.from.code || x.to.code === r.to.code)), ...routes.filter((x) => x.slug !== r.slug && x.from.code !== r.from.code && x.to.code !== r.to.code)].slice(0, 6);
   const fromCity = cityForAirport(r.from.code), toCity = cityForAirport(r.to.code);
   const p = fromPrice(r.from.code, r.to.code);
+  const taxed = fetApplies([{ from: r.from.code, to: r.to.code }]);
   const fitTypes = aircraftTypes.filter((t) => r.typicalCategories.some((c) => categorySlug(c) === t.category)).slice(0, 6);
   const faq = [
     { q: `How long is a private jet flight from ${r.from.city} to ${r.to.city}?`, a: `${r.flightTime[0].toUpperCase()}${r.flightTime.slice(1)} in a super midsize jet over about ${r.distanceNm.toLocaleString()} nm. Winds and routing change it on the day.` },
-    { q: `How much does a private jet from ${r.from.city} to ${r.to.city} cost?`, a: p.total ? `EXJET's one way estimate starts at about ${usd(p.total)} in a ${className(p.cls).toLowerCase()}, including the 7.5% federal excise tax. The operator's quote is final and lists every fee before you sign.` : `This route is quoted on request. The operator's quote lists the total with tax before you sign.` },
+    { q: `How much does a private jet from ${r.from.city} to ${r.to.city} cost?`, a: p.total ? `EXJET's one way estimate starts at about ${usd(p.total)} in a ${className(p.cls).toLowerCase()}, ${taxed ? "including the 7.5% federal excise tax" : "before the per passenger international tax on the quote"}. The operator's quote is final and lists every fee before you sign.` : `This route is quoted on request. The operator's quote lists the total with tax before you sign.` },
     { q: `Which private jets fly ${r.from.city} to ${r.to.city} nonstop?`, a: `${r.typicalCategories.join(", ")} jets fly it nonstop with normal loads.${fitTypes.length ? ` Common choices include the ${fitTypes.slice(0, 3).map((t) => t.name).join(", ")}.` : ""}` },
+    { q: `How much notice do I need to book ${r.from.city} to ${r.to.city}?`, a: NOTICE_LINE },
     { q: `Which airports does this route use?`, a: `${r.from.airport} (${r.from.code}) to ${r.to.airport} (${r.to.code}). Other airports in either city can be quoted on request.` },
   ];
   const ests = CATEGORIES.map((c) => ({ c, e: tripEstimate([{ from: r.from.code, to: r.to.code }], c.slug) }));
@@ -93,7 +97,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           <div className="x-rtp-in">
             <RoutePair from={r.from.code} to={r.to.code} />
             <h3 style={{ marginTop: 12 }}>One way estimates</h3>
-            <p>By class, with 7.5% FET. Typical times; the operator confirms the schedule and the final price.</p>
+            <p>By class, {taxed ? "with 7.5% FET" : "before international taxes"}. Typical times; the operator confirms the schedule and the final price.</p>
             <ul className="x-est">
               {ests.map(({ c, e }) => (
                 <li key={c.slug} className={c.slug === p.cls ? "x-lo" : undefined}><span>{c.short}</span><span className="x-num">{e.total ? `${usd(e.total)} · ${hoursLabel(e.hours)}` : "Quote"}</span></li>

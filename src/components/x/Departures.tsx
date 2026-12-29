@@ -1,4 +1,5 @@
 import { CONCIERGE_SHOWN } from "@/lib/site-services";
+import { FET_US } from "@/lib/member-savings";
 import Link from "next/link";
 import { CLASS_SPECS, flightHoursAt, legEstimates, tripEstimate, usd } from "@/lib/pricing";
 import { findAirport } from "@/lib/airports";
@@ -127,7 +128,7 @@ export function Departures({ t, cab }: { t: TripParams; cab: string }) {
           <ul className="e-tick">
             <li>Whole jet, crew and positioning</li>
             <li>Point to point pricing for {t.legs.length > 1 ? `all ${t.legs.length} flights` : "your flight"}</li>
-            <li>Subject to FET on U.S. flights</li>
+            <li>{FET_US}</li>
             <li>No charge until the operator confirms</li>
           </ul>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 import { CONCIERGE_SHOWN } from "@/lib/site-services";
+import { FET_US } from "@/lib/member-savings";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { parseBags } from "@/lib/bags";
 import { useRouter } from "next/navigation";
@@ -287,7 +288,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
               <div className="flex items-baseline justify-between"><span className="text-[13px] font-medium">Estimated total</span><span className="code text-[18px] font-semibold">{usd(est.total)}</span></div>
               <div className="mt-1.5 space-y-1 text-[12px] text-graphite">
                 <div className="flex justify-between"><span>{hoursLabel(est.hours)} flight time</span><span className="code">{usd(est.base)}</span></div>
-                <div className="flex justify-between"><span>Federal excise tax 7.5%</span><span className="code">{usd(est.fet)}</span></div>
+                {est.taxed ? <div className="flex justify-between"><span>Federal excise tax 7.5%</span><span className="code">{usd(est.fet)}</span></div> : <div className="flex justify-between"><span>International per passenger tax</span><span>On the quote</span></div>}
               </div>
             </>
           ) : (
@@ -650,7 +651,7 @@ export function BookFlow({ initial, aircraft, account, resume }: {
 
         <aside className="e-bkside"><div className="e-bkstick">{summary}
           <button type="button" className="e-btn e-bkgo" disabled={pending || (step === last && held)} onClick={step < last ? next : send}>{cta}</button>
-          <p className="e-fine">{svc === "jet" ? "Point to point total, positioning included. Subject to FET on U.S. flights. " : ""}No charge until you accept a quote.</p>
+          <p className="e-fine">{svc === "jet" ? `Point to point total, positioning included. ${FET_US}. ` : ""}No charge until you accept a quote.</p>
         </div></aside>
       </div>
 

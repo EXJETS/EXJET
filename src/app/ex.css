@@ -237,6 +237,7 @@ label.x-lb{font-family:"Inter Variable",Inter,sans-serif;font-size:13px;font-wei
 .x-go .x-add{flex:none;height:56px}
 .x-rm{color:var(--ink2);cursor:pointer}
 .x-bkf .x-err{margin:0 16px 16px}
+.x-bnote{margin:0;padding:0 16px 14px;font-size:12px;line-height:1.4;color:var(--muted)}
 @media (max-width:959px){.x-pop{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:85svh;overflow:auto;border-radius:12px 12px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom));z-index:90}}
 @media (min-width:960px){.x-bkg.x-g6{grid-template-columns:2.2fr 1fr 1fr 1.4fr 1fr auto}
 .x-bkg.x-g6>.x-fld,.x-bkg.x-g6>.x-popw>.x-fld{border-right:1px solid var(--hair)}

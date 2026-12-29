@@ -3,6 +3,7 @@
 // 100 hours", then "+ membership 55k" and "Focus heavily on savings with the membership".
 // Fee follows src/lib/membership.ts (Dec 29 2026: $65,000 a year, or $45,000 a year on 5 years).
 import { ANNUAL_FEE, MID_FEE, MID_YEARS, TERM_FEE, TERM_YEARS } from "@/lib/membership";
+import { TAX_SHORT } from "@/lib/pricing";
 /** Dec 21 2026, EXJET: these are the rates he saw on the charter market over the past year. */
 export const SAVINGS_BASIS = "Rates EXJET saw on the charter market over the past year. Not a quote.";
 export const SAVINGS = {
@@ -34,10 +35,10 @@ export function breakEvenHours(rate: number, card: number = SAVINGS.jetCard, fee
 }
 // Dec 21 2026, user: "total quote is based on point to point so aircraft position to the departure
 // airport to the arrival airport", then "Occupied and none occupied".
-export const POINT_TO_POINT = "Every total quote is point to point: occupied and non occupied legs, from the aircraft's position to your departure airport, then on to your arrival airport. Subject to the 7.5% federal excise tax (FET) on U.S. flights, shown in the total.";
+export const POINT_TO_POINT = `Every total quote is point to point: occupied and non occupied legs, from the aircraft's position to your departure airport, then on to your arrival airport. Subject to ${TAX_SHORT}, shown in the total.`;
 // Dec 21 2026, user: "Subject to FET", "On US flights".
 // Dec 21 2026, user: "Members pay operators directly".
 export const MEMBERS_PAY_DIRECT = "Members pay the operator directly for each flight. EXJET charges only the membership.";
-export const FET_US = "Subject to FET on U.S. flights";
+export const FET_US = `Subject to ${TAX_SHORT}`;
 export const POINT_TO_POINT_SHORT = "Point to point total, positioning included";
 export const usd0 = (n: number) => "$" + Math.round(n).toLocaleString("en-US");

@@ -6,7 +6,7 @@ import { routes, typical, type RouteInfo } from "@/content/routes";
 
 // Computed flight facts for the destination, route and aircraft pages. Same
 // rules as the booking estimates (src/lib/pricing.ts): EXJET's published
-// starting rates, 7.5% FET included, operator quote final.
+// starting rates, 7.5% FET included on US and 225 mile zone legs (see fetApplies), operator quote final.
 
 /** Destinations most asked about, in order. */
 export const POPULAR: string[] = ["KTEB", "KVNY", "KASE", "KPBI", "KOPF", "KDAL", "KLAS", "MMSD", "KEGE", "KSDL", "KMDW", "MMUN", "KHOU", "KBNA", "KAPA", "EGGW", "KPDK", "KSNA"];
