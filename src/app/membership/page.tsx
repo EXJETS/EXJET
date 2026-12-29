@@ -3,7 +3,7 @@ import { WHOLESALE_CABINS } from "@/lib/member-savings";
 import { TAX_SHORT } from "@/lib/pricing";
 import { NOTICE_FAQ, WIRE_LINE } from "@/lib/booking-terms";
 import { InquiryForm } from "@/components/forms/InquiryForm";
-import { MEMBERSHIP, PLANS, PLANS_LINE } from "@/lib/membership";
+import { DAMAGE_COVER_LINE, MEMBERSHIP, PLANS, PLANS_LINE } from "@/lib/membership";
 import { LEG_MINIMUMS, SAVINGS, SAVINGS_BASIS, saved, usd0 } from "@/lib/member-savings";
 import { SITE_URL } from "@/lib/content-helpers";
 import { currentUser } from "@/lib/session";
@@ -16,7 +16,7 @@ import { Steps } from "@/components/brand/Editorial";
 export const dynamic = "force-dynamic";
 
 const TITLE = "Private Jet Membership, Wholesale Operator Rates";
-const DESC = "EXJET Membership: $65,000 for 1 year, $55,000 a year for 3 years ($165,000 at signing), or $45,000 a year for 5 years ($225,000 at signing). Wholesale operator rates, every confirmed one way, and on and off market aircraft intelligence.";
+const DESC = "EXJET Membership: $65,000 for 1 year, $55,000 a year for 3 years ($165,000 at signing), or $45,000 a year for 5 years ($225,000 at signing). Wholesale operator rates, every confirmed one way, on and off market aircraft intelligence, and up to $5,000 a year of incidental damage cover.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | EXJET` },
@@ -35,6 +35,7 @@ const INCLUDED: [string, string, string, string[]][] = [
   ["tko", "Confirmed one ways", "Member access to every one way.", ["Point to point flights operators confirm", "Posted as operators release them", "Booked through the same desk"]],
   ["swap", "Aircraft intelligence", "On and off market data for sales and acquisitions.", ["Off market aircraft the desk hears of", "Market data on the types you fly", "Support when you buy or sell"]],
   ["shield", "Rated operators", "285 ARGUS rated operators, 2,600+ jets.", ["ARGUS rated operators only", "Approved aircraft types only", "Light to ultra long range"]],
+  ["seat", "Incidental damage cover", "Up to $5,000 each membership year.", ["Cabin damage an operator charges for", "Special cleaning", "On every plan"]],
 ];
 
 // Dec 24 2026 rebuild: member against a jet card and on demand, the three ways a client buys flying.
@@ -55,9 +56,10 @@ const FAQ = [
   { q: "How do members pay for flights?", a: `Directly to the operator, by card or wire. ${WIRE_LINE}` },
   NOTICE_FAQ,
   { q: "Is there a cap on hours or a minimum?", a: `No annual cap and no annual minimum. Fly as often as you like and pay per trip. ${LEG_MINIMUMS}` },
+  { q: "Does membership cover damage on a trip?", a: `${DAMAGE_COVER_LINE} It applies to accidental damage by you or your guests, on every plan. You pay any amount above $5,000 in a membership year, and deliberate damage is not covered.` },
   { q: "Does it renew automatically?", a: "No. Your term ends after 1, 3 or 5 years, by plan, unless you choose to renew." },
   { q: "Who operates the flights?", a: "The Part 135 operator named on each quote. EXJET does not operate aircraft." },
-  { q: "Can I book without membership?", a: "Yes. Anyone can request a charter quote. Members get operator rates, every one way and aircraft intelligence." },
+  { q: "Can I book without membership?", a: "Yes. Anyone can request a charter quote. Members get operator rates, every one way, aircraft intelligence and incidental damage cover." },
   { q: "How do I join?", a: `Apply on this page. The desk replies from ${MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.` },
 ];
 
@@ -79,7 +81,7 @@ export default async function MembershipPage() {
           <nav aria-label="Breadcrumb" className="e-crumbs"><Link href="/">Home</Link><span aria-hidden> / </span><span aria-current="page">Membership</span></nav>
           <div className="e-cap">EXJET Membership</div>
           <h1>Fly at wholesale operator rates.</h1>
-          <p>Operator rates on every trip, every confirmed one way, and on and off market aircraft intelligence. No hour cap. Billed per trip.</p>
+          <p>Operator rates on every trip, every confirmed one way, on and off market aircraft intelligence, and up to $5,000 a year of incidental damage cover. No hour cap. Billed per trip.</p>
           <div className="e-mplans">
             {PLANS.map((p) => (
               <div key={p.key} className="e-mplan"><div className="e-cap">{p.period}</div><b className="x-num">{p.feeLabel}</b><span>{p.termLine}</span></div>

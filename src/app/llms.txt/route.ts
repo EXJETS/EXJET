@@ -20,7 +20,7 @@ export function GET() {
     "> EXJET is a private jet charter company based in Dallas Fort Worth, Texas. Travelers search aircraft, request quotes from FAA certificated Part 135 operators, and book and track trips online. EXJET is an air charter broker. It does not operate aircraft and does not hold operational control; the operator named in each quote and contract does.",
     "",
     "## Membership",
-    `- [${MEMBERSHIP.name}](${SITE}/membership): wholesale operator rates, every confirmed one way, and on and off market aircraft intelligence. ${PLANS_LINE}. Members pay operators directly.`,
+    `- [${MEMBERSHIP.name}](${SITE}/membership): wholesale operator rates, every confirmed one way, on and off market aircraft intelligence, and up to $5,000 a year of incidental damage cover (accidental damage an operator charges for). ${PLANS_LINE}. Members pay operators directly.`,
     `- Savings, using EXJET's wholesale rate ranges by cabin as of December 2026 and a $13,000 an hour jet card as the comparison figure (not a quote, fuel included in the wholesale rate): ${SAVINGS.aircraft} at ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a ${usd0(SAVINGS.jetCard)} an hour jet card, saves ${usd0(saved(100, SAVINGS.wholesaleHigh))} to ${usd0(saved(100, SAVINGS.wholesaleLow))} over 100 flight hours.`,
     `- ${POINT_TO_POINT}`,
     `- ${NETWORK_LINE}`,

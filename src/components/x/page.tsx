@@ -85,6 +85,7 @@ export const MEMBER_BENEFITS: [string, string, string][] = [
   ["tix", "Wholesale operator rates", "Every trip priced at the operator rate."],
   ["tko", "Confirmed one ways", "Member access to every one way."],
   ["shield", "Rated operators", "285 ARGUS rated operators, 2,600+ jets."],
+  ["seat", "Incidental damage cover", "Up to $5,000 each membership year."],
 ];
 export function MemberCardArt({ since = "2027" }: { since?: string }) {
   return (

@@ -25,6 +25,19 @@ export const PLANS: Plan[] = [
   term("five_year", TERM_FEE, TERM_YEARS),
 ];
 
+// Dec 29 2026, EXJET: "With the membership. EXJET covers up to $5,000 in incidentals a year", then
+// "No covers up to $5,000 in damages ect". Damage cover on all three plans, not trip charges; de icing,
+// landing, handling, crew overnight, catering and ground transport stay with the member. Not called insurance.
+export const DAMAGE_COVER_USD = 5000;
+export const DAMAGE_COVER_LINE = "EXJET covers up to $5,000 in each membership year for incidental damage charged by an operator, such as damage to the cabin or special cleaning.";
+export const DAMAGE_COVER_TERMS = [
+  "Covers accidental damage by the member or their guests that an operator charges for, such as damage to the cabin or special cleaning.",
+  "Up to $5,000 in total in each membership year, on every plan.",
+  "The member pays any amount above $5,000 in a membership year.",
+  "Deliberate damage is not covered.",
+  "Trip charges such as de icing, landing, parking and handling fees, crew overnight, catering and ground transport are not damage and stay payable by the member on each quote.",
+];
+
 /** One line for all three plans. */
 export const PLANS_LINE = `${usd(ANNUAL_FEE)} for 1 year, ${usd(MID_FEE)} a year for ${MID_YEARS} years (${usd(MID_TOTAL)} at signing), or ${usd(TERM_FEE)} a year for ${TERM_YEARS} years (${usd(TERM_TOTAL)} at signing)`;
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalDoc, type LegalSection } from "@/components/forms/LegalDoc";
-import { MEMBERSHIP, PLANS_LINE } from "@/lib/membership";
+import { DAMAGE_COVER_LINE, DAMAGE_COVER_TERMS, MEMBERSHIP, PLANS_LINE } from "@/lib/membership";
 import { SALES_FEE } from "@/lib/sales-fee";
 import { SALES_SHOWN } from "@/lib/site-services";
 
@@ -14,7 +14,9 @@ const SECTIONS: LegalSection[] = [
     "Wholesale operator rates on charter, quoted per trip.",
     "Access to confirmed one ways.",
     ...(SALES_SHOWN ? ["On and off market aircraft data and intelligence for sales and acquisitions."] : []),
+    DAMAGE_COVER_LINE,
   ], "Rates and one ways depend on operator availability. Membership does not guarantee an aircraft on any date."] },
+  { title: "Incidental damage cover", body: [DAMAGE_COVER_TERMS] },
   { title: "Cancellation and refunds", body: [[
     "Within 14 days of signing, if you have not booked a flight or used member rates: full refund.",
     "After 14 days or after first use: the fee is earned and not refundable, except as below or as the law requires.",

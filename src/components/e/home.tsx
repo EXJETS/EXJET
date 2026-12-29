@@ -45,7 +45,7 @@ const SVC4: Record<string, [string, string, string]> = {
 /** The four services (Dec 25 2026), one tile each, four across on desktop and two on tablet. */
 export function FourServices() {
   const list = SITE_SERVICES.filter((s) => s.key in SVC4);
-  const short: Record<string, string> = { membership: "Wholesale operator rates and every confirmed one way. From $45,000 a year." };
+  const short: Record<string, string> = { membership: "Wholesale operator rates, every confirmed one way and up to $5,000 a year of damage cover. From $45,000 a year." };
   return (
     <section className="e-sec e-svc4s" aria-label="Services"><div className="e-wrap">
       <div className="e-svc4">
@@ -73,7 +73,7 @@ export function MemberSplit() {
       <div>
         <div className="e-cap">Membership</div>
         <h2>Fly at wholesale operator rates.</h2>
-        <p className="e-lead">Members pay operators directly at wholesale rates, see every confirmed one way first, and get on and off market aircraft intelligence.</p>
+        <p className="e-lead">Members pay operators directly at wholesale rates, see every confirmed one way first, get on and off market aircraft intelligence, and have up to $5,000 a year of incidental damage covered.</p>
         <div className="e-plans">
           <div className="e-plan"><div><b>$65,000</b><span>A year, paid at signing</span></div><em>1 year</em></div>
           <div className="e-plan"><div><b>$55,000 a year</b><span>Paid as $165,000 at signing</span></div><em>3 years</em></div>
