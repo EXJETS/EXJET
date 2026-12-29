@@ -1365,7 +1365,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "Tell EXJET the routes you fly and your usual flexibility, and we watch them across 285 ARGUS rated operators with 2,600+ jets, including the holiday and event reversals described above. Members of [EXJET Membership](/membership) get confirmed one ways alongside wholesale operator rates, with a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing. For a trip on your own schedule, [request a quote](/find-a-flight)."
+        "text": "Tell EXJET the routes you fly and your usual flexibility, and we watch them across 285 ARGUS rated operators with 2,600+ jets, including the holiday and event reversals described above. Members of [EXJET Membership](/membership) get confirmed one ways alongside wholesale operator rates, with a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing. For a trip on your own schedule, [request a quote](/find-a-flight)."
       },
       {
         "type": "p",
@@ -2758,7 +2758,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "If you fly regularly, the rate itself becomes the lever. EXJET Membership gives members wholesale operator rates and access to confirmed one ways, and members pay operators directly for each flight. There are two options: a $65,000 1 year membership and a 5 year plan at $45,000 a year, paid as $225,000 at signing."
+        "text": "If you fly regularly, the rate itself becomes the lever. EXJET Membership gives members wholesale operator rates and access to confirmed one ways, and members pay operators directly for each flight. There are three options: a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, and a 5 year plan at $45,000 a year paid as $225,000 at signing."
       },
       {
         "type": "p",
@@ -10497,7 +10497,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "So the membership in this example recovers its fee somewhere between about 11 and 17 hours of flying. On the 5 year plan, $45,000 a year paid as $225,000 at signing, the same math gives about 7.5 hours a year at $7,000 and 11.8 hours a year at $9,200, or 37.5 to 59.2 hours across the 5 years. Over five years the plan costs $100,000 less than five 1 year memberships at $65,000. Swap in your own rates and hours; the math holds for any category."
+        "text": "So the membership in this example recovers its fee somewhere between about 11 and 17 hours of flying. On the 3 year plan, $55,000 a year paid as $165,000 at signing, the same math gives about 9.2 hours a year at $7,000 and 14.5 hours a year at $9,200, or 27.5 to 43.4 hours across the 3 years, and the plan costs $30,000 less than three 1 year memberships. On the 5 year plan, $45,000 a year paid as $225,000 at signing, it gives about 7.5 hours a year at $7,000 and 11.8 hours a year at $9,200, or 37.5 to 59.2 hours across the 5 years, and the plan costs $100,000 less than five 1 year memberships at $65,000. Swap in your own rates and hours; the math holds for any category."
       },
       {
         "type": "h2",
@@ -10568,7 +10568,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET Membership comes as a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing, with no prepaid hours. Members fly at wholesale operator rates, pay the operator directly for each flight and get access to confirmed one ways. EXJET works with 285 ARGUS rated operators and 2,600+ jets, which helps when the date you need is a busy one. Run your own numbers with us at [EXJET Membership](/membership), compare a specific trip through [Find a flight](/find-a-flight), or write to charter@exjet.com."
+        "text": "EXJET Membership comes as a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing, with no prepaid hours. Members fly at wholesale operator rates, pay the operator directly for each flight and get access to confirmed one ways. EXJET works with 285 ARGUS rated operators and 2,600+ jets, which helps when the date you need is a busy one. Run your own numbers with us at [EXJET Membership](/membership), compare a specific trip through [Find a flight](/find-a-flight), or write to charter@exjet.com."
       },
       {
         "type": "p",
@@ -10598,7 +10598,7 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "How much is EXJET Membership?",
-        "a": "EXJET offers two options: a $65,000 1 year membership, the figure used in this comparison, and a 5 year plan at $45,000 a year, paid as $225,000 at signing. Members pay operators directly for each flight at wholesale rates, and EXJET charges only the membership."
+        "a": "EXJET offers three options: a $65,000 1 year membership, the figure used in this comparison, a 3 year plan at $55,000 a year paid as $165,000 at signing, and a 5 year plan at $45,000 a year paid as $225,000 at signing. Members pay operators directly for each flight at wholesale rates, and EXJET charges only the membership."
       }
     ],
     "updatedAt": "2026-12-29",
@@ -11221,7 +11221,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sources aircraft from 285 ARGUS rated operators with 2,600+ jets, looking for one already based in the Los Angeles basin or Las Vegas so it is ready close to you. Every quote is a point to point total that shows occupied and non occupied legs and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sources aircraft from 285 ARGUS rated operators with 2,600+ jets, looking for one already based in the Los Angeles basin or Las Vegas so it is ready close to you. Every quote is a point to point total that shows occupied and non occupied legs and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -11530,7 +11530,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sources aircraft from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft based in South Florida so positioning stays short. We collect passport details once and pass them to the operator, which files manifests and arranges Bahamas and U.S. clearance. Every quote is a point to point total showing occupied and non occupied legs. Frequent flyers can choose [EXJET Membership](/membership): a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sources aircraft from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft based in South Florida so positioning stays short. We collect passport details once and pass them to the operator, which files manifests and arranges Bahamas and U.S. clearance. Every quote is a point to point total showing occupied and non occupied legs. Frequent flyers can choose [EXJET Membership](/membership): a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -12246,7 +12246,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sources aircraft for this route from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft already near Teterboro, Westchester or Los Angeles so positioning stays short. Every quote is a point to point total that shows occupied and non occupied legs separately and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sources aircraft for this route from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft already near Teterboro, Westchester or Los Angeles so positioning stays short. Every quote is a point to point total that shows occupied and non occupied legs separately and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -12621,7 +12621,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sources aircraft for this route from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft near Teterboro, Westchester or South Florida so positioning stays short. Every quote is a point to point total that shows occupied and non occupied legs separately and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sources aircraft for this route from 285 ARGUS rated operators with 2,600+ jets, looking first for aircraft near Teterboro, Westchester or South Florida so positioning stays short. Every quote is a point to point total that shows occupied and non occupied legs separately and notes that U.S. flights are subject to the 7.5 percent federal excise tax. Frequent flyers can choose [EXJET Membership](/membership): a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing, with wholesale operator rates and confirmed one ways, paid directly to the operator for each flight. To price your dates, [request a quote](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -17060,7 +17060,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET Membership comes as a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing. There are no prepaid hours and no flight fund to draw down. Members get wholesale operator rates on each trip, and access to confirmed one ways. Members pay the operator directly for each flight, and EXJET charges only the membership."
+        "text": "EXJET Membership comes as a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing. There are no prepaid hours and no flight fund to draw down. Members get wholesale operator rates on each trip, and access to confirmed one ways. Members pay the operator directly for each flight, and EXJET charges only the membership."
       },
       {
         "type": "h2",
@@ -17098,7 +17098,7 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "How is EXJET Membership priced?",
-        "a": "EXJET Membership comes as a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing, with no prepaid hours. Members fly at wholesale operator rates and pay the operator directly for each flight; EXJET charges only the membership."
+        "a": "EXJET Membership comes as a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing, with no prepaid hours. Members fly at wholesale operator rates and pay the operator directly for each flight; EXJET charges only the membership."
       }
     ],
     "updatedAt": "2026-12-29",
@@ -17652,7 +17652,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET arranges private jet charter with 285 ARGUS rated operators and 2,600+ jets, so the search starts with aircraft near your route. Every quote names the operator and shows a point to point total with occupied and non occupied legs, and notes that U.S. flights are subject to the 7.5 percent federal excise tax. If you fly often, [EXJET Membership](/membership) gives you wholesale operator rates and access to confirmed one ways, with two options: a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing. To price a trip, [request a quote](/find-a-flight) or write to charter@exjet.com."
+        "text": "EXJET arranges private jet charter with 285 ARGUS rated operators and 2,600+ jets, so the search starts with aircraft near your route. Every quote names the operator and shows a point to point total with occupied and non occupied legs, and notes that U.S. flights are subject to the 7.5 percent federal excise tax. If you fly often, [EXJET Membership](/membership) gives you wholesale operator rates and access to confirmed one ways, with three options: a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing. To price a trip, [request a quote](/find-a-flight) or write to charter@exjet.com."
       },
       {
         "type": "p",
@@ -18807,7 +18807,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft and airports in the valley side by side. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing, gives members wholesale operator rates and access to confirmed one ways, and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft and airports in the valley side by side. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing, gives members wholesale operator rates and access to confirmed one ways, and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -19438,7 +19438,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare a light jet for Bowman against larger aircraft for SDF or Clark Regional. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare a light jet for Bowman against larger aircraft for SDF or Clark Regional. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -19983,7 +19983,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft and airports for race weekend side by side. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft and airports for race weekend side by side. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -20330,7 +20330,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft for Scottsdale against larger jets bound for Phoenix Sky Harbor or Mesa Gateway. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
+        "text": "EXJET sends one request to certificated operators across a network of 285 ARGUS rated operators and 2,600+ jets, so you can compare aircraft for Scottsdale against larger jets bound for Phoenix Sky Harbor or Mesa Gateway. Quotes show the operator, aircraft, occupied and non occupied legs, and the federal excise tax on U.S. flights. [EXJET Membership](/membership), either a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing, gives members wholesale operator rates and access to [confirmed one ways](/empty-legs), and members pay operators directly for each flight. Start a request at [Find a flight](/find-a-flight) or email charter@exjet.com."
       },
       {
         "type": "p",
@@ -23160,7 +23160,7 @@ export const importedArticles: Article[] = [
       },
       {
         "type": "p",
-        "text": "EXJET Membership comes as a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing, with no prepaid hours and no flight fund to draw down. For each flight a member gets the operator's wholesale rate. The quote is a point to point total that shows occupied and non occupied legs, and it notes that U.S. flights are subject to the 7.5 percent federal excise tax. Members pay the operator directly. EXJET charges only the membership, not a margin on each trip."
+        "text": "EXJET Membership comes as a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing, with no prepaid hours and no flight fund to draw down. For each flight a member gets the operator's wholesale rate. The quote is a point to point total that shows occupied and non occupied legs, and it notes that U.S. flights are subject to the 7.5 percent federal excise tax. Members pay the operator directly. EXJET charges only the membership, not a margin on each trip."
       },
       {
         "type": "p",
@@ -23234,7 +23234,7 @@ export const importedArticles: Article[] = [
       },
       {
         "q": "How does EXJET Membership pricing work?",
-        "a": "Members choose a $65,000 1 year membership or a 5 year plan at $45,000 a year, paid as $225,000 at signing, with no prepaid hours. For each flight they get the operator's wholesale rate and pay the operator directly; EXJET charges only the membership."
+        "a": "Members choose a $65,000 1 year membership, a 3 year plan at $55,000 a year paid as $165,000 at signing, or a 5 year plan at $45,000 a year paid as $225,000 at signing, with no prepaid hours. For each flight they get the operator's wholesale rate and pay the operator directly; EXJET charges only the membership."
       },
       {
         "q": "Do wholesale rates include tax?",

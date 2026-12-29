@@ -13,7 +13,7 @@ import { Steps } from "@/components/brand/Editorial";
 export const dynamic = "force-dynamic";
 
 const TITLE = "Private Jet Membership, Wholesale Operator Rates";
-const DESC = "EXJET Membership: $65,000 a year, or $45,000 a year on a 5 year term, paid as $225,000 at signing. Wholesale operator rates, every confirmed one way, and on and off market aircraft intelligence.";
+const DESC = "EXJET Membership: $65,000 for 1 year, $55,000 a year for 3 years ($165,000 at signing), or $45,000 a year for 5 years ($225,000 at signing). Wholesale operator rates, every confirmed one way, and on and off market aircraft intelligence.";
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | EXJET` },
@@ -45,12 +45,12 @@ const COMPARE: [string, string, string, string][] = [
 ];
 
 const FAQ = [
-  { q: "What does membership cost?", a: "Two plans: $65,000 a year, or $45,000 a year on a 5 year term, paid as $225,000 at signing. Flights are billed per trip at wholesale operator rates." },
+  { q: "What does membership cost?", a: "Three plans: $65,000 for 1 year, $55,000 a year for 3 years ($165,000 at signing), or $45,000 a year for 5 years ($225,000 at signing). Flights are billed per trip at wholesale operator rates." },
   { q: "How much do members save?", a: `On a ${SAVINGS.aircraft} at ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a ${usd0(SAVINGS.jetCard)} an hour jet card: ${usd0(saved(25, SAVINGS.wholesaleHigh))} to ${usd0(saved(25, SAVINGS.wholesaleLow))} at 25 hours and ${usd0(saved(100, SAVINGS.wholesaleHigh))} to ${usd0(saved(100, SAVINGS.wholesaleLow))} at 100 hours. ${SAVINGS_BASIS} Your quote names the actual rate.` },
   { q: "What are wholesale operator rates?", a: "The rate the operator quotes for the aircraft, passed to members on every trip. Each quote shows one point to point total, taxes included: occupied and non occupied legs, positioning to your departure airport and on to your arrival airport. Subject to FET on U.S. flights." },
   { q: "Who do members pay for flights?", a: "The operator, directly, at the wholesale rate on each quote. EXJET charges only the membership." },
   { q: "Is there a cap on hours or a minimum?", a: "No cap and no minimum. Fly as often as you like and pay per trip." },
-  { q: "Does it renew automatically?", a: "No. Your term ends after 1 year or 5 years, by plan, unless you choose to renew." },
+  { q: "Does it renew automatically?", a: "No. Your term ends after 1, 3 or 5 years, by plan, unless you choose to renew." },
   { q: "Who operates the flights?", a: "The Part 135 operator named on each quote. EXJET does not operate aircraft." },
   { q: "Can I book without membership?", a: "Yes. Anyone can request a charter quote. Members get operator rates, every one way and aircraft intelligence." },
   { q: "How do I join?", a: `Apply on this page. The desk replies from ${MEMBERSHIP.inbox} with the membership agreement. Nothing is charged until you sign it.` },

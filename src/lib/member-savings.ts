@@ -2,7 +2,7 @@
 // Whole sale charter rate 7000-9200/hour + membership vs 13,000/hour jet card. Compare 25 50 75
 // 100 hours", then "+ membership 55k" and "Focus heavily on savings with the membership".
 // Fee follows src/lib/membership.ts (Dec 29 2026: $65,000 a year, or $45,000 a year on 5 years).
-import { ANNUAL_FEE, TERM_FEE, TERM_YEARS } from "@/lib/membership";
+import { ANNUAL_FEE, MID_FEE, MID_YEARS, TERM_FEE, TERM_YEARS } from "@/lib/membership";
 /** Dec 21 2026, EXJET: these are the rates he saw on the charter market over the past year. */
 export const SAVINGS_BASIS = "Rates EXJET saw on the charter market over the past year. Not a quote.";
 export const SAVINGS = {
@@ -12,6 +12,8 @@ export const SAVINGS = {
   jetCard: 13000,
   fee: ANNUAL_FEE,
   /** Multi year plan, per year. */
+  feeMid: MID_FEE,
+  midYears: MID_YEARS,
   feeTerm: TERM_FEE,
   termYears: TERM_YEARS,
   hours: [25, 50, 75, 100],

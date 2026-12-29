@@ -1106,7 +1106,7 @@ body:has(.e-sticky) .e-ft{padding-bottom:calc(104px + env(safe-area-inset-bottom
   .e-mhero .e-bt{padding:96px 64px 96px max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)))}
   .e-mhero .e-ph{display:block;position:relative}
   .e-mhero .e-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .e-mplans{grid-template-columns:1fr 1fr;max-width:560px}
+  .e-mplans{grid-template-columns:repeat(3,1fr);max-width:680px}
 }
 .e-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .e-stat{padding:20px;border:1px solid var(--hair);border-radius:var(--r-card)}

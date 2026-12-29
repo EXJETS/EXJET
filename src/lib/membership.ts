@@ -1,23 +1,32 @@
-// EXJET Membership. Dec 29 2026, EXJET: "private jet membership 65k a year or 45k a year 5 year commitment
-// paid up front", with "Yes, update both" for the website. 1 year plan $65,000; 5 year plan $45,000 a year,
-// paid up front as $225,000 at signing (the coordinator's reading of "paid up front", told to EXJET and not
-// corrected). Replaces the Dec 23 plans ($40,000 a year, or $25,000 a year for 3 years paid as $75,000).
-// "All memberships are paid upfront" (Dec 20). The fee is shown per year (P1Y).
+// EXJET Membership. Dec 29 2026, EXJET: "3 membership tier 1 year 65k and 55k a year for 3 years and 45k a year
+// for 5 years". All memberships are paid up front ("All memberships are paid upfront", Dec 20), so the 3 year plan
+// is $165,000 at signing and the 5 year plan $225,000 at signing (the coordinator's reading, told to EXJET).
+// Replaces the earlier Dec 29 two plan set ($65,000, or $45,000 a year for 5 years). The fee is shown per year (P1Y).
 export const ANNUAL_FEE = 65000;
+export const MID_FEE = 55000;
+export const MID_YEARS = 3;
+export const MID_TOTAL = MID_FEE * MID_YEARS;
 export const TERM_FEE = 45000;
 export const TERM_YEARS = 5;
 export const TERM_TOTAL = TERM_FEE * TERM_YEARS;
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
 
-export type Plan = { key: "annual" | "five_year"; name: string; feeUsd: number; feeLabel: string; period: string; termLine: string; priceLabel: string; isoDuration: string };
+export type Plan = { key: "annual" | "three_year" | "five_year"; name: string; feeUsd: number; feeLabel: string; period: string; termLine: string; priceLabel: string; totalUsd: number; isoDuration: string };
+
+const term = (key: Plan["key"], fee: number, years: number): Plan => ({
+  key, name: `EXJET Membership, ${years} years`, feeUsd: fee, feeLabel: usd(fee), period: `${years} years`,
+  termLine: `A year for ${years} years, paid as ${usd(fee * years)} at signing.`,
+  priceLabel: `${usd(fee)} a year for ${years} years, paid as ${usd(fee * years)} at signing`, totalUsd: fee * years, isoDuration: "P1Y",
+});
 
 export const PLANS: Plan[] = [
-  { key: "annual", name: "EXJET Membership", feeUsd: ANNUAL_FEE, feeLabel: usd(ANNUAL_FEE), period: "1 year", termLine: "A year, paid up front at signing.", priceLabel: `${usd(ANNUAL_FEE)} a year, paid up front`, isoDuration: "P1Y" },
-  { key: "five_year", name: `EXJET Membership, ${TERM_YEARS} years`, feeUsd: TERM_FEE, feeLabel: usd(TERM_FEE), period: `${TERM_YEARS} years`, termLine: `A year for ${TERM_YEARS} years, paid as ${usd(TERM_TOTAL)} at signing.`, priceLabel: `${usd(TERM_FEE)} a year for ${TERM_YEARS} years, paid as ${usd(TERM_TOTAL)} at signing`, isoDuration: "P1Y" },
+  { key: "annual", name: "EXJET Membership", feeUsd: ANNUAL_FEE, feeLabel: usd(ANNUAL_FEE), period: "1 year", termLine: "A year, paid up front at signing.", priceLabel: `${usd(ANNUAL_FEE)} a year, paid up front`, totalUsd: ANNUAL_FEE, isoDuration: "P1Y" },
+  term("three_year", MID_FEE, MID_YEARS),
+  term("five_year", TERM_FEE, TERM_YEARS),
 ];
 
-/** One line for both plans. */
-export const PLANS_LINE = `${usd(ANNUAL_FEE)} a year, or ${usd(TERM_FEE)} a year on a ${TERM_YEARS} year term, paid as ${usd(TERM_TOTAL)} at signing`;
+/** One line for all three plans. */
+export const PLANS_LINE = `${usd(ANNUAL_FEE)} for 1 year, ${usd(MID_FEE)} a year for ${MID_YEARS} years (${usd(MID_TOTAL)} at signing), or ${usd(TERM_FEE)} a year for ${TERM_YEARS} years (${usd(TERM_TOTAL)} at signing)`;
 
 export const MEMBERSHIP = {
   name: "EXJET Membership",

@@ -13,6 +13,8 @@ describe("membership savings, Challenger 300", () => {
   it("pays back after 11 to 18 hours, or 7.5 to 11.8 hours a year on the 5 year plan", () => {
     expect(breakEvenHours(7000)!.toFixed(1)).toBe("10.8");
     expect(breakEvenHours(9200)!.toFixed(1)).toBe("17.1");
+    expect(breakEvenHours(7000, SAVINGS.jetCard, SAVINGS.feeMid)!.toFixed(1)).toBe("9.2");
+    expect(breakEvenHours(9200, SAVINGS.jetCard, SAVINGS.feeMid)!.toFixed(1)).toBe("14.5");
     expect(breakEvenHours(7000, SAVINGS.jetCard, SAVINGS.feeTerm)!.toFixed(1)).toBe("7.5");
     expect(breakEvenHours(9200, SAVINGS.jetCard, SAVINGS.feeTerm)!.toFixed(1)).toBe("11.8");
     expect(breakEvenHours(14000)).toBeNull();

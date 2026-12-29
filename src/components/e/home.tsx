@@ -76,6 +76,7 @@ export function MemberSplit() {
         <p className="e-lead">Members pay operators directly at wholesale rates, see every confirmed one way first, and get on and off market aircraft intelligence.</p>
         <div className="e-plans">
           <div className="e-plan"><div><b>$65,000</b><span>A year, paid at signing</span></div><em>1 year</em></div>
+          <div className="e-plan"><div><b>$55,000 a year</b><span>Paid as $165,000 at signing</span></div><em>3 years</em></div>
           <div className="e-plan"><div><b>$45,000 a year</b><span>Paid as $225,000 at signing</span></div><em>5 years</em></div>
         </div>
         <div className="e-save"><b>Save up to {usd0(top)} on 100 hours.</b><span>{SAVINGS.aircraft}, member against a {usd0(SAVINGS.jetCard)} an hour jet card. Break even after {Math.round(breakEvenHours(SAVINGS.wholesaleLow) ?? 0)} to {Math.round(breakEvenHours(SAVINGS.wholesaleHigh) ?? 0)} hours.</span></div>
