@@ -1,7 +1,8 @@
 // Membership savings (EXJET, Dec 21 2026): "compare membership vs jetcard challenger 300 example.
 // Whole sale charter rate 7000-9200/hour + membership vs 13,000/hour jet card. Compare 25 50 75
 // 100 hours", then "+ membership 55k" and "Focus heavily on savings with the membership".
-// Then "Change membership to 65k" (Dec 21 2026), then "keep membership at 40k a year" (Dec 23 2026): fee now $40,000.
+// Fee follows src/lib/membership.ts (Dec 29 2026: $65,000 a year, or $45,000 a year on 5 years).
+import { ANNUAL_FEE, TERM_FEE, TERM_YEARS } from "@/lib/membership";
 /** Dec 21 2026, EXJET: these are the rates he saw on the charter market over the past year. */
 export const SAVINGS_BASIS = "Rates EXJET saw on the charter market over the past year. Not a quote.";
 export const SAVINGS = {
@@ -9,9 +10,10 @@ export const SAVINGS = {
   wholesaleLow: 7000,
   wholesaleHigh: 9200,
   jetCard: 13000,
-  fee: 40000,
-  /** 3 year plan, per year (Dec 23 2026: "$25,000 a year"). */
-  fee3: 25000,
+  fee: ANNUAL_FEE,
+  /** Multi year plan, per year. */
+  feeTerm: TERM_FEE,
+  termYears: TERM_YEARS,
   hours: [25, 50, 75, 100],
 } as const;
 

@@ -32,7 +32,7 @@ export function More({ href, label }: { href: string; label: string }) {
 }
 
 export function Proof() {
-  const P: [string, string][] = [["285", "ARGUS rated operators"], ["2,600+", "jets in the network"], ["Part 135", "certificated operators only"], CONCIERGE_SHOWN ? ["1 request", "jet, hotel, car and driver"] : ["$40,000", "membership, a year"]];
+  const P: [string, string][] = [["285", "ARGUS rated operators"], ["2,600+", "jets in the network"], ["Part 135", "certificated operators only"], CONCIERGE_SHOWN ? ["1 request", "jet, hotel, car and driver"] : ["$65,000", "membership, a year"]];
   return <div className="e-wrap"><div className="e-proof">{P.map(([b, s]) => <div key={s}><b>{b}</b><span>{s}</span></div>)}</div></div>;
 }
 
@@ -45,7 +45,7 @@ const SVC4: Record<string, [string, string, string]> = {
 /** The four services (Dec 25 2026), one tile each, four across on desktop and two on tablet. */
 export function FourServices() {
   const list = SITE_SERVICES.filter((s) => s.key in SVC4);
-  const short: Record<string, string> = { membership: "Wholesale operator rates and every confirmed one way. From $25,000 a year." };
+  const short: Record<string, string> = { membership: "Wholesale operator rates and every confirmed one way. From $45,000 a year." };
   return (
     <section className="e-sec e-svc4s" aria-label="Services"><div className="e-wrap">
       <div className="e-svc4">
@@ -75,8 +75,8 @@ export function MemberSplit() {
         <h2>Fly at wholesale operator rates.</h2>
         <p className="e-lead">Members pay operators directly at wholesale rates, see every confirmed one way first, and get on and off market aircraft intelligence.</p>
         <div className="e-plans">
-          <div className="e-plan"><div><b>$40,000</b><span>A year, paid at signing</span></div><em>1 year</em></div>
-          <div className="e-plan"><div><b>$25,000 a year</b><span>Paid as $75,000 at signing</span></div><em>3 years</em></div>
+          <div className="e-plan"><div><b>$65,000</b><span>A year, paid at signing</span></div><em>1 year</em></div>
+          <div className="e-plan"><div><b>$45,000 a year</b><span>Paid as $225,000 at signing</span></div><em>5 years</em></div>
         </div>
         <div className="e-save"><b>Save up to {usd0(top)} on 100 hours.</b><span>{SAVINGS.aircraft}, member against a {usd0(SAVINGS.jetCard)} an hour jet card. Break even after {Math.ceil(breakEvenHours(SAVINGS.wholesaleLow) ?? 0)} to {Math.ceil(breakEvenHours(SAVINGS.wholesaleHigh) ?? 0)} hours.</span></div>
         <div className="e-acts"><Link href="/membership#apply" className="e-btn">Apply for membership</Link><Link href="/membership#savings" className="e-lnk">See the savings<XI n="cr" style={{ width: 16, height: 16 }} /></Link></div>
