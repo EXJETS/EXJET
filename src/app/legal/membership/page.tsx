@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { LegalDoc, type LegalSection } from "@/components/forms/LegalDoc";
-import { DAMAGE_COVER_LINE, DAMAGE_COVER_TERMS, MEMBERSHIP, PLANS_LINE } from "@/lib/membership";
+import { DAMAGE_COVER_LINE, DAMAGE_COVER_TERMS, MEMBERSHIP, MID_FEE, MID_TOTAL, PLANS_LINE, TERM_FEE, TERM_TOTAL } from "@/lib/membership";
+const usd = (n: number) => "$" + n.toLocaleString("en-US");
 import { SALES_FEE } from "@/lib/sales-fee";
 import { SALES_SHOWN } from "@/lib/site-services";
 
-export const metadata: Metadata = { title: "Membership and advisory terms", description: "EXJET Membership: three plans ($65,000 for 1 year, $55,000 a year for 3 years paid as $165,000 at signing, or $45,000 a year for 5 years paid as $225,000 at signing), no automatic renewal, cancellation and refunds. Membership terms.", alternates: { canonical: "/legal/membership" } };
+export const metadata: Metadata = { title: "Membership and advisory terms", description: `EXJET Membership: three plans (${PLANS_LINE}), no automatic renewal, cancellation and refunds. Membership terms.`, alternates: { canonical: "/legal/membership" } };
 
 // Draft for counsel. Refund windows below are proposed defaults pending EXJET's decision.
 const SECTIONS: LegalSection[] = [
-  { title: "Price and term", body: [`${MEMBERSHIP.name} has three plans: ${PLANS_LINE}. The 1 year plan is paid in full when you sign the membership agreement. The 3 year plan is $55,000 a year, paid as $165,000 in full when you sign the membership agreement. The 5 year plan is $45,000 a year, paid as $225,000 in full when you sign the membership agreement. The price includes no flights. Members pay the Operator directly for each flight, at the rate on the Operator's quote and under the Operator's charter agreement, with all taxes and fees shown in each quote. EXJET collects only the membership fee.`] },
+  { title: "Price and term", body: [`${MEMBERSHIP.name} has three plans: ${PLANS_LINE}. The 1 year plan is paid in full when you sign the membership agreement. The 3 year plan is ${usd(MID_FEE)} a year, paid as ${usd(MID_TOTAL)} in full when you sign the membership agreement. The 5 year plan is ${usd(TERM_FEE)} a year, paid as ${usd(TERM_TOTAL)} in full when you sign the membership agreement. The price includes no flights. Members pay the Operator directly for each flight, at the rate on the Operator's quote and under the Operator's charter agreement, with all taxes and fees shown in each quote. EXJET collects only the membership fee.`] },
   { title: "No automatic renewal", body: ["Membership does not renew by itself and never charges you again without your signed agreement. We will remind you by email at least 30 days before your term ends."] },
   { title: "What members receive", body: [[
     "Wholesale operator rates on charter, quoted per trip.",

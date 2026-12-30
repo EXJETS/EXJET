@@ -8,7 +8,7 @@ import { CONCIERGE_SHOWN } from "@/lib/site-services";
 // Dec 25 2026: the four services set the columns (Fly, Membership, Aircraft sales, Company); the
 // Concierge column returns when the concierge is shown again.
 const COLS: { title: string; links: [string, string][] }[] = [
-  { title: "Fly", links: [["/private-jet-charter", "Jet charter"], ["/empty-legs", "Confirmed one ways"], ["/fleet", "Aircraft"], ["/routes", "Popular routes"], ["/destinations", "Destinations"], ["/range-map", "Range map"]] },
+  { title: "Fly", links: [["/private-jet-charter", "Aircraft sourcing"], ["/empty-legs", "Confirmed one ways"], ["/services#chauffeur", "Chauffeur service"], ["/services#door-to-door", "Door to door coordination"], ["/fleet", "Aircraft"], ["/routes", "Popular routes"], ["/destinations", "Destinations"], ["/range-map", "Range map"]] },
   { title: "Membership", links: [["/membership", "Plans"], ["/membership#savings", "Savings"], ["/membership#apply", "Apply"], ["/legal/membership", "Membership terms"]] },
   CONCIERGE_SHOWN
     ? { title: "Concierge", links: [["/trip-bundle", "Trip bundle"], ["/hotels", "Hotels"], ["/rental-cars", "Rental cars"], ["/chauffeur", "Chauffeur"], ["/jets-for-sale", "Aircraft sales"]] }

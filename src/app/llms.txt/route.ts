@@ -27,6 +27,7 @@ export function GET() {
     "",
     "## Services",
     ...SITE_SERVICES.map((s) => `- [${s.label}](${SITE}${s.href}): ${s.line}`),
+    "- Members get wholesale rates on aircraft sourcing, confirmed one ways, chauffeur service and door to door coordination, shown on each quote. Aircraft sales and acquisitions are not at wholesale rates.",
     ...(CONCIERGE_SHOWN ? [`- Concierge, arranged on request around a flight: [Hotels](${SITE}/hotels), [Rental cars](${SITE}/rental-cars) (luxury, performance and exotic, 2022 or newer), [Chauffeur](${SITE}/chauffeur) (executive vehicles, 2022 or newer). Requests go to charter@exjet.com; the desk replies with options and the provider's price and terms.`] : []),
     `- Booking notice: ${NOTICE_LINE}`,
     `- Payment: ${PAY_LINE}`,

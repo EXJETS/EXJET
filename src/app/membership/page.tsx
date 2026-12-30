@@ -4,7 +4,7 @@ import { TAX_SHORT } from "@/lib/pricing";
 import { NOTICE_FAQ, WIRE_LINE } from "@/lib/booking-terms";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { DAMAGE_COVER_LINE, MEMBERSHIP, PLANS, PLANS_LINE } from "@/lib/membership";
-import { LEG_MINIMUMS, SAVINGS, SAVINGS_BASIS, saved, usd0 } from "@/lib/member-savings";
+import { LEG_MINIMUMS, REPO_NOTE, SAVINGS, SAVINGS_BASIS, saved, usd0 } from "@/lib/member-savings";
 import { SITE_URL } from "@/lib/content-helpers";
 import { currentUser } from "@/lib/session";
 import Link from "next/link";
@@ -16,7 +16,7 @@ import { Steps } from "@/components/brand/Editorial";
 export const dynamic = "force-dynamic";
 
 const TITLE = "Private Jet Membership, Wholesale Operator Rates";
-const DESC = "EXJET Membership: $65,000 for 1 year, $55,000 a year for 3 years ($165,000 at signing), or $45,000 a year for 5 years ($225,000 at signing). Wholesale operator rates, every confirmed one way, on and off market aircraft intelligence, and up to $5,000 a year of incidental damage cover.";
+const DESC = `EXJET Membership: ${PLANS_LINE}. Wholesale operator rates, every confirmed one way, on and off market aircraft intelligence, and up to $5,000 a year of incidental damage cover.`;
 
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | EXJET` },
@@ -49,9 +49,9 @@ const COMPARE: [string, string, string, string][] = [
 ];
 
 const FAQ = [
-  { q: "What does membership cost?", a: "Three plans: $65,000 for 1 year, $55,000 a year for 3 years ($165,000 at signing), or $45,000 a year for 5 years ($225,000 at signing). Flights are billed per trip at wholesale operator rates." },
+  { q: "What does membership cost?", a: `Three plans: ${PLANS_LINE}. Flights are billed per trip at wholesale operator rates.` },
   { q: "How much do members save?", a: `On a ${SAVINGS.aircraft} at ${usd0(SAVINGS.wholesaleLow)} to ${usd0(SAVINGS.wholesaleHigh)} an hour plus the ${usd0(SAVINGS.fee)} membership, against a ${usd0(SAVINGS.jetCard)} an hour jet card: ${usd0(saved(25, SAVINGS.wholesaleHigh))} to ${usd0(saved(25, SAVINGS.wholesaleLow))} at 25 hours and ${usd0(saved(100, SAVINGS.wholesaleHigh))} to ${usd0(saved(100, SAVINGS.wholesaleLow))} at 100 hours. ${SAVINGS_BASIS} Your quote names the actual rate.` },
-  { q: "What are wholesale operator rates?", a: "The rate the operator quotes for the aircraft, passed to members on every trip. Fuel is included in the wholesale rate. Each quote shows one point to point total, taxes included: occupied and non occupied legs, positioning to your departure airport and on to your arrival airport. Subject to " + TAX_SHORT + "." },
+  { q: "What are wholesale operator rates?", a: "The rate the operator quotes for the aircraft, passed to members on every trip. Fuel is included in the wholesale rate. Each quote shows one point to point total, taxes included: occupied and non occupied legs, positioning to your departure airport and on to your arrival airport. " + REPO_NOTE + " Subject to " + TAX_SHORT + "." },
   { q: "Who do members pay for flights?", a: "The operator, directly, at the wholesale rate on each quote. EXJET charges only the membership." },
   { q: "How do members pay for flights?", a: `Directly to the operator, by card or wire. ${WIRE_LINE}` },
   NOTICE_FAQ,

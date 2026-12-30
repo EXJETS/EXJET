@@ -1,12 +1,13 @@
-// EXJET Membership. Dec 29 2026, EXJET: "3 membership tier 1 year 65k and 55k a year for 3 years and 45k a year
-// for 5 years". All memberships are paid up front ("All memberships are paid upfront", Dec 20), so the 3 year plan
-// is $165,000 at signing and the 5 year plan $225,000 at signing (the coordinator's reading, told to EXJET).
-// Replaces the earlier Dec 29 two plan set ($65,000, or $45,000 a year for 5 years). The fee is shown per year (P1Y).
-export const ANNUAL_FEE = 65000;
-export const MID_FEE = 55000;
+// EXJET Membership. Dec 30 2026, EXJET: "Member ship 55k 45k 35k", read as 1 year $55,000, 3 years at $45,000
+// a year and 5 years at $35,000 a year. All memberships are paid up front ("All memberships are paid upfront",
+// Dec 20), so the 3 year plan is $135,000 at signing and the 5 year plan $175,000 at signing (the coordinator's
+// reading). Replaces the Dec 29 set ($65,000; $55,000 a year for 3 years; $45,000 a year for 5 years).
+// The fee is shown per year (P1Y).
+export const ANNUAL_FEE = 55000;
+export const MID_FEE = 45000;
 export const MID_YEARS = 3;
 export const MID_TOTAL = MID_FEE * MID_YEARS;
-export const TERM_FEE = 45000;
+export const TERM_FEE = 35000;
 export const TERM_YEARS = 5;
 export const TERM_TOTAL = TERM_FEE * TERM_YEARS;
 const usd = (n: number) => "$" + n.toLocaleString("en-US");

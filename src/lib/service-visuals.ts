@@ -15,6 +15,8 @@ export const SERVICE_VISUALS: Record<SiteServiceKey, ServiceVisual> = {
   "dry-lease": { kind: "art", category: "super-midsize" },
   fractional: { kind: "art", category: "heavy" },
   membership: { kind: "card" },
+  chauffeur: { kind: "card" },
+  door: { kind: "card" },
   concierge: { kind: "photo", src: "/images/gulfstream-g450-coast.webp", alt: "Gulfstream G450 in flight along the coast" },
   bundle: { kind: "photo", src: "/images/gulfstream-g450-coast.webp", alt: "Gulfstream G450 in flight along the coast" },
   sale: { kind: "photo", src: "/images/gulfstream-g550-hills.webp", alt: "Gulfstream G550 in flight over hills" },

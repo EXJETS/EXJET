@@ -250,7 +250,7 @@ export const articles: Article[] = [
       { type: "h2", text: "One way charter" },
       {
         type: "p",
-        text: "On a one way charter you pay for the flight you take, plus any positioning needed to bring the aircraft to your departure airport and, in many cases, the repositioning flight that returns it to base. If the jet is based at your departure airport, you may effectively pay for a round trip: your occupied leg out and a positioning flight home.",
+        text: "On a one way charter you pay for the flight you take, plus any positioning needed to bring the aircraft to your departure airport and, in many cases, the repositioning flight that returns it to base. If the jet is based at your departure airport, you may effectively pay for a round trip: your occupied leg out and a positioning flight home. EXJET normally quotes one ways with no repositioning hours and bills repositioning only when a trip needs it, shown on the quote before you approve.",
       },
       {
         type: "p",
@@ -311,7 +311,7 @@ export const articles: Article[] = [
     faq: [
       {
         q: "Why is a one way private jet flight sometimes priced like a round trip?",
-        a: "If the aircraft must fly back to its base empty after your flight, the operator includes that repositioning time in the price, so the total can resemble a round trip.",
+        a: "If the aircraft must fly back to its base empty after your flight, the operator may include that repositioning time in the price, so the total can resemble a round trip. EXJET normally quotes one ways with no repositioning hours and bills repositioning only when a trip needs it, shown on the quote.",
       },
       {
         q: "Is it cheaper for the jet to wait or fly home during a round trip?",
@@ -1164,7 +1164,7 @@ export const articles: Article[] = [
       { type: "h2", text: "EXJET Membership" },
       {
         type: "p",
-        text: "EXJET Membership is $65,000 for 1 year, $55,000 a year for 3 years ($165,000 at signing), or $45,000 a year for 5 years ($225,000 at signing): wholesale operator rates and every confirmed one way, from ARGUS rated operators. No prepaid hours.",
+        text: "EXJET Membership is $55,000 for 1 year, $45,000 a year for 3 years ($135,000 at signing), or $35,000 a year for 5 years ($175,000 at signing): wholesale operator rates and every confirmed one way, from ARGUS rated operators. No prepaid hours.",
       },
     ],
     faq: [
@@ -1178,7 +1178,7 @@ export const articles: Article[] = [
       },
       {
         q: "How much does an EXJET membership cost?",
-        a: "EXJET Membership is $65,000 for 1 year, $55,000 a year for 3 years ($165,000 at signing), or $45,000 a year for 5 years ($225,000 at signing). Members get wholesale operator rates and every confirmed one way, from ARGUS rated operators.",
+        a: "EXJET Membership is $55,000 for 1 year, $45,000 a year for 3 years ($135,000 at signing), or $35,000 a year for 5 years ($175,000 at signing). Members get wholesale operator rates and every confirmed one way, from ARGUS rated operators.",
       },
     ],
   },
@@ -1213,14 +1213,44 @@ const TERMS: [string, string][] = [
   ["Using the Challenger 300 rates EXJET saw on the charter market over the past year,", "Using a Challenger 300 at EXJET's super midsize wholesale rate range as of December 2026,"],
   ["and the rates we saw on the charter market over the past year:", "at EXJET's super midsize wholesale rate range as of December 2026:"],
   ["All figures are illustrative.", "Rates are EXJET's wholesale rate ranges as of December 2026, not a quote."],
+  // Dec 30 2026, EXJET: "Member ship 55k 45k 35k": 1 year $55,000; 3 years $45,000 a year ($135,000 at signing);
+  // 5 years $35,000 a year ($175,000 at signing). The article files still carry the Dec 29 prices.
+  ["$45,000 a year paid as $225,000 at signing", "$35,000 a year paid as $175,000 at signing"],
+  ["$55,000 a year paid as $165,000 at signing", "$45,000 a year paid as $135,000 at signing"],
+  ["$65,000 1 year membership", "$55,000 1 year membership"],
+  ["$65,000 membership for 1 year", "$55,000 membership for 1 year"],
+  ["$65,000 a year membership", "$55,000 a year membership"],
+  ["$65,000 1 year fee", "$55,000 1 year fee"],
+  ["$65,000 a year fee", "$55,000 a year fee"],
+  ["$65,000 fee for 1 year", "$55,000 fee for 1 year"],
+  ["either $65,000 for a 1 year membership", "either $55,000 for a 1 year membership"],
+  ["At a $6,500 wholesale rate: $65,000 ÷ ($13,000 minus $6,500) = $65,000 ÷ $6,500 = 10.0 hours.", "At a $6,500 wholesale rate: $55,000 ÷ ($13,000 minus $6,500) = $55,000 ÷ $6,500 = 8.5 hours."],
+  ["At a $9,200 wholesale rate: $65,000 ÷ ($13,000 minus $9,200) = $65,000 ÷ $3,800 = 17.1 hours.", "At a $9,200 wholesale rate: $55,000 ÷ ($13,000 minus $9,200) = $55,000 ÷ $3,800 = 14.5 hours."],
+  ["For a $65,000 fee, a $13,000 card rate and a $9,200 member rate, that is 65,000 divided by 3,800, or about 17.1 hours.", "For a $55,000 fee, a $13,000 card rate and a $9,200 member rate, that is 55,000 divided by 3,800, or about 14.5 hours."],
+  ["the same math gives about 8.5 hours a year at $6,500 and 14.5 hours a year at $9,200, or 25.4 to 43.4 hours across the 3 years", "the same math gives about 6.9 hours a year at $6,500 and 11.8 hours a year at $9,200, or 20.8 to 35.5 hours across the 3 years"],
+  ["it gives about 6.9 hours a year at $6,500 and 11.8 hours a year at $9,200, or 34.6 to 59.2 hours across the 5 years, and the plan costs $100,000 less than five 1 year memberships at $65,000", "it gives about 5.4 hours a year at $6,500 and 9.2 hours a year at $9,200, or 26.9 to 46.1 hours across the 5 years, and the plan costs $100,000 less than five 1 year memberships at $55,000"],
+  ["between about 10 and 17 hours", "between about 8.5 and 14.5 hours"],
+  ["10 to 17", "8.5 to 14.5"],
+  ["$30,000 to $585,000", "$40,000 to $595,000"],
+  ["savings at 100 hours are $246,000 to $536,250 rather than $315,000 to $585,000", "savings at 100 hours are $256,000 to $546,250 rather than $325,000 to $595,000"],
 ];
+// Dec 30 2026: the article tables built on the $65,000 fee, recalculated for $55,000. Whole rows only.
+const ROWS: [string, string][] = [
+  ["25|$227,500|$295,000|$325,000|$30,000 to $97,500", "25|$217,500|$285,000|$325,000|$40,000 to $107,500"],
+  ["50|$390,000|$525,000|$650,000|$125,000 to $260,000", "50|$380,000|$515,000|$650,000|$135,000 to $270,000"],
+  ["75|$552,500|$755,000|$975,000|$220,000 to $422,500", "75|$542,500|$745,000|$975,000|$230,000 to $432,500"],
+  ["100|$715,000|$985,000|$1,300,000|$315,000 to $585,000", "100|$705,000|$975,000|$1,300,000|$325,000 to $595,000"],
+  ["$6,500|$6,987.50|10.8 hours", "$6,500|$6,987.50|9.1 hours"],
+  ["$9,200|$9,890|20.9 hours", "$9,200|$9,890|17.7 hours"],
+];
+const row = (r: string[]) => { const m = ROWS.find(([a]) => a === r.join("|")); return m ? m[1].split("|") : r; };
 const terms = (t: string) => TERMS.reduce((x, [a, b]) => x.split(a).join(b), t);
 for (const a of articles) {
   a.description = terms(a.description);
   a.summary = a.summary && terms(a.summary);
   a.faq = a.faq.map((f) => ({ q: f.q, a: terms(f.a) }));
   a.body = a.body.map((b) =>
-    b.type === "ul" ? { ...b, items: b.items.map(terms) } : b.type === "table" ? { ...b, rows: b.rows.map((r) => r.map(terms)) } : { ...b, text: terms(b.text) },
+    b.type === "ul" ? { ...b, items: b.items.map(terms) } : b.type === "table" ? { ...b, rows: b.rows.map((r) => row(r).map(terms)) } : { ...b, text: terms(b.text) },
   );
 }
 for (const a of articles) {

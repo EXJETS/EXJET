@@ -185,7 +185,7 @@ export function OneDesk({ exclude, fine }: { exclude: SiteServiceKey | string; f
 
 /** A section: caption, Michroma title, optional line and an All link. */
 export function XSection({ cap, title, intro, href, label = "All", mist = false, id, children }: {
-  cap?: string; title: string; intro?: string; href?: string; label?: string; mist?: boolean; id?: string; children: React.ReactNode;
+  cap?: string; title: string; intro?: string; href?: string; label?: string; mist?: boolean; id?: string; children?: React.ReactNode;
 }) {
   return (
     <section id={id} className={`e-sec${mist ? " e-mist" : ""}`}>
@@ -200,7 +200,7 @@ export function XSection({ cap, title, intro, href, label = "All", mist = false,
   );
 }
 
-const SVC_ICON: Record<string, string> = { charter: "plane", "empty-legs": "tko", membership: "gem", concierge: "bed", bundle: "bell", sale: "swap", group: "users", cargo: "box" };
+const SVC_ICON: Record<string, string> = { charter: "plane", "empty-legs": "tko", chauffeur: "car", door: "pin", membership: "gem", concierge: "bed", bundle: "bell", sale: "swap", group: "users", cargo: "box" };
 
 /** The services as hairline cards. */
 export function ServiceCards({ exclude }: { exclude?: SiteServiceKey | string }) {

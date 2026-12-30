@@ -6,6 +6,7 @@ import { routes } from "@/content/routes";
 import { fromPrice, className } from "@/lib/destinations";
 import { articles, HIDDEN_ARTICLE_SLUGS } from "@/content/articles";
 import { SAVINGS, saved, breakEvenHours } from "@/lib/member-savings";
+import { ANNUAL_FEE, MID_FEE, MID_TOTAL, MID_YEARS, TERM_FEE, TERM_TOTAL, TERM_YEARS } from "@/lib/membership";
 import { XI } from "@/components/x/icons";
 import { XCONC } from "@/components/x/nav";
 import { FLEET } from "@/components/x/cards";
@@ -32,7 +33,7 @@ export function More({ href, label }: { href: string; label: string }) {
 }
 
 export function Proof() {
-  const P: [string, string][] = [["285", "ARGUS rated operators"], ["2,600+", "jets in the network"], ["Part 135", "certificated operators only"], CONCIERGE_SHOWN ? ["1 request", "jet, hotel, car and driver"] : ["$65,000", "membership, a year"]];
+  const P: [string, string][] = [["285", "ARGUS rated operators"], ["2,600+", "jets in the network"], ["Part 135", "certificated operators only"], CONCIERGE_SHOWN ? ["1 request", "jet, hotel, car and driver"] : [usd0(ANNUAL_FEE), "membership, a year"]];
   return <div className="e-wrap"><div className="e-proof">{P.map(([b, s]) => <div key={s}><b>{b}</b><span>{s}</span></div>)}</div></div>;
 }
 
@@ -41,11 +42,13 @@ const SVC4: Record<string, [string, string, string]> = {
   "empty-legs": ["tko", "/empty-legs", "See one ways"],
   membership: ["gem", "/membership", "See the plans"],
   sale: ["swap", "/jets-for-sale", "Buy or sell"],
+  chauffeur: ["car", "/services#chauffeur", "How it works"],
+  door: ["pin", "/services#door-to-door", "How it works"],
 };
-/** The four services (Dec 25 2026), one tile each, four across on desktop and two on tablet. */
+/** The services (Dec 30 2026), one tile each, three across on desktop and two on tablet. */
 export function FourServices() {
   const list = SITE_SERVICES.filter((s) => s.key in SVC4);
-  const short: Record<string, string> = { membership: "Wholesale operator rates, every confirmed one way and up to $5,000 a year of damage cover. From $45,000 a year." };
+  const short: Record<string, string> = { membership: `Wholesale operator rates, every confirmed one way and up to $5,000 a year of damage cover. From ${usd0(TERM_FEE)} a year.` };
   return (
     <section className="e-sec e-svc4s" aria-label="Services"><div className="e-wrap">
       <div className="e-svc4">
@@ -75,9 +78,9 @@ export function MemberSplit() {
         <h2>Fly at wholesale operator rates.</h2>
         <p className="e-lead">Members pay operators directly at wholesale rates, see every confirmed one way first, get on and off market aircraft intelligence, and have up to $5,000 a year of incidental damage covered.</p>
         <div className="e-plans">
-          <div className="e-plan"><div><b>$65,000</b><span>A year, paid at signing</span></div><em>1 year</em></div>
-          <div className="e-plan"><div><b>$55,000 a year</b><span>Paid as $165,000 at signing</span></div><em>3 years</em></div>
-          <div className="e-plan"><div><b>$45,000 a year</b><span>Paid as $225,000 at signing</span></div><em>5 years</em></div>
+          <div className="e-plan"><div><b>{usd0(ANNUAL_FEE)}</b><span>A year, paid at signing</span></div><em>1 year</em></div>
+          <div className="e-plan"><div><b>{usd0(MID_FEE)} a year</b><span>Paid as {usd0(MID_TOTAL)} at signing</span></div><em>{MID_YEARS} years</em></div>
+          <div className="e-plan"><div><b>{usd0(TERM_FEE)} a year</b><span>Paid as {usd0(TERM_TOTAL)} at signing</span></div><em>{TERM_YEARS} years</em></div>
         </div>
         <div className="e-save"><b>Save up to {usd0(top)} on 100 hours.</b><span>{SAVINGS.aircraft}, member against a {usd0(SAVINGS.jetCard)} an hour jet card. Break even after {(breakEvenHours(SAVINGS.wholesaleLow) ?? 0).toFixed(1)} to {(breakEvenHours(SAVINGS.wholesaleHigh) ?? 0).toFixed(1)} hours.</span></div>
         <div className="e-acts"><Link href="/membership#apply" className="e-btn">Apply for membership</Link><Link href="/membership#savings" className="e-lnk">See the savings<XI n="cr" style={{ width: 16, height: 16 }} /></Link></div>

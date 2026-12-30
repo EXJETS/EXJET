@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url("/legal/terms", 0.2), url("/legal/privacy", 0.2), url("/legal/marketplace", 0.2), url("/legal/refunds", 0.2), url("/legal/cookies", 0.2), url("/legal/acceptable-use", 0.2), url("/legal/accessibility", 0.2), url("/legal/privacy-choices", 0.2), url("/legal/membership", 0.2),
   ];
   const cats = CATEGORIES.map((c) => url(`/categories/${c.slug}`, 0.8));
-  const svcs = SITE_SERVICES.map((s) => url(s.href, 0.9));
+  const svcs = SITE_SERVICES.filter((s) => !s.href.includes("#")).map((s) => url(s.href, 0.9));
   const arts = articles.map((a) => url(`/insights/${a.slug}`, 0.6, new Date(a.updatedAt ?? a.publishedAt)));
   const rts = routes.map((r) => url(`/routes/${r.slug}`, 0.6));
   const cits = cities.map((c) => url(`/private-jet-charter/${c.slug}`, 0.8, new Date("2026-12-21")));
