@@ -4,10 +4,12 @@ import { dateTime, RFQ_STATUS, TRIP_TYPES, type Leg } from "@/lib/format";
 import { categoryName } from "@/lib/catalog";
 import { StatusPill } from "@/components/Badges";
 import { AdminTitle, Table, td, rfqTone } from "../_ui/Table";
+import { requireAdmin } from "@/lib/session";
 
 type Row = { ref: string; trip_type: keyof typeof TRIP_TYPES; legs: Leg[]; passengers: number; category: string | null; status: string; sla_due_at: string | null; created_at: string; email: string; quotes: number };
 
 export default async function AdminRfqs({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
+  await requireAdmin();
   const { status } = await searchParams;
   const valid = status && status in RFQ_STATUS ? status : undefined;
   const rows = await q<Row>(

@@ -9,17 +9,17 @@ import { sendEmail, sendSms, deliveryMode } from "./mail";
 import { logEvent } from "./events";
 import { onKycSubmitted } from "./automation";
 import { TERMS_VERSION } from "./catalog";
+import { safeNext } from "./safe-next";
 
 export type FormState = { error?: string; ok?: string; testCode?: string; fields?: Record<string, string> } | undefined;
 
-// Only same-site paths may be used as a post sign in destination.
-function safeNext(v: FormDataEntryValue | null, fallback = "/account") {
-  const s = typeof v === "string" ? v : "";
-  return s.startsWith("/") && !s.startsWith("//") && !s.startsWith("/\\") ? s : fallback;
-}
 
 // Test mode shows codes on screen when no email or SMS provider is set.
 // Never in production.
+function adminEmails() {
+  return (process.env.ADMIN_EMAILS || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+}
+
 function canShowTestCode(kind: "email" | "sms") {
   if (process.env.VERCEL_ENV === "production") return false;
   const m = deliveryMode();
@@ -76,8 +76,8 @@ export async function signupAction(_: FormState, fd: FormData): Promise<FormStat
   const exists = await one("select 1 from users where email = $1", [d.email]);
   if (exists) return { error: "An account with this email already exists. Sign in instead.", fields: keep };
 
-  const admins = (process.env.ADMIN_EMAILS || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
-  const role = admins.includes(d.email) ? "admin" : "client";
+  // Admin rights are granted only after the email code is confirmed (verifyCodeAction).
+  const role = "client";
   const [u] = await q<{ id: string }>(
     `insert into users (email, password_hash, role, account_type, first_name, middle_name, last_name, company_name, phone, date_of_birth,
       terms_version, terms_accepted_at, sms_consent_at, marketing_opt_in)
@@ -163,6 +163,10 @@ export async function verifyCodeAction(_: FormState, fd: FormData): Promise<Form
   }
   await q("update verification_codes set consumed_at = now() where id = $1", [row.id]);
   await q(`update users set ${channel === "email" ? "email_verified_at" : "phone_verified_at"} = now() where id = $1`, [user.id]);
+  if (channel === "email" && user.role === "client" && adminEmails().includes(user.email.toLowerCase())) {
+    await q("update users set role = 'admin' where id = $1", [user.id]);
+    await logEvent("user.admin_granted", null, user.email, {});
+  }
   await logEvent(`verify.${channel}`, null, user.email, {});
   const fresh = (await currentUser()) as User;
   const v = verificationState(fresh);

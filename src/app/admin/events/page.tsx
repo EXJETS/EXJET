@@ -1,10 +1,12 @@
 import { q } from "@/lib/db";
 import { dateTime } from "@/lib/format";
 import { AdminTitle, Table, td } from "../_ui/Table";
+import { requireAdmin } from "@/lib/session";
 
 type Ev = { id: string; kind: string; ref: string | null; actor: string | null; payload: Record<string, unknown>; created_at: string };
 
 export default async function AdminEvents({ searchParams }: { searchParams: Promise<{ kind?: string }> }) {
+  await requireAdmin();
   const { kind } = await searchParams;
   const rows = await q<Ev>(`select * from events ${kind ? "where kind like $1" : ""} order by created_at desc limit 300`, kind ? [`${kind}%`] : []);
   return (

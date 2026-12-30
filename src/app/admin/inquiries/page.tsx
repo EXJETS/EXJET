@@ -4,10 +4,12 @@ import { getService } from "@/lib/catalog";
 import { StatusPill } from "@/components/Badges";
 import { AdminTitle, Table, td } from "../_ui/Table";
 import { setInquiryStatus } from "../actions";
+import { requireAdmin } from "@/lib/session";
 
 type Inq = { id: string; ref: string; service: string; name: string; email: string; phone: string | null; company: string | null; details: Record<string, string>; inbox: string; status: string; created_at: string };
 
 export default async function AdminInquiries() {
+  await requireAdmin();
   const rows = await q<Inq>("select * from inquiries order by (status = 'closed'), created_at desc limit 200");
   return (
     <>
@@ -19,7 +21,7 @@ export default async function AdminInquiries() {
             <td className={td}>{getService(r.service)?.name ?? (r.service === "membership" ? "Membership" : r.service)}<p className="muted text-[12px]">{r.inbox}</p></td>
             <td className={td}>{r.name}{r.company ? `, ${r.company}` : ""}<p className="muted break-all text-[12px]">{r.email}{r.phone ? `, ${r.phone}` : ""}</p></td>
             <td className={`${td} max-w-[320px] text-[13px]`}>
-              {Object.entries(r.details).filter(([, v]) => v).map(([k, v]) => <p key={k}><span className="muted">{k.replace(/_/g, " ")}:</span> {String(v)}</p>)}
+              {Object.entries(r.details).filter(([k, v]) => v && !k.startsWith("_")).map(([k, v]) => <p key={k}><span className="muted">{k.replace(/_/g, " ")}:</span> {String(v)}</p>)}
             </td>
             <td className={td}>
               <StatusPill tone={r.status === "new" ? "warn" : r.status === "closed" ? "neutral" : "dark"}>{r.status.replace("_", " ")}</StatusPill>

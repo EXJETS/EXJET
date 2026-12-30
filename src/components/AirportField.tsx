@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
-import { MapPin } from "lucide-react";
+import { Runway } from "@/components/icons";
 import { findAirport, searchAirports } from "@/lib/airports";
 
 // Airport combobox. Accepts a known airport by code, city or name, or any
@@ -23,6 +23,9 @@ export function AirportField({ label, value, onChange, placeholder, icon, classN
 
   function pick(code: string) { onChange(code); setQ(display(code)); setOpen(false); }
   function commit() {
+    // Leaving the field after a pick keeps the pick. Without this, the first
+    // airport in the default list replaced the chosen one on blur.
+    if (value && q === display(value)) return setOpen(false);
     const raw = q.trim().toUpperCase();
     if (/^[A-Z0-9]{3,4}$/.test(raw)) return pick(findAirport(raw)?.code ?? raw);
     if (list[0] && q.trim()) return pick(list[0].code);
@@ -33,9 +36,9 @@ export function AirportField({ label, value, onChange, placeholder, icon, classN
   return (
     <div ref={ref} className={`relative ${className}`}>
       <label htmlFor={id} className="flex h-full cursor-text items-center gap-3 px-3.5 py-2.5">
-        <span className="text-palladium">{icon ?? <MapPin size={16} />}</span>
+        <span className="text-palladium">{icon ?? <Runway size={16} />}</span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">{label}</span>
+          <span className="caption block leading-none mb-1.5">{label}</span>
           <input id={id} role="combobox" aria-expanded={open} aria-controls={`${id}-list`} autoComplete="off"
             className="w-full truncate bg-transparent text-[15px] font-medium outline-none placeholder:font-normal placeholder:text-palladium"
             placeholder={placeholder} value={q}
@@ -51,12 +54,12 @@ export function AirportField({ label, value, onChange, placeholder, icon, classN
         </span>
       </label>
       {open && list.length > 0 && (
-        <ul id={`${id}-list`} role="listbox" className="absolute left-0 right-0 top-full z-30 mt-1 min-w-[300px] overflow-hidden rounded-xl border border-platinum bg-white p-1 shadow-[0_12px_40px_-12px_rgba(0,0,0,.25)]">
+        <ul id={`${id}-list`} role="listbox" className="absolute left-0 right-0 top-full z-30 mt-1 overflow-hidden rounded-lg border border-line bg-white p-1 shadow-[0_12px_40px_-12px_rgba(0,0,0,.25)]">
           {list.map((a, i) => (
             <li key={a.code} role="option" aria-selected={i === active}>
               <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => pick(a.code)} onMouseEnter={() => setActive(i)}
                 className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left ${i === active ? "bg-mist" : ""}`}>
-                <span className="code w-12 shrink-0 rounded border border-platinum bg-white py-0.5 text-center text-[12px] font-medium">{a.code}</span>
+                <span className="code w-12 shrink-0 rounded border border-line bg-white py-0.5 text-center text-[12px] font-medium">{a.code}</span>
                 <span className="min-w-0">
                   <span className="block truncate text-[14px] font-medium">{a.name}</span>
                   <span className="block truncate text-[12px] text-graphite">{a.city}</span>

@@ -3,12 +3,14 @@ import { dateShort, dateTime } from "@/lib/format";
 import { Notice } from "@/components/Section";
 import { AdminTitle } from "../_ui/Table";
 import { reviewKyc } from "../actions";
+import { requireAdmin } from "@/lib/session";
 
 type U = { id: string; email: string; first_name: string | null; middle_name: string | null; last_name: string | null; date_of_birth: string | null; phone: string | null;
   email_verified_at: string | null; phone_verified_at: string | null; created_at: string };
 type Doc = { user_id: string; doc_type: string; file_name: string; file_size: number; sha256: string; storage: string; created_at: string };
 
 export default async function AdminKyc({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+  await requireAdmin();
   const { error } = await searchParams;
   const users = await q<U>("select * from users where kyc_status = 'submitted' order by created_at");
   const docs = users.length ? await q<Doc>("select * from kyc_documents where user_id = any($1::uuid[]) order by created_at", [users.map((u) => u.id)]) : [];

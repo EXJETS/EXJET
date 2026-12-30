@@ -1,10 +1,21 @@
-// Estimates shown during booking, before operators quote. Rates are EXJET's
-// own published starting rates (Dec 2026, before FET). A class with a null
-// rate shows "Quote on request". Change the numbers here; every page reads
-// them from this file. Estimates never replace an operator's quote.
+// Estimates shown during booking, before operators quote. RETAIL_RATES are
+// public on demand starting rates per hour, before 7.5% FET, from a published
+// retail source (low end of each class, reviewed Nov 2026, FET removed and
+// rounded to $100). They already cover repositioning, so nothing is added for it.
+// A class with a null rate shows "Quote on request". Change the numbers here;
+// every page reads them from this file. Estimates never replace an operator's quote.
 import type { CategorySlug } from "./catalog";
 import { findAirport } from "./airports";
 import type { Leg } from "./format";
+
+export const RETAIL_RATES: Record<CategorySlug, number | null> = {
+  light: 7100,
+  midsize: 7700,
+  "super-midsize": 9000,
+  heavy: 11500,
+  "ultra-long-range": 17400,
+  vip: null,
+};
 
 export type ClassSpec = {
   slug: CategorySlug;
@@ -17,12 +28,12 @@ export type ClassSpec = {
 };
 
 export const CLASS_SPECS: Record<CategorySlug, ClassSpec> = {
-  light: { slug: "light", maxSeats: 7, bags: 6, rangeNm: 1900, cruiseKts: 420, ratePerHour: null, photo: null },
-  midsize: { slug: "midsize", maxSeats: 9, bags: 8, rangeNm: 2500, cruiseKts: 440, ratePerHour: 6500, photo: null },
-  "super-midsize": { slug: "super-midsize", maxSeats: 10, bags: 10, rangeNm: 3200, cruiseKts: 465, ratePerHour: 6500, photo: "/images/bombardier-challenger-3500-water.webp" },
-  heavy: { slug: "heavy", maxSeats: 14, bags: 14, rangeNm: 4000, cruiseKts: 470, ratePerHour: 7500, photo: null },
-  "ultra-long-range": { slug: "ultra-long-range", maxSeats: 16, bags: 18, rangeNm: 6500, cruiseKts: 488, ratePerHour: 10000, photo: "/images/gulfstream-g700-water.webp" },
-  vip: { slug: "vip", maxSeats: 50, bags: 30, rangeNm: 5500, cruiseKts: 460, ratePerHour: null, photo: null },
+  light: { slug: "light", maxSeats: 7, bags: 6, rangeNm: 1900, cruiseKts: 420, ratePerHour: RETAIL_RATES["light"], photo: null },
+  midsize: { slug: "midsize", maxSeats: 9, bags: 8, rangeNm: 2500, cruiseKts: 440, ratePerHour: RETAIL_RATES["midsize"], photo: "/images/cessna-citation-xls-mountains.webp" },
+  "super-midsize": { slug: "super-midsize", maxSeats: 10, bags: 10, rangeNm: 3200, cruiseKts: 465, ratePerHour: RETAIL_RATES["super-midsize"], photo: "/images/bombardier-challenger-3500-water.webp" },
+  heavy: { slug: "heavy", maxSeats: 14, bags: 14, rangeNm: 4000, cruiseKts: 470, ratePerHour: RETAIL_RATES["heavy"], photo: "/images/gulfstream-g450-coast.webp" },
+  "ultra-long-range": { slug: "ultra-long-range", maxSeats: 16, bags: 18, rangeNm: 6500, cruiseKts: 488, ratePerHour: RETAIL_RATES["ultra-long-range"], photo: "/images/gulfstream-g550-hills.webp" },
+  vip: { slug: "vip", maxSeats: 50, bags: 30, rangeNm: 5500, cruiseKts: 460, ratePerHour: RETAIL_RATES["vip"], photo: null },
 };
 
 export const FET_RATE = 0.075;
@@ -49,17 +60,54 @@ export function legEstimates(legs: Pick<Leg, "from" | "to">[], cls: CategorySlug
   });
 }
 
-export type TripEstimate = { hours: number | null; base: number | null; fet: number | null; total: number | null; complete: boolean };
+// EXJET Dec 29 2026: "US departures are subject to Segment tax and 7.5% FET within 225Sm from the US border".
+// 26 U.S.C. 4262: the 7.5% tax and the segment tax apply within the US and between the US and points in
+// Canada or Mexico within 225 miles of the border. Other international trips pay a per passenger tax instead.
+// Every non US airport in AIRPORTS today is outside that zone; add zone airports here if any are listed.
+const US_PREFIXES = ["K", "PA", "PH", "PG", "TJ", "TI"];
+const ZONE_225: string[] = [];
+const taxable = (code: string) => { const c = code.toUpperCase(); return US_PREFIXES.some((p) => c.startsWith(p)) || ZONE_225.includes(c); };
+const usAirport = (code: string) => US_PREFIXES.some((p) => code.toUpperCase().startsWith(p));
+/** True when every leg is US domestic or between the US and the 225 mile zone. */
+export function fetApplies(legs: Pick<Leg, "from" | "to">[]): boolean {
+  return legs.length > 0 && legs.every((l) => taxable(l.from) && taxable(l.to) && (usAirport(l.from) || usAirport(l.to)));
+}
+export const TAX_SHORT = "7.5% FET and segment tax on US flights, including Canada and Mexico within 225 miles of the US border";
+export const TAX_LINE = "The 7.5% federal excise tax (FET) and the per passenger segment tax apply to flights within the US and between the US and points in Canada or Mexico within 225 miles of the US border. Other international flights carry a per passenger international tax instead.";
+
+// EXJET Dec 30 2026: "International trips are round trip unless using a foreign operator based there".
+// An international one way is estimated as a round trip: the return leg is added to the billed hours.
+export const INTL_ROUND_TRIP = "International trips are priced as round trips, because the jet flies home, unless a foreign operator with a jet based there can fly it.";
+// EXJET Dec 30 2026: repositioning is charged at "25-75%" off, or at cost. Estimates take the smallest discount.
+export const REPO_DISCOUNT_MIN = 0.25;
+export const INTL_EST_NOTE = "This estimate bills the return leg at 25% off. EXJET charges repositioning at 25% to 75% off the occupied hourly rate, or at cost, so your quote can be lower.";
+/** True for a one way (the trip ends away from where it starts) that leaves or enters the US. */
+export function intlOneWay(legs: Pick<Leg, "from" | "to">[]): boolean {
+  if (!legs.length || legs[legs.length - 1].to.toUpperCase() === legs[0].from.toUpperCase()) return false;
+  return legs.some((l) => !usAirport(l.from) || !usAirport(l.to));
+}
+
+/** hours is flight time; billedHours adds the return leg when an international one way is priced as a round trip. */
+export type TripEstimate = { hours: number | null; billedHours: number | null; returnHours: number; roundTrip: boolean; base: number | null; fet: number | null; total: number | null; complete: boolean; taxed: boolean };
 
 export function tripEstimate(legs: Pick<Leg, "from" | "to">[], cls: CategorySlug | ""): TripEstimate {
   const spec = cls ? CLASS_SPECS[cls] : undefined;
   const est = legEstimates(legs, cls);
   const complete = est.length > 0 && est.every((e) => e.hours !== null);
   const hours = complete ? est.reduce((s, e) => s + Math.max(MIN_HOURS_PER_LEG, e.hours! + (e.fuelStop ? 0.75 : 0)), 0) : null;
-  if (!spec?.ratePerHour || hours === null) return { hours, base: null, fet: null, total: null, complete };
-  const base = Math.round((hours * spec.ratePerHour) / 100) * 100;
-  const fet = Math.round(base * FET_RATE);
-  return { hours, base, fet, total: base + fet, complete };
+  const taxed = fetApplies(legs);
+  const roundTrip = complete && intlOneWay(legs);
+  let returnHours = 0;
+  if (roundTrip && hours !== null) {
+    const back = legEstimates([{ from: legs[legs.length - 1].to, to: legs[0].from }], cls)[0];
+    returnHours = back && back.hours !== null ? Math.max(MIN_HOURS_PER_LEG, back.hours + (back.fuelStop ? 0.75 : 0)) : 0;
+  }
+  const billedHours = hours === null ? null : hours + returnHours;
+  if (!spec?.ratePerHour || hours === null || billedHours === null) return { hours, billedHours, returnHours, roundTrip, base: null, fet: null, total: null, complete, taxed };
+  // The return leg is repositioning, billed at the smallest repositioning discount.
+  const base = Math.round(((hours + returnHours * (1 - REPO_DISCOUNT_MIN)) * spec.ratePerHour) / 100) * 100;
+  const fet = taxed ? Math.round(base * FET_RATE) : 0;
+  return { hours, billedHours, returnHours, roundTrip, base, fet, total: base + fet, complete, taxed };
 }
 
 export function usd(n: number | null | undefined) {

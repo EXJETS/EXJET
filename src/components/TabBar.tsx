@@ -1,34 +1,20 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PlaneTakeoff, LayoutGrid, Ticket, MessageSquare, CircleUserRound } from "lucide-react";
+import { hideTabBar } from "./chrome-routes";
+import { XTABS } from "./x/nav";
+import { XI } from "./x/icons";
 
-const TABS = [
-  { href: "/", label: "Book", icon: PlaneTakeoff, match: (p: string) => p === "/" || p.startsWith("/book") },
-  { href: "/search", label: "Fleet", icon: LayoutGrid, match: (p: string) => p.startsWith("/search") || p.startsWith("/jets/") || p.startsWith("/categories") },
-  { href: "/trips", label: "Trips", icon: Ticket, match: (p: string) => p.startsWith("/trips") },
-  { href: "/inbox", label: "Inbox", icon: MessageSquare, match: (p: string) => p.startsWith("/inbox") },
-  { href: "/account", label: "Account", icon: CircleUserRound, match: (p: string) => p.startsWith("/account") || p.startsWith("/login") || p.startsWith("/signup") },
-];
-
+// Phone tab bar from the EXJET booking design (Dec 17 2026): Charter, Fleet, One ways, Member, Trips.
 export function TabBar() {
   const path = usePathname();
-  if (path.startsWith("/admin") || path.startsWith("/book")) return null;
+  if (hideTabBar(path)) return null;
   return (
-    <nav aria-label="App" className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-platinum bg-white/95 backdrop-blur-md lg:hidden">
-      <ul className="grid grid-cols-5">
-        {TABS.map(({ href, label, icon: Icon, match }) => {
-          const on = match(path);
-          return (
-            <li key={href}>
-              <Link href={href} aria-current={on ? "page" : undefined} className={`flex flex-col items-center gap-1 pb-1.5 pt-2 text-[11px] font-medium ${on ? "text-ink" : "text-palladium"}`}>
-                <Icon size={20} strokeWidth={on ? 1.9 : 1.5} />
-                {label}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+    <nav aria-label="App" className="x-tb">
+      {XTABS.map((t) => {
+        const on = t.match(path);
+        return <Link key={t.href} href={t.href} className={on ? "x-on" : undefined} aria-current={on ? "page" : undefined}><XI n={t.icon} />{t.tab}</Link>;
+      })}
     </nav>
   );
 }

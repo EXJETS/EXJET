@@ -1,36 +1,34 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { SERVICE_ICONS } from "@/lib/content-helpers";
-import { SERVICE_LINES } from "@/lib/services";
-import type { ServiceSlug } from "@/lib/catalog";
+import { SITE_SERVICES } from "@/lib/site-services";
 import { PageHead } from "@/components/Section";
+import { ClosingCta, ServiceTiles } from "@/components/brand/Editorial";
+import { XSection } from "@/components/x/page";
+import { FleetRail, HowCharter } from "@/components/x/cards";
+import { JsonLd, absUrl, breadcrumbs } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Charter Services",
-  description: "EXJET books private jet charter, airliner charter for groups and air cargo charter worldwide. Each flight runs with a certificated operator.",
+  title: "Services",
+  description: "EXJET services: aircraft sourcing, confirmed one ways, chauffeur service, aircraft sales and acquisition data, door to door coordination, and membership. Members get wholesale rates on all but aircraft sales and acquisitions.",
   alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
+  const list = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "EXJET services",
+    itemListElement: SITE_SERVICES.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.label, url: absUrl(s.href) })),
+  };
   return (
     <>
-      <PageHead eyebrow="Services" title="Three ways to charter with EXJET" intro="Private jets for you and your team, airliners for large groups and freighters for cargo. One request gets quotes from certificated operators." />
-      <div className="wrap grid gap-4 py-12 lg:grid-cols-3">
-        {SERVICE_LINES.map((s) => {
-          const Icon = SERVICE_ICONS[s.slug as ServiceSlug];
-          return (
-            <Link key={s.slug} href={`/${s.slug}`} className="card card-hover group flex flex-col p-6">
-              <span className="grid h-9 w-9 place-items-center rounded-md border border-platinum"><Icon size={16} /></span>
-              <h2 className="h3 mt-5">{s.name}</h2>
-              <p className="muted mt-1 flex-1 text-[14px] leading-relaxed">{s.seoDescription}</p>
-              <span className="mt-5 inline-flex items-center gap-1 text-[14px] font-semibold">
-                Explore {s.nav.toLowerCase()} <ArrowRight size={16} className="transition group-hover:translate-x-0.5" />
-              </span>
-            </Link>
-          );
-        })}
-      </div>
+      <JsonLd data={[list, breadcrumbs([["Services", "/services"]])]} />
+      <PageHead eyebrow="Services" title="Five services. One desk." intro="Aircraft sourcing, confirmed one ways, chauffeur service, aircraft sales and acquisition data, and door to door coordination. Members get wholesale rates on all of them except aircraft sales and acquisitions." />
+      <XSection cap="EXJET" title="Six services"><ServiceTiles /></XSection>
+      <XSection id="chauffeur" cap="Chauffeur service" title="A car at each end of the flight." intro="Chauffeur service is arranged with your trip, planeside or at the FBO. Members get wholesale rates. The price is shown on your quote before you approve, and it is not part of the membership fee." />
+      <XSection id="door-to-door" cap="Door to door coordination" title="One desk from your door to theirs." intro="EXJET plans the whole trip: the aircraft, the FBO at each end, the chauffeur and the timing between them. Members get wholesale rates, shown on the quote before you approve." />
+      <XSection cap="Aircraft sourcing" title="How it works"><HowCharter /></XSection>
+      <XSection cap="The fleet" title="Aircraft categories" href="/fleet"><FleetRail /></XSection>
+      <ClosingCta />
     </>
   );
 }

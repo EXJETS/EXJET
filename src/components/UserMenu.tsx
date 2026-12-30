@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-export function UserMenu({ name, admin }: { name: string; admin: boolean }) {
+export function UserMenu({ name, admin, extra = [] }: { name: string; admin: boolean; extra?: [string, string][] }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -14,15 +14,15 @@ export function UserMenu({ name, admin }: { name: string; admin: boolean }) {
   return (
     <div className="relative" ref={ref}>
       <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Account menu"
-        className="grid h-8 w-8 place-items-center rounded-full bg-[conic-gradient(from_180deg,#0b1a33,#1f4fa3,#c6cbd3,#0b1a33)] text-[11px] font-semibold text-white ring-2 ring-white">
+        className="grid h-11 w-11 place-items-center rounded-full bg-white text-[13px] font-semibold text-navy lg:h-9 lg:w-9 ring-1 ring-white/40">
         {initials}
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl border border-platinum bg-white py-1.5 text-[14px] shadow-[0_8px_30px_-8px_rgba(0,0,0,.2)]">
+        <div className="absolute right-0 mt-2 w-60 overflow-hidden rounded-lg border border-line bg-white py-1.5 text-[14px] text-ink shadow-[0_8px_30px_-8px_rgba(0,0,0,.2)]">
           <p className="truncate px-3 py-2 font-medium">{name}</p>
           <div className="divider my-1" />
           {[
-            ["/book", "Book a jet"], ["/trips", "Trips"], ["/inbox", "Inbox"], ["/account", "Account settings"], ["/jets-for-sale/list", "List a jet for sale"],
+            ["/", "Book a flight"], ["/trips", "My trips"], ...extra, ["/account", "Account settings"],
             ...(admin ? [["/admin", "Operations console"]] : []),
           ].map(([href, label]) => (
             <Link key={href} href={href} onClick={() => setOpen(false)} className="mx-1.5 block rounded-md px-2.5 py-2 text-graphite hover:bg-mist hover:text-ink">{label}</Link>

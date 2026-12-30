@@ -5,6 +5,7 @@ import { categoryName } from "@/lib/catalog";
 import { StatusPill } from "@/components/Badges";
 import { AdminTitle } from "../_ui/Table";
 import { reviewListing } from "../actions";
+import { requireAdmin } from "@/lib/session";
 
 type L = { id: string; slug: string; type: string; category: string; year: number | null; serial: string | null; total_time_hours: number | null; location: string | null;
   price_cents: string | null; price_on_request: boolean; seller_role: string | null; documents: { kind: string; file: string }[]; status: string; sample: boolean; created_at: string; email: string | null };
@@ -12,6 +13,7 @@ type L = { id: string; slug: string; type: string; category: string; year: numbe
 const REQUIRED = [["ownership", "Proof of ownership"], ["mandate", "Mandate or representative agreement"], ["maintenance", "Maintenance records"]] as const;
 
 export default async function AdminListings() {
+  await requireAdmin();
   const rows = await q<L>(`select l.*, u.email from sale_listings l left join users u on u.id = l.submitted_by
     order by array_position(array['pending','live','sold','rejected'], l.status), l.created_at desc limit 200`);
   return (
@@ -34,7 +36,7 @@ export default async function AdminListings() {
                 <p className="muted text-[13px]">Submitted {dateShort(l.created_at)}{l.email ? ` by ${l.email}` : ""}{l.seller_role ? ` (${l.seller_role})` : ""}</p>
                 <ul className="mt-3 flex flex-wrap gap-2 text-[13px]">
                   {REQUIRED.map(([k, label]) => (
-                    <li key={k} className={`rounded-full px-3 py-1 ${kinds.has(k) ? "bg-[#e7f3ec] text-ok" : "bg-[#f8e6e5] text-bad"}`}>{label}: {kinds.has(k) ? "on file" : "missing"}</li>
+                    <li key={k} className={`rounded-sm px-3 py-1 ${kinds.has(k) ? "bg-[#e7f3ec] text-ok" : "bg-[#f8e6e5] text-bad"}`}>{label}: {kinds.has(k) ? "on file" : "missing"}</li>
                   ))}
                 </ul>
               </div>

@@ -21,7 +21,7 @@ export function ImportForm({ templates }: { templates: Record<"aircraft" | "oper
           </label>
         ))}
       </div>
-      <div className="rounded-xl bg-mist p-3 text-[13px]">
+      <div className="rounded-lg bg-mist p-3 text-[13px]">
         <p className="font-semibold">Columns</p>
         <p className="mt-1 break-all font-mono text-graphite">{template}</p>
         <a download={`exjet-${kind}-template.csv`} href={`data:text/csv;charset=utf-8,${encodeURIComponent(template + "\n")}`} className="mt-2 inline-block font-semibold underline underline-offset-4">Download the CSV template</a>
@@ -38,8 +38,8 @@ export function ImportForm({ templates }: { templates: Record<"aircraft" | "oper
         <button name="mode" value="check" disabled={pending} className="btn-secondary">Check data</button>
         <button name="mode" value="import" disabled={pending || !state.valid || !!state.errors?.length || state.kind !== kind} className="btn-primary">Import {state.valid ? `${state.valid} rows` : ""}</button>
       </div>
-      {state.error && <p className="rounded-xl bg-[#f8e6e5] px-4 py-3 text-[14px] text-bad">{state.error}</p>}
-      {state.message && <p className={`rounded-xl px-4 py-3 text-[14px] ${state.errors?.length ? "bg-[#fbf1dc] text-warn" : "bg-[#e7f3ec] text-ok"}`}>{state.message} {state.total ? `${state.valid} of ${state.total} rows valid.` : ""}</p>}
+      {state.error && <p className="rounded-lg bg-[#f8e6e5] px-4 py-3 text-[14px] text-bad">{state.error}</p>}
+      {state.message && <p className={`rounded-lg px-4 py-3 text-[14px] ${state.errors?.length ? "bg-[#fbf1dc] text-warn" : "bg-[#e7f3ec] text-ok"}`}>{state.message} {state.total ? `${state.valid} of ${state.total} rows valid.` : ""}</p>}
       {!!state.errors?.length && (
         <ul className="max-h-64 space-y-1 overflow-auto text-[13px]">
           {state.errors.map((e) => <li key={e.row} className="rounded-lg bg-mist px-3 py-2"><span className="font-semibold">Row {e.row}:</span> {e.message}</li>)}
