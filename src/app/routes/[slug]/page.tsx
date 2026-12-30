@@ -7,7 +7,7 @@ import { XHead, XSection, MemberBand } from "@/components/x/page";
 import { routes, getRoute } from "@/content/routes";
 import { bookHref } from "@/lib/content-helpers";
 import { RouteMap } from "@/components/RouteMap";
-import { hoursLabel, tripEstimate, usd } from "@/lib/pricing";
+import { INTL_EST_NOTE, INTL_ROUND_TRIP, hoursLabel, tripEstimate, usd } from "@/lib/pricing";
 import { CATEGORIES } from "@/lib/catalog";
 import { RoutePair } from "@/components/Iata";
 import { JsonLd, breadcrumbs } from "@/components/JsonLd";
@@ -96,8 +96,8 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
           <RouteMap legs={[{ from: r.from.code, to: r.to.code }]} className="h-40 w-full border-b border-line" />
           <div className="x-rtp-in">
             <RoutePair from={r.from.code} to={r.to.code} />
-            <h3 style={{ marginTop: 12 }}>One way estimates</h3>
-            <p>By class, {taxed ? "with 7.5% FET" : "before international taxes"}. Typical times; the operator confirms the schedule and the final price.</p>
+            <h3 style={{ marginTop: 12 }}>{ests.some(({ e }) => e.roundTrip) ? "Estimates, priced as a round trip" : "One way estimates"}</h3>
+            <p>By class, {taxed ? "with 7.5% FET" : "before international taxes"}. Typical times; the operator confirms the schedule and the final price.{ests.some(({ e }) => e.roundTrip) ? ` ${INTL_ROUND_TRIP} ${INTL_EST_NOTE}` : ""}</p>
             <ul className="x-est">
               {ests.map(({ c, e }) => (
                 <li key={c.slug} className={c.slug === p.cls ? "x-lo" : undefined}><span>{c.short}</span><span className="x-num">{e.total ? `${usd(e.total)} · ${hoursLabel(e.hours)}` : "Quote"}</span></li>

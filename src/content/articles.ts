@@ -63,7 +63,7 @@ export const articles: Article[] = [
       { type: "h2", text: "Positioning and repositioning" },
       {
         type: "p",
-        text: "If the aircraft is not based where your trip begins, it has to fly there first. That flight is called positioning, and it is usually billed at the same hourly rate as the occupied flight. On a one way trip, the aircraft may also need to fly home afterward, which is called repositioning. These positioning flights are often the single largest reason two quotes for the same route differ.",
+        text: "If the aircraft is not based where your trip begins, it has to fly there first. That flight is called positioning, and many operators bill it at the same hourly rate as the occupied flight. EXJET charges repositioning at 25% to 75% off the occupied hourly rate, or at cost, shown on the quote. On a one way trip, the aircraft may also need to fly home afterward, which is called repositioning. These positioning flights are often the single largest reason two quotes for the same route differ.",
       },
       {
         type: "p",
@@ -250,7 +250,7 @@ export const articles: Article[] = [
       { type: "h2", text: "One way charter" },
       {
         type: "p",
-        text: "On a one way charter you pay for the flight you take, plus any positioning needed to bring the aircraft to your departure airport and, in many cases, the repositioning flight that returns it to base. If the jet is based at your departure airport, you may effectively pay for a round trip: your occupied leg out and a positioning flight home. EXJET normally quotes one ways with no repositioning hours and bills repositioning only when a trip needs it, shown on the quote before you approve.",
+        text: "On a one way charter you pay for the flight you take, plus any positioning needed to bring the aircraft to your departure airport and, in many cases, the repositioning flight that returns it to base. If the jet is based at your departure airport, you may effectively pay for a round trip: your occupied leg out and a positioning flight home. On a domestic one way, EXJET uses floating fleet aircraft, so you pay the occupied hours plus at most 1 hour of repositioning, depending on the departure airport and route, charged at 25% to 75% off the occupied hourly rate, or at cost, and shown on the quote before you approve. International trips are priced as round trips, unless a foreign operator with a jet based there can fly it.",
       },
       {
         type: "p",
@@ -311,7 +311,7 @@ export const articles: Article[] = [
     faq: [
       {
         q: "Why is a one way private jet flight sometimes priced like a round trip?",
-        a: "If the aircraft must fly back to its base empty after your flight, the operator may include that repositioning time in the price, so the total can resemble a round trip. EXJET normally quotes one ways with no repositioning hours and bills repositioning only when a trip needs it, shown on the quote.",
+        a: "If the aircraft must fly back to its base empty after your flight, the operator may include that repositioning time in the price, so the total can resemble a round trip. On a domestic one way, EXJET uses floating fleet aircraft and bills at most 1 hour of repositioning, depending on the departure airport and route, at 25% to 75% off the occupied hourly rate, or at cost. International trips are priced as round trips, unless a foreign operator with a jet based there can fly it.",
       },
       {
         q: "Is it cheaper for the jet to wait or fly home during a round trip?",
@@ -1233,6 +1233,10 @@ const TERMS: [string, string][] = [
   ["10 to 17", "8.5 to 14.5"],
   ["$30,000 to $585,000", "$40,000 to $595,000"],
   ["savings at 100 hours are $246,000 to $536,250 rather than $315,000 to $585,000", "savings at 100 hours are $256,000 to $546,250 rather than $325,000 to $595,000"],
+  // Dec 30 2026, EXJET: "repo is charged at a discount or at cost", then "25-75%". The comparison still bills every hour at the full rate.
+  ["and the comparison bills non occupied hours at the same hourly rate on both sides.", "and the comparison bills non occupied hours at the full hourly rate on both sides. EXJET charges repositioning at 25% to 75% off the occupied hourly rate, or at cost, so a member's total can be lower."],
+  ["with non occupied hours billed at the same rate on both sides.", "with non occupied hours billed at the full rate on both sides. EXJET charges repositioning at 25% to 75% off the occupied hourly rate, or at cost, so a member's total can be lower."],
+  ["with non occupied hours at the same rate, and leave out", "with non occupied hours at the full rate (EXJET charges repositioning at 25% to 75% off the occupied hourly rate, or at cost), and leave out"],
 ];
 // Dec 30 2026: the article tables built on the $65,000 fee, recalculated for $55,000. Whole rows only.
 const ROWS: [string, string][] = [

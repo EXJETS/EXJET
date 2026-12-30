@@ -3,7 +3,7 @@
 // 100 hours", then "+ membership 55k" and "Focus heavily on savings with the membership".
 // Fee follows src/lib/membership.ts (Dec 30 2026: $55,000 for 1 year, $45,000 a year for 3, $35,000 a year for 5).
 import { ANNUAL_FEE, MID_FEE, MID_YEARS, TERM_FEE, TERM_YEARS } from "@/lib/membership";
-import { TAX_SHORT } from "@/lib/pricing";
+import { INTL_ROUND_TRIP, TAX_SHORT } from "@/lib/pricing";
 /** Dec 29 2026: EXJET's own wholesale ranges by cabin (user, Dec 29). The $13,000 jet card is the comparison figure. */
 export const SAVINGS_BASIS = "Member rates are EXJET's wholesale rate ranges by cabin as of December 2026, and $13,000 an hour is the jet card figure used for comparison. Not a quote.";
 export const SAVINGS = {
@@ -34,10 +34,10 @@ export const WHOLESALE_CABINS = [
 ] as const;
 /** The jet card comparison bills non occupied hours at the same hourly rate on both sides. */
 /** Dec 29 2026: minimum billed hours per leg, worded as the membership brochure, page 7. */
-export const LEG_MINIMUMS = "Each leg has a minimum billed time: 1 hour for light and midsize, 2 hours for super midsize, 3.5 to 4 hours for heavy and 5 to 6 hours for ultra long range. A leg shorter than the minimum is billed at the minimum. Repositioning is billed only when a trip needs it. Rates and minimum hours depend on the aircraft, operator, route and date, and the quote confirms both.";
+export const LEG_MINIMUMS = "Each leg has a minimum billed time: 1 hour for light and midsize, 2 hours for super midsize, 3.5 to 4 hours for heavy and 5 to 6 hours for ultra long range. A leg shorter than the minimum is billed at the minimum. A domestic one way adds at most 1 hour of repositioning, on top of the minimum, charged at 25% to 75% off the occupied hourly rate, or at cost. Rates and minimum hours depend on the aircraft, operator, route and date, and the quote confirms both.";
 // Dec 29 2026, EXJET: "Yes, fuel included" (wholesale rates).
 export const FUEL_INCLUDED = "Fuel is included in the wholesale rate.";
-export const SAME_RATE_NOTE = "Both sides bill occupied and non occupied hours at the same hourly rate.";
+export const SAME_RATE_NOTE = "The comparison bills occupied and non occupied hours at the full hourly rate on both sides. EXJET charges repositioning at 25% to 75% off the occupied hourly rate, or at cost, so a member's total can be lower.";
 
 export function memberCost(hours: number, rate: number, fee: number = SAVINGS.fee) {
   return hours * rate + fee;
@@ -54,9 +54,10 @@ export function breakEvenHours(rate: number, card: number = SAVINGS.jetCard, fee
 }
 // Dec 21 2026, user: "total quote is based on point to point so aircraft position to the departure
 // airport to the arrival airport", then "Occupied and none occupied".
-// Dec 30 2026, EXJET: "We don't bill 2 hours for repo unless necessary". Read as: one ways are normally quoted
-// with no repositioning hours, billed only when a trip needs them and shown on the quote before approval.
-export const REPO_NOTE = "One ways are normally quoted with no repositioning hours. Repositioning is billed only when a trip needs it, and the quote shows it before you approve.";
+// Dec 30 2026, EXJET: "We don't bill 2 hours for repo unless necessary", "No and repo is charged at a discount or at cost" (not counted in the minimum), "25-75%", then "Floating fleet is occupied hours
+// + 1 hour repo at most", "Depending on departure airport and route", and "International trips are round trip
+// unless using a foreign operator based there".
+export const REPO_NOTE = `Domestic one ways fly on floating fleet aircraft: you pay the occupied hours plus at most 1 hour of repositioning, depending on the departure airport and route. That hour is on top of the leg minimum and charged at 25% to 75% off the occupied hourly rate, or at cost, shown on the quote before you approve. ${INTL_ROUND_TRIP}`;
 export const POINT_TO_POINT = `Every total quote is point to point: occupied and non occupied legs, from the aircraft's position to your departure airport, then on to your arrival airport. ${REPO_NOTE} Subject to ${TAX_SHORT}, shown in the total.`;
 // Dec 21 2026, user: "Subject to FET", "On US flights".
 // Dec 21 2026, user: "Members pay operators directly".

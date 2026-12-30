@@ -142,7 +142,7 @@ export default async function JetPage({ params, searchParams }: { params: Promis
             {t.legs.length > 0 && <RouteMap legs={t.legs} className="h-40 w-full border-b border-line" />}
             <div className="p-5">
               <p className="code text-[22px] font-semibold">{est.total ? usd(est.total) : rateLabel(a.category as CategorySlug)}</p>
-              <p className="muted text-[13px]">{est.total ? `Estimated total · ${hoursLabel(est.hours)} flight time, ${est.taxed ? "with 7.5% FET" : "international taxes on the quote"}` : "Add your route to see an estimate."}</p>
+              <p className="muted text-[13px]">{est.total ? `Estimated total · ${hoursLabel(est.hours)} flight time${est.roundTrip ? ", priced as a round trip" : ""}, ${est.taxed ? "with 7.5% FET" : "international taxes on the quote"}` : "Add your route to see an estimate."}</p>
               <div className="mt-4 divide-y divide-line rounded-lg border border-line text-[14px]">
                 <div className="p-3"><p className="text-[11px] font-medium uppercase tracking-[0.06em] text-palladium">Trip</p><p className="code font-medium">{t.legs.length ? t.legs.map((l) => `${l.from} → ${l.to}`).join(", ") : "Add your route on the next step"}</p></div>
                 <div className="grid grid-cols-2 divide-x divide-line">

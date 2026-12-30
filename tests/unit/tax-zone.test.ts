@@ -18,4 +18,16 @@ describe("FET and segment tax rule", () => {
     expect(intl.fet).toBe(0);
     expect(intl.total).toBe(intl.base);
   });
+  it("prices an international one way as a round trip, a domestic one way as flown", () => {
+    const us = tripEstimate([{ from: "KDAL", to: "KTEB" }], "super-midsize");
+    expect(us.roundTrip).toBe(false);
+    expect(us.billedHours).toBe(us.hours);
+    const out = tripEstimate([{ from: "KDAL", to: "MMUN" }], "super-midsize");
+    expect(out.roundTrip).toBe(true);
+    expect(out.billedHours!).toBeGreaterThan(out.hours! * 1.9);
+    const rt = tripEstimate([{ from: "KDAL", to: "MMUN" }, { from: "MMUN", to: "KDAL" }], "super-midsize");
+    expect(rt.roundTrip).toBe(false);
+    expect(out.base!).toBeLessThan(rt.base!);
+    expect(out.base!).toBeGreaterThan(rt.base! * 0.8);
+  });
 });

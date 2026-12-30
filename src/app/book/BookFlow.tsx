@@ -9,7 +9,7 @@ import { Check, ChevronDown, ChevronLeft, Circle, Gauge, Luggage, MapPin, Minus,
 import { CarryOn, SkiGear, GolfBag, OversizeItem } from "@/components/icons";
 import { CabinSeat, JetArrival, JetCargo, JetChauffeur, JetDeparture } from "@/components/icons";
 import { CATEGORIES, deskFor, type CategorySlug } from "@/lib/catalog";
-import { CLASS_SPECS, flightHoursAt, hoursLabel, legEstimates, rateLabel, tripEstimate, usd } from "@/lib/pricing";
+import { CLASS_SPECS, INTL_EST_NOTE, INTL_ROUND_TRIP, flightHoursAt, hoursLabel, legEstimates, rateLabel, tripEstimate, usd } from "@/lib/pricing";
 import { ADDONS_BY_SERVICE, classesFor, type ServiceKind } from "@/lib/services";
 import { findAirport } from "@/lib/airports";
 import { fitCargo, fitGroup } from "@/lib/fit";
@@ -287,7 +287,8 @@ export function BookFlow({ initial, aircraft, account, resume }: {
             <>
               <div className="flex items-baseline justify-between"><span className="text-[13px] font-medium">Estimated total</span><span className="code text-[18px] font-semibold">{usd(est.total)}</span></div>
               <div className="mt-1.5 space-y-1 text-[12px] text-graphite">
-                <div className="flex justify-between"><span>{hoursLabel(est.hours)} flight time</span><span className="code">{usd(est.base)}</span></div>
+                <div className="flex justify-between"><span>{est.roundTrip ? `${hoursLabel(est.hours)} flight time + ${hoursLabel(est.returnHours)} return leg at 25% off` : `${hoursLabel(est.hours)} flight time`}</span><span className="code">{usd(est.base)}</span></div>
+                {est.roundTrip && <p className="text-[11px] leading-snug">{INTL_ROUND_TRIP} {INTL_EST_NOTE}</p>}
                 {est.taxed ? <div className="flex justify-between"><span>Federal excise tax 7.5%</span><span className="code">{usd(est.fet)}</span></div> : <div className="flex justify-between"><span>International per passenger tax</span><span>On the quote</span></div>}
               </div>
             </>

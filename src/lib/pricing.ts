@@ -75,7 +75,20 @@ export function fetApplies(legs: Pick<Leg, "from" | "to">[]): boolean {
 export const TAX_SHORT = "7.5% FET and segment tax on US flights, including Canada and Mexico within 225 miles of the US border";
 export const TAX_LINE = "The 7.5% federal excise tax (FET) and the per passenger segment tax apply to flights within the US and between the US and points in Canada or Mexico within 225 miles of the US border. Other international flights carry a per passenger international tax instead.";
 
-export type TripEstimate = { hours: number | null; base: number | null; fet: number | null; total: number | null; complete: boolean; taxed: boolean };
+// EXJET Dec 30 2026: "International trips are round trip unless using a foreign operator based there".
+// An international one way is estimated as a round trip: the return leg is added to the billed hours.
+export const INTL_ROUND_TRIP = "International trips are priced as round trips, because the jet flies home, unless a foreign operator with a jet based there can fly it.";
+// EXJET Dec 30 2026: repositioning is charged at "25-75%" off, or at cost. Estimates take the smallest discount.
+export const REPO_DISCOUNT_MIN = 0.25;
+export const INTL_EST_NOTE = "This estimate bills the return leg at 25% off. EXJET charges repositioning at 25% to 75% off the occupied hourly rate, or at cost, so your quote can be lower.";
+/** True for a one way (the trip ends away from where it starts) that leaves or enters the US. */
+export function intlOneWay(legs: Pick<Leg, "from" | "to">[]): boolean {
+  if (!legs.length || legs[legs.length - 1].to.toUpperCase() === legs[0].from.toUpperCase()) return false;
+  return legs.some((l) => !usAirport(l.from) || !usAirport(l.to));
+}
+
+/** hours is flight time; billedHours adds the return leg when an international one way is priced as a round trip. */
+export type TripEstimate = { hours: number | null; billedHours: number | null; returnHours: number; roundTrip: boolean; base: number | null; fet: number | null; total: number | null; complete: boolean; taxed: boolean };
 
 export function tripEstimate(legs: Pick<Leg, "from" | "to">[], cls: CategorySlug | ""): TripEstimate {
   const spec = cls ? CLASS_SPECS[cls] : undefined;
@@ -83,10 +96,18 @@ export function tripEstimate(legs: Pick<Leg, "from" | "to">[], cls: CategorySlug
   const complete = est.length > 0 && est.every((e) => e.hours !== null);
   const hours = complete ? est.reduce((s, e) => s + Math.max(MIN_HOURS_PER_LEG, e.hours! + (e.fuelStop ? 0.75 : 0)), 0) : null;
   const taxed = fetApplies(legs);
-  if (!spec?.ratePerHour || hours === null) return { hours, base: null, fet: null, total: null, complete, taxed };
-  const base = Math.round((hours * spec.ratePerHour) / 100) * 100;
+  const roundTrip = complete && intlOneWay(legs);
+  let returnHours = 0;
+  if (roundTrip && hours !== null) {
+    const back = legEstimates([{ from: legs[legs.length - 1].to, to: legs[0].from }], cls)[0];
+    returnHours = back && back.hours !== null ? Math.max(MIN_HOURS_PER_LEG, back.hours + (back.fuelStop ? 0.75 : 0)) : 0;
+  }
+  const billedHours = hours === null ? null : hours + returnHours;
+  if (!spec?.ratePerHour || hours === null || billedHours === null) return { hours, billedHours, returnHours, roundTrip, base: null, fet: null, total: null, complete, taxed };
+  // The return leg is repositioning, billed at the smallest repositioning discount.
+  const base = Math.round(((hours + returnHours * (1 - REPO_DISCOUNT_MIN)) * spec.ratePerHour) / 100) * 100;
   const fet = taxed ? Math.round(base * FET_RATE) : 0;
-  return { hours, base, fet, total: base + fet, complete, taxed };
+  return { hours, billedHours, returnHours, roundTrip, base, fet, total: base + fet, complete, taxed };
 }
 
 export function usd(n: number | null | undefined) {
